@@ -1,0 +1,141 @@
+batch,stage,run,changes_vs_batch_base,P1_n78_coverage_pct,P2_n78_coverage_pct,P1_worst_in_band_dB,P2_worst_in_band_dB,P1_min_dB@GHz,P2_min_dB@GHz,min_isolation_dB,max_delta_S
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_base,(batch base),0.0,0.0,-1.92,-2.27,-7.50@2.935,-5.35@2.935,42.32,0.032473
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_p30,patch_l=30mm patch_w=30mm,0.0,0.0,-2.16,-2.81,-6.78@3.070,-5.70@3.060,39.03,0.038747
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_p36,patch_l=36mm patch_w=36mm,0.0,0.0,-1.81,-1.87,-7.65@2.815,-4.90@2.815,38.43,0.050088
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_slot20,slot1_l=20mm slot2_l=20mm,0.0,0.0,-2.29,-3.37,-16.36@2.965,-18.47@2.885,40.06,0.05705
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_ms14,ms_w=14mm,0.0,0.0,-2.09,-2.05,-6.11@2.810,-3.86@2.800,39.60,0.033202
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_h5,air_h1=5mm,0.0,0.0,-1.75,-1.88,-5.11@2.810,-3.57@2.800,35.94,0.039755
+b1,"A: T-slot layout, straight slots, slot 1 at y=-9 mm (initial sizes)",b1_gap5,air_gap=5mm,0.0,0.0,-2.48,-3.01,-5.93@2.990,-4.80@2.985,43.59,0.044728
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p27_m10,patch_l=27mm patch_w=27mm ms_w=10mm,18.8,98.0,-4.82,-9.74,-10.50@3.515,-28.33@3.525,43.72,0.033828
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p26_m9,patch_l=26mm patch_w=26mm ms_w=9mm,0.0,65.3,-3.63,-6.68,-9.94@3.670,-59.00@3.740,39.64,0.026589
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p28_m9,patch_l=28mm patch_w=28mm ms_w=9mm,37.6,100.0,-5.13,-10.06,-13.11@3.535,-19.95@3.565,41.35,0.05351
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p26_m10,patch_l=26mm patch_w=26mm ms_w=10mm,0.0,100.0,-4.47,-10.25,-8.42@3.520,-38.65@3.535,36.08,0.025749
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p24_m10,patch_l=24mm patch_w=24mm ms_w=10mm,0.0,79.2,-3.85,-7.66,-7.56@3.620,-21.13@3.670,40.19,0.020296
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p27_m10_g2,patch_l=27mm patch_w=27mm ms_w=10mm air_gap=2mm,37.6,90.1,-4.56,-8.83,-13.24@3.505,-18.80@3.500,42.47,0.031141
+b2,"A: T-slot layout, scaled patch/metasurface to move resonance into n78",b2_p27_m10_s2l22,patch_l=27mm patch_w=27mm ms_w=10mm slot2_l=22mm,27.7,95.0,-4.90,-9.59,-11.14@3.505,-23.57@3.630,40.20,0.0369
+b3,A: port-1 stub and slot-width tuning,b3_st11,stub1_l=11mm,0.0,100.0,-4.23,-10.09,-9.75@3.525,-19.63@3.545,39.87,0.03513
+b3,A: port-1 stub and slot-width tuning,b3_st11_w25,stub1_l=11mm slot1_w=2.5mm,9.9,98.0,-4.11,-9.83,-10.18@3.520,-20.63@3.570,40.98,0.04211
+b3,A: port-1 stub and slot-width tuning,b3_st11_w35,stub1_l=11mm slot1_w=3.5mm,0.0,95.0,-3.90,-9.37,-9.88@3.510,-21.32@3.525,38.02,0.055572
+b3,A: port-1 stub and slot-width tuning,b3_st13_w25,stub1_l=13mm slot1_w=2.5mm,0.0,98.0,-3.26,-9.93,-8.17@3.500,-20.21@3.550,42.03,0.038439
+b3,A: port-1 stub and slot-width tuning,b3_st11_w25_pl27,stub1_l=11mm slot1_w=2.5mm patch_l=27mm,0.0,99.0,-3.88,-9.98,-8.48@3.560,-18.54@3.560,38.81,0.029672
+b3,A: port-1 stub and slot-width tuning,b3_st11_w25_h35,stub1_l=11mm slot1_w=2.5mm air_h1=3.5mm,35.6,75.2,-4.19,-7.59,-13.43@3.580,-15.82@3.670,41.88,0.038043
+b3,A: port-1 stub and slot-width tuning,b3_st11_w25_g2,stub1_l=11mm slot1_w=2.5mm air_gap=2mm,21.8,89.1,-3.67,-9.15,-11.32@3.510,-16.77@3.550,39.62,0.027832
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_base,(batch base),62.4,87.1,-5.73,-9.95,-29.29@3.585,-14.01@3.205,42.51,0.033753
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_arm12,slot1_arm=12mm,63.4,100.0,-5.05,-10.87,-38.72@3.620,-14.83@3.205,41.11,0.024983
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_arm4,slot1_arm=4mm,52.5,59.4,-5.87,-9.56,-17.80@3.560,-13.53@3.195,42.37,0.03007
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_s2l24,slot2_l=24mm,61.4,29.7,-5.71,-7.15,-28.78@3.585,-16.03@3.855,41.25,0.035872
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_st1_11,stub1_l=11mm,54.5,71.3,-6.22,-9.76,-22.05@3.535,-14.22@3.200,37.96,0.041127
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_h35,air_h1=3.5mm,59.4,5.0,-4.64,-8.05,-23.32@3.655,-11.60@3.935,41.19,0.025412
+b4,"B: H-shaped slot 1 at y=-6 mm, slot 2 at y=+9 mm",b4_arm12_st11,slot1_arm=12mm stub1_l=11mm,61.4,100.0,-5.92,-10.86,-42.30@3.565,-15.22@3.205,40.81,0.033535
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl29_s2l21,patch_l=29mm slot2_l=21mm,57.4,84.2,-5.62,-9.45,-30.11@3.490,-26.57@3.285,39.22,0.065552
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl30_s2l20,patch_l=30mm slot2_l=20mm,54.5,55.4,-4.56,-7.80,-23.39@3.430,-21.98@3.345,42.56,0.046213
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl27_st2_3,patch_l=27mm stub2_l=3mm,63.4,9.9,-5.01,-7.40,-27.29@3.620,-49.48@3.185,38.50,0.051705
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl29_st1_12_st2_4,patch_l=29mm stub1_l=12mm stub2_l=4mm,57.4,100.0,-5.19,-10.45,-29.44@3.465,-15.49@3.585,43.32,0.044784
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl29_s1l15_pw275,patch_l=29mm slot1_l=15mm patch_w=27.5mm,51.5,100.0,-4.96,-11.33,-23.13@3.485,-15.94@3.225,41.92,0.053842
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl30_arm14_s2y85,patch_l=30mm slot1_arm=14mm slot2_y=8.5mm,56.4,97.0,-5.08,-9.82,-21.08@3.450,-20.39@3.210,41.77,0.066014
+b5,B: patch length (port 1) and port-2 slot tuning,b5_pl29_gap25,patch_l=29mm air_gap=2.5mm,56.4,100.0,-5.61,-10.45,-24.59@3.495,-15.57@3.205,37.81,0.05538
+b6,B: short capacitive stubs on port 1,b6_st4_a12,stub1_l=4mm,21.8,100.0,-2.74,-11.20,-19.06@3.825,-15.86@3.210,40.94,0.03518
+b6,B: short capacitive stubs on port 1,b6_st5_a12,stub1_l=5mm,36.6,100.0,-3.31,-10.79,-25.21@3.765,-15.31@3.200,42.67,0.031865
+b6,B: short capacitive stubs on port 1,b6_st6_a12,stub1_l=6mm,48.5,100.0,-3.85,-10.71,-31.08@3.710,-16.81@3.205,40.28,0.039752
+b6,B: short capacitive stubs on port 1,b6_st5_a14_s2l215,stub1_l=5mm slot1_arm=14mm slot2_l=21.5mm,34.7,81.2,-3.00,-8.96,-19.56@3.765,-21.99@3.240,37.44,0.048105
+b6,B: short capacitive stubs on port 1,b6_st5_a10_s2l225,stub1_l=5mm slot1_arm=10mm slot2_l=22.5mm,39.6,69.3,-3.74,-9.73,-51.23@3.765,-13.70@3.175,39.66,0.036041
+b6,B: short capacitive stubs on port 1,b6_st4_a14_s1l18,stub1_l=4mm slot1_arm=14mm slot1_l=18mm,15.8,95.0,-2.35,-9.65,-14.91@3.835,-19.45@3.205,38.81,0.024662
+b6,B: short capacitive stubs on port 1,b6_st7_a12,stub1_l=7mm,57.4,100.0,-4.37,-10.85,-36.12@3.665,-15.55@3.205,43.07,0.025813
+b7,B: one-parameter-at-a-time resonance identification,b7_ref,(batch base),57.4,100.0,-4.37,-10.85,-36.12@3.665,-15.55@3.205,43.07,0.025813
+b7,B: one-parameter-at-a-time resonance identification,b7_ms85,ms_w=8.5mm,50.5,100.0,-3.93,-10.76,-44.92@3.695,-13.84@3.220,42.10,0.035829
+b7,B: one-parameter-at-a-time resonance identification,b7_ms95,ms_w=9.5mm,62.4,100.0,-4.76,-10.72,-29.70@3.635,-19.76@3.190,43.39,0.044314
+b7,B: one-parameter-at-a-time resonance identification,b7_gap45,air_gap=4.5mm,58.4,100.0,-4.71,-13.37,-21.46@3.675,-17.69@3.230,39.66,0.032164
+b7,B: one-parameter-at-a-time resonance identification,b7_h5,air_h1=5mm,49.5,86.1,-5.67,-8.59,-15.27@3.510,-35.04@3.190,40.74,0.048074
+b7,B: one-parameter-at-a-time resonance identification,b7_pw27,patch_w=27mm,56.4,100.0,-4.34,-11.72,-43.69@3.670,-15.81@3.775,43.36,0.029723
+b7,B: one-parameter-at-a-time resonance identification,b7_pl27,patch_l=27mm,40.6,100.0,-3.62,-10.35,-22.55@3.755,-15.35@3.190,43.32,0.027971
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a4,slot1_arm=4mm,31.7,100.0,-7.07,-12.37,-13.19@3.830,-27.37@3.855,37.56,0.032202
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a5,slot1_arm=5mm,37.6,100.0,-5.94,-12.28,-16.18@3.810,-28.24@3.845,37.94,0.032321
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a6,slot1_arm=6mm,40.6,100.0,-5.25,-13.05,-20.32@3.790,-26.15@3.830,42.08,0.029127
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a7,slot1_arm=7mm,35.6,100.0,-4.53,-12.61,-27.11@3.810,-25.93@3.830,37.88,0.021246
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a5_st55,slot1_arm=5mm stub1_l=5.5mm,77.2,100.0,-7.49,-12.39,-21.76@3.615,-29.98@3.835,42.50,0.039058
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a6_st3,slot1_arm=6mm stub1_l=3mm,16.8,100.0,-4.17,-14.20,-21.15@3.910,-25.35@3.770,37.39,0.029144
+b8,"B: shorter H-arms, patch 29.5 x 27, air gap 4.5 mm",b8_a2_s1l18,slot1_arm=2mm slot1_l=18mm,15.8,100.0,-8.25,-12.34,-16.98@3.105,-26.24@3.855,43.48,0.034774
+b9,B: fine stub/arm grid for port 1,b9_a4_st45,slot1_arm=4mm stub1_l=4.5mm,57.4,100.0,-7.88,-12.23,-14.62@3.730,-28.06@3.850,44.57,0.031474
+b9,B: fine stub/arm grid for port 1,b9_a4_st50,slot1_arm=4mm stub1_l=5mm,74.3,100.0,-8.20,-12.63,-16.24@3.660,-27.21@3.840,41.52,0.029785
+b9,B: fine stub/arm grid for port 1,b9_a5_st45,slot1_arm=5mm stub1_l=4.5mm,55.4,100.0,-6.70,-12.44,-17.31@3.730,-28.13@3.850,39.56,0.02234
+b9,B: fine stub/arm grid for port 1,b9_a5_st475,slot1_arm=5mm stub1_l=4.75mm,59.4,100.0,-6.77,-12.56,-17.79@3.715,-29.57@3.855,42.35,0.042891
+b9,B: fine stub/arm grid for port 1,b9_a5_st50,slot1_arm=5mm stub1_l=5mm,67.3,100.0,-7.09,-12.45,-18.55@3.670,-26.79@3.845,42.03,0.02443
+b9,B: fine stub/arm grid for port 1,b9_a45_st475,slot1_arm=4.5mm stub1_l=4.75mm,63.4,100.0,-7.45,-12.77,-16.55@3.700,-25.48@3.845,41.64,0.03642
+b9,B: fine stub/arm grid for port 1,b9_a6_st50,slot1_arm=6mm stub1_l=5mm,59.4,100.0,-6.03,-12.54,-22.60@3.700,-27.90@3.835,39.39,0.023183
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l17_a15_st4,slot1_l=17mm slot1_arm=1.5mm stub1_l=4mm,20.8,100.0,-8.11,-12.62,-31.08@3.210,-27.13@3.855,41.11,0.038382
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l17_a15_st5,slot1_l=17mm slot1_arm=1.5mm stub1_l=5mm,82.2,100.0,-8.36,-12.60,-17.09@3.325,-25.96@3.845,42.40,0.035438
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l16_a15_st45,slot1_l=16mm slot1_arm=1.5mm stub1_l=4.5mm,49.5,100.0,-7.48,-12.56,-35.37@3.280,-29.38@3.820,38.00,0.031914
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l175_a2_st45,slot1_l=17.5mm slot1_arm=2mm stub1_l=4.5mm,96.0,100.0,-9.71,-12.82,-13.86@3.165,-24.35@3.855,41.02,0.020562
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l18_a2_st5,slot1_l=18mm slot1_arm=2mm stub1_l=5mm,99.0,100.0,-9.98,-12.55,-13.96@3.585,-27.21@3.855,42.96,0.028606
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l165_a2_st5,slot1_l=16.5mm slot1_arm=2mm stub1_l=5mm,88.1,100.0,-8.79,-12.13,-16.34@3.395,-29.05@3.855,42.01,0.041449
+b10,B: near-straight slot 1 (16-18 mm) - both ports cover n78,b10_l17_a3_st45,slot1_l=17mm slot1_arm=3mm stub1_l=4.5mm,71.3,100.0,-9.58,-12.32,-12.81@3.695,-27.21@3.855,43.96,0.030077
+b11,B: shortlist re-solved at final convergence (dS <= 0.02),b11_ref,(batch base),100.0,100.0,-10.32,-12.06,-13.64@3.600,-27.77@3.865,40.14,0.01893
+b11,B: shortlist re-solved at final convergence (dS <= 0.02),b11_pl2925,patch_l=29.25mm,100.0,100.0,-10.24,-11.27,-14.14@3.650,-27.09@3.890,41.48,0.014813
+b11,B: shortlist re-solved at final convergence (dS <= 0.02),b11_pl290,patch_l=29mm,100.0,100.0,-10.66,-12.15,-15.86@3.625,-28.40@3.870,40.05,0.019067
+b11,B: shortlist re-solved at final convergence (dS <= 0.02),b11_pl290_st525,patch_l=29mm stub1_l=5.25mm,100.0,100.0,-10.20,-12.07,-17.66@3.600,-26.22@3.870,42.81,0.017289
+b11,B: shortlist re-solved at final convergence (dS <= 0.02),b11_pl2925_s1l1775,patch_l=29.25mm slot1_l=17.75mm,100.0,100.0,-10.85,-11.51,-14.05@3.630,-27.74@3.885,42.13,0.015996
+b12,C: refined-mesh check (dS <= 0.01) of the b11 pick,b12_final_dS001,(batch base),100.0,100.0,-10.32,-10.84,-13.83@3.655,-27.99@3.905,42.35,0.0096558
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_st2_375,stub2_l=3.75mm,100.0,100.0,-11.03,-10.51,-14.45@3.615,-36.45@3.830,41.94,0.016947
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_st2_325,stub2_l=3.25mm,100.0,100.0,-10.65,-10.96,-14.08@3.640,-25.31@3.955,42.77,0.016299
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_s2l_215,slot2_l=21.5mm,100.0,100.0,-10.59,-12.86,-14.08@3.635,-24.40@3.880,42.60,0.0097368
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_pw_275,patch_w=27.5mm,100.0,100.0,-10.93,-11.14,-14.18@3.630,-22.08@3.875,41.81,0.013771
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_st1_475,stub1_l=4.75mm,100.0,100.0,-10.74,-11.02,-13.06@3.680,-29.12@3.895,40.19,0.014869
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_s1w_175,slot1_w=1.75mm,100.0,100.0,-10.04,-11.18,-14.40@3.650,-28.03@3.895,41.06,0.013501
+b13,"C: sensitivity / tolerance study, +-0.25 mm around the b11 pick (dS <= 0.02)",b13_h1_425,air_h1=4.25mm,100.0,100.0,-10.49,-12.53,-15.11@3.580,-28.84@3.840,42.80,0.014202
+b14,"C: dS <= 0.01 re-check of the final design (reused the final solve, which had already reached dS 0.0097)",b14_final_dS001,(batch base),100.0,100.0,-10.59,-12.86,-14.08@3.635,-24.40@3.880,42.60,0.0097368
+b15,"C: finer-mesh check of the final design (dS target 0.005, up to 19 passes)",b15_final_fine_mesh,(batch base),100.0,100.0,-10.18,-12.19,-13.60@3.665,-23.60@3.900,41.74,0.0081274
+b16,C: port-1 lower-edge margin study (dS <= 0.01),b16_s1l175,slot1_l=17.5mm,100.0,100.0,-10.73,-12.53,-14.00@3.640,-23.17@3.890,39.88,0.0079446
+b16,C: port-1 lower-edge margin study (dS <= 0.01),b16_s1l1725,slot1_l=17.25mm,100.0,100.0,-11.08,-12.61,-13.89@3.610,-23.85@3.885,40.49,0.0084047
+b16,C: port-1 lower-edge margin study (dS <= 0.01),b16_s1l175_st525,slot1_l=17.5mm stub1_l=5.25mm,100.0,100.0,-10.37,-12.20,-15.14@3.615,-24.01@3.895,42.94,0.0079444
+b16,C: port-1 lower-edge margin study (dS <= 0.01),b16_s1l175_pl295,slot1_l=17.5mm patch_l=29.5mm,100.0,100.0,-10.70,-12.59,-13.08@3.620,-23.63@3.890,41.68,0.0060547
+b16,C: port-1 lower-edge margin study (dS <= 0.01),b16_s1l175_a25,slot1_l=17.5mm slot1_arm=2.5mm,85.1,100.0,-9.44,-12.33,-14.24@3.680,-23.78@3.890,41.99,0.0069311
+b17,C: port-1 margin study continued - shorter slot 1 (dS <= 0.01); 17.25 mm adopted,b17_s1l170,slot1_l=17mm,100.0,100.0,-10.72,-12.45,-13.86@3.575,-23.92@3.890,43.13,0.0079272
+b17,C: port-1 margin study continued - shorter slot 1 (dS <= 0.01); 17.25 mm adopted,b17_s1l1675,slot1_l=16.75mm,100.0,100.0,-10.56,-12.42,-14.28@3.535,-23.89@3.890,41.94,0.0084048
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_ref,(batch base),100.0,100.0,-11.08,-12.61,-13.89@3.610,-23.85@3.885,40.50,0.0084047
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_st1_475,stub1_l=4.75mm,100.0,100.0,-11.03,-12.79,-12.75@3.630,-23.78@3.880,44.22,0.016205
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_st1_525,stub1_l=5.25mm,100.0,100.0,-10.50,-12.87,-15.84@3.575,-23.88@3.880,43.69,0.01358
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_st2_325,stub2_l=3.25mm,100.0,100.0,-10.96,-12.29,-14.21@3.595,-20.97@3.940,42.08,0.017948
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_st2_375,stub2_l=3.75mm,100.0,100.0,-10.86,-11.50,-14.44@3.590,-28.00@3.810,42.23,0.013894
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_h1_375,air_h1=3.75mm,100.0,100.0,-10.27,-11.31,-12.97@3.670,-23.15@3.950,42.84,0.012059
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_h1_425,air_h1=4.25mm,99.0,100.0,-9.89,-14.27,-15.68@3.515,-24.23@3.820,41.73,0.015701
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_gap_425,air_gap=4.25mm,100.0,100.0,-10.64,-12.47,-13.58@3.600,-21.79@3.880,41.50,0.017909
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_gap_475,air_gap=4.75mm,100.0,100.0,-11.09,-13.23,-14.58@3.595,-26.05@3.880,42.64,0.018171
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_eps_42,__eps_r=4.2,100.0,100.0,-10.90,-12.61,-12.65@3.440,-21.50@3.915,40.10,N/A
+b18,C: tolerance study around the final design: +-0.25 mm and FR4 eps_r 4.2 / 4.6 (dS <= 0.02; eps_r runs re-solved on the converged final mesh),b18_eps_46,__eps_r=4.6,100.0,100.0,-10.62,-12.38,-15.70@3.600,-27.31@3.850,40.98,N/A
+b19,"C: finer-mesh check of the final design (dS target 0.005, up to 19 passes)",b19_final_fine_mesh,(batch base),100.0,100.0,-11.18,-12.13,-13.58@3.630,-23.88@3.900,41.29,0.0060594
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_ref,(batch base),100.0,100.0,-11.08,-12.61,-13.89@3.610,-23.85@3.885,40.49,0.0084047
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_mswx_80,ms_wx=8mm,93.1,100.0,-9.74,-11.95,-12.88@3.665,-22.47@3.905,43.49,0.0059511
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_mswx_85,ms_wx=8.5mm,100.0,100.0,-10.27,-11.99,-13.33@3.650,-23.10@3.905,40.69,0.0081514
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_mswx_95,ms_wx=9.5mm,100.0,100.0,-10.90,-12.41,-14.22@3.580,-24.09@3.895,43.68,0.0073473
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_mswx_100,ms_wx=10mm,100.0,100.0,-10.32,-12.86,-15.17@3.505,-24.88@3.880,42.87,0.008992
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_mswy_85,ms_wy=8.5mm,100.0,100.0,-11.05,-11.32,-13.55@3.620,-23.54@3.930,42.19,0.0070829
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_msgap_08,ms_gap=0.8mm,100.0,100.0,-11.42,-12.88,-14.39@3.615,-25.76@3.880,43.32,0.0079481
+r1,D: improvement round 1 - rectangular metasurface cells and cell gap (dS <= 0.01),r1_msgap_16,ms_gap=1.6mm,100.0,100.0,-10.71,-12.27,-13.52@3.605,-21.92@3.895,42.79,0.0096065
+r2,D: improvement round 2 - combine smaller cell gap with port-1 cell width (dS <= 0.01),r2_g08_wx95,ms_gap=0.8mm ms_wx=9.5mm,100.0,100.0,-11.35,-12.91,-14.86@3.585,-26.07@3.885,40.55,0.0093481
+r2,D: improvement round 2 - combine smaller cell gap with port-1 cell width (dS <= 0.01),r2_g06,ms_gap=0.6mm,100.0,100.0,-11.60,-13.22,-14.82@3.625,-27.26@3.875,42.41,0.012901
+r2,D: improvement round 2 - combine smaller cell gap with port-1 cell width (dS <= 0.01),r2_g06_wx95,ms_gap=0.6mm ms_wx=9.5mm,100.0,100.0,-11.52,-13.30,-15.39@3.570,-28.67@3.865,42.63,0.0081873
+r2,D: improvement round 2 - combine smaller cell gap with port-1 cell width (dS <= 0.01),r2_g08_wx925,ms_gap=0.8mm ms_wx=9.25mm,100.0,100.0,-11.45,-13.14,-14.77@3.595,-26.57@3.870,42.82,0.0098259
+r2,D: improvement round 2 - combine smaller cell gap with port-1 cell width (dS <= 0.01),r2_g08_pl290,ms_gap=0.8mm patch_l=29mm,100.0,100.0,-11.32,-12.76,-15.21@3.640,-25.99@3.885,41.36,0.0083282
+r2,D: improvement round 2 - combine smaller cell gap with port-1 cell width (dS <= 0.01),r2_g08_wy925,ms_gap=0.8mm ms_wy=9.25mm,100.0,100.0,-11.55,-13.55,-14.64@3.610,-25.97@3.855,41.60,0.0097467
+r3,D: improvement round 3 - tighten the port-1 double-tuned loop (dS <= 0.01),r3_wx925,ms_wx=9.25mm,100.0,100.0,-11.50,-13.58,-14.93@3.595,-25.94@3.860,42.55,0.009609
+r3,D: improvement round 3 - tighten the port-1 double-tuned loop (dS <= 0.01),r3_g06,ms_gap=0.6mm,100.0,100.0,-11.94,-14.34,-15.13@3.620,-27.48@3.835,43.61,0.0092993
+r3,D: improvement round 3 - tighten the port-1 double-tuned loop (dS <= 0.01),r3_s1l170_pl295,slot1_l=17mm patch_l=29.5mm,100.0,100.0,-10.61,-13.70,-13.90@3.560,-25.46@3.855,42.63,0.0081436
+r3,D: improvement round 3 - tighten the port-1 double-tuned loop (dS <= 0.01),r3_s1l170,slot1_l=17mm,100.0,100.0,-11.26,-13.68,-14.71@3.585,-26.58@3.855,42.28,0.0096207
+r3,D: improvement round 3 - tighten the port-1 double-tuned loop (dS <= 0.01),r3_st1_525,stub1_l=5.25mm,100.0,100.0,-11.09,-13.97,-16.58@3.590,-25.80@3.845,41.83,0.0093316
+r3,D: improvement round 3 - tighten the port-1 double-tuned loop (dS <= 0.01),r3_s1l170_pl295_st1_475,slot1_l=17mm patch_l=29.5mm stub1_l=4.75mm,100.0,100.0,-10.75,-13.78,-13.25@3.275,-25.61@3.850,42.11,0.0089973
+r4,D: improvement round 4 - narrower metasurface gaps (dS <= 0.01); gap 0.5 mm + ms_wy 9.5 mm adopted,r4_g05,ms_gap=0.5mm,100.0,100.0,-11.91,-14.26,-15.19@3.615,-28.12@3.835,41.80,0.0063334
+r4,D: improvement round 4 - narrower metasurface gaps (dS <= 0.01); gap 0.5 mm + ms_wy 9.5 mm adopted,r4_g04,ms_gap=0.4mm,100.0,100.0,-12.25,-14.75,-15.73@3.610,-30.51@3.820,41.01,0.0094275
+r4,D: improvement round 4 - narrower metasurface gaps (dS <= 0.01); gap 0.5 mm + ms_wy 9.5 mm adopted,r4_g05_wy95,ms_gap=0.5mm ms_wy=9.5mm,100.0,100.0,-12.17,-15.23,-15.24@3.620,-28.38@3.805,42.82,0.0088048
+r4,D: improvement round 4 - narrower metasurface gaps (dS <= 0.01); gap 0.5 mm + ms_wy 9.5 mm adopted,r4_g05_wx925,ms_gap=0.5mm ms_wx=9.25mm,100.0,100.0,-11.95,-14.48,-15.76@3.595,-28.81@3.835,42.50,0.013093
+r4,D: improvement round 4 - narrower metasurface gaps (dS <= 0.01); gap 0.5 mm + ms_wy 9.5 mm adopted,r4_g06_wy95,ms_gap=0.6mm ms_wy=9.5mm,100.0,100.0,-11.82,-14.80,-15.16@3.620,-27.03@3.815,41.94,0.0076047
+r4,D: improvement round 4 - narrower metasurface gaps (dS <= 0.01); gap 0.5 mm + ms_wy 9.5 mm adopted,r4_g04_wx875,ms_gap=0.4mm ms_wx=8.75mm,100.0,100.0,-11.66,-14.62,-15.57@3.630,-29.14@3.820,43.52,0.011055
+r5,"E: finer-mesh check of the improved design (dS target 0.005, up to 19 passes)",r5_final_fine_mesh,(batch base),100.0,100.0,-12.06,-15.05,-15.14@3.625,-28.66@3.810,42.64,0.0057401
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_ref,(batch base),100.0,100.0,-12.17,-15.23,-15.24@3.620,-28.38@3.805,42.82,0.0088048
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_h1_375,air_h1=3.75mm,100.0,100.0,-10.64,-13.76,-14.55@3.685,-27.50@3.860,43.36,0.0091138
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_h1_425,air_h1=4.25mm,100.0,100.0,-10.84,-17.46,-17.30@3.530,-26.97@3.745,42.19,0.0098282
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_gap_04,ms_gap=0.4mm,100.0,100.0,-12.35,-16.07,-15.80@3.615,-28.29@3.785,42.54,0.0067645
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_gap_06,ms_gap=0.6mm,100.0,100.0,-11.82,-14.80,-15.16@3.620,-27.03@3.815,41.94,0.0076047
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_agap_425,air_gap=4.25mm,100.0,100.0,-11.74,-14.70,-14.79@3.625,-25.19@3.815,42.54,0.014173
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_agap_475,air_gap=4.75mm,100.0,100.0,-12.40,-15.65,-16.19@3.620,-32.78@3.800,42.41,0.011991
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_eps_42,__eps_r=4.2,100.0,100.0,-11.98,-15.02,-13.66@3.555,-25.11@3.845,42.52,N/A
+r6,"E: tolerance study around the improved design: +-0.25 mm spacers, +-0.1 mm cell gap, FR4 eps_r 4.2 / 4.6 (dS <= 0.01)",r6_eps_46,__eps_r=4.6,100.0,100.0,-11.58,-15.08,-17.45@3.605,-33.95@3.770,43.17,N/A

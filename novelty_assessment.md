@@ -1,0 +1,82 @@
+# Novelty Assessment: Iteration 1 FR4 Dual-Polarized Antenna
+
+What can and cannot be claimed as new, based on a prior-art search of the published literature (October 2026).
+
+**Bottom line.** The headline numbers alone are not new: over 40 dB isolation at n78 with a metasurface has already been published and measured. What appears to be new is getting that level of isolation with **single-ended microstrip feeds** (no differential feeding, baluns or hybrids), on **all-FR4**, with over 80% radiation efficiency. The design also has a predictive circuit explanation and demonstrated robustness to assembly errors.
+
+That claim stands only if two things hold:
+- the prototype measures roughly 38 dB isolation or better;
+- the full texts of the four closest papers confirm their feed types and substrates (abstracts only were read).
+
+---
+
+## 1. Method
+
+- **Search:** 22 keyword queries on OpenAlex covered dual-polarized aperture- and slot-coupled patches, metasurface antennas, n78 and 3.5 GHz designs, isolation techniques, FR4 designs and equivalent-circuit modelling.
+- **Screening:** the 410 unique works were ranked by relevance; the abstracts of the closest 25 were read.
+- **Verification:** every paper below exists with the DOI given.
+- **Limitation:** numbers are quoted from the abstracts, which usually report measurements. Substrates and feed details are often missing from abstracts.
+
+## 2. Closest prior art
+
+| # | Paper | Architecture and feed | Band | Isolation | Other | Result type |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| A | Ta et al., IEEE AWPL 2020 | Metasurface antenna; **differential-fed**, using its symmetry | 2.93–3.90 GHz (28.4%) | **> 43 dB** | Realized gain > 8.0 dBi, cross-pol < −30 dB, 0.078 λ profile | Measured |
+| B | Liu S. et al., IEEE TAP 2020 | 4×4 metasurface, mode optimization by characteristic mode analysis; **differential** Y-shaped feeds through two slots | 36% bandwidth | **53 dB** | XPD < −40 dB broadside, 0.05 λ0 profile | Measured |
+| C | Cen et al., IEEE IWS 2023 | Dual-band, dual-layer metasurface | 3.22–3.72 GHz (14.4%) and 2.46–2.83 GHz | **> 40 dB** | 9.1–11.9 dBi | Not stated in abstract |
+| D | Zhang et al., IEEE AWPL 2026 | 3×3 metasurface, cross-shaped slot, orthogonal microstrip feeds, **single-ended**; filtering | 3.30–4.05 GHz (20.4%) | > 32 dB | XPD > 25 dB, 0.045 λ0 profile | Measured |
+| E | Liu S., Wang, Dong, APMC 2020 | Metasurface-inspired cavity, orthogonal slot-coupled feed lines; **equivalent circuit extracted** | 3.18–4.16 GHz (27.6%) | "high" (value not given) | Efficiency > 84%, gain > 5.2 dBi | Measured |
+| F | Guo et al., PIER Letters 2023 | Patch with 5×5 metasurface cover; hybrid feed (electromagnetic coupling plus slit coupling) | 3.24–3.66 GHz (12%) | > 35 dB | 5.3 dBi | Measured |
+| G | Ha et al., PIER M 2022 | Crossed dipoles; one single-ended and one **differential** port | 3.0–4.0 GHz (28.6%) | > 40 dB | Wide beam (150°/168°) | Measured |
+| H | Chen J. H. et al., IEEE AWPL 2023 | Dual-polarized patch, slot feed plus balun, several decoupling techniques | n78 | 45 dB (52 dB simulated) | 0.08 λ0 profile | Measured |
+| I | Wu D.-L. et al., IEEE AWPL 2024 | Dual-polarized dipole, hybrid decoupling | 1.73–2.73 GHz (44.8%) | > 48.3 dB | 8.6–8.7 dBi, 86.2% efficiency | Measured |
+| J | Youn et al., JKIEES 2020 | Aperture-coupled patch, **dumbbell slots in a T formation** | 2.6–3.3 GHz (21–23.5%) | 34.6–40 dB | 9.0–9.3 dBi | Measured |
+| K | Chen J.-X. et al., IEEE AWPL 2024 | Metal plus dielectric stacked patch, ±45° | n78 at |S11| < −15 dB (14.1%) | — | **Efficiency > 90%** | Measured |
+| L | Gao S.-P. et al., IEEE TAP 2003 | Aperture-coupled stacked patches, H-shaped aperture | 24.4% | > 30 dB | F/B > 22 dB | Measured |
+| M | Liang, Zhong, Wang, MOTL 2005 | Slot-coupled stacked patch, orthogonal H-slots | 8.8–9.8 GHz | > 40.5 dB | — | Measured |
+| N | Rostan & Wiesbeck, IEEE APS 1995 | Design study: isolation falls as bandwidth rises | — | > 45 dB (subarray) | — | Study |
+| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.165–3.860 / 3.125–4.065 GHz (19.8% / 26.1%) | **≥ 41.3 dB** | 7.94–8.74 dBi, **80–86% on FR4**, XPD ≥ 34 dB | Simulated |
+
+## 3. Claim by claim
+
+| Candidate claim | Verdict | Why |
+| :--- | :--- | :--- |
+| Isolation > 40 dB at n78 with a metasurface | **Not new** | A (> 43 dB), B (53 dB) and C (> 40 dB) already report it, A and B measured |
+| Symmetric T-slot arrangement for isolation | **Not new** | J uses a T formation; orthogonal-slot symmetry is classic (L, M, N) |
+| Equivalent-circuit model of a metasurface dual-pol n78 antenna | **Not new on its own** | E extracts one. What this work adds is a validated predictive model, described in the next row. |
+| Two-resonance (parallel + series) circuit that **predicts** the stub-length response without refitting, with a measured dimension-to-element map | **Supporting contribution** | Validated against 12 one-dimension HFSS runs: patch length and width move only their own port's patch resonance (−62 and −53 MHz/mm, cross-terms ≤ 3 MHz/mm), and each slot sets its own port's coupling. This turns the design into a method and suits a paper's analysis section rather than its title. |
+| **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Likely new** | The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown. |
+| > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 80–86% FR4 comparison is a strong supporting figure. |
+| Isolation robust to assembly misalignment (≤ 1.5 dB for 0.5 mm offsets) | **Supporting contribution** | Rarely reported for symmetry-based isolation; supports the practicality of the single-ended approach |
+
+## 4. Recommended framing
+
+**Title direction:** *"A Single-Ended, All-FR4 Dual-Polarized Metasurface Antenna with over 40 dB Isolation for 5G n78."*
+
+**Contribution statements, in order:**
+1. **Isolation without differential feeding:** over 40 dB, a level previously reported with differential feeding, using two single-ended microstrip feeds and the parity of a symmetric T-slot layout. No baluns, hybrids or decoupling structures are needed.
+2. **Efficiency on FR4:** 80–86% radiation efficiency on standard FR4, because the patch and metasurface are printed on the air-facing sides of their boards (44% when the patch is printed on 1.6 mm FR4).
+3. **Design method:** an equivalent circuit explains each port's broadband match as a patch parallel resonance plus a stub-controlled series resonance. It predicts the effect of stub length without refitting.
+4. **Robustness:** over 39 dB isolation is kept under 0.5 mm board misalignment and ±0.25 mm spacer errors. Connectors, copper loss and nylon standoffs are modelled before fabrication.
+
+**Before submitting:**
+- Measure the prototype. Isolation of about 38 dB or better keeps claim 1 credible against D's 32 dB.
+- Read the full texts of A, C, D and E to confirm their feed types and substrates. If any single-ended design reports over 40 dB at n78, narrow claim 1 to the FR4 and efficiency angle.
+- Cite A, B, D and E directly in the paper's comparison table. A reviewer will know them.
+
+## 5. References (verified)
+
+1. S. X. Ta, N. Nguyen-Trong, V. C. Nguyen, K. K. Nguyen, D. N. Chien, "Broadband dual-polarized antenna using metasurface for full-duplex applications," *IEEE Antennas Wireless Propag. Lett.*, 2020. doi:10.1109/LAWP.2020.3047231
+2. S. Liu, D. Yang, Y. Chen, X. Zhang, Y. Xiang, "High isolation and low cross-polarization of low-profile dual-polarized antennas via metasurface mode optimization," *IEEE Trans. Antennas Propag.*, 2020. doi:10.1109/TAP.2020.3030107
+3. H. Cen, Y. Juan, Y. Chang, Y. Han, "Dual-band and dual-polarized antenna using metasurface for 5G application," *IEEE MTT-S Int. Wireless Symp. (IWS)*, 2023. doi:10.1109/IWS58240.2023.10222813
+4. X. Zhang, G. Cheng, L. Yang, Y. Li, X. Du, "A metasurface-based dual-polarized filtering antenna with high isolation and wide out-of-band suppression," *IEEE Antennas Wireless Propag. Lett.*, 2026. doi:10.1109/LAWP.2025.3650577
+5. S. Liu, Z. Wang, Y. Dong, "Low-profile metasurface-inspired dual-polarized cavity antenna for 5G NR applications," *Asia-Pacific Microwave Conf. (APMC)*, 2020. doi:10.1109/APMC47863.2020.9331526
+6. H. Guo, D. Zhang, Y. Juan, Z. Ding, H. Jin, "A hybrid-fed dual-polarized patch antenna with metasurface coverage for 5G applications," *Progress In Electromagnetics Research Letters*, 2023. doi:10.2528/PIERL23040403
+7. L. T. C. Ha, S. X. Ta, N. X. Quyen, N. K. Kiem, D.-N. Chien, "High-isolation wide-beam dual-polarized antenna utilizing symmetrical feeding," *Progress In Electromagnetics Research M*, 2022. doi:10.2528/PIERM22050201
+8. J. H. Chen, L. H. Ye, T. Liu, D.-L. Wu, "A low-profile dual-polarized patch antenna with simple feed and multiple decoupling techniques," *IEEE Antennas Wireless Propag. Lett.*, 2023. doi:10.1109/LAWP.2023.3268344
+9. D.-L. Wu, W. H. Guo, W. J. Zhu, F. Jiang, "Broadband hybrid decoupling method for a dual-polarized antenna with high isolation," *IEEE Antennas Wireless Propag. Lett.*, 2024. doi:10.1109/LAWP.2024.3383478
+10. H. Youn, Y.-W. Kim, Y.-H. Han, J.-Y. Park, B. Lee, "Design of wideband high-isolation dual-polarized aperture coupled microstrip patch antenna," *J. Korean Inst. Electromagn. Eng. Sci.*, 2020. doi:10.5515/KJKIEES.2020.31.5.414
+11. J.-X. Chen, T.-Y. Yan, J.-Y. Yang, X.-H. Ding, L.-L. Yang, "Dual-polarized heterogeneous stacked patch antenna with stable radiation performance and high efficiency," *IEEE Antennas Wireless Propag. Lett.*, 2024. doi:10.1109/LAWP.2024.3394831
+12. S.-P. Gao, J. L.-W. Li, M. S. Leong, T.-S. Yeo, "A broad-band dual-polarized microstrip patch antenna with aperture coupling," *IEEE Trans. Antennas Propag.*, 2003. doi:10.1109/TAP.2003.811080
+13. X. Liang, S.-S. Zhong, W. Wang, "Design of a high isolation dual-polarized slot-coupled microstrip antenna," *Microw. Opt. Technol. Lett.*, vol. 47, pp. 212–215, 2005. doi:10.1002/mop.21126
+14. F. Rostan, W. Wiesbeck, "Design considerations for dual polarized aperture-coupled microstrip patch antennas," *IEEE APS Int. Symp.*, 1995. doi:10.1109/APS.1995.531005

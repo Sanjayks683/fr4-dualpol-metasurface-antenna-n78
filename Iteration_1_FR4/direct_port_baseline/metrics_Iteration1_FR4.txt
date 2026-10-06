@@ -1,0 +1,20 @@
+Iteration 1 (FR4) metrics computed from exported HFSS data
+S11 at 3.50 GHz:              -3.08 dB
+S22 at 3.50 GHz:              -3.09 dB
+S21 at 3.50 GHz:              -26.88 dB
+Zin (port 1) at 3.50 GHz:     19.0 +52.2j Ohm
+S11 minimum:                  -7.05 dB at 2.830 GHz
+S11 <= -10 dB range:          none
+n78 band S11 <= -10 dB:       0% of points
+n78 band worst isolation:     26.15 dB
+n78 band best isolation:      37.23 dB
+S21 dip 1:                    -46.45 dB at 3.205 GHz
+Peak gain (GainTotal):        3.42 dBi
+Peak realized gain:           0.47 dBi
+Radiation efficiency:         44.0% (Prad/Pacc)
+Total efficiency:             22.3% (Prad/Pinc, includes mismatch)
+Accepted / incident power:    0.506 W / 1.000 W
+Broadside gain (theta=0):     3.41 dBi, realized 0.45 dBi
+Main-lobe peak (phi=0 cut):   3.42 dBi at theta=+2 deg
+HPBW (phi=0 cut):             80 deg (-36 to +44 deg, 2-deg sampling)
+Front-to-back ratio:          14.23 dB

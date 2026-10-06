@@ -1,0 +1,12 @@
+# Fabrication outputs must reach the board house byte-for-byte (no line-ending conversion)
+*.GTL -text
+*.GBL -text
+*.GTS -text
+*.GBS -text
+*.GTO -text
+*.GBO -text
+*.GKO -text
+*.DRL -text
+*.zip binary
+*.pptx binary
+*.pdf binary

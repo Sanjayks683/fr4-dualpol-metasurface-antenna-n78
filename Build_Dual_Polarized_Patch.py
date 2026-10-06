@@ -1,0 +1,567 @@
+# ==============================================================================
+# ANSYS HFSS Automated Model Generation Script (IronPython for Ansys AEDT 2025)
+# Project: Dual Linearly Polarized Aperture-Coupled Patch Antenna with Metasurface (FR4 build)
+# Frequency: 3.5 GHz (5G NR Band n78, 3.3 - 3.8 GHz)
+# Substrate: FR4_epoxy (eps_r 4.4, tan_delta 0.02) on all three boards
+# Target Software: Ansys Electronics Desktop Student 2025 R2 (and all AEDT versions)
+# Location: C:\Users\Slegion\Documents\Ansoft\Build_Dual_Polarized_Patch.py
+# Reference Documents:
+#   - fr4_design_values.py (variable values, stack-up, project/design names - single source of truth)
+#   - calculate_dimensions.py (analytical starting values)
+#   - design_parameters.md
+# Output: Project_FR4.aedt (Project3.aedt holds the original Rogers design and is not touched)
+#
+# Feed topology ("T" arrangement, both slots centered on the x = 0 symmetry plane):
+#   Port 1: slot 1 long along y at (0, SLOT1_Y); feed 1 runs along x from the -x edge and crosses it at 90 deg
+#           -> excites the x-polarized patch mode (odd about x = 0)
+#   Port 2: slot 2 long along x at (0, slot2_y); feed 2 runs along x = 0 from the +y edge and crosses it at 90 deg
+#           -> excites the y-polarized patch mode (even about x = 0)
+#   Opposite symmetry about x = 0 decouples the two ports; only feed 1 breaks the symmetry.
+#
+# Hardware model switches (fr4_design_values.py; defaults give the idealized design model):
+#   PORT_MODEL = "sma"       edge-launch SMA connectors with coax wave ports instead of lumped ports
+#   METAL_MODEL = "copper"   finite-conductivity copper (thickness, roughness) instead of perfect conductors
+#   INCLUDE_SPACERS = True   corner standoff stacks holding the two air gaps
+# ==============================================================================
+
+import os
+import ScriptEnv
+ScriptEnv.Initialize("Ansoft.ElectronicsDesktop")
+
+execfile(r"C:\Users\Slegion\Documents\Ansoft\fr4_design_values.py")
+
+try:
+    oDesktop.RestoreWindow()
+except:
+    pass
+
+# --- 1. Open (or create) the dedicated FR4 project ---
+project_path = os.path.join(PROJECT_DIR, PROJECT_NAME + ".aedt")
+if PROJECT_NAME in list(oDesktop.GetProjectList()):
+    oProject = oDesktop.SetActiveProject(PROJECT_NAME)
+elif os.path.exists(project_path):
+    oProject = oDesktop.OpenProject(project_path)
+else:
+    oProject = oDesktop.NewProject()
+    oProject.SaveAs(project_path, True)
+
+# --- 2. Replace any previous build of the design (an active design cannot be deleted in place) ---
+if DESIGN_NAME in list(oProject.GetTopDesignList()):
+    tmp_name = DESIGN_NAME + "_rebuild"
+    oDesign = oProject.InsertDesign("HFSS", tmp_name, "DrivenModal", "")
+    oProject.DeleteDesign(DESIGN_NAME)
+    oProject.Save()  # the deleted design keeps its name reserved until the project is saved
+    oDesign.RenameDesignInstance(tmp_name, DESIGN_NAME)
+else:
+    oDesign = oProject.InsertDesign("HFSS", DESIGN_NAME, "DrivenModal", "")
+
+oProject.SetActiveDesign(DESIGN_NAME)
+oEditor = oDesign.SetActiveEditor("3D Modeler")
+oBoundary = oDesign.GetModule("BoundarySetup")
+oAnalysis = oDesign.GetModule("AnalysisSetup")
+oDefinitionManager = oProject.GetDefinitionManager()
+
+# --- 3. Substrate Material (FR4) ---
+# FR4_epoxy ships with the HFSS system library; define it only if it is missing.
+if not oDefinitionManager.DoesMaterialExist(SUBSTRATE_MATERIAL):
+    oDefinitionManager.AddMaterial([
+        "NAME:" + SUBSTRATE_MATERIAL,
+        "permittivity:=", str(SUBSTRATE_EPS_R),
+        "dielectric_loss_tangent:=", str(SUBSTRATE_TAN_D)
+    ])
+# Hardware-model materials
+if PORT_MODEL == "sma" and not oDefinitionManager.DoesMaterialExist("SMA_PTFE"):
+    oDefinitionManager.AddMaterial(["NAME:SMA_PTFE", "permittivity:=", str(SMA_PTFE_EPS_R),
+                                    "dielectric_loss_tangent:=", "0.0002"])
+if INCLUDE_SPACERS and SPACER_MATERIAL == "Nylon_PA66" and not oDefinitionManager.DoesMaterialExist("Nylon_PA66"):
+    oDefinitionManager.AddMaterial(["NAME:Nylon_PA66", "permittivity:=", str(NYLON_EPS_R),
+                                    "dielectric_loss_tangent:=", str(NYLON_TAN_D)])
+
+# Printed metal: perfect conductor (design model) or rough copper of finite thickness (METAL_MODEL = "copper")
+def assign_metal(boundary_name, objects, material="copper", roughness=None):
+    if METAL_MODEL == "copper":
+        oBoundary.AssignFiniteCond([
+            "NAME:" + boundary_name,
+            "Objects:=", objects,
+            "UseMaterial:=", True,
+            "Material:=", material,
+            "UseThickness:=", True,
+            "Thickness:=", COPPER_THICKNESS,
+            "Roughness:=", COPPER_ROUGHNESS if roughness is None else roughness,
+            "InfGroundPlane:=", False,
+            "IsTwoSided:=", False,
+            "IsInternal:=", True
+        ])
+    else:
+        oBoundary.AssignPerfectE([
+            "NAME:" + boundary_name,
+            "Objects:=", objects,
+            "InfGroundPlane:=", False
+        ])
+
+# Helper function to create FR4 boards; fails loudly instead of substituting another material
+def create_substrate_box(box_name, z, zs, color, transparency=0.6):
+    oEditor.CreateBox(
+        [
+            "NAME:BoxParameters",
+            "XPosition:=", "-gnd_size/2",
+            "YPosition:=", "-gnd_size/2",
+            "ZPosition:=", z,
+            "XSize:=", "gnd_size",
+            "YSize:=", "gnd_size",
+            "ZSize:=", zs
+        ],
+        [
+            "NAME:Attributes",
+            "Name:=", box_name,
+            "Flags:=", "",
+            "Color:=", color,
+            "Transparency:=", transparency,
+            "PartCoordinateSystem:=", "Global",
+            "MaterialName:=", SUBSTRATE_MATERIAL,
+            "SolveInside:=", True
+        ]
+    )
+    assigned = oEditor.GetPropertyValue("Geometry3DAttributeTab", box_name, "Material")
+    if SUBSTRATE_MATERIAL.lower() not in assigned.lower():
+        raise Exception("{} was assigned {} instead of {}".format(box_name, assigned, SUBSTRATE_MATERIAL))
+
+# Helper for zero-thickness metal sheets in the XY plane
+def create_sheet(name, x, y, z, w, h, color=None):
+    attrs = ["NAME:Attributes", "Name:=", name]
+    if color:
+        attrs += ["Color:=", color]
+    oEditor.CreateRectangle(
+        [
+            "NAME:RectangleParameters",
+            "IsCovered:=", True,
+            "XStart:=", x,
+            "YStart:=", y,
+            "ZStart:=", z,
+            "Width:=", w,
+            "Height:=", h,
+            "WhichAxis:=", "Z"
+        ],
+        attrs
+    )
+
+# --- 4. Define Design Properties (Supports NewProps and ChangedProps) ---
+def add_var(name, val):
+    try:
+        oDesign.ChangeProperty([
+            "NAME:AllTabs",
+            [
+                "NAME:LocalVariableTab",
+                ["NAME:PropServers", "LocalVariables"],
+                [
+                    "NAME:NewProps",
+                    [
+                        "NAME:" + name,
+                        "PropType:=", "VariableProp",
+                        "UserDef:=", True,
+                        "Value:=", val
+                    ]
+                ]
+            ]
+        ])
+    except:
+        oDesign.ChangeProperty([
+            "NAME:AllTabs",
+            [
+                "NAME:LocalVariableTab",
+                ["NAME:PropServers", "LocalVariables"],
+                [
+                    "NAME:ChangedProps",
+                    [
+                        "NAME:" + name,
+                        "Value:=", val
+                    ]
+                ]
+            ]
+        ])
+
+for var_name, var_val in DESIGN_VARS + HARDWARE_VARS:
+    add_var(var_name, var_val)
+
+slot1_y = "{:.6g}mm".format(SLOT1_Y_MM)
+patch_z = "air_h1"
+ms_z = "air_h1 + sub2_h + air_gap"
+stack_top = ms_z + " + sub3_h"
+
+# Standoff stack positions (board corners)
+CORNERS = []
+for _sx in (-1, 1):
+    for _sy in (-1, 1):
+        CORNERS.append(("{}*(gnd_size/2 - spacer_inset)".format(_sx), "{}*(gnd_size/2 - spacer_inset)".format(_sy)))
+
+# Prisms with few sides keep the initial mesh small (Student mesh limit); num_sides "0" is a true cylinder
+def create_cylinder(name, x, y, z, radius, height, axis, material, num_sides="0"):
+    oEditor.CreateCylinder(
+        [
+            "NAME:CylinderParameters",
+            "XCenter:=", x,
+            "YCenter:=", y,
+            "ZCenter:=", z,
+            "Radius:=", radius,
+            "Height:=", height,
+            "WhichAxis:=", axis,
+            "NumSides:=", num_sides
+        ],
+        ["NAME:Attributes", "Name:=", name, "MaterialName:=", material, "SolveInside:=", material != "pec"]
+    )
+
+def create_box(name, x, y, z, xs, ys, zs, material):
+    oEditor.CreateBox(
+        ["NAME:BoxParameters", "XPosition:=", x, "YPosition:=", y, "ZPosition:=", z,
+         "XSize:=", xs, "YSize:=", ys, "ZSize:=", zs],
+        ["NAME:Attributes", "Name:=", name, "MaterialName:=", material, "SolveInside:=", material != "pec"]
+    )
+
+def subtract(blanks, tools, keep_tools=True):
+    oEditor.Subtract(
+        ["NAME:Selections", "Blank Parts:=", ",".join(blanks), "Tool Parts:=", ",".join(tools)],
+        ["NAME:SubtractParameters", "KeepOriginals:=", keep_tools]
+    )
+
+# --- 5. FR4 Boards ---
+create_substrate_box("Substrate_Feed", "-sub1_h", "sub1_h", "(0 128 0)", 0.6)
+create_substrate_box("Substrate_Patch", patch_z, "sub2_h", "(0 0 160)", 0.7)
+create_substrate_box("Substrate_MS", ms_z, "sub3_h", "(70 130 180)", 0.75)
+
+# --- 6. Ground Plane with Coupling Slots (Z = 0) ---
+create_sheet("Ground_Plane", "-gnd_size/2", "-gnd_size/2", "0mm", "gnd_size", "gnd_size", "(255 128 0)")
+
+# Slot 1: long along y, centered at (0, SLOT1_Y); optional H end arms along x (symmetric about x = 0)
+create_sheet("Slot1_Cut", "-slot1_w/2", slot1_y + " - slot1_l/2", "0mm", "slot1_w", "slot1_l")
+if SLOT1_H_SHAPED:
+    for arm, y_end in (("Slot1_ArmTop", slot1_y + " + slot1_l/2"), ("Slot1_ArmBottom", slot1_y + " - slot1_l/2")):
+        create_sheet(arm, "-slot1_arm/2", y_end + " - slot1_w/2", "0mm", "slot1_arm", "slot1_w")
+    oEditor.Unite(
+        ["NAME:Selections", "Selections:=", "Slot1_Cut,Slot1_ArmTop,Slot1_ArmBottom"],
+        ["NAME:UniteParameters", "KeepOriginals:=", False]
+    )
+# Slot 2: long along x, centered at (0, slot2_y)
+create_sheet("Slot2_Cut", "-slot2_l/2", "slot2_y - slot2_w/2", "0mm", "slot2_l", "slot2_w")
+tool_parts = ["Slot1_Cut", "Slot2_Cut"]
+
+if INCLUDE_CDGR:
+    # Cross-shaped defected-ground resonator centered at (cdgr_x, cdgr_y)
+    create_sheet("CDGR_Arm1", "cdgr_x - cdgr_l/2", "cdgr_y - cdgr_w/2", "0mm", "cdgr_l", "cdgr_w")
+    create_sheet("CDGR_Arm2", "cdgr_x - cdgr_w/2", "cdgr_y - cdgr_l/2", "0mm", "cdgr_w", "cdgr_l")
+    oEditor.Unite(
+        ["NAME:Selections", "Selections:=", "CDGR_Arm1,CDGR_Arm2"],
+        ["NAME:UniteParameters", "KeepOriginals:=", False]
+    )
+    tool_parts.append("CDGR_Arm1")
+
+if INCLUDE_SPACERS:
+    # Clearance holes for the corner screws
+    for k, (cx, cy) in enumerate(CORNERS):
+        oEditor.CreateCircle(
+            ["NAME:CircleParameters", "IsCovered:=", True, "XCenter:=", cx, "YCenter:=", cy, "ZCenter:=", "0mm",
+             "Radius:=", "screw_d/2 + 0.1mm", "WhichAxis:=", "Z", "NumSegments:=", "0"],
+            ["NAME:Attributes", "Name:=", "Gnd_Hole_{}".format(k + 1)]
+        )
+        tool_parts.append("Gnd_Hole_{}".format(k + 1))
+
+oEditor.Subtract(
+    [
+        "NAME:Selections",
+        "Blank Parts:=", "Ground_Plane",
+        "Tool Parts:=", ",".join(tool_parts)
+    ],
+    ["NAME:SubtractParameters", "KeepOriginals:=", False]
+)
+assign_metal("Metal_Ground", ["Ground_Plane"])
+
+# --- 7. Radiating Patch (underside of the patch board, Z = air_h1; patch_dx/dy = assembly offset) ---
+create_sheet("Radiating_Patch", "patch_dx - patch_l/2", "patch_dy - patch_w/2", patch_z, "patch_l", "patch_w", "(255 215 0)")
+assign_metal("Metal_Patch", ["Radiating_Patch"])
+
+# --- 8. 50-Ohm Feed Lines (Z = -sub1_h) ---
+# Feed 1: along y = SLOT1_Y from the -x edge, crossing slot 1 at x = 0 and ending stub1_l beyond it
+create_sheet("FeedLine_Port1", "-gnd_size/2", slot1_y + " - w_feed/2", "-sub1_h", "gnd_size/2 + stub1_l", "w_feed")
+# Feed 2: along x = 0 from the +y edge, crossing slot 2 and ending stub2_l beyond it
+create_sheet("FeedLine_Port2", "-w_feed/2", "slot2_y - stub2_l", "-sub1_h", "w_feed", "gnd_size/2 - slot2_y + stub2_l")
+assign_metal("Metal_Feeds", ["FeedLine_Port1", "FeedLine_Port2"])
+
+# --- 9. 3x3 Metasurface (underside of the metasurface board; ms_dx/dy = assembly offset) ---
+if INCLUDE_METASURFACE:
+    all_ms = []
+    for i in range(-1, 2):
+        for j in range(-1, 2):
+            ms_name = "MS_Cell_{}_{}".format(i + 1, j + 1)
+            create_sheet(ms_name,
+                         "ms_dx + {}*(ms_wx + ms_gap) - ms_wx/2".format(i),
+                         "ms_dy + {}*(ms_wy + ms_gap) - ms_wy/2".format(j),
+                         ms_z, "ms_wx", "ms_wy", "(255 215 0)")
+            all_ms.append(ms_name)
+    assign_metal("Metal_Metasurface", all_ms)
+
+# --- 10. Optional Reflector (metal plate refl_h below the feed board, blocks the slots' back radiation) ---
+stack_bottom = "-sub1_h"
+if INCLUDE_REFLECTOR:
+    stack_bottom = "-sub1_h - refl_h"
+    create_sheet("Reflector", "-refl_size/2", "-refl_size/2", stack_bottom, "refl_size", "refl_size", "(192 192 192)")
+    assign_metal("Metal_Reflector", ["Reflector"], material="aluminum", roughness="0um")
+
+# --- 10b. Optional corner standoff stacks: lower spacer, upper spacer, M3 screw through all boards, head, nut ---
+if INCLUDE_SPACERS:
+    spacer_names = []
+    for k, (cx, cy) in enumerate(CORNERS):
+        base = "Spacer_{}".format(k + 1)
+        # Hex standoffs, head and nut; octagonal screw shank (inside the round ground-plane clearance hole)
+        create_cylinder(base, cx, cy, "0mm", "spacer_d/2", "air_h1", "Z", SPACER_MATERIAL, "6")
+        create_cylinder(base + "_Upper", cx, cy, patch_z + " + sub2_h", "spacer_d/2", "air_gap", "Z", SPACER_MATERIAL, "6")
+        create_cylinder(base + "_Screw", cx, cy, "-sub1_h", "screw_d/2", stack_top + " + sub1_h", "Z", SPACER_MATERIAL, "8")
+        create_cylinder(base + "_Head", cx, cy, stack_top, "screw_head_d/2", "screw_head_h", "Z", SPACER_MATERIAL, "6")
+        create_cylinder(base + "_Nut", cx, cy, "-sub1_h - screw_head_h", "screw_head_d/2", "screw_head_h", "Z", SPACER_MATERIAL, "6")
+        oEditor.Unite(
+            ["NAME:Selections", "Selections:=", ",".join([base, base + "_Upper", base + "_Screw", base + "_Head", base + "_Nut"])],
+            ["NAME:UniteParameters", "KeepOriginals:=", False]
+        )
+        spacer_names.append(base)
+    # Screw holes through the three boards
+    subtract(["Substrate_Feed", "Substrate_Patch", "Substrate_MS"], spacer_names)
+
+# --- 11. Radiation Air Enclosure (air_pad clearance on every side) ---
+oEditor.CreateBox(
+    [
+        "NAME:BoxParameters",
+        "XPosition:=", "-gnd_size/2 - air_pad",
+        "YPosition:=", "-gnd_size/2 - air_pad",
+        "ZPosition:=", stack_bottom + " - air_pad",
+        "XSize:=", "gnd_size + 2*air_pad",
+        "YSize:=", "gnd_size + 2*air_pad",
+        "ZSize:=", "air_h1 + sub2_h + air_gap + sub3_h + 2*air_pad - (" + stack_bottom + ")"
+    ],
+    [
+        "NAME:Attributes",
+        "Name:=", "Air_Box",
+        "Color:=", "(230 230 250)",
+        "Transparency:=", 0.9,
+        "MaterialName:=", "vacuum",
+        "SolveInside:=", True
+    ]
+)
+oBoundary.AssignRadiation([
+    "NAME:Rad_Boundary",
+    "Objects:=", ["Air_Box"]
+])
+
+# --- 12. Ports at the board edges ---
+# Integration lines need literal coordinates, so they are evaluated from DESIGN_VARS here;
+# re-run this script after changing gnd_size, sub1_h, SLOT1_Y_MM or the SMA dimensions.
+dims_mm = dict((k, float(v[:-2])) for k, v in DESIGN_VARS + HARDWARE_VARS if v.endswith("mm"))
+
+def mm(value):
+    return "{:.6g}mm".format(value)
+
+half = dims_mm["gnd_size"] / 2
+feed_bottom = mm(-dims_mm["sub1_h"])
+
+def create_sma(port_name, along_x):
+    # Edge-launch SMA: square PEC body holding a 50-Ohm PTFE coax (12-sided) sma_len long; the center pin
+    # continues sma_pin_over onto the underside trace. The body extends 1 mm behind the coax, so the wave
+    # port on the far end of the PTFE is backed by metal (internal port). The body also returns the
+    # ground: its face at the board edge meets the ground plane.
+    # Port 1 points along -x at y = SLOT1_Y; port 2 points along +y at x = 0.
+    z_c = "-sub1_h - sma_pin_d/2"           # pin axis: pin rests on the trace (trace faces -z)
+    zc = -dims_mm["sub1_h"] - dims_mm["sma_pin_d"] / 2
+    if along_x:
+        lat = slot1_y
+        start = "-gnd_size/2 - sma_len"
+        create_box(port_name + "_SMA_Body", start + " - 1mm", lat + " - sma_body/2", z_c + " - sma_body/2",
+                   "sma_len + 1mm", "sma_body", "sma_body", "pec")
+        create_cylinder(port_name + "_SMA_PTFE", start, lat, z_c, "sma_diel_d/2", "sma_len", "X", "SMA_PTFE", "12")
+        create_cylinder(port_name + "_SMA_Pin", start, lat, z_c, "sma_pin_d/2", "sma_len", "X", "pec", "12")
+        create_box(port_name + "_SMA_Tab", "-gnd_size/2", lat + " - sma_pin_d/2", z_c,
+                   "sma_pin_over", "sma_pin_d", "sma_pin_d/2", "pec")
+        port_xy = [mm(-half - dims_mm["sma_len"]), slot1_y]
+    else:
+        lat = "0mm"
+        start = "gnd_size/2"
+        create_box(port_name + "_SMA_Body", "-sma_body/2", start, z_c + " - sma_body/2",
+                   "sma_body", "sma_len + 1mm", "sma_body", "pec")
+        create_cylinder(port_name + "_SMA_PTFE", lat, start, z_c, "sma_diel_d/2", "sma_len", "Y", "SMA_PTFE", "12")
+        create_cylinder(port_name + "_SMA_Pin", lat, start, z_c, "sma_pin_d/2", "sma_len", "Y", "pec", "12")
+        create_box(port_name + "_SMA_Tab", "-sma_pin_d/2", "gnd_size/2 - sma_pin_over", z_c,
+                   "sma_pin_d", "sma_pin_over", "sma_pin_d/2", "pec")
+        port_xy = ["0mm", mm(half + dims_mm["sma_len"])]
+    subtract([port_name + "_SMA_Body"], [port_name + "_SMA_PTFE"])
+    subtract([port_name + "_SMA_PTFE"], [port_name + "_SMA_Pin"])
+    oEditor.Unite(["NAME:Selections", "Selections:=", port_name + "_SMA_Pin," + port_name + "_SMA_Tab"],
+                  ["NAME:UniteParameters", "KeepOriginals:=", False])
+    # Wave port on the far PTFE end face (an annulus); find it by a point midway between pin and outer conductor
+    r_mid = (dims_mm["sma_pin_d"] + dims_mm["sma_diel_d"]) / 4
+    port_face = oEditor.GetFaceByPosition(["NAME:FaceParameters", "BodyName:=", port_name + "_SMA_PTFE",
+                                           "XPosition:=", port_xy[0], "YPosition:=", port_xy[1],
+                                           "ZPosition:=", mm(zc + r_mid)])
+    # Integration line from the pin to the outer conductor (signal to ground, as for the lumped ports);
+    # both ends stay inside the PTFE whichever way the 12-sided polygons are oriented
+    line_start = port_xy + [mm(zc + dims_mm["sma_pin_d"] / 2)]
+    line_end = port_xy + [mm(zc + 0.96 * dims_mm["sma_diel_d"] / 2)]
+    oBoundary.AssignWavePort([
+        "NAME:" + port_name,
+        "Faces:=", [int(port_face)],
+        "NumModes:=", 1,
+        "UseLineModeAlignment:=", False,
+        "DoDeembed:=", False,
+        "RenormalizeAllTerminals:=", True,
+        [
+            "NAME:Modes",
+            [
+                "NAME:Mode1",
+                "ModeNum:=", 1,
+                "UseIntLine:=", True,
+                ["NAME:IntLine", "Start:=", line_start, "End:=", line_end],
+                "AlignmentGroup:=", 0,
+                "CharImp:=", "Zpi"
+            ]
+        ],
+        "ShowReporterFilter:=", False,
+        "ReporterFilter:=", [True],
+        "UseAnalyticAlignment:=", False
+    ])
+
+def assign_port(port_name, sheet_name, start, end):
+    faces = oEditor.GetFaceIDs(sheet_name)
+    oBoundary.AssignLumpedPort([
+        "NAME:" + port_name,
+        "Faces:=", [int(faces[0])],
+        "DoDeembed:=", False,
+        [
+            "NAME:Modes",
+            [
+                "NAME:Mode1",
+                "ModeNum:=", 1,
+                "UseIntLine:=", True,
+                ["NAME:IntLine", "Start:=", start, "End:=", end],
+                "CharImp:=", "50ohm"
+            ]
+        ],
+        "ShowReporterFilter:=", False
+    ])
+
+if PORT_MODEL == "sma":
+    create_sma("Port1", True)
+    create_sma("Port2", False)
+else:
+    # Port 1 at X = -gnd_size/2 (YZ sheet), centered on y = SLOT1_Y
+    oEditor.CreateRectangle(
+        [
+            "NAME:RectangleParameters",
+            "IsCovered:=", True,
+            "XStart:=", "-gnd_size/2",
+            "YStart:=", slot1_y + " - w_feed/2",
+            "ZStart:=", "-sub1_h",
+            "Width:=", "w_feed",
+            "Height:=", "sub1_h",
+            "WhichAxis:=", "X"
+        ],
+        ["NAME:Attributes", "Name:=", "Port1_Sheet"]
+    )
+    assign_port("Port1", "Port1_Sheet", [mm(-half), slot1_y, feed_bottom], [mm(-half), slot1_y, "0mm"])
+
+    # Port 2 at Y = +gnd_size/2 (ZX sheet), centered on x = 0
+    oEditor.CreateRectangle(
+        [
+            "NAME:RectangleParameters",
+            "IsCovered:=", True,
+            "XStart:=", "-w_feed/2",
+            "YStart:=", "gnd_size/2",
+            "ZStart:=", "-sub1_h",
+            "Width:=", "sub1_h",
+            "Height:=", "w_feed",
+            "WhichAxis:=", "Y"
+        ],
+        ["NAME:Attributes", "Name:=", "Port2_Sheet"]
+    )
+    assign_port("Port2", "Port2_Sheet", ["0mm", mm(half), feed_bottom], ["0mm", mm(half), "0mm"])
+
+# --- 13. Analysis Setup & Frequency Sweeps (Student Edition Mesh Limit) ---
+# The Student edition aborts the whole solve (and discards results) once a mesh exceeds its limit
+# (74,320 tetrahedra was rejected). 20% growth capped at 4000 tets/pass over 18 passes keeps the
+# final mesh near 42k at most. Delta S plateaus near 0.007-0.008 for this model, so 0.01 is the
+# tightest reliable target. Check the exported .conv file to confirm it was reached.
+oAnalysis.InsertSetup("HfssDriven", [
+    "NAME:Setup1",
+    "Frequency:=", "3.5GHz",
+    "PortsOnly:=", False,
+    "MaxDeltaS:=", 0.01,
+    "UseMatrixConv:=", False,
+    "MaximumPasses:=", 18,
+    "MinimumPasses:=", 3,
+    "MinimumConvergedPasses:=", 1,
+    "PercentRefinement:=", 20,
+    "IsEnabled:=", True,
+    "BasisOrder:=", 1,
+    "DoLambdaRefine:=", True,
+    "DoMaterialLambda:=", True,
+    "SetLambdaTarget:=", False,
+    "Target:=", 0.3333,
+    "UseMaxTetIncrease:=", True,
+    "MaxTetIncrease:=", 4000
+])
+
+# Broadband S-parameters
+oAnalysis.InsertFrequencySweep("Setup1", [
+    "NAME:Sweep1",
+    "Type:=", "Interpolating",
+    "SaveFields:=", False,
+    "RangeType:=", "LinearStep",
+    "RangeStart:=", SWEEP_START,
+    "RangeEnd:=", SWEEP_STOP,
+    "RangeStep:=", SWEEP_STEP
+])
+
+# Fields at the in-band frequencies used for gain / efficiency / pattern vs frequency
+oAnalysis.InsertFrequencySweep("Setup1", [
+    "NAME:Sweep_FF",
+    "Type:=", "Discrete",
+    "SaveFields:=", True,
+    "RangeType:=", "LinearStep",
+    "RangeStart:=", FARFIELD_FREQS[0],
+    "RangeEnd:=", FARFIELD_FREQS[-1],
+    "RangeStep:=", "0.1GHz"
+])
+
+# --- 14. Far-Field Spheres ---
+oRadField = oDesign.GetModule("RadField")
+# Principal-plane cuts (phi = 0 is the x-z plane, phi = 90 the y-z plane)
+oRadField.InsertInfiniteSphereSetup([
+    "NAME:Infinite_Sphere",
+    "UseCustomRadiationSurface:=", False,
+    "CSDefinition:=", "Theta-Phi",
+    "Polarization:=", "Linear",
+    "ThetaStart:=", "-180deg",
+    "ThetaStop:=", "180deg",
+    "ThetaStep:=", "2deg",
+    "PhiStart:=", "0deg",
+    "PhiStop:=", "90deg",
+    "PhiStep:=", "90deg",
+    "UseLocalCS:=", False
+])
+# Full sphere for the 3D realized-gain plot
+oRadField.InsertInfiniteSphereSetup([
+    "NAME:Sphere_3D",
+    "UseCustomRadiationSurface:=", False,
+    "CSDefinition:=", "Theta-Phi",
+    "Polarization:=", "Linear",
+    "ThetaStart:=", "0deg",
+    "ThetaStop:=", "180deg",
+    "ThetaStep:=", "5deg",
+    "PhiStart:=", "0deg",
+    "PhiStop:=", "360deg",
+    "PhiStep:=", "5deg",
+    "UseLocalCS:=", False
+])
+
+oProject.Save()
+
+try:
+    oDesktop.AddMessage("", "", 0, "Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to " + project_path)
+except:
+    pass
+
+print("HFSS FR4 model generation complete: " + DESIGN_NAME + " in " + project_path)

@@ -1,0 +1,35 @@
+DesignVariation : air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' f_center='3.5GHz' gnd_size='70mm' ms_gap='0.5mm' ms_wx='9mm' ms_wy='9.5mm' patch_l='29.25mm' patch_w='27mm' refl_h='10mm' refl_size='70mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' stub1_l='5mm' stub2_l='3.5mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' w_feed='1.53mm'
+Setup : Setup1
+
+==================
+Number of Passes
+Completed : 17
+Maximum   : 18
+Minimum   : 3
+==================
+Criterion : Max Mag. Delta S
+Target    : 0.01
+Current   : 0.0084718
+Target Consecutive Passes  : 1
+Current Consecutive Passes : 1
+Converged : Yes
+==================
+Pass Number|Solved Elements|Max Mag. Delta S|
+          1|           2649|             N/A|
+          2|           3179|         0.76634|
+          3|           3818|          0.7034|
+          4|           4584|         0.62481|
+          5|           5503|         0.34702|
+          6|           6606|         0.22887|
+          7|           7933|         0.13115|
+          8|           9522|         0.14615|
+          9|          11431|        0.051408|
+         10|          13719|        0.057286|
+         11|          16464|        0.035252|
+         12|          19759|        0.048945|
+         13|          23712|        0.027874|
+         14|          27714|        0.019253|
+         15|          31722|         0.01399|
+         16|          35726|         0.01571|
+         17|          39728|       0.0084718|
+
