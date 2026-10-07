@@ -163,8 +163,9 @@ a1.set_title("(a) impedance referred to the slot centre", fontsize=8)
 rd = os.path.join(FR4, "circuit_model", "hfss_runs")
 f, S = cm.s_param(ref, "P1")
 shade(a2)
-a2.plot(f / 1e9, db(S), color=INK, lw=1.6, label="HFSS, 5 mm (design)")
-for tag, val, col, ls in (("c1_stub1_4", 4.0, BLUE, "-"), ("c1_stub1_6", 6.0, ORANGE, "-.")):
+s1 = V["stub1_l"]
+a2.plot(f / 1e9, db(S), color=INK, lw=1.6, label="HFSS, %g mm (design)" % s1)
+for tag, val, col, ls in (("c2_stub1_35", s1 - 1.0, BLUE, "-"), ("c2_stub1_55", s1 + 1.0, ORANGE, "-.")):
     pth = os.path.join(rd, tag + ".s2p")
     if not os.path.exists(pth):
         continue

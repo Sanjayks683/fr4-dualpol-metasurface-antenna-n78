@@ -1,6 +1,6 @@
 # Equivalent-Circuit Model (Iteration 1, FR4)
 
-This folder explains why each port covers all of n78, using a compact circuit fitted to HFSS and then tested against 12 separate HFSS runs. Each run changes one dimension of the final design.
+This folder explains why each port covers all of n78, using a compact circuit fitted to HFSS and then tested against 12 separate HFSS runs. Each run changes one dimension of the final design (port-1 stub 4.5 mm).
 
 ## Model
 
@@ -10,21 +10,21 @@ Z(f) = −j·Z0·cot(β·(l_stub + Δl)) + j·2πf·L0 + Σ R_k / (1 + j·Q_k·(
 
 | Element | Meaning |
 | :--- | :--- |
-| Open-stub term | The open microstrip stub beyond the slot centre, as an exact line (5 mm on port 1, 3.5 mm on port 2), with a fitted end correction Δl |
+| Open-stub term | The open microstrip stub beyond the slot centre, as an exact line (4.5 mm on port 1, 3.5 mm on port 2), with a fitted end correction Δl |
 | L0 | Residual series inductance of the aperture junction |
 | Patch section (f_p, R_p, Q_p) | The patch mode seen through the aperture (parallel resonance) |
 | Slot section (f_s, R_s, Q_s) | The slot's own half-wave resonance, above the band. Only its inductive tail is visible in band, so f_s is weakly constrained. |
 
-## Fitted values (final design)
+## Fitted values (final design, stub 1 = 4.5 mm)
 
 | | Port 1 | Port 2 |
 | :--- | :---: | :---: |
-| Patch resonance f_p / R_p / Q_p | 3.32 GHz / 73.6 Ω / 8.6 | 3.46 GHz / 61.2 Ω / 6.6 |
-| Series resonance (stub capacitance vs aperture inductance) | 3.73 GHz | 3.82 GHz |
-| Slot resonance f_s (above band) | 5.49 GHz | 4.74 GHz |
-| L0 / Δl | 0.57 nH / 0.65 mm | 3.21 nH / −0.14 mm |
+| Patch resonance f_p / R_p / Q_p | 3.32 GHz / 72.0 Ω / 8.5 | 3.46 GHz / 60.3 Ω / 6.6 |
+| Series resonance (stub capacitance vs aperture inductance) | 3.81 GHz | 3.82 GHz |
+| Slot resonance f_s (above band) | 5.52 GHz | 4.74 GHz |
+| L0 / Δl | 0.80 nH / 0.50 mm | 3.11 nH / −0.09 mm |
 | Fit: max \|Γ_model − Γ_HFSS\| in n78 | 0.042 | 0.020 |
-| Worst in-band match, HFSS / model | −12.17 / −11.04 dB | −15.23 / −14.71 dB |
+| Worst in-band match, HFSS / model | −11.75 / −11.14 dB | −15.54 / −14.98 dB |
 
 ![Fit](circuit_model_fit.png)
 
@@ -34,18 +34,24 @@ Z(f) = −j·Z0·cot(β·(l_stub + Δl)) + j·2πf·L0 + Σ R_k / (1 + j·Q_k·(
 
 Between them, the reflection coefficient traces a loop around 50 Ω on the Smith chart. That loop is the broadband match.
 
+**The circuit predicted the port-1 re-tune.** Before the re-tune, with a 5.0 mm stub, the same fit gave the same patch resonance (3.32 GHz) and a series resonance at 3.73 GHz. Shortening the stub to 4.5 mm moved only the series resonance, to 3.81 GHz. That widened the loop and flattened port 1's response (`..\prefab_check\port1_retune\`).
+
 ## Validation 1: stub length predicted without refitting
 
 Each stub was changed by ±1 mm in HFSS. The model kept every fitted value and changed only the stub length:
 
 | Run | HFSS change from the design (max \|ΔΓ\|) | Model error (max \|ΔΓ\|) | Worst in-band match, HFSS / model |
 | :--- | :---: | :---: | :---: |
-| Port 1 stub 4 mm | 0.278 | 0.049 | −9.23 / −9.09 dB |
-| Port 1 stub 6 mm | 0.215 | 0.064 | −9.77 / −9.10 dB |
-| Port 2 stub 2.5 mm | 0.373 | 0.111 | −7.87 / −6.11 dB |
-| Port 2 stub 4.5 mm | 0.215 | 0.068 | −8.68 / −8.03 dB |
+| Port 1 stub 3.5 mm | 0.341 | 0.058 | −7.07 / −6.96 dB |
+| Port 1 stub 5.5 mm | 0.237 | 0.066 | −11.15 / −9.78 dB |
+| Port 2 stub 2.5 mm | 0.373 | 0.107 | −8.00 / −6.21 dB |
+| Port 2 stub 4.5 mm | 0.221 | 0.063 | −8.84 / −8.24 dB |
 
-The circuit reproduces 68–82% of each change, including the complete reshaping of the response (see the figure). The runs also show that **the stub sets the loop**: ±1 mm of stub breaks n78 coverage on its port. PCB etching holds the stub to about ±0.05 mm, roughly 20× tighter.
+The circuit reproduces 71–83% of each change, including the complete reshaping of the response (see the figure). The runs also show that **the stub sets the loop**:
+- a 1 mm shorter stub splits port 1's loop (n78 coverage falls to 8%) and port 2's (25%);
+- a 1 mm longer stub narrows port 2 below full coverage, and tightens port 1 into one deep dip (−20.3 dB) with less edge margin.
+
+PCB etching holds the stub to about ±0.05 mm, roughly 20× tighter than these changes.
 
 ![Stub prediction](circuit_model_stub_prediction.png)
 
@@ -55,17 +61,17 @@ Every other run was re-fitted. Sensitivities are central differences over ±0.5 
 
 | Changed dimension (per +1 mm) | Port 1 f_p | Port 1 R_p | Port 2 f_p | Port 2 R_p |
 | :--- | :---: | :---: | :---: | :---: |
-| Patch length (x, port 1) | **−62 MHz** | −2.8 Ω | +3 MHz | −1.8 Ω |
-| Patch width (y, port 2) | +1 MHz | −3.5 Ω | **−53 MHz** | +2.2 Ω |
-| Slot 1 length | −44 MHz | **+14.8 Ω** | −1 MHz | −0.3 Ω |
-| Slot 2 length | −1 MHz | +0.4 Ω | −37 MHz | **+12.6 Ω** |
+| Patch length (x, port 1) | **−60 MHz** | −1.2 Ω | −1 MHz | −3.2 Ω |
+| Patch width (y, port 2) | +2 MHz | −1.8 Ω | **−51 MHz** | +2.3 Ω |
+| Slot 1 length | −44 MHz | **+13.5 Ω** | −4 MHz | −1.2 Ω |
+| Slot 2 length | +2 MHz | −0.6 Ω | −38 MHz | **+13.3 Ω** |
 
 **The two ports can be tuned independently:**
 - each patch dimension moves only its own port's patch resonance;
 - each slot length mainly sets its own port's coupling level (R_p);
 - each stub sets its own port's series resonance.
 
-The cross-terms on the patch resonances are a few MHz at most. This is the classic aperture-coupled design rule (patch sets frequency, slot sets coupling, stub sets reactance), confirmed for both polarizations of this dual-polarized stack.
+The cross-terms on the patch resonances are 4 MHz/mm at most. This is the classic aperture-coupled design rule (patch sets frequency, slot sets coupling, stub sets reactance), confirmed for both polarizations of this dual-polarized stack. The same validation run on the design before the re-tune gave the same picture: 68–82% of stub changes predicted, cross-terms ≤ 3 MHz/mm. It is kept in the git history.
 
 ## Correction to the earlier explanation
 
@@ -75,4 +81,4 @@ Earlier versions of the report identified each port's resonances from resistance
 
 - `circuit_model.py`: fits the model, predicts the stub runs and computes the sensitivities. Run: `py -3.11 Iteration_1_FR4\circuit_model\circuit_model.py`.
 - `circuit_model_results.json`: all fitted values, predictions and sensitivities.
-- `hfss_runs\`: the 13 HFSS runs (the design plus one-dimension changes; all converged to ΔS ≤ 0.01). `c1_batch_summary.txt` lists their coverage, worst match and isolation.
+- `hfss_runs\`: the 13 HFSS runs (the design plus one-dimension changes; batch c2). Four runs stopped at ΔS 0.010–0.014 within the 18-pass limit; the rest converged to ≤ 0.01. `c2_batch_summary.txt` lists their coverage, worst match and isolation.

@@ -1,0 +1,6 @@
+<section id="retune" data-transition="fade" style="background:#FBFBF8;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600">Re-tuned for real hardware: a shorter stub</h2>
+<img src="/_blob/47f510cf5b04322e609bbc0d26cd6976" alt="Port 1 S11 for spacer heights of 3.75, 4.00 and 4.25 mm before and after shortening the port-1 stub from 5.0 to 4.5 mm" style="width:1664px;height:560px;object-fit:contain">
+<p style="font-size:30px;color:#4A5568;line-height:1.4">Worst port-1 match under ±0.25 mm spacer error: <b>−10.45 → −11.55 dB</b>. Off-the-shelf spacers are now good enough; the circuit model picked the stub as the lever before HFSS confirmed it.</p>
+<aside>With connectors and copper included, port 1 had too little margin for a realistic spacer tolerance. Shortening the stub spreads the two resonances apart and flattens the match, trading unneeded depth at mid-band for margin at the band edges. 13 HFSS runs on the hardware model compared stub, slot and patch changes; the stub alone was the most robust.</aside>
+</section>

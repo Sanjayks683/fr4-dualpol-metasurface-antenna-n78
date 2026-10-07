@@ -1,20 +1,20 @@
 Iteration 1 (FR4) metrics computed from exported HFSS data
-S11: -15.21 dB at 3.5 GHz, worst in n78 -12.10 dB, n78 coverage 100%, -10 dB band 3.155-3.890 GHz (20.9%)
-S22: -15.72 dB at 3.5 GHz, worst in n78 -15.71 dB, n78 coverage 100%, -10 dB band 3.150-4.115 GHz (26.6%)
-Isolation: 42.88 dB at 3.5 GHz, worst in n78 40.19 dB
-ECC (from S-parameters), max in n78: 8.1e-06
-Consistency: reciprocity max|S21-S12| = 0.0e+00; power balance max error P1 1.2e-06, P2 4.3e-05 (fraction of 1 W)
-P1: peak realized gain [8.34, 8.47, 8.53, 8.5, 8.37, 8.09] dBi; broadside co-pol [8.34, 8.47, 8.52, 8.49, 8.35, 8.06] dBi; XPD [42.2, 45.7, 49.2, 51.5, 55.2, 54.2] dB; rad. eff [86.2, 87.2, 87.2, 86.3, 84.7, 82.9] %; total eff [81.8, 83.8, 84.6, 84.0, 81.7, 77.8] % (at [3.3, 3.4, 3.5, 3.6, 3.7, 3.8] GHz)
-    P1 E-plane 3.3GHz: HPBW 56 deg, F/B 26.7 dB, max cross-pol within HPBW 26.8 dB below broadside co-pol
-    P1 E-plane 3.5GHz: HPBW 56 deg, F/B 23.0 dB, max cross-pol within HPBW 29.4 dB below broadside co-pol
-    P1 E-plane 3.8GHz: HPBW 54 deg, F/B 18.8 dB, max cross-pol within HPBW 24.8 dB below broadside co-pol
-    P1 H-plane 3.3GHz: HPBW 68 deg, F/B 26.7 dB, max cross-pol within HPBW 36.5 dB below broadside co-pol
-    P1 H-plane 3.5GHz: HPBW 66 deg, F/B 23.0 dB, max cross-pol within HPBW 36.6 dB below broadside co-pol
-    P1 H-plane 3.8GHz: HPBW 62 deg, F/B 18.8 dB, max cross-pol within HPBW 30.3 dB below broadside co-pol
-P2: peak realized gain [8.69, 8.85, 8.97, 9.1, 9.19, 9.14] dBi; broadside co-pol [8.43, 8.47, 8.48, 8.52, 8.57, 8.52] dBi; XPD [42.6, 43.1, 44.1, 46.1, 47.9, 47.4] dB; rad. eff [87.3, 88.4, 88.7, 88.6, 88.3, 88.0] %; total eff [85.4, 86.3, 86.3, 86.7, 87.4, 87.7] % (at [3.3, 3.4, 3.5, 3.6, 3.7, 3.8] GHz)
-    P2 E-plane 3.3GHz: HPBW 54 deg, F/B 28.1 dB, max cross-pol within HPBW 41.6 dB below broadside co-pol
-    P2 E-plane 3.5GHz: HPBW 52 deg, F/B 26.6 dB, max cross-pol within HPBW 43.4 dB below broadside co-pol
-    P2 E-plane 3.8GHz: HPBW 50 deg, F/B 21.3 dB, max cross-pol within HPBW 47.4 dB below broadside co-pol
-    P2 H-plane 3.3GHz: HPBW 66 deg, F/B 28.1 dB, max cross-pol within HPBW 31.7 dB below broadside co-pol
-    P2 H-plane 3.5GHz: HPBW 64 deg, F/B 26.6 dB, max cross-pol within HPBW 22.9 dB below broadside co-pol
-    P2 H-plane 3.8GHz: HPBW 56 deg, F/B 21.3 dB, max cross-pol within HPBW 26.9 dB below broadside co-pol
+S11: -12.00 dB at 3.5 GHz, worst in n78 -12.00 dB, n78 coverage 100%, -10 dB band 3.090-3.975 GHz (25.1%)
+S22: -15.21 dB at 3.5 GHz, worst in n78 -15.20 dB, n78 coverage 100%, -10 dB band 3.150-4.125 GHz (26.8%)
+Isolation: 48.21 dB at 3.5 GHz, worst in n78 39.97 dB
+ECC (from S-parameters), max in n78: 4.8e-06
+Consistency: reciprocity max|S21-S12| = 0.0e+00; power balance max error P1 2.2e-06, P2 5.2e-05 (fraction of 1 W)
+P1: peak realized gain [8.39, 8.37, 8.34, 8.32, 8.26, 8.11] dBi; broadside co-pol [8.39, 8.36, 8.33, 8.3, 8.24, 8.09] dBi; XPD [39.9, 42.1, 43.8, 44.2, 44.8, 45.0] dB; rad. eff [86.3, 86.8, 86.6, 85.7, 84.4, 83.0] %; total eff [82.8, 82.0, 81.1, 80.7, 80.0, 78.5] % (at [3.3, 3.4, 3.5, 3.6, 3.7, 3.8] GHz)
+    P1 E-plane 3.3GHz: HPBW 56 deg, F/B 27.8 dB, max cross-pol within HPBW 26.5 dB below broadside co-pol
+    P1 E-plane 3.5GHz: HPBW 56 deg, F/B 23.5 dB, max cross-pol within HPBW 29.0 dB below broadside co-pol
+    P1 E-plane 3.8GHz: HPBW 54 deg, F/B 19.1 dB, max cross-pol within HPBW 24.8 dB below broadside co-pol
+    P1 H-plane 3.3GHz: HPBW 68 deg, F/B 27.8 dB, max cross-pol within HPBW 36.7 dB below broadside co-pol
+    P1 H-plane 3.5GHz: HPBW 66 deg, F/B 23.5 dB, max cross-pol within HPBW 37.2 dB below broadside co-pol
+    P1 H-plane 3.8GHz: HPBW 62 deg, F/B 19.1 dB, max cross-pol within HPBW 29.7 dB below broadside co-pol
+P2: peak realized gain [8.62, 8.77, 8.89, 9.02, 9.11, 9.08] dBi; broadside co-pol [8.36, 8.4, 8.4, 8.44, 8.49, 8.44] dBi; XPD [38.6, 39.1, 40.1, 42.5, 46.4, 52.3] dB; rad. eff [87.2, 88.3, 88.6, 88.6, 88.3, 88.0] %; total eff [85.1, 86.0, 86.0, 86.4, 87.2, 87.7] % (at [3.3, 3.4, 3.5, 3.6, 3.7, 3.8] GHz)
+    P2 E-plane 3.3GHz: HPBW 54 deg, F/B 28.9 dB, max cross-pol within HPBW 38.5 dB below broadside co-pol
+    P2 E-plane 3.5GHz: HPBW 52 deg, F/B 27.3 dB, max cross-pol within HPBW 39.9 dB below broadside co-pol
+    P2 E-plane 3.8GHz: HPBW 48 deg, F/B 21.7 dB, max cross-pol within HPBW 44.7 dB below broadside co-pol
+    P2 H-plane 3.3GHz: HPBW 68 deg, F/B 28.9 dB, max cross-pol within HPBW 31.6 dB below broadside co-pol
+    P2 H-plane 3.5GHz: HPBW 64 deg, F/B 27.3 dB, max cross-pol within HPBW 23.0 dB below broadside co-pol
+    P2 H-plane 3.8GHz: HPBW 58 deg, F/B 21.7 dB, max cross-pol within HPBW 26.9 dB below broadside co-pol

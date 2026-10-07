@@ -186,12 +186,14 @@ def main(exp_dir):
     plt.close(fig)
 
     # --- Validation against one-dimension HFSS perturbations ---
-    runs = [("stub1_l", "c1_stub1_4", 4.0, "P1"), ("stub1_l", "c1_stub1_6", 6.0, "P1"),
-            ("stub2_l", "c1_stub2_25", 2.5, "P2"), ("stub2_l", "c1_stub2_45", 4.5, "P2"),
-            ("patch_l", "c1_patchl_2875", 28.75, None), ("patch_l", "c1_patchl_2975", 29.75, None),
-            ("patch_w", "c1_patchw_265", 26.5, None), ("patch_w", "c1_patchw_275", 27.5, None),
-            ("slot1_l", "c1_slot1_1675", 16.75, None), ("slot1_l", "c1_slot1_1775", 17.75, None),
-            ("slot2_l", "c1_slot2_205", 20.5, None), ("slot2_l", "c1_slot2_225", 22.5, None)]
+    # One-dimension HFSS perturbations of the design (batch "c2": stubs +-1 mm, other dimensions +-0.5 mm)
+    s1 = V["stub1_l"]
+    runs = [("stub1_l", "c2_stub1_35", s1 - 1.0, "P1"), ("stub1_l", "c2_stub1_55", s1 + 1.0, "P1"),
+            ("stub2_l", "c2_stub2_25", 2.5, "P2"), ("stub2_l", "c2_stub2_45", 4.5, "P2"),
+            ("patch_l", "c2_patchl_2875", 28.75, None), ("patch_l", "c2_patchl_2975", 29.75, None),
+            ("patch_w", "c2_patchw_265", 26.5, None), ("patch_w", "c2_patchw_275", 27.5, None),
+            ("slot1_l", "c2_slot1_1675", 16.75, None), ("slot1_l", "c2_slot1_1775", 17.75, None),
+            ("slot2_l", "c2_slot2_205", 20.5, None), ("slot2_l", "c2_slot2_225", 22.5, None)]
     val = {"prediction": [], "refit": []}
     fig, axes = plt.subplots(1, 2, figsize=(14, 5), dpi=200)
     for k, (var, tag, value, port) in enumerate(runs):

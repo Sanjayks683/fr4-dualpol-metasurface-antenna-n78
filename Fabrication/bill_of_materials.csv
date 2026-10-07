@@ -3,8 +3,8 @@ item,description,qty_per_antenna,suggested_order_qty,notes
 2,"Patch board PCB (PatchBoard_gerbers.zip): FR4 0.8 mm, 2 layers (top copper empty), 1 oz, 70 x 70 mm",1,5,
 3,"Metasurface board PCB (MetasurfaceBoard_gerbers.zip): FR4 0.8 mm, 2 layers (top copper empty), 1 oz, 70 x 70 mm",1,5,
 4,"SMA female (jack) edge-launch connector, 50 Ohm, for 0.8 mm (0.031 in) boards",2,6,"Centre pin no wider than the 1.53 mm trace; check the ground-leg spacing against the footprint (SMA_PAD_* in generate_fabrication_files.py) before ordering boards"
-5,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, hex 5-5.5 mm across flats or round <= 6 mm OD, 4.0 mm long",4,12,"Ground-to-patch gap: select parts measuring 4.0 +/- 0.1 mm"
-6,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, 4.5 mm long (or a 4.0 mm spacer + 0.5 mm nylon washer)",4,12,"Patch-to-metasurface gap: 4.5 +/- 0.1 mm"
+5,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, hex 5-5.5 mm across flats or round <= 6 mm OD, 4.0 mm long",4,12,"Ground-to-patch gap: 4.0 +/- 0.25 mm acceptable (port 1 keeps 1.5 dB margin); check with calipers"
+6,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, 4.5 mm long (or a 4.0 mm spacer + 0.5 mm nylon washer)",4,12,"Patch-to-metasurface gap: 4.5 +/- 0.25 mm"
 7,"Nylon M3 x 14 mm screw (pan or hex head)",4,10,"Never metal"
 8,"Nylon M3 hex nut",4,10,"Never metal"
 9,"Nylon or PTFE M3 shim washers, 0.1 mm and 0.2 mm thick",0,10 of each,"For levelling the stack and retuning port 1 after measurement"

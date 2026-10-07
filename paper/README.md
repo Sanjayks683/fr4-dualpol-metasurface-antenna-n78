@@ -19,11 +19,12 @@ py -3.11 paper\make_paper_figures.py
 
 | Figure | Content | Data source |
 | :--- | :--- | :--- |
-| `fig1_geometry` | Top view and stack-up | `fr4_design_values.py` |
-| `fig3_circuit` | Slot-plane impedance and stub prediction (appears as Fig. 2) | `Iteration_1_FR4\circuit_model\` |
-| `fig2_sparams` | S-parameters, hardware vs design model (appears as Fig. 3) | `prefab_check\prefab`, `Iteration_1_FR4` |
-| `fig4_patterns` | Co/cross patterns at 3.5 GHz | `prefab_check\prefab` |
-| `fig5_gain_efficiency` | Realized gain and radiation efficiency | `prefab_check\prefab`, `Iteration_1_FR4` |
+| `fig1_geometry` | Top view and stack-up (Fig. 1) | `fr4_design_values.py` |
+| `fig_parity` | Ez under the patch, odd for port 1 and even for port 2 (Fig. 2) | `Iteration_1_FR4ield_plots\` (written by `plot_fields.py`, not by `make_paper_figures.py`) |
+| `fig3_circuit` | Slot-plane impedance and stub prediction (Fig. 3) | `Iteration_1_FR4\circuit_model\` |
+| `fig2_sparams` | S-parameters, hardware vs design model (Fig. 4) | `prefab_check\prefab`, `Iteration_1_FR4` |
+| `fig4_patterns` | Co/cross patterns at 3.5 GHz (Fig. 5) | `prefab_check\prefab` |
+| `fig5_gain_efficiency` | Realized gain and radiation efficiency (Fig. 6) | `prefab_check\prefab`, `Iteration_1_FR4` |
 
 Colours use a palette validated for colour-vision deficiency, and every series also has its own line style, so the figures read in grayscale print.
 

@@ -53,7 +53,7 @@ $begin 'AnsoftProject'
 	$end 'geometry3deditor'
 	ReadVersion=12
 	$begin 'DesignMgrEnvironment'
-		CompInstCounter=11
+		CompInstCounter=12
 		GPortCounter=0
 		NetCounter=0
 		Alias('Ieee;Simplorer Elements\\Ieee', 'Std;Simplorer Elements\\Std', 'Basic_VHDLAMS;Simplorer Elements\\Basic Elements VHDLAMS\\Basic Elements VHDLAMS', 'Digital_Elements;Simplorer Elements\\Digital Elements\\Digital Elements', 'Transformations;Simplorer Elements\\Tools\\Transformations\\Transformations', 'HEV_VHDLAMS;Simplorer Elements\\HEV VHDLAMS\\HEV VHDLAMS', 'automotive_vda;Simplorer Elements\\VDALibs VHDLAMS\\automotive_vda', 'example_boardnet;Simplorer Elements\\VDALibs VHDLAMS\\example_boardnet', 'example_ecar;Simplorer Elements\\VDALibs VHDLAMS\\example_ecar', 'fundamentals_vda;Simplorer Elements\\VDALibs VHDLAMS\\fundamentals_vda', 'hybrid_emc_vda;Simplorer Elements\\VDALibs VHDLAMS\\hybrid_emc_vda', 'megma;Simplorer Elements\\VDALibs VHDLAMS\\megma', 'modelica_rotational;Simplorer Elements\\VDALibs VHDLAMS\\modelica_rotational', 'modelica_thermal;Simplorer Elements\\VDALibs VHDLAMS\\modelica_thermal', 'modelica_translational;Simplorer Elements\\VDALibs VHDLAMS\\modelica_translational', 'spice2vhd;Simplorer Elements\\VDALibs VHDLAMS\\spice2vhd', 'spice2vhd_devices;Simplorer Elements\\VDALibs VHDLAMS\\spice2vhd_devices', 'aircraft_electrical_vhdlams;Simplorer Elements\\Aircraft Electrical VHDLAMS\\Aircraft Electrical VHDLAMS', 'power_system_vhdlams;Simplorer Elements\\Power System VHDLAMS\\Power System VHDLAMS')
@@ -109,7 +109,7 @@ $begin 'AnsoftProject'
 		$end 'Scripts'
 		$begin 'Symbols'
 			$begin 'DualPol_Patch_3p5GHz_FR4'
-				ModTime=1791278169
+				ModTime=1791325001
 				Library=''
 				ModSinceLib=false
 				LibLocation='Project'
@@ -123,7 +123,7 @@ $begin 'AnsoftProject'
 			$end 'DualPol_Patch_3p5GHz_FR4'
 		$end 'Symbols'
 		$begin 'DefInfo'
-			DualPol_Patch_3p5GHz_FR4(1002, 0, 0, 0, '', 1791278169, '', 'DualPol_Patch_3p5GHz_FR4', '', '', '', '', '', 'Design.bmp', '', 'Project', '', '', 1791278169, '', 0, 0)
+			DualPol_Patch_3p5GHz_FR4(1002, 0, 0, 0, '', 1791325001, '', 'DualPol_Patch_3p5GHz_FR4', '', '', '', '', '', 'Design.bmp', '', 'Project', '', '', 1791325001, '', 0, 0)
 		$end 'DefInfo'
 		$begin 'Compdefs'
 			$begin 'DualPol_Patch_3p5GHz_FR4'
@@ -137,15 +137,30 @@ $begin 'AnsoftProject'
 					TextProp('Owner', 'SRD', '', 'HFSS')
 				$end 'Properties'
 				CompExtID=6
+				$begin 'Parameters'
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
+					ButtonProp('CosimDefinition', 'D', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+				$end 'Parameters'
+				$begin 'CosimDefinitions'
+					$begin 'CosimDefinition'
+						CosimulatorType=4
+						CosimDefName='DefaultNetlist'
+						IsDefinition=true
+						Connect=true
+						Data()
+						GRef()
+					$end 'CosimDefinition'
+					DefaultCosim='DefaultNetlist'
+				$end 'CosimDefinitions'
 			$end 'DualPol_Patch_3p5GHz_FR4'
 		$end 'Compdefs'
 	$end 'Definitions'
-	DesignIDServer=22
+	DesignIDServer=24
 	MoveBackwards=false
 	$begin 'HFSSModel'
 		RepRewriteV2=true
 		Name='DualPol_Patch_3p5GHz_FR4'
-		DesignID=20
+		DesignID=22
 		'Use Advanced DC Extrapolation'=false
 		'Use Power S'=false
 		'Export FRTM After Simulation'=false
@@ -201,7 +216,7 @@ $begin 'AnsoftProject'
 				VariableProp('slot1_l', 'UD', '', '17.25mm')
 				VariableProp('slot1_w', 'UD', '', '1.5mm')
 				VariableProp('slot1_arm', 'UD', '', '2mm')
-				VariableProp('stub1_l', 'UD', '', '5mm')
+				VariableProp('stub1_l', 'UD', '', '4.5mm')
 				VariableProp('slot2_l', 'UD', '', '21.5mm')
 				VariableProp('slot2_w', 'UD', '', '1.5mm')
 				VariableProp('slot2_y', 'UD', '', '9mm')
@@ -1150,12 +1165,12 @@ $begin 'AnsoftProject'
 													$begin 'FaceGeomTopol'
 														FaceTopol(1, 4, 4, 4)
 														$begin 'FaceGeometry'
-															Area=61.2
-															FcUVMid(-15, -6, -0.8)
+															Area=60.435
+															FcUVMid(-15.25, -6, -0.8)
 															$begin 'FcTolVts'
 																TolVt(-35, -6.765, -0.8, 5e-07)
-																TolVt(5, -6.765, -0.8, 5e-07)
-																TolVt(5, -5.235, -0.8, 5e-07)
+																TolVt(4.5, -6.765, -0.8, 5e-07)
+																TolVt(4.5, -5.235, -0.8, 5e-07)
 																TolVt(-35, -5.235, -0.8, 5e-07)
 															$end 'FcTolVts'
 														$end 'FaceGeometry'
@@ -4331,7 +4346,7 @@ $begin 'AnsoftProject'
 				MoveBackwards=false
 			$end 'NearFieldSetups'
 			RadFieldComputationVersion=1.8
-			RadfieldHeaderFile='RAD36EB196817912781693.tmp'
+			RadfieldHeaderFile='RAD0C50990017913250013.tmp'
 			RadPowerMethod=0
 		$end 'RadField'
 		$begin 'SolutionManager'
@@ -4464,7 +4479,7 @@ $begin 'AnsoftProject'
 							$end 'Sweep'
 							$begin 'Sweep'
 								Variable='stub1_l'
-								Column='5mm'
+								Column='4.5mm'
 								Units='mm'
 							$end 'Sweep'
 							$begin 'Sweep'
@@ -4600,10 +4615,10 @@ $begin 'AnsoftProject'
 					ID=71
 					Name='Sweep1'
 					$begin 'SimDataExtractor'
-						SimValue('S(1,1)', 2, 90, false, SimValueID=221, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
-						SimValue('S(2,2)', 2, 90, false, SimValueID=222, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
-						SimValue('S(2,1)', 2, 90, false, SimValueID=223, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
-						SimValue('S(1,2)', 2, 90, false, SimValueID=224, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('S(1,1)', 2, 90, false, SimValueID=286, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('S(2,2)', 2, 90, false, SimValueID=287, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('S(2,1)', 2, 90, false, SimValueID=288, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
+						SimValue('S(1,2)', 2, 90, false, SimValueID=289, 3, 0, 2, 0, false, false, -1, 1, 0, 1, 1, '', 0, 0)
 						$begin 'Sweeps'
 							$begin 'PostprocessSweep'
 								Variable='Freq'
@@ -4722,7 +4737,7 @@ $begin 'AnsoftProject'
 							$end 'Sweep'
 							$begin 'Sweep'
 								Variable='stub1_l'
-								Column='5mm'
+								Column='4.5mm'
 								Units='mm'
 							$end 'Sweep'
 							$begin 'Sweep'
@@ -4858,17 +4873,17 @@ $begin 'AnsoftProject'
 					ID=73
 					Name='Sweep_FF'
 					$begin 'SimDataExtractor'
-						SimValue('GainTotal', 1, 90, true, SimValueID=225, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('RealizedGainTotal', 1, 90, true, SimValueID=226, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('rETheta', 2, 67, false, SimValueID=227, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('rEPhi', 2, 67, false, SimValueID=228, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('PeakRealizedGain', 1, 90, true, SimValueID=229, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('PeakGain', 1, 90, true, SimValueID=230, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('RadiatedPower', 1, 90, true, SimValueID=231, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('AcceptedPower', 1, 90, true, SimValueID=232, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('IncidentPower', 1, 90, true, SimValueID=233, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('RadiationEfficiency', 1, 90, true, SimValueID=234, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
-						SimValue('RealizedGainTotal', 1, 90, true, SimValueID=235, 0, 0, 2, 0, false, false, 3, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('GainTotal', 1, 90, true, SimValueID=290, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('RealizedGainTotal', 1, 90, true, SimValueID=291, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('rETheta', 2, 67, false, SimValueID=292, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('rEPhi', 2, 67, false, SimValueID=293, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('PeakRealizedGain', 1, 90, true, SimValueID=294, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('PeakGain', 1, 90, true, SimValueID=295, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('RadiatedPower', 1, 90, true, SimValueID=296, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('AcceptedPower', 1, 90, true, SimValueID=297, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('IncidentPower', 1, 90, true, SimValueID=298, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('RadiationEfficiency', 1, 90, true, SimValueID=299, 0, 0, 2, 0, false, false, 1, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
+						SimValue('RealizedGainTotal', 1, 90, true, SimValueID=300, 0, 0, 2, 0, false, false, 3, 1, 0, 1, 1, '', 0, 0, 'SourceContext', false, '0')
 						$begin 'Sweeps'
 							$begin 'Sweep'
 								Variable='Freq'
@@ -4983,7 +4998,7 @@ $begin 'AnsoftProject'
 							$end 'Sweep'
 							$begin 'Sweep'
 								Variable='stub1_l'
-								Column='5mm'
+								Column='4.5mm'
 								Units='mm'
 							$end 'Sweep'
 							$begin 'Sweep'
@@ -5126,7 +5141,7 @@ $begin 'AnsoftProject'
 					Soln(N='Sweep1', V=0)
 					Soln(N='Sweep_FF', V=0)
 				$end 'Setup'
-				IQM=63
+				IQM=0
 			$end 'Version ID Map'
 			$begin 'ID Map'
 				$begin 'Setup'
@@ -5151,28 +5166,31 @@ $begin 'AnsoftProject'
 		Notes=$begin_cdata$ $end_cdata$
 		$begin 'AnimationSetups'
 		$end 'AnimationSetups'
-		CacheHeaderFile='HDR36EB196817912781694.tmp'
+		CacheHeaderFile='HDR0C50990017913250014.tmp'
 	$end 'HFSSModel'
 	$begin 'DataInstances'
 		DesignEditor='TopLevel'
-		Refdes('10', 'U1')
-		Refdes('9', 'U2')
+		Refdes('11', 'U2')
 		$begin 'CompInstances'
 			$begin 'Compinst'
-				ID='10'
+				ID='11'
 				Status='Status'
 				CompName='DualPol_Patch_3p5GHz_FR4'
 				GatesInUse()
 				$begin 'Properties'
-					TextProp('ID', 'SRID', '', '10')
+					TextProp('ID', 'SRID', '', '11')
 				$end 'Properties'
+				$begin 'Parameters'
+					MenuProp('CoSimulator', 'OHD', '', 'DefaultNetlist', 0)
+					ButtonProp('CosimDefinition', 'OHD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+				$end 'Parameters'
 			$end 'Compinst'
 		$end 'CompInstances'
 		$begin 'Instance'
 			DesignEditor='DualPol_Patch_3p5GHz_FR4'
-			ID='10'
+			ID='11'
 			$begin 'HfssDesignInstance'
-				DesignInstanceID=21
+				DesignInstanceID=23
 				$begin 'ReportSetup'
 					$begin 'ReportManager'
 						$begin 'Reports'
@@ -5183,7 +5201,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=71
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=0
@@ -5238,13 +5256,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=71
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=0
@@ -5299,13 +5317,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=71
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=0
@@ -5360,13 +5378,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=71
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=0
@@ -5421,7 +5439,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'S_Parameters_Plot'
 							$begin 'FF_Cuts_P1'
@@ -5431,7 +5449,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5506,13 +5524,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5587,13 +5605,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5668,13 +5686,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5749,13 +5767,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5830,13 +5848,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5911,7 +5929,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'FF_Cuts_P1'
 							$begin 'Antenna_Params_P1'
@@ -5921,7 +5939,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -5996,13 +6014,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6077,13 +6095,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6158,13 +6176,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6239,13 +6257,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6320,13 +6338,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6401,7 +6419,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'Antenna_Params_P1'
 							$begin 'Broadside_P1'
@@ -6411,7 +6429,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6486,13 +6504,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6567,13 +6585,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6648,13 +6666,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6729,13 +6747,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6810,13 +6828,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6891,7 +6909,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'Broadside_P1'
 							$begin 'FF_3D_P1'
@@ -6901,7 +6919,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -6973,7 +6991,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'FF_3D_P1'
 							$begin 'FF_Cuts_P2'
@@ -6983,7 +7001,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7058,13 +7076,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7139,13 +7157,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7220,13 +7238,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7301,13 +7319,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7382,13 +7400,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7463,7 +7481,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'FF_Cuts_P2'
 							$begin 'Antenna_Params_P2'
@@ -7473,7 +7491,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7548,13 +7566,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7629,13 +7647,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7710,13 +7728,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7791,13 +7809,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7872,13 +7890,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -7953,7 +7971,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'Antenna_Params_P2'
 							$begin 'Broadside_P2'
@@ -7963,7 +7981,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8038,13 +8056,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8119,13 +8137,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8200,13 +8218,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8281,13 +8299,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8362,13 +8380,13 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 								$begin 'TraceDef'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8443,7 +8461,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'Broadside_P2'
 							$begin 'FF_3D_P2'
@@ -8453,7 +8471,7 @@ $begin 'AnsoftProject'
 									TraceDefinitionType='TraceDefinition'
 									$begin 'DesignSolnDefn'
 										$begin 'DESIGN_SOLUTION_SIM_VALUE_CONTEXT'
-											DesignID=20
+											DesignID=22
 											SolutionID=73
 											$begin 'REPORT_TYPE_SIM_VALUE_CONTEXT'
 												ReportType=3
@@ -8525,7 +8543,7 @@ $begin 'AnsoftProject'
 										$end 'SubsweepDefParamsContainer'
 										FamilyBlock()
 									$end 'PointsetDefinition'
-									DesignInstanceID=21
+									DesignInstanceID=23
 								$end 'TraceDef'
 							$end 'FF_3D_P2'
 						$end 'Reports'
@@ -9372,6 +9390,14 @@ $begin 'AnsoftProject'
 			$end 'HfssDesignInstance'
 		$end 'Instance'
 		$begin 'SODInfo'
+			$begin 'DualPol_Patch_3p5GHz_FR4'
+				$begin 'CosimDefinition'
+					CosimDefName='DefaultNetlist'
+					$begin 'SODInstanceMap'
+					$end 'SODInstanceMap'
+					SODComponentList()
+				$end 'CosimDefinition'
+			$end 'DualPol_Patch_3p5GHz_FR4'
 		$end 'SODInfo'
 	$end 'DataInstances'
 	$begin 'WBSystemIDToDesignInstanceIDMap'

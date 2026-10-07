@@ -1,0 +1,3 @@
+exported C:\Users\Slegion\Documents\Ansoft\Iteration_1_FR4\field_plots\data\Ez_Port1_phase0.fld
+exported C:\Users\Slegion\Documents\Ansoft\Iteration_1_FR4\field_plots\data\Ez_Port2_phase0.fld
+EXPORT OK

@@ -16,7 +16,8 @@ MILESTONES = [
     ("3. T-slot layout, air-spaced patch", os.path.join(here, "milestone_T_slot_first.s2p"), "#9467bd", "-."),
     ("4. H-shaped slot 1", os.path.join(here, "milestone_H_slot.s2p"), "#ff7f0e", "--"),
     ("5. Before metasurface tuning", os.path.join(here, "milestone_before_metasurface_tuning.s2p"), "#2ca02c", ":"),
-    ("6. Final Iteration 1 (FR4)", os.path.join(here, "..", "DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"), "#1f77b4", "-"),
+    ("6. Before hardware re-tune (stub 5.0 mm)", os.path.join(here, "milestone_before_hardware_retune.s2p"), "#17becf", "-."),
+    ("7. Final Iteration 1 (FR4, stub 4.5 mm)", os.path.join(here, "..", "DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"), "#1f77b4", "-"),
 ]
 
 
@@ -28,7 +29,7 @@ def read(path):
 fig, axes = plt.subplots(1, 3, figsize=(16, 5), dpi=250)
 for label, path, color, ls in MILESTONES:
     f, s11, s22, s21 = read(path)
-    lw = 2.6 if label.startswith("6.") else 1.5
+    lw = 2.6 if label.startswith("7.") else 1.5
     for ax, y in zip(axes, (s11, s22, s21)):
         ax.plot(f, y, color=color, ls=ls, lw=lw, label=label)
 for ax, title in zip(axes, ("S11 (Port 1)", "S22 (Port 2)", "S21 (Inter-Port Coupling)")):

@@ -45,11 +45,11 @@ Note the εr the manufacturer states for its FR4. The design keeps full n78 cove
 
 In short:
 - **Orientation:** feed board ground side up; patch and metasurface boards copper side down; all chamfers on the same corner.
-- **Gaps:** 4.0 mm and 4.5 mm nylon spacers, each held to ±0.1 mm.
+- **Gaps:** 4.0 mm and 4.5 mm nylon spacers, each within ±0.25 mm (checked with calipers).
 - **Fasteners:** nylon M3 screws and nuts.
 - **Connectors:** SMA edge jacks soldered on the −x edge (port 1, x-polarization) and the +y edge (port 2, y-polarization).
 
-The ground-to-patch spacer is the one tight tolerance. At ±0.25 mm, port 1 keeps only about 0.5 dB of margin (`Iteration_1_FR4\prefab_check\`). **Do not use metal standoffs, screws or nuts.**
+The design was re-tuned on the hardware model so that ordinary spacers are good enough: at ±0.25 mm of ground-to-patch spacer error, port 1 still keeps 1.5 dB of margin (`Iteration_1_FR4\prefab_check\port1_retune\`). **Do not use metal standoffs, screws or nuts.**
 
 ## Inspection on receipt
 

@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-A dual-polarized aperture-coupled patch antenna for the 5G NR n78 band (3.3--3.8~GHz) is presented. It reaches the port isolation of differentially fed metasurface antennas with two single-ended microstrip feeds, and it uses standard FR4 only. The two coupling slots form a T centered on a common symmetry plane, so the ports excite fields of opposite parity and decouple without baluns, hybrids or decoupling structures. The patch and a $3\times3$ metasurface are printed on the air-facing sides of their boards, which keeps the strongest fields out of the lossy laminate. An equivalent circuit explains each port's 20--26\% bandwidth as a patch parallel resonance combined with a stub-controlled series resonance, and it predicts the response to stub-length changes without refitting. Full-wave simulations that include SMA connectors, 35-$\mu$m rough copper and nylon standoffs give reflection coefficients below $-11.6$~dB and isolation of at least 41.3~dB across n78. Realized gain is 7.9--8.7~dBi and radiation efficiency 80--86\%, in a $70\times70\times10.9$~mm$^3$ package. Isolation stays above 39~dB under 0.5-mm board misalignment. \todo{One sentence summarizing the measured results.}
+A dual-polarized aperture-coupled patch antenna for the 5G NR n78 band (3.3--3.8~GHz) is presented. It reaches the port isolation of differentially fed metasurface antennas with two single-ended microstrip feeds, and it uses standard FR4 only. The two coupling slots form a T centered on a common symmetry plane, so the ports excite fields of opposite parity and decouple without baluns, hybrids or decoupling structures. The patch and a $3\times3$ metasurface are printed on the air-facing sides of their boards, which keeps the strongest fields out of the lossy laminate. An equivalent circuit explains each port's 24--26\% bandwidth as a patch parallel resonance combined with a stub-controlled series resonance, and it predicts the response to stub-length changes without refitting. Full-wave simulations that include SMA connectors, 35-$\mu$m rough copper and nylon standoffs give reflection coefficients below $-12.6$~dB and isolation of at least 41.0~dB across n78. Realized gain is 8.0--8.8~dBi and radiation efficiency 81--86\%, in a $70\times70\times10.9$~mm$^3$ package. Field computations confirm that each port's field is more than 99.9\% of a single parity. Isolation stays above 39~dB under 0.5-mm board misalignment, and after a circuit-guided stub re-tune port~1 keeps 1.5~dB of matching margin under $\pm0.25$-mm spacer errors. \todo{One sentence summarizing the measured results.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -49,9 +49,9 @@ Metasurface antennas reach these bandwidths at low profile~\cite{lin2020,liu2020
 This paper shows that single-ended feeds can reach more than 40~dB on all-FR4, which is the isolation level of differentially fed designs. Its contributions are:
 \begin{enumerate}
 \item \emph{Isolation by parity.} Two single-ended feeds excite slots of opposite parity about one symmetry plane, giving at least 41~dB of isolation with no balun, hybrid or decoupling structure.
-\item \emph{High efficiency on FR4.} Printing the radiators on the air-facing sides of their boards keeps radiation efficiency at 80--86\% on FR4.
+\item \emph{High efficiency on FR4.} Printing the radiators on the air-facing sides of their boards keeps radiation efficiency at 81--86\% on FR4.
 \item \emph{A predictive equivalent circuit.} The circuit identifies how each port is double-tuned and predicts stub-length changes without refitting.
-\item \emph{A pre-fabrication hardware model.} Connectors, copper loss, standoffs and assembly tolerances are included before fabrication.
+\item \emph{A pre-fabrication hardware model.} Connectors, copper loss, standoffs and assembly tolerances are included before fabrication, and the circuit guides a re-tune on that model that makes ordinary $\pm0.25$-mm spacers sufficient.
 \end{enumerate}
 
 \section{Antenna Design}
@@ -82,7 +82,7 @@ Board size & 70 $\times$ 70 & Patch $l\times w$ & 29.25 $\times$ 27.0 \\
 Air gaps & 4.0, 4.5 & Cells (gap) & 9.0 $\times$ 9.5 (0.5) \\
 Slot 1 $l\times w$ & 17.25 $\times$ 1.5 & Slot 2 $l\times w$ & 21.5 $\times$ 1.5 \\
 Slot 1 centre $y$ & $-6.0$ & Slot 2 centre $y$ & 9.0 \\
-Stub 1 & 5.0 & Stub 2 & 3.5 \\
+Stub 1 & 4.5 & Stub 2 & 3.5 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -94,6 +94,15 @@ Both slots are centred on the plane $x=0$:
 \item \emph{Port~2} feeds slot~2, which runs along $x$, with a line on $x=0$. Port, line and slot are all even about $x=0$, and it excites the $y$-polarized mode.
 \end{itemize}
 Fields of opposite parity about a symmetry plane do not couple. The residual coupling comes only from the asymmetric feed~1, so no decoupling structure is needed.
+
+Fig.~\ref{fig:parity} confirms this with the simulated vertical field $E_z$ in the air gap under the patch at 3.5~GHz. When the complex field is split into its parts that are odd and even about $x=0$, 99.94\% of $\int|E_z|^2$ is odd with port~1 excited, and 99.95\% is even with port~2 excited.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_parity}
+\caption{Simulated $E_z$ in the air gap under the patch ($z=2$~mm, 3.5~GHz, design model). (a) Port~1 excited: odd about $x=0$. (b) Port~2 excited: even about $x=0$.}
+\label{fig:parity}
+\end{figure}
 
 \subsection{Matching Mechanism and Equivalent Circuit}
 To expose the matching mechanism, the 50-$\Omega$ feed lines are removed from the simulated port impedances (35~mm for port~1, 26~mm for port~2). The impedance $Z$ seen at each slot centre is then modelled as
@@ -118,10 +127,10 @@ Table~\ref{tab:circuit} lists the fitted values. The model reproduces the HFSS r
 \toprule
  & Port 1 & Port 2 \\
 \midrule
-Patch resonance $f_p$ / $R_p$ / $Q_p$ & 3.32~GHz / 73.6~$\Omega$ / 8.6 & 3.46~GHz / 61.2~$\Omega$ / 6.6 \\
-Series resonance & 3.73~GHz & 3.82~GHz \\
-Slot resonance $f_s$ (above band)$^\ast$ & 5.49~GHz & 4.74~GHz \\
-$L_0$ / $\Delta l$ & 0.57~nH / 0.65~mm & 3.21~nH / $-0.14$~mm \\
+Patch resonance $f_p$ / $R_p$ / $Q_p$ & 3.32~GHz / 72.0~$\Omega$ / 8.5 & 3.46~GHz / 60.3~$\Omega$ / 6.6 \\
+Series resonance & 3.81~GHz & 3.82~GHz \\
+Slot resonance $f_s$ (above band)$^\ast$ & 5.52~GHz & 4.74~GHz \\
+$L_0$ / $\Delta l$ & 0.80~nH / 0.50~mm & 3.11~nH / $-0.09$~mm \\
 \bottomrule
 \multicolumn{3}{l}{\footnotesize $^\ast$Only its inductive tail is visible in band, so $f_s$ is weakly constrained.}
 \end{tabular}
@@ -130,14 +139,14 @@ $L_0$ / $\Delta l$ & 0.57~nH / 0.65~mm & 3.21~nH / $-0.14$~mm \\
 Each port is double-tuned by two resonances:
 \begin{itemize}
 \item \emph{Patch parallel resonance:} 3.32~GHz for port~1 and 3.46~GHz for port~2. The order follows the patch dimensions, since the patch is longer along port~1's $x$-direction.
-\item \emph{Series resonance:} at 3.73 and 3.82~GHz, where the open stub's capacitance cancels the inductive reactance of the aperture.
+\item \emph{Series resonance:} at 3.81 and 3.82~GHz, where the open stub's capacitance cancels the inductive reactance of the aperture.
 \end{itemize}
 Together the two resonances trace a loop around 50~$\Omega$ on the Smith chart, which yields the broadband match.
 
 Two tests confirm that the circuit is predictive:
 \begin{itemize}
-\item \emph{Stub length.} When only $l_s$ is changed by $\pm1$~mm, with no refitting, the circuit reproduces the full-wave reshaping of the response (Fig.~\ref{fig:circuit}(b)). Its worst-case in-band match agrees with HFSS to within 0.7~dB for port~1. The test also shows that the stub length controls the loop: a 1-mm change breaks n78 coverage.
-\item \emph{Dimension mapping.} Re-fitting full-wave runs in which a single dimension changes shows that each dimension acts almost only on its own port (Table~\ref{tab:sens}). The patch length and width set the two patch resonances, the slot lengths set the coupling levels ($R_p$), and the stubs set the series resonances. The cross-terms on $f_p$ are 3~MHz/mm at most, so the two polarizations can be tuned independently.
+\item \emph{Stub length.} When only $l_s$ is changed by $\pm1$~mm, with no refitting, the circuit reproduces 71--83\% of the full-wave change in $\Gamma$, including the complete reshaping of the response (Fig.~\ref{fig:circuit}(b)). The test also shows that the stub length controls the loop: a 1-mm shorter stub breaks n78 coverage on both ports.
+\item \emph{Dimension mapping.} Re-fitting full-wave runs in which a single dimension changes shows that each dimension acts almost only on its own port (Table~\ref{tab:sens}). The patch length and width set the two patch resonances, the slot lengths set the coupling levels ($R_p$), and the stubs set the series resonances. The cross-terms on $f_p$ are 4~MHz/mm at most, so the two polarizations can be tuned independently.
 \end{itemize}
 
 \begin{table}[t]
@@ -149,10 +158,10 @@ Two tests confirm that the circuit is predictive:
 Changed dimension & \multicolumn{2}{c}{Port 1} & \multicolumn{2}{c}{Port 2} \\
  & $f_p$ (MHz) & $R_p$ ($\Omega$) & $f_p$ (MHz) & $R_p$ ($\Omega$) \\
 \midrule
-Patch length ($x$) & $\mathbf{-62}$ & $-2.8$ & $+3$ & $-1.8$ \\
-Patch width ($y$) & $+1$ & $-3.5$ & $\mathbf{-53}$ & $+2.2$ \\
-Slot 1 length & $-44$ & $\mathbf{+14.8}$ & $-1$ & $-0.3$ \\
-Slot 2 length & $-1$ & $+0.4$ & $-37$ & $\mathbf{+12.6}$ \\
+Patch length ($x$) & $\mathbf{-60}$ & $-1.2$ & $-1$ & $-3.2$ \\
+Patch width ($y$) & $+2$ & $-1.8$ & $\mathbf{-51}$ & $+2.3$ \\
+Slot 1 length & $-44$ & $\mathbf{+13.5}$ & $-4$ & $-1.2$ \\
+Slot 2 length & $+2$ & $-0.6$ & $-38$ & $\mathbf{+13.3}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -160,12 +169,12 @@ Slot 2 length & $-1$ & $+0.4$ & $-37$ & $\mathbf{+12.6}$ \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig3_circuit}
-\caption{(a) Resistance and reactance at the slot centres, HFSS (colour) and the circuit~\eqref{eq:model} (dotted). (b) Port-1 response for stub lengths of 4 and 6~mm: HFSS against the circuit prediction with only $l_s$ changed.}
+\caption{(a) Resistance and reactance at the slot centres, HFSS (colour) and the circuit~\eqref{eq:model} (dotted). (b) Port-1 response for stub lengths of 3.5 and 5.5~mm: HFSS against the circuit prediction with only $l_s$ changed.}
 \label{fig:circuit}
 \end{figure}
 
 \subsection{Role of the Metasurface}
-Removing the metasurface cells, with the board kept, leaves neither port matched anywhere in n78: the worst-case match is $-7.4$~dB, and realized gain drops by up to 1.35~dB. The metasurface therefore acts as part of the matching network as well as a gain enhancer. Its rectangular cells load the two polarizations differently, which allows small independent adjustments to each port.
+Removing the metasurface cells, with the board kept, leaves neither port matched anywhere in n78: the worst-case match is $-7.4$~dB, and realized gain drops by up to 1.45~dB. The metasurface therefore acts as part of the matching network as well as a gain enhancer. Its rectangular cells load the two polarizations differently, which allows small independent adjustments to each port.
 
 \section{Results}
 
@@ -180,11 +189,11 @@ Unless noted, the values quoted are from the hardware model.
 \subsection{S-Parameters}
 Fig.~\ref{fig:sparams} compares the two models.
 \begin{itemize}
-\item \emph{Port~1:} $|S_{11}|\le-10$~dB from 3.165 to 3.860~GHz (19.8\%), worst in-band $-11.63$~dB.
-\item \emph{Port~2:} $|S_{22}|\le-10$~dB from 3.125 to 4.065~GHz (26.1\%), worst in-band $-16.25$~dB.
-\item \emph{Isolation:} at least 41.3~dB across n78. The envelope correlation coefficient, computed from the S-parameters, is below $4\times10^{-6}$.
+\item \emph{Port~1:} $|S_{11}|\le-10$~dB from 3.070 to 3.920~GHz (24.3\%), worst in-band $-12.69$~dB.
+\item \emph{Port~2:} $|S_{22}|\le-10$~dB from 3.125 to 4.065~GHz (26.1\%), worst in-band $-16.42$~dB.
+\item \emph{Isolation:} at least 41.0~dB across n78. The envelope correlation coefficient, computed from the S-parameters, is below $6\times10^{-6}$.
 \end{itemize}
-The connectors cost port~1 about 0.6~dB of matching margin compared with the design model.
+Port~1 was re-tuned on the hardware model (Section~\ref{sec:robust}), so in the design model it is slightly weaker ($-11.75$~dB worst case); the connectors improve it by about 0.9~dB.
 
 \begin{figure}[t]
 \centering
@@ -196,11 +205,11 @@ The connectors cost port~1 about 0.6~dB of matching margin compared with the des
 \subsection{Radiation}
 Fig.~\ref{fig:patterns} shows the patterns at 3.5~GHz, and Fig.~\ref{fig:gain} shows gain and efficiency across the band.
 \begin{itemize}
-\item \emph{Gain:} 7.94--8.50~dBi for port~1 and 8.01--8.74~dBi for port~2.
-\item \emph{Efficiency:} radiation efficiency is 80.4--86.2\%. Copper loss costs about three percentage points compared with the design model. The same patch printed directly on 1.6-mm FR4 reached only 44\%.
-\item \emph{Polarization purity:} broadside cross-polarization is at least 34~dB below co-polarization.
-\item \emph{Beamwidth:} the half-power beamwidths are about $54^\circ$ (E-plane) and $68$--$70^\circ$ (H-plane).
-\item \emph{Front-to-back ratio:} 10.9--14.0~dB. A $70\times70$~mm$^2$ reflector placed 15~mm below the feed board raises it to 17.0--34.7~dB.
+\item \emph{Gain:} 8.03--8.43~dBi for port~1 and 8.03--8.79~dBi for port~2.
+\item \emph{Efficiency:} radiation efficiency is 80.7--86.3\%. Copper loss costs about three percentage points compared with the design model. The same patch printed directly on 1.6-mm FR4 reached only 44\%.
+\item \emph{Polarization purity:} broadside cross-polarization is at least 33~dB below co-polarization. The SMA body beside feed~1 sets this level; the design model gives at least 42.8~dB.
+\item \emph{Beamwidth:} at 3.5~GHz the half-power beamwidths are $52$--$54^\circ$ (E-plane) and $70^\circ$ (H-plane).
+\item \emph{Front-to-back ratio:} 10.9--13.8~dB. A $70\times70$~mm$^2$ reflector placed 15~mm below the feed board raises it to 16.4--35.4~dB.
 \end{itemize}
 
 \begin{figure*}[t]
@@ -217,13 +226,15 @@ Fig.~\ref{fig:patterns} shows the patterns at 3.5~GHz, and Fig.~\ref{fig:gain} s
 \label{fig:gain}
 \end{figure}
 
-\subsection{Robustness to Assembly}
+\subsection{Robustness to Assembly and Port-1 Re-Tune}
+\label{sec:robust}
 Because the isolation relies on symmetry, the hardware model was re-solved under assembly errors:
 \begin{itemize}
-\item \emph{Misalignment:} offsetting the patch or metasurface board by up to 0.5~mm, which breaks the symmetry, costs at most 1.5~dB of isolation. Every case stays at 39.8~dB or better with full n78 coverage.
-\item \emph{Ground-to-patch spacer:} this is the most sensitive dimension. At $\pm0.25$~mm, port~1 still covers n78, with 0.45~dB of margin.
+\item \emph{Misalignment:} offsetting the patch or metasurface board by up to 0.5~mm, which breaks the symmetry, costs at most 2.0~dB of isolation. Every case stays at 39.0~dB or better with full n78 coverage.
+\item \emph{Ground-to-patch spacer:} this is the most sensitive dimension. At $\pm0.25$~mm, port~1 keeps full n78 coverage with a worst case of $-11.55$~dB, i.e.\ 1.55~dB of margin.
 \item \emph{FR4 permittivity:} the spread $\varepsilon_r=4.2$--4.6 keeps full coverage.
 \end{itemize}
+The spacer margin is the result of a re-tune. With the original 5.0-mm port-1 stub, the hardware model left only 0.45~dB of margin at $\pm0.25$~mm: port~1's response was deep at mid-band ($-19.7$~dB) but shallow at the band edges, and a spacer error pushes one edge out. The circuit identifies the stub as the element that moves only the series resonance, so the stub was shortened to 4.5~mm. This moves the series resonance from 3.73 to 3.81~GHz, widens the loop, and trades mid-band depth for edge margin. Thirteen hardware-model runs confirmed the choice over slot and patch changes.
 
 \subsection{Measurement}
 \todo{Describe the prototype and the measurement setup, and compare it with the hardware model. The S-parameter comparison is generated by Iteration\_1\_FR4/measurement/compare\_measured.py.}
@@ -244,14 +255,14 @@ Ref. & Feed & Band (GHz) / FBW & Isolation (dB) & Gain (dBi) & Profile & Result 
 \cite{chen2023} & Slot + balun, decoupling & n78 & 45 & -- & $0.08\lambda_0$ & Meas. \\
 \cite{zhang2026} & Single-ended & 3.30--4.05 / 20.4\% & $>32$ & -- & $0.045\lambda_0$ & Meas. \\
 \cite{guo2023} & Single-ended (hybrid) & 3.24--3.66 / 12\% & $>35$ & 5.3 & -- & Meas. \\
-This work & Single-ended & 3.165--3.860 / 19.8\%; 3.125--4.065 / 26.1\% & $\geq41.3$ & 7.9--8.7 & $0.127\lambda_0$ & Sim.$^\dagger$ \\
+This work & Single-ended & 3.070--3.920 / 24.3\%; 3.125--4.065 / 26.1\% & $\geq41.0$ & 8.0--8.8 & $0.127\lambda_0$ & Sim.$^\dagger$ \\
 \bottomrule
 \multicolumn{7}{l}{\footnotesize $^\dagger$Hardware model (connectors, copper loss, standoffs). \todo{Replace with measured values.}}
 \end{tabular}
 \end{table*}
 
 \section{Conclusion}
-A single-ended, all-FR4, dual-polarized aperture-coupled metasurface antenna for 5G n78 has been presented. Isolation by parity gives at least 41~dB without differential feeding or decoupling structures. Air-facing radiators keep the radiation efficiency at 80--86\% on FR4. An equivalent circuit explains the double-tuned match of each port and predicts the effect of the stub. A pre-fabrication hardware model shows that these properties survive realistic connectors, copper loss and assembly tolerances. \todo{Conclude with the measured results.}
+A single-ended, all-FR4, dual-polarized aperture-coupled metasurface antenna for 5G n78 has been presented. Isolation by parity gives at least 41~dB without differential feeding or decoupling structures. Air-facing radiators keep the radiation efficiency at 81--86\% on FR4. An equivalent circuit explains the double-tuned match of each port, predicts the effect of the stub, and guided a re-tune that makes ordinary spacer tolerances sufficient. A pre-fabrication hardware model shows that these properties survive realistic connectors, copper loss and assembly tolerances. \todo{Conclude with the measured results.}
 
 \begin{thebibliography}{99}
 \bibitem{pozar1985} D. M. Pozar, ``Microstrip antenna aperture-coupled to a microstripline,'' \emph{Electron. Lett.}, vol.~21, no.~2, pp.~49--50, 1985, doi: 10.1049/el:19850034.

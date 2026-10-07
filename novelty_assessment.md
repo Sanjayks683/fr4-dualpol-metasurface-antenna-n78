@@ -35,7 +35,7 @@ That claim stands only if two things hold:
 | L | Gao S.-P. et al., IEEE TAP 2003 | Aperture-coupled stacked patches, H-shaped aperture | 24.4% | > 30 dB | F/B > 22 dB | Measured |
 | M | Liang, Zhong, Wang, MOTL 2005 | Slot-coupled stacked patch, orthogonal H-slots | 8.8–9.8 GHz | > 40.5 dB | — | Measured |
 | N | Rostan & Wiesbeck, IEEE APS 1995 | Design study: isolation falls as bandwidth rises | — | > 45 dB (subarray) | — | Study |
-| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.165–3.860 / 3.125–4.065 GHz (19.8% / 26.1%) | **≥ 41.3 dB** | 7.94–8.74 dBi, **80–86% on FR4**, XPD ≥ 34 dB | Simulated |
+| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.070–3.920 / 3.125–4.065 GHz (24.3% / 26.1%) | **≥ 41.0 dB** | 8.03–8.79 dBi, **81–86% on FR4**, XPD ≥ 33 dB | Simulated |
 
 ## 3. Claim by claim
 
@@ -44,10 +44,10 @@ That claim stands only if two things hold:
 | Isolation > 40 dB at n78 with a metasurface | **Not new** | A (> 43 dB), B (53 dB) and C (> 40 dB) already report it, A and B measured |
 | Symmetric T-slot arrangement for isolation | **Not new** | J uses a T formation; orthogonal-slot symmetry is classic (L, M, N) |
 | Equivalent-circuit model of a metasurface dual-pol n78 antenna | **Not new on its own** | E extracts one. What this work adds is a validated predictive model, described in the next row. |
-| Two-resonance (parallel + series) circuit that **predicts** the stub-length response without refitting, with a measured dimension-to-element map | **Supporting contribution** | Validated against 12 one-dimension HFSS runs: patch length and width move only their own port's patch resonance (−62 and −53 MHz/mm, cross-terms ≤ 3 MHz/mm), and each slot sets its own port's coupling. This turns the design into a method and suits a paper's analysis section rather than its title. |
+| Two-resonance (parallel + series) circuit that **predicts** the stub-length response without refitting, with a measured dimension-to-element map | **Supporting contribution** | Validated against 12 one-dimension HFSS runs: patch length and width move only their own port's patch resonance (−60 and −51 MHz/mm, cross-terms ≤ 4 MHz/mm), and each slot sets its own port's coupling. This turns the design into a method and suits a paper's analysis section rather than its title. |
 | **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Likely new** | The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown. |
-| > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 80–86% FR4 comparison is a strong supporting figure. |
-| Isolation robust to assembly misalignment (≤ 1.5 dB for 0.5 mm offsets) | **Supporting contribution** | Rarely reported for symmetry-based isolation; supports the practicality of the single-ended approach |
+| > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 81–86% FR4 comparison is a strong supporting figure. |
+| Isolation robust to assembly misalignment (≤ 2.0 dB for 0.5 mm offsets) | **Supporting contribution** | Rarely reported for symmetry-based isolation; supports the practicality of the single-ended approach |
 
 ## 4. Recommended framing
 
@@ -55,9 +55,9 @@ That claim stands only if two things hold:
 
 **Contribution statements, in order:**
 1. **Isolation without differential feeding:** over 40 dB, a level previously reported with differential feeding, using two single-ended microstrip feeds and the parity of a symmetric T-slot layout. No baluns, hybrids or decoupling structures are needed.
-2. **Efficiency on FR4:** 80–86% radiation efficiency on standard FR4, because the patch and metasurface are printed on the air-facing sides of their boards (44% when the patch is printed on 1.6 mm FR4).
+2. **Efficiency on FR4:** 81–86% radiation efficiency (hardware model; 84–89% in the idealized model) on standard FR4, because the patch and metasurface are printed on the air-facing sides of their boards (44% when the patch is printed on 1.6 mm FR4).
 3. **Design method:** an equivalent circuit explains each port's broadband match as a patch parallel resonance plus a stub-controlled series resonance. It predicts the effect of stub length without refitting.
-4. **Robustness:** over 39 dB isolation is kept under 0.5 mm board misalignment and ±0.25 mm spacer errors. Connectors, copper loss and nylon standoffs are modelled before fabrication.
+4. **Robustness:** over 39 dB isolation is kept under 0.5 mm board misalignment and ±0.25 mm spacer errors. Connectors, copper loss and nylon standoffs are modelled before fabrication, and port 1 was re-tuned on that model so it keeps 1.5 dB of match margin with ordinary ±0.25 mm spacers.
 
 **Before submitting:**
 - Measure the prototype. Isolation of about 38 dB or better keeps claim 1 credible against D's 32 dB.

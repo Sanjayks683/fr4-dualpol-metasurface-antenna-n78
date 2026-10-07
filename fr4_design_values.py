@@ -46,7 +46,7 @@ DESIGN_VARS = [
     ("slot1_l", "17.25mm"),     # Port 1 slot, long axis along y, centered on x = 0
     ("slot1_w", "1.5mm"),
     ("slot1_arm", "2mm"),       # Port 1 H-slot end-arm length along x (when SLOT1_H_SHAPED)
-    ("stub1_l", "5mm"),         # Port 1 open stub beyond the slot center (+x)
+    ("stub1_l", "4.5mm"),       # Port 1 open stub beyond the slot center (+x); 5 mm before the hardware-model re-tune
     ("slot2_l", "21.5mm"),      # Port 2 slot, long axis along x, centered on x = 0
     ("slot2_w", "1.5mm"),
     ("slot2_y", "9mm"),         # Port 2 slot center offset along +y

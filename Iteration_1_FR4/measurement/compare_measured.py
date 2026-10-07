@@ -107,19 +107,32 @@ check("Isolation >= 30 dB across n78 (expected about 36-41 dB)", M["isolation_mi
 recip = float(np.max(np.abs(m21 - m12)))
 check("Reciprocity |S21 - S12| < 0.01 (measurement sanity)", recip < 0.01, "max %.4f" % recip)
 
-# Port-1 retuning hint from the spacer-tolerance runs: S11 minimum frequency vs ground-patch spacer height
-h_runs = {4.0: fs[int(np.argmin(db(s11)))]}
+# Port-1 retuning hint. The port-1 response is broad and flat, so its minimum is not a reliable marker; instead the
+# frequency shift is the one that best overlays the whole |S11| curve (3.0-4.1 GHz) on the simulation, and the
+# spacer sensitivity comes from the same shift measured on the hardware-model spacer-tolerance runs.
+FIT = (3.0, 4.1)
+
+
+def shift_ghz(f_a, s_a, f_b, s_b):
+    """Frequency shift d (GHz) that minimizes the RMS difference between |S_a(f)| and |S_b(f - d)| in dB."""
+    grid = np.linspace(FIT[0], FIT[1], 441)
+    a = np.interp(grid, f_a, db(s_a))
+    shifts = np.arange(-0.3, 0.3001, 0.0025)
+    err = [np.sqrt(np.mean((a - np.interp(grid - d, f_b, db(s_b))) ** 2)) for d in shifts]
+    return float(shifts[int(np.argmin(err))]), float(min(err))
+
+
+h_runs = {4.0: 0.0}
 for p in glob.glob(os.path.join(TOL, "m2_h1_*.s2p")):
     h = float(re.search(r"h1_(\d+)", p).group(1)) / 100.0
     f_, a11, _, _, _ = read_touchstone(p)
-    h_runs[h] = f_[int(np.argmin(db(a11)))]
+    h_runs[h] = shift_ghz(f_, a11, fs, s11)[0]
 if len(h_runs) >= 3:
     hs = np.array(sorted(h_runs))
-    slope = np.polyfit(hs, [h_runs[h] for h in hs], 1)[0]           # GHz per mm (negative)
-    df = M["S11_min_GHz"] - S["S11_min_GHz"]
+    slope = np.polyfit(hs, [h_runs[h] for h in hs], 1)[0]           # GHz per mm (negative: thicker = lower)
+    df, rms = shift_ghz(fm, m11, fs, s11)
     dh = -df / slope if slope else 0.0       # spacer change that moves the response back onto the simulation
-    summary["port1_retune"] = {"measured_S11_min_GHz": M["S11_min_GHz"], "simulated_S11_min_GHz": S["S11_min_GHz"],
-                               "shift_GHz": df, "slope_GHz_per_mm": float(slope),
+    summary["port1_retune"] = {"shift_GHz": df, "rms_dB_after_shift": rms, "slope_GHz_per_mm": float(slope),
                                "suggested_spacer_change_mm": float(dh)}
     summary["port1_retune"]["advice"] = (
         "Port 1's response sits %.0f MHz %s the simulation. A ground-patch spacer change of %+.2f mm would move it back "

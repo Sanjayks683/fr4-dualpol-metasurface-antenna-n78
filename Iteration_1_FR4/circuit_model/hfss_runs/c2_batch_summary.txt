@@ -1,0 +1,15 @@
+BATCH c2: 13 runs
+c2_ref         cov11=100.0% cov22=100.0% worst11=-11.75 worst22=-15.54 min11=-13.38@3.230 min22=-27.05@3.805 iso_min= 41.51 dS=0.0098568  
+c2_stub1_35    cov11=  7.9% cov22=100.0% worst11= -7.07 worst22=-15.28 min11=-29.36@3.180 min22=-26.81@3.805 iso_min= 40.92 dS=0.0081603  stub1_l=3.5mm
+c2_stub1_55    cov11=100.0% cov22=100.0% worst11=-11.15 worst22=-15.20 min11=-20.30@3.570 min22=-28.26@3.805 iso_min= 42.96 dS=0.0070936  stub1_l=5.5mm
+c2_stub2_25    cov11=100.0% cov22= 24.8% worst11=-11.57 worst22= -8.00 min11=-13.51@3.220 min22=-30.09@4.120 iso_min= 41.69 dS=0.011276  stub2_l=2.5mm
+c2_stub2_45    cov11=100.0% cov22= 86.1% worst11=-11.67 worst22= -8.84 min11=-13.74@3.225 min22=-19.26@3.665 iso_min= 42.66 dS=0.0082981  stub2_l=4.5mm
+c2_patchl_2875 cov11=100.0% cov22=100.0% worst11=-12.23 worst22=-14.88 min11=-14.50@3.750 min22=-28.41@3.810 iso_min= 41.59 dS=0.0090334  patch_l=28.75mm
+c2_patchl_2975 cov11=100.0% cov22=100.0% worst11=-10.79 worst22=-16.09 min11=-14.21@3.190 min22=-27.02@3.790 iso_min= 43.61 dS=0.0098728  patch_l=29.75mm
+c2_patchw_265  cov11=100.0% cov22=100.0% worst11=-11.62 worst22=-15.22 min11=-13.25@3.225 min22=-43.30@3.805 iso_min= 43.68 dS=0.0091341  patch_w=26.5mm
+c2_patchw_275  cov11=100.0% cov22=100.0% worst11=-11.89 worst22=-14.65 min11=-13.61@3.230 min22=-21.77@3.805 iso_min= 42.64 dS=0.0094665  patch_w=27.5mm
+c2_slot1_1675  cov11=100.0% cov22=100.0% worst11=-11.56 worst22=-15.42 min11=-15.61@3.265 min22=-27.29@3.805 iso_min= 42.63 dS=0.010382  slot1_l=16.75mm
+c2_slot1_1775  cov11=100.0% cov22=100.0% worst11=-10.76 worst22=-15.83 min11=-13.45@3.755 min22=-27.26@3.795 iso_min= 41.76 dS=0.0084695  slot1_l=17.75mm
+c2_slot2_205   cov11=100.0% cov22=100.0% worst11=-11.55 worst22=-16.04 min11=-13.53@3.220 min22=-24.93@3.425 iso_min= 41.67 dS=0.014242  slot2_l=20.5mm
+c2_slot2_225   cov11=100.0% cov22=100.0% worst11=-11.85 worst22=-11.39 min11=-13.70@3.230 min22=-35.71@3.835 iso_min= 42.89 dS=0.01078  slot2_l=22.5mm
+BATCH DONE
