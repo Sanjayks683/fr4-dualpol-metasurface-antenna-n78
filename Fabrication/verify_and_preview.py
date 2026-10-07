@@ -196,10 +196,20 @@ inset_side = 2 * (h - edge)
 leg = (h - edge) - (2 * h - cham - edge * math.sqrt(2) - (h - edge))
 slot1 = V["slot1_w"] * V["slot1_l"] + 2 * V["slot1_arm"] * V["slot1_w"] - 2 * V["slot1_w"] * V["slot1_w"] / 2
 slot2 = V["slot2_l"] * V["slot2_w"]
+COAX = ns["FEED_MODEL"] == "coax"
+if COAX:
+    # short microstrips from the coax junctions + one 3.0 mm ground strip under each coax (vias lie inside them)
+    x_j, y_j = -V["ms_len1"], V["slot2_y"] + V["ms_len2"]
+    bottom = ((V["ms_len1"] + V["stub1_l"]) * V["w_feed"] + (V["ms_len2"] + V["stub2_l"]) * V["w_feed"]
+              + (V["pad1_w"] - V["w_feed"]) * V["pad_l"] + (V["pad2_w"] - V["w_feed"]) * V["pad_l"]
+              + ((h - edge) - (V["ms_len1"] + V["coax_gap"])) * 3.0 + ((h - edge) - (y_j + V["coax_gap"])) * 3.0)
+else:
+    # feed lines from the board edges + four 1.5 x 3.5 mm SMA ground pads
+    bottom = (((h - edge) + V["stub1_l"]) * V["w_feed"] + ((h - edge) - (V["slot2_y"] - V["stub2_l"])) * V["w_feed"]
+              + 4 * 1.5 * 3.5)
 EXPECT = {
     ("FeedBoard", "GTL"): inset_side ** 2 - leg ** 2 / 2 - slot1 - slot2 - 4 * math.pi * (clear_d / 2) ** 2,
-    ("FeedBoard", "GBL"): ((h - edge) + V["stub1_l"]) * V["w_feed"] + ((h - edge) - (V["slot2_y"] - V["stub2_l"])) * V["w_feed"]
-                          + 4 * 1.5 * 3.5,
+    ("FeedBoard", "GBL"): bottom,
     ("PatchBoard", "GBL"): V["patch_l"] * V["patch_w"],
     ("PatchBoard", "GTL"): 0.0,
     ("MetasurfaceBoard", "GBL"): 9 * V["ms_wx"] * V["ms_wy"],
@@ -231,8 +241,20 @@ edge_pair(F, "GBL", 0.0, Y1 - V["w_feed"] / 2, 0, -1, "feed 1 -y edge at the slo
 edge_pair(F, "GBL", 0.0, V["slot2_y"] - V["stub2_l"], 0, -1, "feed 2 stub end")
 edge_pair(F, "GBL", V["w_feed"] / 2, V["slot2_y"], 1, 0, "feed 2 +x edge at the slot")
 edge_pair(F, "GBL", -V["w_feed"] / 2, V["slot2_y"], -1, 0, "feed 2 -x edge at the slot")
-PROBES.append((F, "GBL", -34.7, Y1, True, "feed 1 reaches the -x edge (0.25 mm keep-back)"))
-PROBES.append((F, "GBL", 0.0, 34.7, True, "feed 2 reaches the +y edge"))
+if COAX:
+    edge_pair(F, "GBL", x_j, Y1, -1, 0, "feed 1 start at the coax junction")
+    edge_pair(F, "GBL", x_j + V["pad_l"] / 2, Y1 + V["pad1_w"] / 2, 0, 1, "port-1 launch pad +y edge")
+    edge_pair(F, "GBL", V["pad2_w"] / 2, y_j - V["pad_l"] / 2, 1, 0, "port-2 launch pad +x edge")
+    edge_pair(F, "GBL", x_j - V["coax_gap"], Y1, 1, 0, "port-1 coax ground strip end")
+    edge_pair(F, "GBL", -20.0, Y1 + 1.5, 0, 1, "port-1 coax ground strip +y edge")
+    edge_pair(F, "GBL", 0.0, y_j, 0, 1, "feed 2 start at the coax junction")
+    edge_pair(F, "GBL", 0.0, y_j + V["coax_gap"], 0, -1, "port-2 coax ground strip end")
+    edge_pair(F, "GBL", 1.5, 25.0, 1, 0, "port-2 coax ground strip +x edge")
+    PROBES.append((F, "GBL", -34.7, Y1, True, "port-1 coax strip reaches the -x edge (0.25 mm keep-back)"))
+    PROBES.append((F, "GBL", 0.0, 34.7, True, "port-2 coax strip reaches the +y edge"))
+else:
+    PROBES.append((F, "GBL", -34.7, Y1, True, "feed 1 reaches the -x edge (0.25 mm keep-back)"))
+    PROBES.append((F, "GBL", 0.0, 34.7, True, "feed 2 reaches the +y edge"))
 edge_pair(P, "GBL", V["patch_l"] / 2, 0.0, 1, 0, "patch +x edge")
 edge_pair(P, "GBL", -V["patch_l"] / 2, 0.0, -1, 0, "patch -x edge")
 edge_pair(P, "GBL", 0.0, V["patch_w"] / 2, 0, 1, "patch +y edge")

@@ -18,8 +18,11 @@
 #           -> excites the y-polarized patch mode (even about x = 0)
 #   Opposite symmetry about x = 0 decouples the two ports; only feed 1 breaks the symmetry.
 #
-# Hardware model switches (fr4_design_values.py; defaults give the idealized design model):
-#   PORT_MODEL = "sma"       edge-launch SMA connectors with coax wave ports instead of lumped ports
+# Feed and hardware switches (fr4_design_values.py; the defaults give the design model):
+#   FEED_MODEL = "coax"      semi-rigid coax along the underside of the feed board to a short microstrip with a
+#                            launch pad ("edge": microstrip from the board edge, the original feed)
+#   PORT_MODEL = "sma"       wave ports at the real connection (the coax, or the edge-launch SMA of the edge feed);
+#                            "lumped" puts a lumped port at the microstrip start instead
 #   METAL_MODEL = "copper"   finite-conductivity copper (thickness, roughness) instead of perfect conductors
 #   INCLUDE_SPACERS = True   corner standoff stacks holding the two air gaps
 # ==============================================================================
@@ -279,10 +282,26 @@ create_sheet("Radiating_Patch", "patch_dx - patch_l/2", "patch_dy - patch_w/2", 
 assign_metal("Metal_Patch", ["Radiating_Patch"])
 
 # --- 8. 50-Ohm Feed Lines (Z = -sub1_h) ---
-# Feed 1: along y = SLOT1_Y from the -x edge, crossing slot 1 at x = 0 and ending stub1_l beyond it
-create_sheet("FeedLine_Port1", "-gnd_size/2", slot1_y + " - w_feed/2", "-sub1_h", "gnd_size/2 + stub1_l", "w_feed")
-# Feed 2: along x = 0 from the +y edge, crossing slot 2 and ending stub2_l beyond it
-create_sheet("FeedLine_Port2", "-w_feed/2", "slot2_y - stub2_l", "-sub1_h", "w_feed", "gnd_size/2 - slot2_y + stub2_l")
+# Feed 1: along y = SLOT1_Y, crossing slot 1 at x = 0 and ending stub1_l beyond it
+# Feed 2: along x = 0, crossing slot 2 and ending stub2_l beyond it
+# FEED_MODEL "edge": the microstrip starts at the board edge. "coax": it starts ms_len1 / ms_len2 from the slot
+# centre, where the semi-rigid coax that runs along the underside of the board joins it.
+if FEED_MODEL == "coax":
+    feed1_x0, feed1_len = "-ms_len1", "ms_len1 + stub1_l"
+    feed2_y1, feed2_len = "slot2_y + ms_len2", "ms_len2 + stub2_l"
+else:
+    feed1_x0, feed1_len = "-gnd_size/2", "gnd_size/2 + stub1_l"
+    feed2_y1, feed2_len = "gnd_size/2", "gnd_size/2 - slot2_y + stub2_l"
+create_sheet("FeedLine_Port1", feed1_x0, slot1_y + " - w_feed/2", "-sub1_h", feed1_len, "w_feed")
+create_sheet("FeedLine_Port2", "-w_feed/2", "slot2_y - stub2_l", "-sub1_h", "w_feed", feed2_len)
+if FEED_MODEL == "coax":
+    # Launch pads (pad_l long, from the junction toward the slot): their extra capacitance to the ground plane
+    # cancels the series inductance of the bent-up coax centre conductor
+    create_sheet("LaunchPad_Port1", feed1_x0, slot1_y + " - pad1_w/2", "-sub1_h", "pad_l", "pad1_w")
+    create_sheet("LaunchPad_Port2", "-pad2_w/2", feed2_y1 + " - pad_l", "-sub1_h", "pad2_w", "pad_l")
+    for _line, _pad in (("FeedLine_Port1", "LaunchPad_Port1"), ("FeedLine_Port2", "LaunchPad_Port2")):
+        oEditor.Unite(["NAME:Selections", "Selections:=", _line + "," + _pad],
+                      ["NAME:UniteParameters", "KeepOriginals:=", False])
 assign_metal("Metal_Feeds", ["FeedLine_Port1", "FeedLine_Port2"])
 
 # --- 9. 3x3 Metasurface (underside of the metasurface board; ms_dx/dy = assembly offset) ---
@@ -424,6 +443,90 @@ def create_sma(port_name, along_x):
         "UseAnalyticAlignment:=", False
     ])
 
+def create_coax_feed(port_name, along_x):
+    # Semi-rigid coax lying flat on the underside of the feed board, from coax_ext beyond the board edge to
+    # coax_gap short of the microstrip start. The square PEC shield stands for the round shield soldered to a
+    # bottom-layer ground strip; its top face is that strip. Vias every via_pitch tie the strip to the ground
+    # plane, so the coax return current reaches the microstrip ground at the junction and the FR4 between
+    # shield and ground plane cannot resonate. The bare centre conductor bends up onto the trace start.
+    # Port 1 runs along x at y = SLOT1_Y; port 2 along y at x = 0.
+    z_c = "-sub1_h - coax_od/2"
+    zc = -dims_mm["sub1_h"] - dims_mm["coax_od"] / 2
+    if along_x:
+        junction = -dims_mm["ms_len1"]
+        far = "-gnd_size/2 - coax_ext"
+        shield_end = "-ms_len1 - coax_gap"
+        create_box(port_name + "_Coax_Shield", far + " - 1mm", slot1_y + " - coax_od/2", z_c + " - coax_od/2",
+                   "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "coax_od", "coax_od", "pec")
+        create_cylinder(port_name + "_Coax_PTFE", far, slot1_y, z_c, "coax_diel_d/2",
+                        "gnd_size/2 + coax_ext - ms_len1 - coax_gap", "X", "SMA_PTFE", "12")
+        create_cylinder(port_name + "_Coax_Pin", far, slot1_y, z_c, "coax_pin_d/2",
+                        "gnd_size/2 + coax_ext - ms_len1 + coax_pin_d", "X", "pec", "12")
+        create_box(port_name + "_Coax_Riser", "-ms_len1", slot1_y + " - coax_pin_d/2", z_c,
+                   "coax_pin_d", "coax_pin_d", "coax_od/2", "pec")
+        via_pos = []
+        x = junction - dims_mm["coax_gap"] - dims_mm["via_d"]
+        while x > -half + 1.0:
+            via_pos.append((mm(x - dims_mm["via_d"] / 2), mm(SLOT1_Y_MM - dims_mm["via_d"] / 2)))
+            x -= dims_mm["via_pitch"]
+        port_xy = [mm(-half - dims_mm["coax_ext"]), slot1_y]
+    else:
+        junction = dims_mm["slot2_y"] + dims_mm["ms_len2"]
+        far = "gnd_size/2 + coax_ext"
+        create_box(port_name + "_Coax_Shield", "-coax_od/2", "slot2_y + ms_len2 + coax_gap", z_c + " - coax_od/2",
+                   "coax_od", "gnd_size/2 + coax_ext + 1mm - slot2_y - ms_len2 - coax_gap", "coax_od", "pec")
+        create_cylinder(port_name + "_Coax_PTFE", "0mm", "slot2_y + ms_len2 + coax_gap", z_c, "coax_diel_d/2",
+                        "gnd_size/2 + coax_ext - slot2_y - ms_len2 - coax_gap", "Y", "SMA_PTFE", "12")
+        create_cylinder(port_name + "_Coax_Pin", "0mm", "slot2_y + ms_len2 - coax_pin_d", z_c, "coax_pin_d/2",
+                        "gnd_size/2 + coax_ext - slot2_y - ms_len2 + coax_pin_d", "Y", "pec", "12")
+        create_box(port_name + "_Coax_Riser", "-coax_pin_d/2", "slot2_y + ms_len2 - coax_pin_d", z_c,
+                   "coax_pin_d", "coax_pin_d", "coax_od/2", "pec")
+        via_pos = []
+        y = junction + dims_mm["coax_gap"] + dims_mm["via_d"]
+        while y < half - 1.0:
+            via_pos.append((mm(-dims_mm["via_d"] / 2), mm(y - dims_mm["via_d"] / 2)))
+            y += dims_mm["via_pitch"]
+        port_xy = ["0mm", mm(half + dims_mm["coax_ext"])]
+    subtract([port_name + "_Coax_Shield"], [port_name + "_Coax_PTFE"])
+    subtract([port_name + "_Coax_PTFE"], [port_name + "_Coax_Pin"])
+    oEditor.Unite(["NAME:Selections", "Selections:=", port_name + "_Coax_Pin," + port_name + "_Coax_Riser"],
+                  ["NAME:UniteParameters", "KeepOriginals:=", False])
+    vias = []
+    for k, (vx, vy) in enumerate(via_pos):
+        name = "{}_Via_{}".format(port_name, k + 1)
+        create_box(name, vx, vy, "-sub1_h", "via_d", "via_d", "sub1_h", "pec")
+        vias.append(name)
+    subtract(["Substrate_Feed"], vias)
+    # Wave port on the far PTFE end face, as for the edge SMA
+    r_mid = (dims_mm["coax_pin_d"] + dims_mm["coax_diel_d"]) / 4
+    port_face = oEditor.GetFaceByPosition(["NAME:FaceParameters", "BodyName:=", port_name + "_Coax_PTFE",
+                                           "XPosition:=", port_xy[0], "YPosition:=", port_xy[1],
+                                           "ZPosition:=", mm(zc + r_mid)])
+    line_start = port_xy + [mm(zc + dims_mm["coax_pin_d"] / 2)]
+    line_end = port_xy + [mm(zc + 0.96 * dims_mm["coax_diel_d"] / 2)]
+    oBoundary.AssignWavePort([
+        "NAME:" + port_name,
+        "Faces:=", [int(port_face)],
+        "NumModes:=", 1,
+        "UseLineModeAlignment:=", False,
+        "DoDeembed:=", False,
+        "RenormalizeAllTerminals:=", True,
+        [
+            "NAME:Modes",
+            [
+                "NAME:Mode1",
+                "ModeNum:=", 1,
+                "UseIntLine:=", True,
+                ["NAME:IntLine", "Start:=", line_start, "End:=", line_end],
+                "AlignmentGroup:=", 0,
+                "CharImp:=", "Zpi"
+            ]
+        ],
+        "ShowReporterFilter:=", False,
+        "ReporterFilter:=", [True],
+        "UseAnalyticAlignment:=", False
+    ])
+
 def assign_port(port_name, sheet_name, start, end):
     faces = oEditor.GetFaceIDs(sheet_name)
     oBoundary.AssignLumpedPort([
@@ -443,16 +546,24 @@ def assign_port(port_name, sheet_name, start, end):
         "ShowReporterFilter:=", False
     ])
 
-if PORT_MODEL == "sma":
+if PORT_MODEL == "sma" and FEED_MODEL == "coax":
+    create_coax_feed("Port1", True)
+    create_coax_feed("Port2", False)
+elif PORT_MODEL == "sma":
     create_sma("Port1", True)
     create_sma("Port2", False)
 else:
-    # Port 1 at X = -gnd_size/2 (YZ sheet), centered on y = SLOT1_Y
+    # Lumped ports at the start of each microstrip (the board edge, or the coax junction inside the feed board)
+    if FEED_MODEL == "coax":
+        p1_x, p2_y = -dims_mm["ms_len1"], dims_mm["slot2_y"] + dims_mm["ms_len2"]
+    else:
+        p1_x, p2_y = -half, half
+    # Port 1: YZ sheet centered on y = SLOT1_Y
     oEditor.CreateRectangle(
         [
             "NAME:RectangleParameters",
             "IsCovered:=", True,
-            "XStart:=", "-gnd_size/2",
+            "XStart:=", feed1_x0,
             "YStart:=", slot1_y + " - w_feed/2",
             "ZStart:=", "-sub1_h",
             "Width:=", "w_feed",
@@ -461,15 +572,15 @@ else:
         ],
         ["NAME:Attributes", "Name:=", "Port1_Sheet"]
     )
-    assign_port("Port1", "Port1_Sheet", [mm(-half), slot1_y, feed_bottom], [mm(-half), slot1_y, "0mm"])
+    assign_port("Port1", "Port1_Sheet", [mm(p1_x), slot1_y, feed_bottom], [mm(p1_x), slot1_y, "0mm"])
 
-    # Port 2 at Y = +gnd_size/2 (ZX sheet), centered on x = 0
+    # Port 2: ZX sheet centered on x = 0
     oEditor.CreateRectangle(
         [
             "NAME:RectangleParameters",
             "IsCovered:=", True,
             "XStart:=", "-w_feed/2",
-            "YStart:=", "gnd_size/2",
+            "YStart:=", feed2_y1,
             "ZStart:=", "-sub1_h",
             "Width:=", "sub1_h",
             "Height:=", "w_feed",
@@ -477,7 +588,7 @@ else:
         ],
         ["NAME:Attributes", "Name:=", "Port2_Sheet"]
     )
-    assign_port("Port2", "Port2_Sheet", ["0mm", mm(half), feed_bottom], ["0mm", mm(half), "0mm"])
+    assign_port("Port2", "Port2_Sheet", ["0mm", mm(p2_y), feed_bottom], ["0mm", mm(p2_y), "0mm"])
 
 # --- 13. Analysis Setup & Frequency Sweeps (Student Edition Mesh Limit) ---
 # The Student edition aborts the whole solve (and discards results) once a mesh exceeds its limit

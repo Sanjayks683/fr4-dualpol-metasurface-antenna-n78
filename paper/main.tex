@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-A dual-polarized aperture-coupled patch antenna for the 5G NR n78 band (3.3--3.8~GHz) is presented. It reaches the port isolation of differentially fed metasurface antennas with two single-ended microstrip feeds, and it uses standard FR4 only. The two coupling slots form a T centered on a common symmetry plane, so the ports excite fields of opposite parity and decouple without baluns, hybrids or decoupling structures. The patch and a $3\times3$ metasurface are printed on the air-facing sides of their boards, which keeps the strongest fields out of the lossy laminate. An equivalent circuit explains each port's 24--26\% bandwidth as a patch parallel resonance combined with a stub-controlled series resonance, and it predicts the response to stub-length changes without refitting. Full-wave simulations that include SMA connectors, 35-$\mu$m rough copper and nylon standoffs give reflection coefficients below $-12.6$~dB and isolation of at least 41.0~dB across n78. Realized gain is 8.0--8.8~dBi and radiation efficiency 81--86\%, in a $70\times70\times10.9$~mm$^3$ package. Field computations confirm that each port's field is more than 99.9\% of a single parity. Isolation stays above 39~dB under 0.5-mm board misalignment, and after a circuit-guided stub re-tune port~1 keeps 1.5~dB of matching margin under $\pm0.25$-mm spacer errors. \todo{One sentence summarizing the measured results.}
+A dual-polarized aperture-coupled patch antenna for the 5G NR n78 band (3.3--3.8~GHz) is presented. It reaches the port isolation of differentially fed metasurface antennas with two single-ended feeds, and it uses standard FR4 only. The two coupling slots form a T centered on a common symmetry plane, so the ports excite fields of opposite parity and decouple without baluns, hybrids or decoupling structures. The patch and a $3\times3$ metasurface are printed on the air-facing sides of their boards, and semi-rigid coax lines under the feed board leave only 5--10~mm of microstrip on the lossy laminate. An equivalent circuit explains each port's 24--26\% bandwidth as a patch parallel resonance combined with a stub-controlled series resonance, and it predicts the response to stub-length changes without refitting. Full-wave simulations that include the coax feed, 35-$\mu$m rough copper and nylon standoffs give reflection coefficients below $-12.1$~dB and isolation of at least 43.3~dB across n78. Realized gain is 7.9--8.8~dBi and radiation efficiency 89--93\%, in a $70\times70\times10.9$~mm$^3$ package. Field computations confirm that each port's field is more than 99.9\% of a single parity. Isolation stays above 41~dB under 0.5-mm board misalignment, and port~1 keeps 1.3~dB of matching margin under $\pm0.25$-mm spacer errors. \todo{One sentence summarizing the measured results.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -49,9 +49,9 @@ Metasurface antennas reach these bandwidths at low profile~\cite{lin2020,liu2020
 This paper shows that single-ended feeds can reach more than 40~dB on all-FR4, which is the isolation level of differentially fed designs. Its contributions are:
 \begin{enumerate}
 \item \emph{Isolation by parity.} Two single-ended feeds excite slots of opposite parity about one symmetry plane, giving at least 41~dB of isolation with no balun, hybrid or decoupling structure.
-\item \emph{High efficiency on FR4.} Printing the radiators on the air-facing sides of their boards keeps radiation efficiency at 81--86\% on FR4.
+\item \emph{High efficiency on FR4.} Air-facing radiators and a coax feed that leaves only 5--10~mm of microstrip on the laminate give 89--93\% radiation efficiency on FR4.
 \item \emph{A predictive equivalent circuit.} The circuit identifies how each port is double-tuned and predicts stub-length changes without refitting.
-\item \emph{A pre-fabrication hardware model.} Connectors, copper loss, standoffs and assembly tolerances are included before fabrication, and the circuit guides a re-tune on that model that makes ordinary $\pm0.25$-mm spacers sufficient.
+\item \emph{A pre-fabrication hardware model.} The coax transition, copper loss, standoffs and assembly tolerances are included before fabrication, and the feed is tuned on that model so that ordinary $\pm0.25$-mm spacers are sufficient.
 \end{enumerate}
 
 \section{Antenna Design}
@@ -59,7 +59,7 @@ This paper shows that single-ended feeds can reach more than 40~dB on all-FR4, w
 \subsection{Geometry}
 Fig.~\ref{fig:geometry} shows the antenna. Three 0.8-mm FR4 boards ($\varepsilon_r=4.4$, $\tan\delta=0.02$) are stacked with air gaps of 4.0 and 4.5~mm:
 \begin{itemize}
-\item \emph{Feed board:} the ground plane with two coupling slots on top, and two 1.53-mm, 50-$\Omega$ microstrip feeds on the underside.
+\item \emph{Feed board:} the ground plane with two coupling slots on top, and two short 1.53-mm, 50-$\Omega$ microstrip feeds on the underside, each driven by a 0.086-in semi-rigid coax that lies along the underside (Section~\ref{sec:feed}).
 \item \emph{Patch board:} a $29.25\times27.0$~mm$^2$ patch printed on its underside, facing the ground plane across air.
 \item \emph{Metasurface board:} a $3\times3$ array of $9.0\times9.5$~mm$^2$ cells with 0.5-mm gaps, printed on its underside.
 \end{itemize}
@@ -68,7 +68,7 @@ The total height is 10.9~mm ($0.127\lambda_0$). Table~\ref{tab:dims} lists the m
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_geometry}
-\caption{Antenna geometry. (a) Top view of all layers: slots (black), feed lines (port~1 blue, port~2 orange), patch (gold) and metasurface cells (dashed). (b) Stack-up.}
+\caption{Antenna geometry. (a) Top view of all layers: slots (black), microstrip feeds (port~1 blue, port~2 orange, with its launch pad), semi-rigid coax under the feed board (grey), patch (gold) and metasurface cells (dashed). (b) Stack-up.}
 \label{fig:geometry}
 \end{figure*}
 
@@ -82,7 +82,9 @@ Board size & 70 $\times$ 70 & Patch $l\times w$ & 29.25 $\times$ 27.0 \\
 Air gaps & 4.0, 4.5 & Cells (gap) & 9.0 $\times$ 9.5 (0.5) \\
 Slot 1 $l\times w$ & 17.25 $\times$ 1.5 & Slot 2 $l\times w$ & 21.5 $\times$ 1.5 \\
 Slot 1 centre $y$ & $-6.0$ & Slot 2 centre $y$ & 9.0 \\
-Stub 1 & 4.5 & Stub 2 & 3.5 \\
+Stub 1 & 5.5 & Stub 2 & 3.75 \\
+Microstrip 1 & 9.5 & Microstrip 2 & 5.0 \\
+Pad 1 & none & Pad 2 & $2.5\times1.5$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -95,7 +97,7 @@ Both slots are centred on the plane $x=0$:
 \end{itemize}
 Fields of opposite parity about a symmetry plane do not couple. The residual coupling comes only from the asymmetric feed~1, so no decoupling structure is needed.
 
-Fig.~\ref{fig:parity} confirms this with the simulated vertical field $E_z$ in the air gap under the patch at 3.5~GHz. When the complex field is split into its parts that are odd and even about $x=0$, 99.94\% of $\int|E_z|^2$ is odd with port~1 excited, and 99.95\% is even with port~2 excited.
+Fig.~\ref{fig:parity} confirms this with the simulated vertical field $E_z$ in the air gap under the patch at 3.5~GHz. When the complex field is split into its parts that are odd and even about $x=0$, 99.95\% of $\int|E_z|^2$ is odd with port~1 excited, and 99.94\% is even with port~2 excited.
 
 \begin{figure}[t]
 \centering
@@ -105,7 +107,7 @@ Fig.~\ref{fig:parity} confirms this with the simulated vertical field $E_z$ in t
 \end{figure}
 
 \subsection{Matching Mechanism and Equivalent Circuit}
-To expose the matching mechanism, the 50-$\Omega$ feed lines are removed from the simulated port impedances (35~mm for port~1, 26~mm for port~2). The impedance $Z$ seen at each slot centre is then modelled as
+To expose the matching mechanism, an analysis model fed by microstrip from the board edges (stubs 4.5 and 3.5~mm) is used, and its 50-$\Omega$ feed lines are removed from the simulated port impedances (35~mm for port~1, 26~mm for port~2). The slot-plane impedance does not depend on how the microstrip is fed. The impedance $Z$ seen at each slot centre is then modelled as
 \begin{equation}
 Z = -jZ_0\cot\beta(l_s+\Delta l) + j\omega L_0
   + \sum_{k\in\{p,s\}} \frac{R_k}{1+jQ_k\left(\frac{f}{f_k}-\frac{f_k}{f}\right)},
@@ -176,24 +178,36 @@ Slot 2 length & $+2$ & $-0.6$ & $-38$ & $\mathbf{+13.3}$ \\
 \subsection{Role of the Metasurface}
 Removing the metasurface cells, with the board kept, leaves neither port matched anywhere in n78: the worst-case match is $-7.4$~dB, and realized gain drops by up to 1.45~dB. The metasurface therefore acts as part of the matching network as well as a gain enhancer. Its rectangular cells load the two polarizations differently, which allows small independent adjustments to each port.
 
+\subsection{Low-Loss Coax Feed}
+\label{sec:feed}
+On 0.8-mm FR4 ($\tan\delta=0.02$) a 50-$\Omega$ microstrip loses about 0.13~dB/cm at 3.5~GHz. Fed from the board edges, the 35- and 26-mm lines would dissipate 0.45 and 0.33~dB, about half of the antenna's loss. The slots must stay on the symmetry plane, so the lines cannot be shortened by moving them. A vertical connector cannot be used either, because the traces are on its mounting side. Instead, a 0.086-in semi-rigid coax lies along the underside of the feed board. Its shield is soldered to a ground strip that is stitched to the ground plane by vias every 4~mm, which also keeps the FR4 between shield and ground plane from resonating. Only 9.5~mm (port~1) and 5.0~mm (port~2) of microstrip remain.
+
+The centre conductor, bent up onto the trace at each junction, adds about 1.0~nH in series. A lumped launch model fitted to 15 hardware-model runs (coax, series $L$, pad capacitance, microstrip, slot-plane impedance) set the remaining dimensions:
+\begin{itemize}
+\item \emph{Port~1:} the 9.5-mm line rotates the impedance loop so that the series inductance recentres it on 50~$\Omega$, with a 5.5-mm stub and no pad.
+\item \emph{Port~2:} a $2.5\times1.5$~mm$^2$ launch pad supplies the compensating shunt capacitance.
+\item \emph{Criterion:} the launch was chosen for the best worst case over a $\pm0.25$-mm ground-to-patch spacer error, not for the nominal build.
+\end{itemize}
+Compared with the edge-fed version, the coax feed raises the radiation efficiency by 6--9 percentage points and the isolation by 2.3~dB, and it lowers port~2's front-to-back ratio by about 2~dB.
+
 \section{Results}
 
 \subsection{Simulation Models}
 All results come from Ansys HFSS, converged to $\Delta S\le0.01$. Two models are compared:
 \begin{itemize}
-\item the \emph{design model}: lumped ports, perfect conductors, unsupported air gaps;
-\item the \emph{hardware model}: edge-launch SMA connectors (50-$\Omega$ PTFE coax with the pin soldered onto the trace), 35-$\mu$m copper with 1-$\mu$m rms roughness, and four nylon corner standoff stacks with M3 screws.
+\item the \emph{design model}: the antenna fed through its coax lines (wave ports at their ends), with perfect conductors and unsupported air gaps;
+\item the \emph{hardware model}: in addition, 35-$\mu$m copper with 1-$\mu$m rms roughness on every printed layer, and four nylon corner standoff stacks with M3 screws.
 \end{itemize}
 Unless noted, the values quoted are from the hardware model.
 
 \subsection{S-Parameters}
 Fig.~\ref{fig:sparams} compares the two models.
 \begin{itemize}
-\item \emph{Port~1:} $|S_{11}|\le-10$~dB from 3.070 to 3.920~GHz (24.3\%), worst in-band $-12.69$~dB.
-\item \emph{Port~2:} $|S_{22}|\le-10$~dB from 3.125 to 4.065~GHz (26.1\%), worst in-band $-16.42$~dB.
-\item \emph{Isolation:} at least 41.0~dB across n78. The envelope correlation coefficient, computed from the S-parameters, is below $6\times10^{-6}$.
+\item \emph{Port~1:} $|S_{11}|\le-10$~dB from 3.135 to 3.985~GHz (23.9\%), worst in-band $-12.13$~dB.
+\item \emph{Port~2:} $|S_{22}|\le-10$~dB from 3.175 to 4.110~GHz (25.7\%), worst in-band $-16.87$~dB.
+\item \emph{Isolation:} at least 43.3~dB across n78. The envelope correlation coefficient, computed from the S-parameters, is below $2\times10^{-6}$.
 \end{itemize}
-Port~1 was re-tuned on the hardware model (Section~\ref{sec:robust}), so in the design model it is slightly weaker ($-11.75$~dB worst case); the connectors improve it by about 0.9~dB.
+The design model gives $-11.76$ and $-16.20$~dB and at least 46.3~dB of isolation; copper loss and the standoffs change the match by less than 0.7~dB.
 
 \begin{figure}[t]
 \centering
@@ -205,11 +219,11 @@ Port~1 was re-tuned on the hardware model (Section~\ref{sec:robust}), so in the 
 \subsection{Radiation}
 Fig.~\ref{fig:patterns} shows the patterns at 3.5~GHz, and Fig.~\ref{fig:gain} shows gain and efficiency across the band.
 \begin{itemize}
-\item \emph{Gain:} 8.03--8.43~dBi for port~1 and 8.03--8.79~dBi for port~2.
-\item \emph{Efficiency:} radiation efficiency is 80.7--86.3\%. Copper loss costs about three percentage points compared with the design model. The same patch printed directly on 1.6-mm FR4 reached only 44\%.
-\item \emph{Polarization purity:} broadside cross-polarization is at least 33~dB below co-polarization. The SMA body beside feed~1 sets this level; the design model gives at least 42.8~dB.
-\item \emph{Beamwidth:} at 3.5~GHz the half-power beamwidths are $52$--$54^\circ$ (E-plane) and $70^\circ$ (H-plane).
-\item \emph{Front-to-back ratio:} 10.9--13.8~dB. A $70\times70$~mm$^2$ reflector placed 15~mm below the feed board raises it to 16.4--35.4~dB.
+\item \emph{Gain:} 8.29--8.60~dBi for port~1 and 7.92--8.78~dBi for port~2.
+\item \emph{Efficiency:} radiation efficiency is 89.0--92.7\%. Copper loss costs about one percentage point compared with the design model. The same patch printed directly on 1.6-mm FR4 reached only 44\%, and the edge-fed version of this antenna 80.7--86.3\%.
+\item \emph{Polarization purity:} broadside cross-polarization is at least 38.5~dB below co-polarization.
+\item \emph{Beamwidth:} at 3.5~GHz the half-power beamwidths are $52$--$54^\circ$ (E-plane) and $70$--$74^\circ$ (H-plane).
+\item \emph{Front-to-back ratio:} 8.7--12.4~dB. A $70\times70$~mm$^2$ reflector placed 15~mm below the feed board raises it to 16.5--27.3~dB and the gain to 8.6--9.4~dBi.
 \end{itemize}
 
 \begin{figure*}[t]
@@ -226,21 +240,21 @@ Fig.~\ref{fig:patterns} shows the patterns at 3.5~GHz, and Fig.~\ref{fig:gain} s
 \label{fig:gain}
 \end{figure}
 
-\subsection{Robustness to Assembly and Port-1 Re-Tune}
+\subsection{Robustness to Assembly}
 \label{sec:robust}
 Because the isolation relies on symmetry, the hardware model was re-solved under assembly errors:
 \begin{itemize}
-\item \emph{Misalignment:} offsetting the patch or metasurface board by up to 0.5~mm, which breaks the symmetry, costs at most 2.0~dB of isolation. Every case stays at 39.0~dB or better with full n78 coverage.
-\item \emph{Ground-to-patch spacer:} this is the most sensitive dimension. At $\pm0.25$~mm, port~1 keeps full n78 coverage with a worst case of $-11.55$~dB, i.e.\ 1.55~dB of margin.
+\item \emph{Misalignment:} offsetting the patch or metasurface board by up to 0.5~mm, which breaks the symmetry, costs at most 1.5~dB of isolation. Every case stays at 41.8~dB or better with full n78 coverage.
+\item \emph{Ground-to-patch spacer:} this is the most sensitive dimension. At $\pm0.25$~mm, port~1 keeps full n78 coverage with a worst case of $-11.31$~dB, i.e.\ 1.3~dB of margin ($-11.66$~dB at $\pm0.15$~mm).
 \item \emph{FR4 permittivity:} the spread $\varepsilon_r=4.2$--4.6 keeps full coverage.
 \end{itemize}
-The spacer margin is the result of a re-tune. With the original 5.0-mm port-1 stub, the hardware model left only 0.45~dB of margin at $\pm0.25$~mm: port~1's response was deep at mid-band ($-19.7$~dB) but shallow at the band edges, and a spacer error pushes one edge out. The circuit identifies the stub as the element that moves only the series resonance, so the stub was shortened to 4.5~mm. This moves the series resonance from 3.73 to 3.81~GHz, widens the loop, and trades mid-band depth for edge margin. Thirteen hardware-model runs confirmed the choice over slot and patch changes.
+The feed was tuned for this criterion (Section~\ref{sec:feed}). A launch chosen for the nominal build alone reached $-12.1$~dB but fell to $-10.3$~dB with a 3.75-mm spacer.
 
 \subsection{Measurement}
 \todo{Describe the prototype and the measurement setup, and compare it with the hardware model. The S-parameter comparison is generated by Iteration\_1\_FR4/measurement/compare\_measured.py.}
 
 \subsection{Comparison}
-Table~\ref{tab:compare} compares the design with published n78 and metasurface antennas. Its isolation matches the differentially fed designs without their feed networks, and it exceeds the isolation of single-ended metasurface designs by 6--9~dB. Its profile ($0.127\lambda_0$) is higher than those of the metasurface-radiator designs.
+Table~\ref{tab:compare} compares the design with published n78 and metasurface antennas. Its isolation matches the differentially fed designs without their feed networks, and it exceeds the isolation of single-ended metasurface designs by 8--11~dB. Its profile ($0.127\lambda_0$) is higher than those of the metasurface-radiator designs.
 
 \begin{table*}[t]
 \caption{Comparison With Published Dual-Polarized Designs}
@@ -255,14 +269,14 @@ Ref. & Feed & Band (GHz) / FBW & Isolation (dB) & Gain (dBi) & Profile & Result 
 \cite{chen2023} & Slot + balun, decoupling & n78 & 45 & -- & $0.08\lambda_0$ & Meas. \\
 \cite{zhang2026} & Single-ended & 3.30--4.05 / 20.4\% & $>32$ & -- & $0.045\lambda_0$ & Meas. \\
 \cite{guo2023} & Single-ended (hybrid) & 3.24--3.66 / 12\% & $>35$ & 5.3 & -- & Meas. \\
-This work & Single-ended & 3.070--3.920 / 24.3\%; 3.125--4.065 / 26.1\% & $\geq41.0$ & 8.0--8.8 & $0.127\lambda_0$ & Sim.$^\dagger$ \\
+This work & Single-ended & 3.135--3.985 / 23.9\%; 3.175--4.110 / 25.7\% & $\geq43.3$ & 7.9--8.8 & $0.127\lambda_0$ & Sim.$^\dagger$ \\
 \bottomrule
-\multicolumn{7}{l}{\footnotesize $^\dagger$Hardware model (connectors, copper loss, standoffs). \todo{Replace with measured values.}}
+\multicolumn{7}{l}{\footnotesize $^\dagger$Hardware model (coax feed, copper loss, standoffs). \todo{Replace with measured values.}}
 \end{tabular}
 \end{table*}
 
 \section{Conclusion}
-A single-ended, all-FR4, dual-polarized aperture-coupled metasurface antenna for 5G n78 has been presented. Isolation by parity gives at least 41~dB without differential feeding or decoupling structures. Air-facing radiators keep the radiation efficiency at 81--86\% on FR4. An equivalent circuit explains the double-tuned match of each port, predicts the effect of the stub, and guided a re-tune that makes ordinary spacer tolerances sufficient. A pre-fabrication hardware model shows that these properties survive realistic connectors, copper loss and assembly tolerances. \todo{Conclude with the measured results.}
+A single-ended, all-FR4, dual-polarized aperture-coupled metasurface antenna for 5G n78 has been presented. Isolation by parity gives at least 41~dB without differential feeding or decoupling structures. Air-facing radiators and a short-microstrip coax feed keep the radiation efficiency at 89--93\% on FR4. An equivalent circuit explains the double-tuned match of each port and predicts the effect of the stub, and a fitted launch model matches the coax transition robustly to spacer tolerances. A pre-fabrication hardware model shows that these properties survive the real feed, copper loss and assembly tolerances. \todo{Conclude with the measured results.}
 
 \begin{thebibliography}{99}
 \bibitem{pozar1985} D. M. Pozar, ``Microstrip antenna aperture-coupled to a microstripline,'' \emph{Electron. Lett.}, vol.~21, no.~2, pp.~49--50, 1985, doi: 10.1049/el:19850034.

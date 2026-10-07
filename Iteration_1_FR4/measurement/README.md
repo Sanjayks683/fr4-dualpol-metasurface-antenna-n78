@@ -2,7 +2,7 @@
 
 This plan says how to measure the prototype and what result to expect. It also says what to do when a measurement disagrees with the simulation.
 
-Every expected value comes from the **hardware model** (`..\prefab_check\`), which includes the SMA connectors, copper loss and nylon standoffs. Compare measurements with it, not with the idealized design model. Any remaining difference then points to the prototype rather than to simplifications in the simulation.
+Every expected value comes from the **hardware model** (`..\prefab_check\`), which includes the coax feed, copper loss and nylon standoffs. Compare measurements with it, not with the idealized design model. Any remaining difference then points to the prototype rather than to simplifications in the simulation.
 
 ## 1. Equipment
 
@@ -17,7 +17,7 @@ Every expected value comes from the **hardware model** (`..\prefab_check\`), whi
 
 1. Inspect the boards and assemble them as in [../../Fabrication/README.md](../../Fabrication/README.md).
 2. Measure the gap between the feed board and the patch board at all four corners: 4.00 ± 0.25 mm is acceptable (the design was re-tuned for this tolerance), ±0.1 mm is better. Measure the patch-to-metasurface gap: 4.50 ± 0.25 mm. Record all eight values.
-3. Photograph the assembly from the top and from the side, and the solder joints of both connectors. A connector joint that is lopsided or bulky on port 2 breaks the x = 0 symmetry, which costs isolation.
+3. Photograph the assembly from the top and from the side, and both coax joints (the shield soldered along its ground strip, the centre conductor on the trace start). A lopsided or bulky joint on port 2 breaks the x = 0 symmetry, which costs isolation.
 
 ## 3. S-parameters
 
@@ -32,7 +32,7 @@ Every expected value comes from the **hardware model** (`..\prefab_check\`), whi
 **Setup:**
 - Rest the antenna, aperture facing up, on a foam block at least 30 cm above the bench, with nothing metallic within 50 cm.
 - Run both cables straight back and away from the aperture. Lay absorber over them if you have it.
-- The off-axis cross-polarization in the hardware model is sensitive to metal near the port-1 connector, and a cable there behaves the same way.
+- The front-to-back ratio and the off-axis cross-polarization are sensitive to metal behind the antenna. Keep both coax cables flat against the underside up to the board edge and lead them away behind the antenna, not across its back.
 
 **Sequence:**
 1. Measure the full 2-port and save Touchstone as `data\antenna.s2p` (MA or RI format).
@@ -43,14 +43,14 @@ Every expected value comes from the **hardware model** (`..\prefab_check\`), whi
 
 | Quantity (3.3–3.8 GHz) | Pass | Simulated (hardware model) | Simulated spread under assembly tolerances |
 | :--- | :---: | :---: | :---: |
-| Worst S11 | ≤ −10 dB | −12.69 dB | −11.55 to −12.89 dB |
-| Worst S22 | ≤ −10 dB | −16.42 dB | −14.88 to −18.96 dB |
-| Minimum isolation (−S21) | ≥ 30 dB | 41.0 dB | 39.0 to 42.2 dB |
-| Port 1 −10 dB band | covers 3.3–3.8 GHz | 3.070–3.920 GHz | lower edge 3.065–3.090 GHz, upper edge 3.900–3.980 GHz |
+| Worst S11 | ≤ −10 dB | −12.13 dB | −11.31 to −12.41 dB |
+| Worst S22 | ≤ −10 dB | −16.87 dB | −15.03 to −17.35 dB |
+| Minimum isolation (−S21) | ≥ 30 dB | 43.3 dB | 41.8 to 51.6 dB |
+| Port 1 −10 dB band | covers 3.3–3.8 GHz | 3.135–3.985 GHz | lower edge 3.125–3.160 GHz, upper edge 3.905–4.070 GHz |
 
-Port 1's match is deliberately flat (about −12.7 to −15 dB across the band) rather than one deep dip.
+Port 1's match is deliberately flat (about −12.1 to −14.4 dB across the band) rather than one deep dip.
 
-Published prototypes typically lose 4–7 dB of isolation between simulation and measurement, so 34–39 dB would be a normal result. Below 30 dB, something is wrong (section 6).
+Published prototypes typically lose 4–7 dB of isolation between simulation and measurement, so 36–39 dB would be a normal result. Below 30 dB, something is wrong (section 6).
 
 Then run:
 ```cmd
@@ -60,9 +60,9 @@ It plots the measurement against the simulation and the tolerance spread, checks
 
 ## 4. Retuning port 1
 
-Port 1 is the most sensitive port, and the ground-to-patch spacer is its tuning control. A thicker spacer moves port 1's response down by about 16 MHz per 0.1 mm; a thinner one moves it up. `compare_measured.py` measures the shift by overlaying the whole |S11| curve on the simulation and turns it into a suggested spacer change. On simulated test cases it recovered planted spacer errors of ±0.15 and ±0.25 mm to within 0.01 mm.
+Port 1 is the most sensitive port, and the ground-to-patch spacer is its tuning control. A thicker spacer moves port 1's response down and a thinner one moves it up, by about 12 MHz per 0.1 mm on the thin side and 8 MHz per 0.1 mm on the thick side. `compare_measured.py` measures the shift by overlaying the whole |S11| curve on the simulation and turns it into a suggested spacer change, interpolating between the simulated spacer runs because the response is not linear. On simulated test cases it recovered planted spacer errors of ±0.15 and ±0.25 mm exactly.
 
-1. First check that the measured spacer heights explain the shift. If they don't, the FR4 permittivity probably differs from 4.4. Port 2 is the better indicator of that: at εr 4.6 its S22 minimum moved down by about 30 MHz in the tolerance study, and at εr 4.2 it moved up by about 45 MHz. Both ports kept full coverage across εr 4.2–4.6.
+1. First check that the measured spacer heights explain the shift. If they don't, the FR4 permittivity probably differs from 4.4. In the tolerance study, εr 4.2 moved the S22 curve up by about 18 MHz and S11 by 8 MHz, while εr 4.6 barely moved either. Both ports kept full coverage across εr 4.2–4.6.
 2. Shim in steps of 0.1 mm, using the same shim at all four corners, and re-measure after each step.
 3. Stop when both band edges are inside −10 dB. Port 2 moves much less, but check it each time.
 
@@ -90,17 +90,17 @@ Port 1 is the most sensitive port, and the ground-to-patch spacer is its tuning 
 
 | Frequency (GHz) | 3.3 | 3.4 | 3.5 | 3.6 | 3.7 | 3.8 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| P1 broadside realized gain (dBi) | 8.01 | 8.19 | 8.34 | 8.42 | 8.41 | 8.27 |
-| P2 broadside realized gain (dBi) | 7.99 | 8.25 | 8.42 | 8.57 | 8.68 | 8.70 |
-| P1 / P2 directivity (dBi) | 9.02 / 8.85 | 9.15 / 9.06 | 9.26 / 9.21 | 9.34 / 9.33 | 9.41 / 9.42 | 9.45 / 9.47 |
+| P1 broadside realized gain (dBi) | 8.29 | 8.48 | 8.55 | 8.58 | 8.59 | 8.54 |
+| P2 broadside realized gain (dBi) | 7.81 | 8.23 | 8.48 | 8.62 | 8.66 | 8.61 |
+| P1 / P2 directivity (dBi) | 8.88 / 8.46 | 9.03 / 8.73 | 9.14 / 8.96 | 9.21 / 9.10 | 9.28 / 9.17 | 9.34 / 9.18 |
 
 | Pattern quantity | Expected value |
 | :--- | :--- |
-| Half-power beamwidth (E-plane / H-plane) | 52–54° / 70° at 3.5 GHz |
-| Front-to-back ratio | 10.9–13.8 dB (16.4–35.4 dB with the reflector) |
-| Broadside cross-pol | ≥ 33 dB below co-pol; the chamber's own cross-pol floor is often around 30 dB |
+| Half-power beamwidth (E-plane / H-plane) | 52–54° / 70–74° at 3.5 GHz |
+| Front-to-back ratio | 8.7–12.4 dB (16.5–27.3 dB with the reflector); sensitive to how the cables leave the antenna |
+| Broadside cross-pol | ≥ 38 dB below co-pol; the chamber's own cross-pol floor is often around 30 dB |
 
-**Efficiency.** Correct the measured gain for mismatch, G = G_realized / (1 − |S_ii|²), and divide by the simulated directivity in the table. Simulated radiation efficiency is 81–86%. A ±1 dB gain uncertainty makes this estimate uncertain by about ±25%, so report it as indicative. The Wheeler-cap method is simplest for single-resonance antennas; this antenna has two resonances per port, so cap results need care.
+**Efficiency.** Correct the measured gain for mismatch, G = G_realized / (1 − |S_ii|²), and divide by the simulated directivity in the table. Simulated radiation efficiency is 89–93%. A ±1 dB gain uncertainty makes this estimate uncertain by about ±25%, so report it as indicative. The Wheeler-cap method is simplest for single-resonance antennas; this antenna has two resonances per port, so cap results need care.
 
 ## 6. Troubleshooting
 
@@ -117,6 +117,6 @@ Port 1 is the most sensitive port, and the ground-to-patch spacer is its tuning 
 
 - Analyser model, calibration kit, cable type, date.
 - The eight gap measurements and any shims added.
-- Photos of the assembly and both connector joints.
+- Photos of the assembly and both coax joints.
 - The FR4 permittivity stated by the board maker.
 - All `.s2p` and `.csv` files in `data\`, plus the output of `compare_measured.py`.

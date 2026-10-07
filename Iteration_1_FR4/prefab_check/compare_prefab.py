@@ -21,13 +21,14 @@ S2P = "DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"
 BAND = (3.30, 3.80)
 # (folder, label, color, line style, line width); folder None = the design itself
 CASES = [
-    (None, "Design model (lumped ports, perfect metal, no supports)", "k", "-", 2.2),
-    ("sma_ports", "SMA connectors only", "#1f77b4", "--", 1.3),
+    (None, "Design model (coax feed, perfect metal, no supports)", "k", "-", 2.2),
     ("copper", "Copper (35 um, 1 um roughness) only", "#ff7f0e", "--", 1.3),
     ("nylon_spacers", "Nylon standoffs only", "#2ca02c", "--", 1.3),
-    ("prefab", "Hardware model: SMA + copper + nylon standoffs", "#d62728", "-", 2.2),
+    ("prefab", "Hardware model: coax feed + copper + nylon standoffs", "#d62728", "-", 2.2),
     ("prefab_metal_spacers", "Hardware model with metal standoffs", "#9467bd", ":", 1.6),
     ("prefab_reflector_15mm", "Hardware model + 15 mm reflector", "#8c564b", "-.", 1.6),
+    (os.path.join("..", "coax_feed", "edge_feed_hardware_model"), "Edge-fed hardware model (before the coax feed)",
+     "#1f77b4", "--", 1.3),
 ]
 
 

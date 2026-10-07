@@ -35,7 +35,7 @@ That claim stands only if two things hold:
 | L | Gao S.-P. et al., IEEE TAP 2003 | Aperture-coupled stacked patches, H-shaped aperture | 24.4% | > 30 dB | F/B > 22 dB | Measured |
 | M | Liang, Zhong, Wang, MOTL 2005 | Slot-coupled stacked patch, orthogonal H-slots | 8.8–9.8 GHz | > 40.5 dB | — | Measured |
 | N | Rostan & Wiesbeck, IEEE APS 1995 | Design study: isolation falls as bandwidth rises | — | > 45 dB (subarray) | — | Study |
-| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.070–3.920 / 3.125–4.065 GHz (24.3% / 26.1%) | **≥ 41.0 dB** | 8.03–8.79 dBi, **81–86% on FR4**, XPD ≥ 33 dB | Simulated |
+| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.135–3.985 / 3.175–4.110 GHz (23.9% / 25.7%) | **≥ 43.3 dB** | 7.92–8.78 dBi, **89–93% on FR4**, XPD ≥ 38 dB | Simulated |
 
 ## 3. Claim by claim
 
@@ -46,8 +46,8 @@ That claim stands only if two things hold:
 | Equivalent-circuit model of a metasurface dual-pol n78 antenna | **Not new on its own** | E extracts one. What this work adds is a validated predictive model, described in the next row. |
 | Two-resonance (parallel + series) circuit that **predicts** the stub-length response without refitting, with a measured dimension-to-element map | **Supporting contribution** | Validated against 12 one-dimension HFSS runs: patch length and width move only their own port's patch resonance (−60 and −51 MHz/mm, cross-terms ≤ 4 MHz/mm), and each slot sets its own port's coupling. This turns the design into a method and suits a paper's analysis section rather than its title. |
 | **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Likely new** | The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown. |
-| > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 81–86% FR4 comparison is a strong supporting figure. |
-| Isolation robust to assembly misalignment (≤ 2.0 dB for 0.5 mm offsets) | **Supporting contribution** | Rarely reported for symmetry-based isolation; supports the practicality of the single-ended approach |
+| > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 81–86% → 89–93% progression on FR4 is a strong supporting figure. |
+| Isolation robust to assembly misalignment (≤ 1.5 dB for 0.5 mm offsets, ≥ 41.8 dB) | **Supporting contribution** | Rarely reported for symmetry-based isolation; supports the practicality of the single-ended approach |
 
 ## 4. Recommended framing
 
@@ -55,12 +55,12 @@ That claim stands only if two things hold:
 
 **Contribution statements, in order:**
 1. **Isolation without differential feeding:** over 40 dB, a level previously reported with differential feeding, using two single-ended microstrip feeds and the parity of a symmetric T-slot layout. No baluns, hybrids or decoupling structures are needed.
-2. **Efficiency on FR4:** 81–86% radiation efficiency (hardware model; 84–89% in the idealized model) on standard FR4, because the patch and metasurface are printed on the air-facing sides of their boards (44% when the patch is printed on 1.6 mm FR4).
+2. **Efficiency on FR4:** 89–93% radiation efficiency (hardware model; 90–94% in the idealized model) on standard FR4. The patch and metasurface are printed on the air-facing sides of their boards (44% when the patch is printed on 1.6 mm FR4), and semi-rigid coax under the feed board leaves only 5–10 mm of lossy microstrip (81–86% with microstrip from the board edges).
 3. **Design method:** an equivalent circuit explains each port's broadband match as a patch parallel resonance plus a stub-controlled series resonance. It predicts the effect of stub length without refitting.
-4. **Robustness:** over 39 dB isolation is kept under 0.5 mm board misalignment and ±0.25 mm spacer errors. Connectors, copper loss and nylon standoffs are modelled before fabrication, and port 1 was re-tuned on that model so it keeps 1.5 dB of match margin with ordinary ±0.25 mm spacers.
+4. **Robustness:** over 41 dB isolation is kept under 0.5 mm board misalignment and ±0.25 mm spacer errors. The coax transition, copper loss and nylon standoffs are modelled before fabrication, and the feed was tuned on that model so port 1 keeps 1.3 dB of match margin with ordinary ±0.25 mm spacers.
 
 **Before submitting:**
-- Measure the prototype. Isolation of about 38 dB or better keeps claim 1 credible against D's 32 dB.
+- Measure the prototype. Isolation of about 38 dB or better keeps claim 1 credible against D's 32 dB; the title's "over 40 dB" needs at least 40 dB measured.
 - Read the full texts of A, C, D and E to confirm their feed types and substrates. If any single-ended design reports over 40 dB at n78, narrow claim 1 to the FR4 and efficiency angle.
 - Cite A, B, D and E directly in the paper's comparison table. A reviewer will know them.
 

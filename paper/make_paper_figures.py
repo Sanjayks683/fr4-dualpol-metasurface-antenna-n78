@@ -33,7 +33,7 @@ SINGLE, DOUBLE = 3.5, 7.16
 spec = importlib.util.spec_from_file_location("cm", os.path.join(FR4, "circuit_model", "circuit_model.py"))
 cm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cm)
-V = cm.V
+V = dict(cm.V, **{k: float(v[:-2]) for k, v in cm.ns["HARDWARE_VARS"] if v.endswith("mm")})
 
 
 def db(x):
@@ -73,8 +73,14 @@ a1.add_patch(plt.Rectangle((-V["slot1_w"] / 2, y1 - V["slot1_l"] / 2), V["slot1_
 for ye in (y1 - V["slot1_l"] / 2, y1 + V["slot1_l"] / 2):
     a1.add_patch(plt.Rectangle((-V["slot1_arm"] / 2, ye - V["slot1_w"] / 2), V["slot1_arm"], V["slot1_w"], fc=INK, ec="none"))
 a1.add_patch(plt.Rectangle((-V["slot2_l"] / 2, V["slot2_y"] - V["slot2_w"] / 2), V["slot2_l"], V["slot2_w"], fc=INK, ec="none"))
-a1.plot([-H, V["stub1_l"]], [y1, y1], color=BLUE, lw=2.2, solid_capstyle="butt")
-a1.plot([0, 0], [V["slot2_y"] - V["stub2_l"], H], color=ORANGE, lw=2.2, solid_capstyle="butt")
+# coax feed: semi-rigid coax under the feed board (grey) up to a short microstrip (colour); port 2 has a launch pad
+xj, yj, gap, od = -V["ms_len1"], V["slot2_y"] + V["ms_len2"], V["coax_gap"], V["coax_od"]
+a1.add_patch(plt.Rectangle((-H, y1 - od / 2), H + xj - gap, od, fc="#bdbdbd", ec=INK, lw=0.4))
+a1.add_patch(plt.Rectangle((-od / 2, yj + gap), od, H - yj - gap, fc="#bdbdbd", ec=INK, lw=0.4))
+a1.plot([xj, V["stub1_l"]], [y1, y1], color=BLUE, lw=2.2, solid_capstyle="butt")
+a1.plot([0, 0], [V["slot2_y"] - V["stub2_l"], yj], color=ORANGE, lw=2.2, solid_capstyle="butt")
+a1.add_patch(plt.Rectangle((-V["pad2_w"] / 2, yj - V["pad_l"]), V["pad2_w"], V["pad_l"], fc=ORANGE, ec="none"))
+a1.text(-H + 1.5, y1 + 2.0, "coax (below)", fontsize=6.0, color=MUTED)
 a1.axvline(0, color="#c0392b", lw=0.6, ls=":")
 a1.annotate("Port 1", (-H, y1), (-H + 2, y1 - 9), fontsize=7.5, arrowprops=dict(arrowstyle="->", lw=0.6))
 a1.annotate("Port 2", (0, H), (6, H - 5), fontsize=7.5, arrowprops=dict(arrowstyle="->", lw=0.6))
@@ -96,7 +102,9 @@ for z, t, c, lab in layers:
     a2.add_patch(plt.Rectangle((-H, z), 2 * H, t, fc=c, ec=INK, lw=0.5))
     a2.text(H + 2, z + t / 2, lab, va="center", fontsize=6.5)
 a2.plot([-H, H], [0, 0], color="#b8860b", lw=1.6)
-a2.plot([-H, V["stub1_l"]], [-V["sub1_h"], -V["sub1_h"]], color=BLUE, lw=1.6)
+a2.plot([xj, V["stub1_l"]], [-V["sub1_h"], -V["sub1_h"]], color=BLUE, lw=1.6)
+a2.add_patch(plt.Rectangle((-H, -V["sub1_h"] - od), H + xj - gap, od, fc="#bdbdbd", ec=INK, lw=0.4))
+a2.text(-H + 1, -V["sub1_h"] - od - 0.25, "semi-rigid coax (port 1)", va="top", fontsize=6.0, color=MUTED)
 a2.plot([-V["patch_l"] / 2, V["patch_l"] / 2], [V["air_h1"], V["air_h1"]], color="#b8860b", lw=1.6)
 zms = V["air_h1"] + V["sub2_h"] + V["air_gap"]
 for i in (-1, 0, 1):
@@ -107,8 +115,8 @@ a2.text(H + 2, V["air_h1"] / 2, "air 4.0 mm", va="center", fontsize=6.5, color=M
 a2.text(H + 2, V["air_h1"] + V["sub2_h"] + V["air_gap"] / 2, "air 4.5 mm", va="center", fontsize=6.5, color=MUTED)
 a2.text(0, V["air_h1"] - 0.25, "patch (underside)", ha="center", va="top", fontsize=6.3)
 a2.text(0, zms - 0.25, "3x3 metasurface (underside)", ha="center", va="top", fontsize=6.3)
-a2.set_xlim(-H - 2, H + 50)
-a2.set_ylim(-2.2, 11.5)
+a2.set_xlim(-H - 2, H + 60)
+a2.set_ylim(-4.6, 11.5)
 a2.set_xlabel("x (mm)")
 a2.set_ylabel("z (mm)")
 a2.grid(False)
@@ -163,7 +171,7 @@ a1.set_title("(a) impedance referred to the slot centre", fontsize=8)
 rd = os.path.join(FR4, "circuit_model", "hfss_runs")
 f, S = cm.s_param(ref, "P1")
 shade(a2)
-s1 = V["stub1_l"]
+s1 = cm.ANALYSIS_STUB["stub1_l"]
 a2.plot(f / 1e9, db(S), color=INK, lw=1.6, label="HFSS, %g mm (design)" % s1)
 for tag, val, col, ls in (("c2_stub1_35", s1 - 1.0, BLUE, "-"), ("c2_stub1_55", s1 + 1.0, ORANGE, "-.")):
     pth = os.path.join(rd, tag + ".s2p")

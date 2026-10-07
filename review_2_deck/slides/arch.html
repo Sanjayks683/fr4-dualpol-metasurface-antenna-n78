@@ -1,7 +1,7 @@
 <section id="arch" data-transition="fade" style="background:#FBFBF8;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
 <h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600">Architecture: three FR4 boards, two air gaps</h2>
 <div style="display:flex;gap:48px;align-items:center">
-<img src="/_blob/6709df547b6820f292e0b877af1afef4" alt="Top view of the slots, feeds, patch and metasurface, and the side view of the three-board stack-up" style="width:1120px;height:486px;object-fit:contain">
+<img src="/_blob/d66edf5162a243095058c2360d94b8a5" alt="Top view of the slots, feeds, patch and metasurface, and the side view of the three-board stack-up" style="width:1120px;height:486px;object-fit:contain">
 <div style="flex:1;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h3 style="font-size:32px;font-weight:600;color:#2a78d6">T-slot feed</h3>
@@ -12,11 +12,11 @@
 <p style="font-size:26px;color:#4A5568;line-height:1.4">Patch and metasurface printed on the board undersides.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<h3 style="font-size:32px;font-weight:600;color:#2a78d6">3×3 metasurface</h3>
-<p style="font-size:26px;color:#4A5568;line-height:1.4">Part of the matching, not only a gain booster.</p>
+<h3 style="font-size:32px;font-weight:600;color:#2a78d6">Coax feed</h3>
+<p style="font-size:26px;color:#4A5568;line-height:1.4">Semi-rigid coax under the board; only 5–10 mm of FR4 microstrip.</p>
 </div>
 </div>
 </div>
-<p style="font-size:28px;color:#4A5568">70 × 70 × 10.9 mm (0.127 λ0) · 0.8 mm FR4 boards · 4.0 and 4.5 mm air gaps · two single-ended 50 Ω microstrip feeds</p>
-<aside>Walk through the stack from the bottom: feed lines under the ground plane, two slots in the ground, the patch across a 4 mm air gap, then the metasurface. Printing the patch and metasurface on the air-facing sides keeps the strongest fields out of the lossy FR4; the first FR4 attempt with the patch on solid FR4 reached only 44% efficiency.</aside>
+<p style="font-size:28px;color:#4A5568">70 × 70 × 10.9 mm (0.127 λ0) · 0.8 mm FR4 boards · 4.0 and 4.5 mm air gaps · 3×3 metasurface · two single-ended feeds</p>
+<aside>Walk through the stack from the bottom: feed lines under the ground plane, two slots in the ground, the patch across a 4 mm air gap, then the metasurface. Printing the patch and metasurface on the air-facing sides keeps the strongest fields out of the lossy FR4; the first FR4 attempt with the patch on solid FR4 reached only 44% efficiency. The grey bars are the semi-rigid coax lines lying under the feed board: they carry the signal from the board edge to within a few millimetres of each slot, so the lossy FR4 microstrip is very short.</aside>
 </section>

@@ -43,11 +43,15 @@ EDGE_CLEAR = 0.25                   # copper pulled back from the routed board e
 HOLE_D = 3.2                        # M3 clearance holes (NPTH)
 HOLE_CU_CLEAR_D = 3.8               # ground-plane clearance around each hole
 HOLE_C = HALF - V["spacer_inset"]   # hole centers at (+-31, +-31) mm, as in the hardware model
-# Generic edge-launch SMA footprint on the trace side (bottom) of the feed board: two ground pads beside the
-# trace, each tied to the top ground plane with two vias. Adjust to the chosen connector's datasheet.
+FEED_MODEL = ns["FEED_MODEL"]
+# Edge feed: generic edge-launch SMA footprint on the trace side (bottom) of the feed board: two ground pads
+# beside the trace, each tied to the top ground plane with two vias. Adjust to the chosen connector's datasheet.
 SMA_PAD_W = 1.5
 SMA_PAD_L = 3.5
 SMA_PAD_OFFSET = 2.54               # pad center to trace center (1.0 mm copper gap to the 1.53 mm trace)
+# Coax feed: a bottom-layer ground strip under each semi-rigid coax, from the board edge to coax_gap short of the
+# microstrip start, stitched to the top ground plane by vias every via_pitch on its centre line (as in HFSS).
+COAX_STRIP_W = 3.0                  # wider than the 2.2 mm coax, for the solder fillets
 VIA_DRILL = 0.4
 VIA_PAD = 0.7
 OUTLINE_W = 0.1
@@ -217,20 +221,42 @@ def feed_board():
         top.region(s, dark=False)
     for _, x, y in HOLES:
         top.flash_circle(x, y, HOLE_CU_CLEAR_D, dark=False)
-    # Bottom: feed lines (from the board edge, through the slot center, ending stub_l beyond it)
-    feed1 = rect(-e, V["stub1_l"], SLOT1_Y - w / 2, SLOT1_Y + w / 2)
-    feed2 = rect(-w / 2, w / 2, V["slot2_y"] - V["stub2_l"], e)
+    # Bottom: feed lines (from the board edge or the coax junction, through the slot center, ending stub_l beyond it)
+    vias, strips, pads = [], [], []
+    if FEED_MODEL == "coax":
+        x_j, y_j = -V["ms_len1"], V["slot2_y"] + V["ms_len2"]      # coax junctions = microstrip starts
+        feed1 = rect(x_j, V["stub1_l"], SLOT1_Y - w / 2, SLOT1_Y + w / 2)
+        feed2 = rect(-w / 2, w / 2, V["slot2_y"] - V["stub2_l"], y_j)
+        # launch pads (pad_l long, from each junction toward its slot), as in the HFSS model
+        p1, p2 = V["pad1_w"] / 2, V["pad2_w"] / 2
+        pads = [rect(x_j, x_j + V["pad_l"], SLOT1_Y - p1, SLOT1_Y + p1), rect(-p2, p2, y_j - V["pad_l"], y_j)]
+        s = COAX_STRIP_W / 2
+        strips = [rect(-e, x_j - V["coax_gap"], SLOT1_Y - s, SLOT1_Y + s),
+                  rect(-s, s, y_j + V["coax_gap"], e)]
+        # Via positions as in Build_Dual_Polarized_Patch.py (create_coax_feed)
+        x = x_j - V["coax_gap"] - V["via_d"]
+        while x > -HALF + 1.0:
+            vias.append((round(x, 6), SLOT1_Y))
+            x -= V["via_pitch"]
+        y = y_j + V["coax_gap"] + V["via_d"]
+        while y < HALF - 1.0:
+            vias.append((0.0, round(y, 6)))
+            y += V["via_pitch"]
+    else:
+        feed1 = rect(-e, V["stub1_l"], SLOT1_Y - w / 2, SLOT1_Y + w / 2)
+        feed2 = rect(-w / 2, w / 2, V["slot2_y"] - V["stub2_l"], e)
+        # SMA ground pads + vias: port 1 at the -x edge, port 2 at the +y edge
+        for sgn in (-1, 1):
+            yc = SLOT1_Y + sgn * SMA_PAD_OFFSET
+            strips.append(rect(-e, -e + SMA_PAD_L, yc - SMA_PAD_W / 2, yc + SMA_PAD_W / 2))
+            vias += [(-e + 1.0, yc), (-e + SMA_PAD_L - 0.8, yc)]
+            xc = sgn * SMA_PAD_OFFSET
+            strips.append(rect(xc - SMA_PAD_W / 2, xc + SMA_PAD_W / 2, e - SMA_PAD_L, e))
+            vias += [(xc, e - 1.0), (xc, e - SMA_PAD_L + 0.8)]
     bot.region(feed1)
     bot.region(feed2)
-    # SMA ground pads + vias: port 1 at the -x edge, port 2 at the +y edge
-    vias = []
-    for sgn in (-1, 1):
-        yc = SLOT1_Y + sgn * SMA_PAD_OFFSET
-        bot.region(rect(-e, -e + SMA_PAD_L, yc - SMA_PAD_W / 2, yc + SMA_PAD_W / 2))
-        vias += [(-e + 1.0, yc), (-e + SMA_PAD_L - 0.8, yc)]
-        xc = sgn * SMA_PAD_OFFSET
-        bot.region(rect(xc - SMA_PAD_W / 2, xc + SMA_PAD_W / 2, e - SMA_PAD_L, e))
-        vias += [(xc, e - 1.0), (xc, e - SMA_PAD_L + 0.8)]
+    for r in pads + strips:
+        bot.region(r)
     for x, y in vias:
         bot.flash_circle(x, y, VIA_PAD)
         top.flash_circle(x, y, VIA_PAD)   # inside the solid ground plane; keeps the pad explicit
@@ -241,7 +267,11 @@ def feed_board():
     bsilk.text(text_polygons("P1", -30.0, SLOT1_Y - 7.0, 2.0, mirror=True))
     bsilk.text(text_polygons("P2", 8.0, 29.0, 2.0, mirror=True))
     tsilk = Gerber("Legend,Top")   # empty: the top is the exposed ground plane
-    geom = {"slots": slots, "feed1": feed1, "feed2": feed2, "vias": vias}
+    geom = {"feed_model": FEED_MODEL, "slots": slots, "feed1": feed1, "feed2": feed2, "vias": vias}
+    if FEED_MODEL == "coax":
+        geom.update({"launch_pads": pads, "coax_ground_strips": strips})
+    else:
+        geom["sma_ground_pads"] = strips
     return {"GTL": top, "GBL": bot, "GTO": tsilk, "GBO": bsilk}, HOLES, [(VIA_DRILL, x, y) for x, y in vias], geom
 
 

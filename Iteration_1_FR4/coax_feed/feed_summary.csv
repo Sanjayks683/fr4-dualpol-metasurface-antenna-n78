@@ -1,0 +1,3 @@
+feed,S11_worst_dB,S22_worst_dB,S11_band_GHz,S22_band_GHz,isolation_min_dB,P1_rad_eff_pct,P1_gain_dBi,P1_XPD_min_dB,P2_rad_eff_pct,P2_gain_dBi,P2_XPD_min_dB
+"Edge feed (microstrip from the board edge, edge SMA)",-12.692149910235157,-16.424603658107063,3.070-3.920,3.125-4.065,40.95806745138192,80.7-84.6,8.03-8.43,33.1,84.3-86.3,8.03-8.79,39.2
+Coax feed (this design),-12.132041202897835,-16.86798732641862,3.135-3.985,3.175-4.110,43.262357286479215,89.0-92.2,8.29-8.60,39.9,90.2-92.7,7.92-8.78,38.5

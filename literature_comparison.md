@@ -46,14 +46,13 @@ Values below are as printed in `review_1_report.md`, Table 1.3. Because five of 
 | "Li et al. (2020)" | 12.0% | 42.5 dB | 34.0 dB | 7.8 dBi | 94% | 14.5 dB |
 | "Yang et al. (2022)" | 14.0% | 45.0 dB | 38.0 dB | 8.1 dBi | 93% | 15.0 dB |
 | Review 1 target for this work | ≥ 14.3% | > 50 dB | > 35 dB | > 8.0 dBi | > 95% | > 15.5 dB |
-| **This work, low profile (simulated)** | **24.3% / 27.1%** | **46.0 dB** | **44.7 dB (worst case 41.5 dB)** | **8.04–8.52 dBi realized** | **83.5–89.1%** | **9.7–13.3 dB** |
-| **This work, 15 mm reflector (simulated)** | **25.1% / 26.8%** | **48.9 dB** | **45.5 dB (worst case 40.0 dB)** | **8.11–9.11 dBi realized** | **83.0–88.6%** | **19.1–28.9 dB** |
-| **This work, hardware model (simulated)** | **24.3% / 26.1%** | **50.5 dB** | **45.9 dB (worst case 41.0 dB)** | **8.03–8.79 dBi realized** | **80.7–86.3%** | **10.9–13.8 dB** |
+| **This work, low profile (simulated)** | **23.6% / 25.5%** | **57.2 dB** | **48.9 dB (worst case 46.3 dB)** | **8.07–8.87 dBi realized** | **90.3–93.7%** | **8.7–12.4 dB** |
+| **This work, 15 mm reflector (simulated)** | **22.4% / 24.9%** | **44.5 dB** | **42.8 dB (worst case 42.2 dB)** | **8.69–9.49 dBi realized** | **89.8–93.8%** | **16.5–25.7 dB** |
+| **This work, hardware model (simulated)** | **23.9% / 25.7%** | **53.0 dB** | **45.3 dB (worst case 43.3 dB)** | **7.92–8.78 dBi realized** | **89.0–92.7%** | **8.7–12.4 dB** |
 
 Measured against the targets Review 1 set for itself:
-- **Met:** bandwidth (≥ 14.3%), average isolation (> 35 dB) and gain (> 8.0 dBi at every n78 frequency). Worst-case isolation across n78 is also given, since the average hides the weakest frequency.
-- **Peak isolation: not met** in the design model (46.0 dB against > 50 dB; the hardware model peaks at 50.5 dB). The final design trades peak isolation for a flatter response: the worst case rose from 40.5 to 41.5 dB while an earlier version's 53 dB peak fell to 46.0 dB. Across a band, the worst case is the figure that matters.
-- **Not met:** efficiency falls short of > 95%. That target is not realistic on FR4 (tan δ = 0.02).
+- **Met:** bandwidth (≥ 14.3%), average isolation (> 35 dB), peak isolation (> 50 dB: 57.2 dB in the design model, 53.0 dB in the hardware model) and gain (> 8.0 dBi at every n78 frequency in the design model; 7.92 dBi minimum in the hardware model). Worst-case isolation across n78 is also given, since the average hides the weakest frequency.
+- **Not met:** efficiency, at 89–94%, falls short of > 95%. That target is not realistic on FR4 (tan δ = 0.02); the coax feed brought it within a few points.
 - **F/B:** met only with the reflector.
 
 ---
@@ -70,9 +69,9 @@ Measured against the targets Review 1 set for itself:
 | [6] Wu R. K. et al. 2023 | Crossed dipoles over a metasurface (AMC) | 1.45–2.95 GHz | 68.2% | > 30 dB | 9 ± 1 dBi realized | n/s | n/s | n/s | 0.15 λ0 | Measured |
 | [7] Wu D.-L. et al. 2024 | Dual-pol dipole, hybrid decoupling | 1.73–2.73 GHz | 44.8% | > 48.3 dB (52.4 dB sim.) | 8.6 ± 0.7 / 8.7 ± 0.6 dBi realized | 86.2% avg. | n/s | n/s | n/s | Measured |
 | [8] Dai et al. 2025 | Dual-pol patch with 4×4 metasurface | 6.38–10.3 GHz | ≈ 47% (computed from the stated band) | > 16 dB | n/s | n/s | n/s | n/s | 3.2 mm | Measured |
-| **This work** | Dual-pol aperture-coupled patch, symmetric T-slots, 3×3 metasurface, FR4 only | 3.085–3.940 / 3.130–4.110 GHz | **24.3% / 27.1%** | **≥ 41.5 dB** | **8.04–8.52 dBi realized** | **83.5–89.1%** | **≤ −42.8 dB broadside; ≤ −26.5 dB within HPBW** | 9.7–13.3 dB | 10.9 mm (0.127 λ0) | Simulated |
-| **This work + reflector** | As above, plus a PEC reflector 15 mm below | 3.090–3.975 / 3.150–4.125 GHz | 25.1% / 26.8% | ≥ 40.0 dB | 8.11–9.11 dBi realized | 83.0–88.6% | ≤ −38.6 dB broadside; ≤ −23.0 dB within HPBW | **19.1–28.9 dB** | 25.9 mm (0.30 λ0) | Simulated |
-| **This work, hardware model** | As "This work", with SMA connectors, 35 µm rough copper and nylon standoffs modeled; port-1 stub re-tuned on this model | 3.070–3.920 / 3.125–4.065 GHz | 24.3% / 26.1% | ≥ 41.0 dB | 8.03–8.79 dBi realized | 80.7–86.3% | ≤ −33.1 dB broadside; ≤ −19.7 dB within HPBW | 10.9–13.8 dB | 10.9 mm (0.127 λ0) | Simulated |
+| **This work** | Dual-pol aperture-coupled patch, symmetric T-slots, 3×3 metasurface, coax-fed short microstrips, FR4 only | 3.145–3.985 / 3.185–4.115 GHz | **23.6% / 25.5%** | **≥ 46.3 dB** | **8.07–8.87 dBi realized** | **90.3–93.7%** | **≤ −36.6 dB broadside; ≤ −22.3 dB within HPBW** | 8.7–12.4 dB | 10.9 mm (0.127 λ0) | Simulated |
+| **This work + reflector** | As above, plus a PEC reflector 15 mm below | 3.150–3.945 / 3.185–4.090 GHz | 22.4% / 24.9% | ≥ 42.2 dB | 8.69–9.49 dBi realized | 89.8–93.8% | ≤ −32.0 dB broadside; ≤ −16.5 dB within HPBW | **16.5–25.7 dB** | 25.9 mm (0.30 λ0) | Simulated |
+| **This work, hardware model** | As "This work", with 35 µm rough copper and nylon standoffs modeled; feed tuned on this model | 3.135–3.985 / 3.175–4.110 GHz | 23.9% / 25.7% | ≥ 43.3 dB | 7.92–8.78 dBi realized | 89.0–92.7% | ≤ −38.5 dB broadside; ≤ −21.6 dB within HPBW | 8.7–12.4 dB | 10.9 mm (0.127 λ0) | Simulated |
 
 "n/s" means not stated in the abstract. Some of those values may be in the full papers. λ0 is defined at different frequencies in different papers, so heights are only roughly comparable. At 3.5 GHz, [4]'s 12.5 mm is 0.146 λ0, against 0.127 λ0 for this work.
 
@@ -80,10 +79,10 @@ Measured against the targets Review 1 set for itself:
 
 ## 4. Where This Design Stands
 
-- **Isolation.** At ≥ 41.5 dB, this design isolates better than the other aperture- and proximity-coupled designs [2]–[4] and the metasurface designs [6], [8]. It is below the best n78 patch [5] (45 dB measured, 52 dB simulated) and the dedicated hybrid-decoupling dipole [7] (48.3 dB measured, 52.4 dB simulated). The comparison is simulation against measurement, though: [5] lost 7 dB and [7] about 4 dB going from simulation to prototype. A similar loss here would put a prototype near 35–38 dB, still ahead of [2]–[4], [6] and [8]. Modeling the connectors, copper and standoffs (the hardware model) already accounts for 0.5 dB of that loss (≥ 41.0 dB). The isolation needs no decoupling structure, because it comes from the symmetric slot layout.
+- **Isolation.** At ≥ 46.3 dB (≥ 43.3 dB in the hardware model), this design isolates better than the other aperture- and proximity-coupled designs [2]–[4] and the metasurface designs [6], [8]. It is below the best n78 patch [5] (45 dB measured, 52 dB simulated) and the dedicated hybrid-decoupling dipole [7] (48.3 dB measured, 52.4 dB simulated). The comparison is simulation against measurement, though: [5] lost 7 dB and [7] about 4 dB going from simulation to prototype. Measured from the hardware model, a similar loss would put a prototype near 36–39 dB, still ahead of [2]–[4], [6] and [8]. The hardware model already includes the feed, copper and standoffs. The isolation needs no decoupling structure, because it comes from the symmetric slot layout.
 - **Bandwidth.** It covers n78 on both ports, comparable to the patch designs [3], [5]. It is narrower than the dipole-based [4], [6], [7], which target much wider multi-band base-station coverage.
-- **Gain and efficiency.** Realized gain of 8.04–8.52 dBi (8.11–9.11 dBi with the reflector) is comparable to [4] and [7]. The 83.5–89.1% radiation efficiency (80.7–86.3% in the hardware model) is in line with the 86.2% reported in [7], while using only FR4. None of these abstracts state their substrate, so no cost comparison is claimed.
-- **Polarization purity.** Broadside cross-polarization of −42.8 dB or better (−33.1 dB in the hardware model, where the connector body sits near feed 1), and −26.5 dB or better within the half-power beam, is lower than the levels reported in [3] (< −21 dB) and [4] (< −20 dB). The abstracts don't define their cross-pol measure, so this is indicative.
+- **Gain and efficiency.** Realized gain of 8.07–8.87 dBi (8.69–9.49 dBi with the reflector) is comparable to [4] and [7]. The 90.3–93.7% radiation efficiency (89.0–92.7% in the hardware model) is above the 86.2% reported in [7], while using only FR4. None of these abstracts state their substrate, so no cost comparison is claimed.
+- **Polarization purity.** Broadside cross-polarization of −36.6 dB or better (−38.5 dB in the hardware model), and −22.3 dB or better within the half-power beam, is lower than the levels reported in [3] (< −21 dB) and [4] (< −20 dB). The abstracts don't define their cross-pol measure, so this is indicative.
 - **Front-to-back ratio.** Without a reflector it is weaker than [4] (> 18 dB, which uses a high-impedance surface). With the 15 mm reflector it exceeds [4] at a height of 25.9 mm.
 - **Profile.** 0.127 λ0 is lower than [4] (0.146 λ0 at 3.5 GHz) and [6] (0.15 λ0), and higher than [5] (0.08 λ0).
 - **Maturity.** Every published row is a measured prototype. This work is simulation only, and fabrication and measurement are the step needed before these comparisons can be claimed on equal terms.

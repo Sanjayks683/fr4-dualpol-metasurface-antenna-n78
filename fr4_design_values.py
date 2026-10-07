@@ -46,11 +46,16 @@ DESIGN_VARS = [
     ("slot1_l", "17.25mm"),     # Port 1 slot, long axis along y, centered on x = 0
     ("slot1_w", "1.5mm"),
     ("slot1_arm", "2mm"),       # Port 1 H-slot end-arm length along x (when SLOT1_H_SHAPED)
-    ("stub1_l", "4.5mm"),       # Port 1 open stub beyond the slot center (+x); 5 mm before the hardware-model re-tune
+    ("stub1_l", "5.5mm"),       # Port 1 open stub beyond the slot center (+x); 4.5 mm with the edge feed (5 mm before its re-tune)
     ("slot2_l", "21.5mm"),      # Port 2 slot, long axis along x, centered on x = 0
     ("slot2_w", "1.5mm"),
     ("slot2_y", "9mm"),         # Port 2 slot center offset along +y
-    ("stub2_l", "3.5mm"),       # Port 2 open stub beyond the slot center (-y)
+    ("stub2_l", "3.75mm"),      # Port 2 open stub beyond the slot center (-y); 3.5 mm with the edge feed
+    ("ms_len1", "9.5mm"),       # Port 1 microstrip from the coax junction to the slot center (FEED_MODEL "coax")
+    ("ms_len2", "5mm"),         # Port 2 microstrip from the coax junction to the slot center (FEED_MODEL "coax")
+    ("pad_l", "1.5mm"),         # Launch pad at each coax junction (FEED_MODEL "coax"): length along the feed
+    ("pad1_w", "1.53mm"),       # Port 1 launch-pad width (w_feed = no pad: the 9.5 mm line alone matches the transition)
+    ("pad2_w", "2.5mm"),        # Port 2 launch-pad width; its capacitance offsets the coax transition's inductance
     ("ms_wx", "9mm"),           # Metasurface cell size along x (loads the port-1 / x-pol mode)
     ("ms_wy", "9.5mm"),         # Metasurface cell size along y (loads the port-2 / y-pol mode)
     ("ms_gap", "0.5mm"),        # Metasurface inter-cell gap
@@ -60,10 +65,14 @@ DESIGN_VARS = [
     ("refl_size", "70mm"),      # Reflector lateral size
 ]
 
-# --- Hardware model (pre-fabrication check: Iteration_1_FR4\prefab_check\) ---
-# The defaults reproduce the idealized design model: lumped ports, perfect zero-thickness conductors and
-# nothing holding the boards apart. These switches are applied at build time.
-PORT_MODEL = "lumped"           # "sma": edge-launch SMA connectors (50-Ohm PTFE coax, pin soldered on the trace, wave ports)
+# --- Feed and hardware model (pre-fabrication check: Iteration_1_FR4\prefab_check\, coax feed: ..\coax_feed\) ---
+# The defaults give the design model: the antenna fed through its semi-rigid coax (wave ports at the coax ends),
+# with perfect zero-thickness conductors and nothing holding the boards apart. The hardware model adds copper
+# (METAL_MODEL = "copper") and the standoffs (INCLUDE_SPACERS = True). These switches are applied at build time.
+FEED_MODEL = "coax"             # "coax": semi-rigid coax along the underside of the feed board from the board edge to a
+                                #   short microstrip (ms_len1 / ms_len2); "edge": microstrip all the way from the board edge
+PORT_MODEL = "sma"              # "sma": the real connection (edge feed: edge-launch SMA; coax feed: the semi-rigid coax,
+                                #   shield soldered to a via-stitched ground strip); "lumped": port at the microstrip start
 METAL_MODEL = "pec"             # "copper": finite-conductivity copper with thickness and surface roughness
 COPPER_THICKNESS = "35um"       # 1 oz finished copper
 COPPER_ROUGHNESS = "1um"        # rms roughness of standard electrodeposited copper on FR4
@@ -84,6 +93,13 @@ HARDWARE_VARS = [
     ("sma_body", "6.35mm"),     # Square connector body / flange
     ("sma_pin_over", "2mm"),    # Length of pin soldered onto the trace
     ("sma_len", "10mm"),        # Connector length from the board edge to the wave port
+    ("coax_od", "2.2mm"),       # Semi-rigid 0.086 in (RG-405 type) coax: shield outer size
+    ("coax_diel_d", "1.68mm"),  # PTFE diameter (49 Ohm with the 0.51 mm centre conductor)
+    ("coax_pin_d", "0.51mm"),   # Centre conductor diameter
+    ("coax_gap", "1mm"),        # Bare centre conductor between the shield end and the trace start
+    ("coax_ext", "10mm"),       # Coax length beyond the board edge to the wave port
+    ("via_d", "0.6mm"),         # Ground-strip stitching vias (square in the model)
+    ("via_pitch", "4mm"),       # Via spacing along the coax
     ("spacer_d", "6mm"),        # Hex standoff corner-to-corner size (5.2 mm across flats)
     ("spacer_inset", "4mm"),    # Standoff center distance from the board edges
     ("screw_d", "3mm"),         # M3 screw through all three boards

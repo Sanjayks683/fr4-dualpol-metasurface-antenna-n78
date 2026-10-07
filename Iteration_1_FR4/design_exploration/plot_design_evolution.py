@@ -17,7 +17,8 @@ MILESTONES = [
     ("4. H-shaped slot 1", os.path.join(here, "milestone_H_slot.s2p"), "#ff7f0e", "--"),
     ("5. Before metasurface tuning", os.path.join(here, "milestone_before_metasurface_tuning.s2p"), "#2ca02c", ":"),
     ("6. Before hardware re-tune (stub 5.0 mm)", os.path.join(here, "milestone_before_hardware_retune.s2p"), "#17becf", "-."),
-    ("7. Final Iteration 1 (FR4, stub 4.5 mm)", os.path.join(here, "..", "DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"), "#1f77b4", "-"),
+    ("7. Edge feed, after the re-tune (stub 4.5 mm)", os.path.join(here, "milestone_edge_feed.s2p"), "#d62728", ":"),
+    ("8. Final Iteration 1 (FR4, coax feed)", os.path.join(here, "..", "DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"), "#1f77b4", "-"),
 ]
 
 

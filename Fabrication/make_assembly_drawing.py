@@ -18,6 +18,7 @@ with open(os.path.join(ROOT, "fr4_design_values.py")) as f:
     exec(f.read(), ns)
 V = {k: float(v[:-2]) for k, v in ns["DESIGN_VARS"] + ns["HARDWARE_VARS"] if v.endswith("mm")}
 Y1 = ns["SLOT1_Y_MM"]
+COAX = ns["FEED_MODEL"] == "coax"
 H = V["gnd_size"] / 2
 HC = H - V["spacer_inset"]
 Z = 2.0   # vertical exaggeration of the side view
@@ -48,7 +49,8 @@ board(-h1, h1, "Feed board, FR4 0.8 mm  (top: ground plane with slots; bottom: f
 board(z_patch, h2, "Patch board, FR4 0.8 mm  (patch on the UNDERSIDE)")
 board(z_ms, h3, "Metasurface board, FR4 0.8 mm  (3x3 cells on the UNDERSIDE)")
 ax1.add_patch(Rectangle((-H, zr(0)), 2 * H, 0.35, fc=CU, ec="none"))                       # ground
-ax1.add_patch(Rectangle((-H, zr(-h1) - 0.35), H + V["stub1_l"], 0.35, fc=CU, ec="none"))   # feed 1 (y = SLOT1_Y)
+x_feed = -V["ms_len1"] if COAX else -H                                                     # microstrip start
+ax1.add_patch(Rectangle((x_feed, zr(-h1) - 0.35), V["stub1_l"] - x_feed, 0.35, fc=CU, ec="none"))   # feed 1 (y = SLOT1_Y)
 ax1.add_patch(Rectangle((-V["patch_l"] / 2, zr(z_patch) - 0.35), V["patch_l"], 0.35, fc=CU, ec="none"))
 for i in (-1, 0, 1):
     x0 = i * (V["ms_wx"] + V["ms_gap"]) - V["ms_wx"] / 2
@@ -62,11 +64,26 @@ for sx in (-1, 1):
     ax1.add_patch(Rectangle((x - V["screw_head_d"] / 2, zr(z_top)), V["screw_head_d"], zr(V["screw_head_h"]), fc=NYLON, ec="k", lw=0.8))
     ax1.add_patch(Rectangle((x - V["screw_head_d"] / 2, zr(-h1 - V["screw_head_h"])), V["screw_head_d"], zr(V["screw_head_h"]),
                             fc=NYLON, ec="k", lw=0.8))
-# SMA (port 1) at the -x edge, pin on the feed line
-zc = -h1 - V["sma_pin_d"] / 2
-ax1.add_patch(Rectangle((-H - V["sma_len"], zr(zc - V["sma_body"] / 2)), V["sma_len"], zr(V["sma_body"]), fc=METAL, ec="k", lw=0.8))
-ax1.add_patch(Rectangle((-H - 2, zr(zc) - 0.4), 2 + V["sma_pin_over"], 0.8, fc="#d4af37", ec="k", lw=0.5))
-ax1.text(-H - V["sma_len"] - 1, zr(zc), "SMA edge jack\n(port 1)", ha="right", va="center", fontsize=8)
+if COAX:
+    # Semi-rigid coax (port 1) along the underside: shield on the ground strip, centre conductor bent up onto the trace
+    od, x_end, x0 = V["coax_od"], -V["ms_len1"] - V["coax_gap"], -H - V["coax_ext"]
+    zc = -h1 - od / 2
+    # drawn behind the corner standoffs (zorder < 1): the coax lies at y = SLOT1_Y, not in the standoff plane
+    ax1.add_patch(Rectangle((-H, zr(-h1) - 0.35), x_end + H, 0.35, fc=CU, ec="none", zorder=0.8))   # ground strip
+    ax1.add_patch(Rectangle((x0, zr(-h1 - od) - 0.35), x_end - x0, zr(od), fc=METAL, ec="k", lw=0.8, zorder=0.8))
+    ax1.add_patch(Rectangle((x0, zr(zc) - 0.3), x_feed + 0.6 - x0, 0.6, fc="#d4af37", ec="k", lw=0.4, zorder=0.85))
+    ax1.add_patch(Rectangle((x_feed, zr(zc)), 0.6, zr(od / 2) - 0.35, fc="#d4af37", ec="k", lw=0.4))
+    xv = x_end - V["via_d"]
+    while xv > -H + 1.0:                                                                         # stitching vias
+        ax1.add_patch(Rectangle((xv - 0.3, zr(-h1)), 0.6, zr(h1), fc=CU, ec="none", zorder=0.9))
+        xv -= V["via_pitch"]
+    ax1.text(x0 - 1, zr(zc), "semi-rigid coax\n(port 1)", ha="right", va="center", fontsize=8)
+else:
+    # SMA (port 1) at the -x edge, pin on the feed line
+    zc = -h1 - V["sma_pin_d"] / 2
+    ax1.add_patch(Rectangle((-H - V["sma_len"], zr(zc - V["sma_body"] / 2)), V["sma_len"], zr(V["sma_body"]), fc=METAL, ec="k", lw=0.8))
+    ax1.add_patch(Rectangle((-H - 2, zr(zc) - 0.4), 2 + V["sma_pin_over"], 0.8, fc="#d4af37", ec="k", lw=0.5))
+    ax1.text(-H - V["sma_len"] - 1, zr(zc), "SMA edge jack\n(port 1)", ha="right", va="center", fontsize=8)
 
 
 def dim(x, z0, z1, text, side=1):
@@ -76,14 +93,19 @@ def dim(x, z0, z1, text, side=1):
 
 dim(-24, 0, a1, "%.1f mm air (standoff %.1f +/- 0.25)" % (a1, a1))
 dim(-24, z_patch + h2, z_ms, "%.1f mm air (standoff %.1f +/- 0.25)" % (a2, a2))
-ax1.text(H + 1.5, zr(-h1) - 3.5, "Total stack height %.1f mm (boards and spacers; screw heads and nuts add %.1f mm each)"
+ax1.text(H + 1.5, zr(-h1) - 3.5, "Total stack height %.1f mm (boards and spacers;\nscrew heads and nuts add %.1f mm each)"
          % (z_top + h1, V["screw_head_h"]), va="top", fontsize=9, fontweight="bold")
 ax1.text(31, zr(z_top + V["screw_head_h"]) + 0.8, "nylon M3 x 14 screw, head", ha="center", fontsize=8)
 ax1.text(31, zr(-h1 - V["screw_head_h"]) - 0.8, "nylon M3 nut", ha="center", va="top", fontsize=8)
 ax1.text(-31, zr(a1 / 2), "nylon\nhex\nspacer", ha="center", va="center", fontsize=7)
 ax1.text(0, zr(z_patch) - 1.8, "patch", ha="center", va="top", fontsize=8, color="#8a4b00")
 ax1.text(0, zr(z_ms) - 1.8, "metasurface cells", ha="center", va="top", fontsize=8, color="#8a4b00")
-ax1.text(-10, zr(-h1) - 1.5, "feed line 1 (y = %.0f mm)" % Y1, ha="center", va="top", fontsize=8, color="#8a4b00")
+if COAX:
+    ax1.text(2.5, zr(-h1) - 1.5, "feed line 1\n(%g mm)" % V["ms_len1"], ha="center", va="top", fontsize=8, color="#8a4b00")
+    ax1.text(-22, zr(-h1 - V["coax_od"]) - 1.5, "shield soldered to a via-stitched ground strip", ha="center", va="top",
+             fontsize=8)
+else:
+    ax1.text(-10, zr(-h1) - 1.5, "feed line 1 (y = %.0f mm)" % Y1, ha="center", va="top", fontsize=8, color="#8a4b00")
 ax1.text(-10, zr(0) + 0.9, "ground plane (slots under the patch)", ha="center", fontsize=8, color="#8a4b00")
 ax1.set_xlim(-H - 24, H + 52)
 ax1.set_ylim(zr(-h1 - V["screw_head_h"]) - 6, zr(z_top + V["screw_head_h"]) + 4)
@@ -104,15 +126,25 @@ for i in (-1, 0, 1):
 ax2.add_patch(Rectangle((-V["patch_l"] / 2, -V["patch_w"] / 2), V["patch_l"], V["patch_w"], fc="none", ec=CU, lw=1.6, ls="--"))
 ax2.add_patch(Rectangle((-V["slot1_w"] / 2, Y1 - V["slot1_l"] / 2), V["slot1_w"], V["slot1_l"], fc="k", ec="none", alpha=0.6))
 ax2.add_patch(Rectangle((-V["slot2_l"] / 2, V["slot2_y"] - V["slot2_w"] / 2), V["slot2_l"], V["slot2_w"], fc="k", ec="none", alpha=0.6))
-ax2.plot([-H, V["stub1_l"]], [Y1, Y1], color="#3070d0", lw=2.5)
-ax2.plot([0, 0], [V["slot2_y"] - V["stub2_l"], H], color="#3070d0", lw=2.5)
+y_feed2 = V["slot2_y"] + V["ms_len2"] if COAX else H
+ax2.plot([x_feed, V["stub1_l"]], [Y1, Y1], color="#3070d0", lw=2.5)
+ax2.plot([0, 0], [V["slot2_y"] - V["stub2_l"], y_feed2], color="#3070d0", lw=2.5)
 for sx in (-1, 1):
     for sy in (-1, 1):
         ax2.add_patch(Circle((sx * HC, sy * HC), V["screw_head_d"] / 2, fc=NYLON, ec="k", lw=0.8))
-ax2.add_patch(Rectangle((-H - V["sma_len"], Y1 - V["sma_body"] / 2), V["sma_len"], V["sma_body"], fc=METAL, ec="k"))
-ax2.add_patch(Rectangle((-V["sma_body"] / 2, H), V["sma_body"], V["sma_len"], fc=METAL, ec="k"))
-ax2.text(-H - V["sma_len"] / 2, Y1 - 5.5, "Port 1\nx-pol", ha="center", va="top", fontsize=9, fontweight="bold")
-ax2.text(5.5, H + V["sma_len"] / 2, "Port 2  y-pol", ha="left", va="center", fontsize=9, fontweight="bold")
+if COAX:
+    od, ext = V["coax_od"], V["coax_ext"]
+    x_end, y_end = -V["ms_len1"] - V["coax_gap"], V["slot2_y"] + V["ms_len2"] + V["coax_gap"]
+    ax2.add_patch(Rectangle((-H - ext, Y1 - od / 2), x_end + H + ext, od, fc=METAL, ec="k", alpha=0.75))
+    ax2.add_patch(Rectangle((-od / 2, y_end), od, H + ext - y_end, fc=METAL, ec="k", alpha=0.75))
+    ax2.text(-H - ext / 2, Y1 - 3.5, "Port 1\nx-pol", ha="center", va="top", fontsize=9, fontweight="bold")
+    ax2.text(3.5, H + ext / 2, "Port 2  y-pol", ha="left", va="center", fontsize=9, fontweight="bold")
+    ax2.text(-22, Y1 + 2.0, "coax (under the board)", ha="center", va="bottom", fontsize=7.5)
+else:
+    ax2.add_patch(Rectangle((-H - V["sma_len"], Y1 - V["sma_body"] / 2), V["sma_len"], V["sma_body"], fc=METAL, ec="k"))
+    ax2.add_patch(Rectangle((-V["sma_body"] / 2, H), V["sma_body"], V["sma_len"], fc=METAL, ec="k"))
+    ax2.text(-H - V["sma_len"] / 2, Y1 - 5.5, "Port 1\nx-pol", ha="center", va="top", fontsize=9, fontweight="bold")
+    ax2.text(5.5, H + V["sma_len"] / 2, "Port 2  y-pol", ha="left", va="center", fontsize=9, fontweight="bold")
 ax2.annotate("orientation chamfer\n(all boards, same corner)", (H - 1, H - 1), (H + 2, H + 9), fontsize=8,
              arrowprops=dict(arrowstyle="->", lw=0.8))
 ax2.annotate("", (-HC, -H - 4), (HC, -H - 4), arrowprops=dict(arrowstyle="<->", lw=0.8))
@@ -134,9 +166,17 @@ steps = [
     "1. Check every spacer with calipers: 4.0 +/- 0.25 mm",
     "    (ground-patch) and 4.5 +/- 0.25 mm (patch-metasurface);",
     "    a 4.5 mm spacer may be a 4.0 mm spacer + 0.5 mm nylon washer.",
+] + ([
+    "2. Each port: cut the semi-rigid coax square and strip %.1f mm of" % (V["coax_gap"] + 0.6),
+    "    shield and PTFE. Lay it on its ground strip (bottom side), the",
+    "    shield ending %.0f mm short of the trace; solder the shield along" % V["coax_gap"],
+    "    the strip, bend the centre conductor up onto the trace start",
+    "    and solder it. Keep both joints small.",
+] if COAX else [
     "2. Solder both SMA edge jacks to the feed board: centre pin on the",
     "    feed line (bottom side), ground legs on the top ground plane",
     "    and on the bottom ground pads. Keep the solder fillet small.",
+]) + [
     "3. Lay the feed board ground side UP, chamfer at the +x +y corner.",
     "4. Add a 4.0 mm spacer on each hole, then the patch board with",
     "    its copper (patch) facing DOWN, chamfer on the same corner.",
@@ -146,8 +186,10 @@ steps = [
     "    below the feed board, tighten by hand (nylon strips easily).",
     "7. Measure the gap at all four corners. Shim with 0.1-0.2 mm",
     "    nylon/PTFE washers if any corner is out of tolerance.",
-    "8. Never use metal standoffs, screws or nuts (simulated: -0.8 dB",
-    "    gain, isolation 38 dB, port 1 only 0.9 dB inside -10 dB).",
+    "8. Never use metal standoffs, screws or nuts (simulated: up to",
+    "    1.1 dB less gain and a wider, distorted H-plane beam).",
+    "9. Keep both coax cables flat on the underside up to the board",
+    "    edge, then lead them away behind the antenna.",
     "",
     "Orientation check: with all chamfers aligned and the copper of the",
     "patch and metasurface boards facing down, the long patch side",

@@ -2,24 +2,26 @@
 
 Two-port, dual linearly polarized (0°/90°; ±45° when mounted rotated by 45°) patch antenna with a 3×3 metasurface, built entirely on FR4 and simulated in Ansys HFSS 2025 R2 (Student). **Iteration 1 is the main design.**
 
-Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the SMA connectors, 35 µm rough copper and nylon corner standoffs of the real prototype; every solve is mesh-converged:
-- **Match:** S11 ≤ −12.7 dB and S22 ≤ −16.4 dB (−10 dB bands 3.070–3.920 and 3.125–4.065 GHz).
-- **Isolation:** ≥ 41.0 dB, with single-ended feeds and no decoupling structure.
-- **Realized gain:** 8.03–8.79 dBi.
-- **Efficiency:** 80.7–86.3% radiation efficiency on standard FR4.
-- **Polarization:** broadside XPD ≥ 33 dB.
+Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the semi-rigid coax feed, 35 µm rough copper and nylon corner standoffs of the real prototype; every solve is mesh-converged:
+- **Match:** S11 ≤ −12.1 dB and S22 ≤ −16.9 dB (−10 dB bands 3.135–3.985 and 3.175–4.110 GHz).
+- **Isolation:** ≥ 43.3 dB, with single-ended feeds and no decoupling structure.
+- **Realized gain:** 7.9–8.8 dBi (8.6–9.4 dBi with the optional reflector).
+- **Efficiency:** 89.0–92.7% radiation efficiency on standard FR4.
+- **Polarization:** broadside XPD ≥ 38.5 dB.
 - **Size:** 70 × 70 × 10.9 mm.
 
-The idealized design model (lumped ports, perfect metal, unsupported air gaps; Max ΔS 0.0099) gives S11 ≤ −11.75 dB, S22 ≤ −15.5 dB, isolation ≥ 41.5 dB and 8.04–8.52 dBi. An optional reflector 15 mm below the feed board raises the front-to-back ratio from 9.7–13.3 dB to 19.1–28.9 dB.
+The design model (perfect metal, unsupported air gaps; Max ΔS 0.0096) gives S11 ≤ −11.76 dB, S22 ≤ −16.2 dB, isolation ≥ 46.3 dB and 8.1–8.9 dBi. An optional reflector 15 mm below the feed board raises the front-to-back ratio from 8.7–12.4 dB to 16.5–25.7 dB.
 
-**Pre-fabrication check and re-tune:** port 1 was re-tuned on the hardware model by shortening its open stub from 5.0 to 4.5 mm, so that ordinary spacers are good enough:
-- **Spacer tolerance:** a ±0.25 mm error in the ground-to-patch spacer still leaves port 1 at −11.55 dB worst case (it was −10.45 dB before the re-tune).
-- **Board misalignment:** offsets up to 0.5 mm keep isolation ≥ 39 dB.
+**Coax feed:** each port is fed by a 0.086 in semi-rigid coax that lies along the underside of the feed board, so only 9.5 mm (port 1) and 5 mm (port 2) of lossy FR4 microstrip remain. Compared with the original microstrip-from-the-edge feed, this raises radiation efficiency by 6–9 points (from 80.7–86.3%) and isolation from 41.0 to 43.3 dB. A fitted launch model set the junction positions, stubs and a port-2 launch pad for robustness ([Iteration_1_FR4/coax_feed/README.md](Iteration_1_FR4/coax_feed/README.md)).
+
+**Pre-fabrication check:**
+- **Spacer tolerance:** a ±0.25 mm error in the ground-to-patch spacer still leaves port 1 at −11.3 dB worst case.
+- **Board misalignment:** offsets up to 0.5 mm keep isolation ≥ 41.8 dB.
 - **Hardware:** standoffs and screws must be nylon, not metal.
 
 Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/README.md).
 
-**How it works:** the two slots are centred on one symmetry plane, so port 1 excites a field that is 99.94% odd about that plane and port 2 one that is 99.95% even, and the two cannot couple ([field plots](Iteration_1_FR4/field_plots/README.md)). An equivalent circuit, checked against 12 HFSS runs, shows that each port's match comes from a patch resonance plus a stub-controlled series resonance, and that each dimension tunes only its own port ([circuit model](Iteration_1_FR4/circuit_model/README.md)).
+**How it works:** the two slots are centred on one symmetry plane, so port 1 excites a field that is 99.95% odd about that plane and port 2 one that is 99.94% even, and the two cannot couple ([field plots](Iteration_1_FR4/field_plots/README.md)). An equivalent circuit, checked against 12 HFSS runs, shows that each port's match comes from a patch resonance plus a stub-controlled series resonance, and that each dimension tunes only its own port ([circuit model](Iteration_1_FR4/circuit_model/README.md)).
 
 - Results and dimensions: [design_parameters.md](design_parameters.md)
 - Full write-up (design method, validation, comparison with the original Rogers design): [final_design_report.md](final_design_report.md)
@@ -32,9 +34,9 @@ Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/R
 
 | Step | Status | Where |
 | :--- | :--- | :--- |
-| Design and full-wave validation | Done (189 HFSS exploration and validation runs) | `final_design_report.md` |
-| Pre-fabrication hardware model and port-1 re-tune | Done | `Iteration_1_FR4/prefab_check/` |
-| Fabrication files (Gerbers, drill, assembly drawing, parts list) | **Ready to order** (verified, 78/78 checks) | [Fabrication/README.md](Fabrication/README.md) |
+| Design and full-wave validation | Done (228 HFSS exploration and validation runs) | `final_design_report.md` |
+| Coax feed and pre-fabrication hardware model | Done | `Iteration_1_FR4/coax_feed/`, `Iteration_1_FR4/prefab_check/` |
+| Fabrication files (Gerbers, drill, assembly drawing, parts list) | **Ready to order** (verified, 94/94 checks) | [Fabrication/README.md](Fabrication/README.md) |
 | Measurement plan and comparison script | Ready | [Iteration_1_FR4/measurement/README.md](Iteration_1_FR4/measurement/README.md) |
 | Conference-paper draft | Drafted; needs measured data | [paper/README.md](paper/README.md) |
 | Order boards and parts; book lab time | **To do (you)** | `Fabrication/bill_of_materials.csv` |
@@ -55,7 +57,7 @@ Every dimension lives in one file, [fr4_design_values.py](fr4_design_values.py).
    ```
 4. `py -3.11 Iteration_1_FR4\generate_all_champion_plots.py` regenerates the figures and `metrics_Iteration1_FR4.json/.txt`.
 
-Re-run step 2 after changing `SLOT1_Y_MM`, `gnd_size`, `sub1_h`, `HARDWARE_VARS` or any of the switches (`INCLUDE_*`, `SLOT1_H_SHAPED`, `PORT_MODEL`, `METAL_MODEL`, `SPACER_MATERIAL`). Port positions and geometry options are fixed at build time; the other `DESIGN_VARS` are applied by step 3. The default switches build the idealized design model; `PORT_MODEL = "sma"`, `METAL_MODEL = "copper"` and `INCLUDE_SPACERS = True` build the hardware model.
+Re-run step 2 after changing `SLOT1_Y_MM`, `gnd_size`, `sub1_h`, `ms_len1`, `ms_len2`, `HARDWARE_VARS` or any of the switches (`INCLUDE_*`, `SLOT1_H_SHAPED`, `FEED_MODEL`, `PORT_MODEL`, `METAL_MODEL`, `SPACER_MATERIAL`). Port positions, the coax stitching vias and geometry options are fixed at build time; the other `DESIGN_VARS` are applied by step 3. The default switches build the design model (coax feed, perfect metal, no supports); `METAL_MODEL = "copper"` and `INCLUDE_SPACERS = True` build the hardware model. `FEED_MODEL = "edge"` with `PORT_MODEL = "lumped"` and stubs of 4.5 / 3.5 mm rebuilds the original edge-fed design.
 
 The Student edition aborts a solve whose mesh exceeds its limit (74,320 tetrahedra was rejected). Setup1 caps mesh growth to stay below it; see the comment in the build script.
 
@@ -70,7 +72,8 @@ The Student edition aborts a solve whose mesh exceeds its limit (74,320 tetrahed
 | `Iteration_1_FR4/` | Final results, figures, metrics |
 | `Iteration_1_FR4/design_exploration/` | Log of all exploration runs, milestone data, design-evolution figure |
 | `Iteration_1_FR4/variants/` | Final design with the metasurface removed / with a rear reflector |
-| `Iteration_1_FR4/prefab_check/` | Hardware model (SMA connectors, copper, standoffs), each effect alone, assembly tolerance |
+| `Iteration_1_FR4/coax_feed/` | Coax feed: tuning runs, launch model, edge-feed vs coax-feed comparison |
+| `Iteration_1_FR4/prefab_check/` | Hardware model (copper, standoffs), each effect alone, metal standoffs, reflector, assembly tolerance |
 | `Iteration_1_FR4/circuit_model/` | Equivalent-circuit model, its validation runs and sensitivities |
 | `Iteration_1_FR4/field_plots/` | Field export and the parity (symmetry) figure |
 | `Iteration_1_FR4/measurement/` | Measurement plan; `compare_measured.py` (put measured files in `data\`) |

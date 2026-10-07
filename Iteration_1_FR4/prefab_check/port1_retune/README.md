@@ -1,5 +1,7 @@
 # Port-1 Re-Tune on the Hardware Model
 
+> **Historical.** This re-tune applied to the original edge feed (microstrip from the board edges, edge-launch SMA). The design now uses the coax feed (`..\..\coax_feed\`), which was tuned for the same ±0.25 mm spacer robustness. The study is kept because it set the robustness criterion and showed that the stub is the right lever.
+
 In the hardware model (SMA connectors, copper, nylon standoffs), port 1 had only 1.6 dB of matching margin. A ±0.25 mm error in the ground-to-patch spacer cut that to 0.45–0.53 dB, so the spacers had to be held to ±0.1 mm. This study re-tuned port 1 on the hardware model itself, before the boards are ordered, so that ordinary off-the-shelf spacers are good enough.
 
 ## Diagnosis

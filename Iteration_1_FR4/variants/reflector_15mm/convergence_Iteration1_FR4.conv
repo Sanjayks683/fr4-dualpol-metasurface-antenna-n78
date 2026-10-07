@@ -1,36 +1,32 @@
-DesignVariation : air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' f_center='3.5GHz' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_wx='9mm' ms_wy='9.5mm' patch_dx='0mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' stub1_l='4.5mm' stub2_l='3.5mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' w_feed='1.53mm'
+DesignVariation : air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' f_center='3.5GHz' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='0mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' stub1_l='5.5mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'
 Setup : Setup1
 
 ==================
 Number of Passes
-Completed : 18
+Completed : 14
 Maximum   : 18
 Minimum   : 3
 ==================
 Criterion : Max Mag. Delta S
 Target    : 0.01
-Current   : 0.010809
+Current   : 0.0092707
 Target Consecutive Passes  : 1
-Current Consecutive Passes : 0
-Converged : No
+Current Consecutive Passes : 1
+Converged : Yes
 ==================
 Pass Number|Solved Elements|Max Mag. Delta S|
-          1|           2727|             N/A|
-          2|           3276|         0.56727|
-          3|           3933|         0.65685|
-          4|           4720|         0.33035|
-          5|           5666|         0.18579|
-          6|           6802|         0.28707|
-          7|           8167|        0.076332|
-          8|           9807|        0.097814|
-          9|          11773|          0.0515|
-         10|          14130|        0.053142|
-         11|          16962|        0.037793|
-         12|          20360|        0.027262|
-         13|          24363|        0.022204|
-         14|          28366|        0.024352|
-         15|          32368|        0.024221|
-         16|          36371|        0.010966|
-         17|          40378|        0.012578|
-         18|          44385|        0.010809|
+          1|           4742|             N/A|
+          2|           5538|          0.6755|
+          3|           6430|           1.025|
+          4|           7597|         0.55919|
+          5|           9106|         0.22495|
+          6|          10842|         0.11767|
+          7|          12785|        0.070798|
+          8|          15088|        0.064144|
+          9|          17745|        0.043622|
+         10|          20892|        0.036983|
+         11|          24501|         0.02176|
+         12|          28091|        0.018132|
+         13|          31752|        0.011863|
+         14|          35396|       0.0092707|
 

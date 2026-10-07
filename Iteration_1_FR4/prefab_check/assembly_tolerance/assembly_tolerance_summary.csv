@@ -1,14 +1,14 @@
 run,change,S11_worst_dB,S11_n78_coverage_pct,S22_worst_dB,S22_n78_coverage_pct,isolation_min_dB,isolation_max_dB
-m1_ref,"Hardware model, as designed",-12.69,100.0,-16.42,100.0,41.0,50.5
-m1_patch_dx_025,Patch board +0.25 mm in x,-12.41,100.0,-16.47,100.0,40.3,63.2
-m1_patch_dx_05,Patch board +0.5 mm in x,-12.58,100.0,-16.45,100.0,39.0,59.1
-m1_ms_dx_025,Metasurface board +0.25 mm in x,-12.8,100.0,-15.96,100.0,40.2,57.1
-m1_ms_dx_05,Metasurface board +0.5 mm in x,-12.6,100.0,-16.3,100.0,40.6,69.6
-m1_both_dx_025,Both boards +0.25 mm in x,-12.72,100.0,-15.75,100.0,41.1,54.6
-m1_opp_dx_025,"Patch +0.25 mm, metasurface -0.25 mm in x",-12.77,100.0,-15.59,100.0,40.1,66.2
-m1_patch_dy_05,Patch board +0.5 mm in y,-12.89,100.0,-15.51,100.0,41.5,63.4
-m1_ms_dy_05,Metasurface board +0.5 mm in y,-12.45,100.0,-16.04,100.0,41.5,70.8
-m2_h1_375,Ground-patch spacer 3.75 mm (-0.25),-11.55,100.0,-14.88,100.0,41.5,65.6
-m2_h1_385,Ground-patch spacer 3.85 mm (-0.15),-12.19,100.0,-15.14,100.0,40.4,57.1
-m2_h1_415,Ground-patch spacer 4.15 mm (+0.15),-12.1,100.0,-17.71,100.0,42.2,85.9
-m2_h1_425,Ground-patch spacer 4.25 mm (+0.25),-11.75,100.0,-18.96,100.0,40.5,61.0
+m1_ref,"Hardware model, as designed",-12.13,100.0,-16.87,100.0,43.3,53.0
+m1_patch_dx_025,Patch board +0.25 mm in x,-12.07,100.0,-16.66,100.0,44.3,55.2
+m1_patch_dx_05,Patch board +0.5 mm in x,-11.99,100.0,-16.45,100.0,41.8,49.0
+m1_ms_dx_025,Metasurface board +0.25 mm in x,-11.87,100.0,-16.19,100.0,47.9,88.0
+m1_ms_dx_05,Metasurface board +0.5 mm in x,-12.03,100.0,-17.22,100.0,46.0,57.2
+m1_both_dx_025,Both boards +0.25 mm in x,-12.41,100.0,-16.86,100.0,47.3,60.0
+m1_opp_dx_025,"Patch +0.25 mm, metasurface -0.25 mm in x",-11.95,100.0,-17.35,100.0,43.2,55.6
+m1_patch_dy_05,Patch board +0.5 mm in y,-12.2,100.0,-16.82,100.0,46.9,57.1
+m1_ms_dy_05,Metasurface board +0.5 mm in y,-11.91,100.0,-16.29,100.0,47.0,58.5
+m2_h1_375,Ground-patch spacer 3.75 mm (-0.25),-11.35,100.0,-15.03,100.0,47.3,66.7
+m2_h1_385,Ground-patch spacer 3.85 mm (-0.15),-11.87,100.0,-16.01,100.0,51.6,61.9
+m2_h1_415,Ground-patch spacer 4.15 mm (+0.15),-11.66,100.0,-17.15,100.0,48.1,61.0
+m2_h1_425,Ground-patch spacer 4.25 mm (+0.25),-11.31,100.0,-16.82,100.0,49.9,77.9

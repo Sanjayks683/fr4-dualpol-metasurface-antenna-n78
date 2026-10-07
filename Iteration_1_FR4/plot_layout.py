@@ -12,7 +12,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 ns = {}
 with open(os.path.join(os.path.dirname(here), "fr4_design_values.py")) as f:
     exec(f.read(), ns)
-v = {k: float(val[:-2]) for k, val in ns["DESIGN_VARS"] if val.endswith("mm")}
+v = {k: float(val[:-2]) for k, val in ns["DESIGN_VARS"] + ns["HARDWARE_VARS"] if val.endswith("mm")}
+COAX = ns["FEED_MODEL"] == "coax"
 y1 = ns["SLOT1_Y_MM"]
 g = v["gnd_size"] / 2
 
@@ -36,8 +37,16 @@ for ye in (y1 + v["slot1_l"] / 2, y1 - v["slot1_l"] / 2):
 ax.add_patch(Rectangle((-v["slot2_l"] / 2, v["slot2_y"] - v["slot2_w"] / 2), v["slot2_l"], v["slot2_w"], fc="k"))
 # Feeds (bottom layer)
 w = v["w_feed"]
-ax.add_patch(Rectangle((-g, y1 - w / 2), g + v["stub1_l"], w, fc="#1f77b4", alpha=0.85, label="Feed 1 (bottom layer)"))
-ax.add_patch(Rectangle((-w / 2, v["slot2_y"] - v["stub2_l"]), w, g - v["slot2_y"] + v["stub2_l"], fc="#2ca02c", alpha=0.85,
+x1 = -v["ms_len1"] if COAX else -g                      # microstrip starts (coax junctions, or the board edges)
+y2 = v["slot2_y"] + v["ms_len2"] if COAX else g
+if COAX:
+    od, gap = v["coax_od"], v["coax_gap"]
+    ax.add_patch(Rectangle((-g, y1 - od / 2), g + x1 - gap, od, fc="#9a9a9a", ec="k", lw=0.6, alpha=0.8,
+                           label="Semi-rigid coax under the feed board"))
+    ax.add_patch(Rectangle((-od / 2, y2 + gap), od, g - y2 - gap, fc="#9a9a9a", ec="k", lw=0.6, alpha=0.8))
+    ax.add_patch(Rectangle((-v["pad2_w"] / 2, y2 - v["pad_l"]), v["pad2_w"], v["pad_l"], fc="#2ca02c", alpha=0.85))
+ax.add_patch(Rectangle((x1, y1 - w / 2), v["stub1_l"] - x1, w, fc="#1f77b4", alpha=0.85, label="Feed 1 (bottom layer)"))
+ax.add_patch(Rectangle((-w / 2, v["slot2_y"] - v["stub2_l"]), w, y2 - v["slot2_y"] + v["stub2_l"], fc="#2ca02c", alpha=0.85,
                        label="Feed 2 (bottom layer)"))
 ax.annotate("Port 1", (-g, y1), xytext=(-g - 9, y1 - 6), arrowprops=dict(arrowstyle="->"), fontsize=9, fontweight="bold")
 ax.annotate("Port 2", (0, g), xytext=(5, g + 5), arrowprops=dict(arrowstyle="->"), fontsize=9, fontweight="bold")
@@ -63,7 +72,7 @@ z = [("Feed board FR4", -v["sub1_h"], v["sub1_h"], "#7fbf7f"),
 for name, z0, h, col in z:
     ax2.add_patch(Rectangle((-g, z0), 2 * g, h, fc=col, ec="k", lw=0.6))
     ax2.text(g + 2, z0 + h / 2, "%s  %.1f mm" % (name, h), va="center", fontsize=8.5)
-metal = [("Feed lines", -v["sub1_h"], "#1f77b4"), ("Ground + slots", 0, "#b8860b"),
+metal = [("Feed lines" + (" (+ coax below)" if COAX else ""), -v["sub1_h"], "#1f77b4"), ("Ground + slots", 0, "#b8860b"),
          ("Patch (underside)", v["air_h1"], "#d4a000"), ("Metasurface (underside)", v["air_h1"] + v["sub2_h"] + v["air_gap"], "#555555")]
 for name, zm, col in metal:
     ax2.plot([-g, g] if name.startswith(("Ground", "Feed")) else [-14, 14], [zm, zm], color=col, lw=3)

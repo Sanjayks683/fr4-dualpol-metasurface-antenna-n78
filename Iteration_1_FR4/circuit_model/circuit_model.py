@@ -39,10 +39,14 @@ V = {k: float(v[:-2]) for k, v in ns["DESIGN_VARS"] if v.endswith("mm")}
 W, H, EPS = V["w_feed"] * 1e-3, V["sub1_h"] * 1e-3, ns["SUBSTRATE_EPS_R"]
 EEFF = cd.microstrip_eps_eff(EPS, W, H)
 Z0 = cd.microstrip_z0(EPS, W, H)
+# The circuit is fitted to the analysis model: the antenna fed by microstrip from the board edges (FEED_MODEL "edge",
+# lumped ports at the edges), solved in hfss_runs\c2_* with the stub lengths below. The slot-plane impedance it
+# describes does not depend on how the microstrip is fed, so it applies to the coax-fed design as well.
+ANALYSIS_STUB = {"stub1_l": 4.5, "stub2_l": 3.5}
 PORTS = {
     # feed length from the port (board edge) to the slot center, and the open-stub length beyond it
-    "P1": {"line": V["gnd_size"] / 2 * 1e-3, "stub": V["stub1_l"] * 1e-3, "sidx": (1, 2)},
-    "P2": {"line": (V["gnd_size"] / 2 - V["slot2_y"]) * 1e-3, "stub": V["stub2_l"] * 1e-3, "sidx": (7, 8)},
+    "P1": {"line": V["gnd_size"] / 2 * 1e-3, "stub": ANALYSIS_STUB["stub1_l"] * 1e-3, "sidx": (1, 2)},
+    "P2": {"line": (V["gnd_size"] / 2 - V["slot2_y"]) * 1e-3, "stub": ANALYSIS_STUB["stub2_l"] * 1e-3, "sidx": (7, 8)},
 }
 
 
@@ -116,7 +120,7 @@ P0 = {"P1": [0.4, 2.0, 1.0, 80.0, 3.32, 6.0, 300.0, 4.6, 8.0],
 
 
 def main(exp_dir):
-    ref = read_s2p(os.path.join(FR4_DIR, "DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"))
+    ref = read_s2p(os.path.join(exp_dir, "c2_ref.s2p"))
     results = {"Z0_ohm": Z0, "eps_eff": EEFF, "ports": {}}
     fits = {}
     fig, axes = plt.subplots(2, 3, figsize=(17, 9.5), dpi=200)
@@ -187,7 +191,7 @@ def main(exp_dir):
 
     # --- Validation against one-dimension HFSS perturbations ---
     # One-dimension HFSS perturbations of the design (batch "c2": stubs +-1 mm, other dimensions +-0.5 mm)
-    s1 = V["stub1_l"]
+    s1 = ANALYSIS_STUB["stub1_l"]
     runs = [("stub1_l", "c2_stub1_35", s1 - 1.0, "P1"), ("stub1_l", "c2_stub1_55", s1 + 1.0, "P1"),
             ("stub2_l", "c2_stub2_25", 2.5, "P2"), ("stub2_l", "c2_stub2_45", 4.5, "P2"),
             ("patch_l", "c2_patchl_2875", 28.75, None), ("patch_l", "c2_patchl_2975", 29.75, None),

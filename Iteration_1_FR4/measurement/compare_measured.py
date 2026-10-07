@@ -129,9 +129,20 @@ for p in glob.glob(os.path.join(TOL, "m2_h1_*.s2p")):
     h_runs[h] = shift_ghz(f_, a11, fs, s11)[0]
 if len(h_runs) >= 3:
     hs = np.array(sorted(h_runs))
-    slope = np.polyfit(hs, [h_runs[h] for h in hs], 1)[0]           # GHz per mm (negative: thicker = lower)
+    sh = np.array([h_runs[h] for h in hs])
+    slope = np.polyfit(hs, sh, 1)[0]                                 # GHz per mm (negative: thicker = lower)
     df, rms = shift_ghz(fm, m11, fs, s11)
-    dh = -df / slope if slope else 0.0       # spacer change that moves the response back onto the simulation
+    # The response is not linear in the spacer (it moves faster for a thinner spacer), so the spacer height that
+    # explains the measured shift is interpolated between the simulated runs, extrapolating with the end slopes.
+    order = np.argsort(sh)
+    sx, hx = sh[order], hs[order]
+    if df < sx[0]:
+        h_est = hx[0] + (df - sx[0]) * (hx[1] - hx[0]) / (sx[1] - sx[0])
+    elif df > sx[-1]:
+        h_est = hx[-1] + (df - sx[-1]) * (hx[-1] - hx[-2]) / (sx[-1] - sx[-2])
+    else:
+        h_est = float(np.interp(df, sx, hx))
+    dh = 4.0 - h_est                         # spacer change that moves the response back onto the simulation
     summary["port1_retune"] = {"shift_GHz": df, "rms_dB_after_shift": rms, "slope_GHz_per_mm": float(slope),
                                "suggested_spacer_change_mm": float(dh)}
     summary["port1_retune"]["advice"] = (

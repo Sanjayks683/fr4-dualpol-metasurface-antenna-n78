@@ -74,7 +74,7 @@ The table below benchmarks the proposed design against seminal and state-of-the-
 | **Ding et al.** *(IEEE AWPL)* | $5.20\text{ GHz}$ | $6.5\%$ | $36\text{ dB}$ | $25\text{ dB}$ | $6.9\text{ dBi}$ | $0.05\lambda_0$ | Dumbbell DGS in Ground | 2-Port Microstrip (Single-ended) |
 | **Li et al.** *(IEEE TAP)* | $3.60\text{ GHz}$ | $18.5\%$ | $32\text{ dB}$ | $27\text{ dB}$ | $8.4\text{ dBi}$ | $0.09\lambda_0$ | Metasurface Loading only | 2-Port Microstrip (Single-ended) |
 | **Yang et al.** *(IEEE TAP)* | $3.50\text{ GHz}$ | $12.0\%$ | $35\text{ dB}$ | $26\text{ dB}$ | $7.8\text{ dBi}$ | $0.08\lambda_0$ | Embedded Resonant Strips | 2-Port Filtering Feedline |
-| **THIS WORK (FR4, simulated, converged)** | **$3.50\text{ GHz}$** | **24.3% (port 1) / 27.1% (port 2); all of n78** | **≥ 41.5 dB across n78** | **≥ 42.8 dB at broadside** | **8.04–8.52 dBi realized** | **$0.127\lambda_0$ (10.9 mm)** | **Symmetric T-slot aperture coupling (no decoupling structure)** | **2-port single-ended microstrip, FR4 only** |
+| **THIS WORK (FR4, simulated, converged)** | **$3.50\text{ GHz}$** | **23.6% (port 1) / 25.5% (port 2); all of n78** | **≥ 46.3 dB across n78** | **≥ 36.6 dB at broadside** | **8.07–8.87 dBi realized** | **$0.127\lambda_0$ (10.9 mm)** | **Symmetric T-slot aperture coupling (no decoupling structure)** | **2-port single-ended microstrip, FR4 only** |
 
 **Do not cite the literature rows above.** They are as originally entered, and checked against Crossref and OpenAlex, five of the six Review 1 papers do not exist as cited. Pozar (1985) is real but is a single-port antenna in *Electronics Letters*. The rows here also disagree with the numbers given for the same names in `review_1_report.md`. A comparison against verified, DOI-referenced designs is in [literature_comparison.md](literature_comparison.md). The "THIS WORK" row is the converged FR4 Iteration 1 result from `design_parameters.md`. It replaces an earlier row that listed 14.3% bandwidth and 34.1 dB isolation for a design whose S11 never dropped below −3.3 dB.
 
@@ -82,9 +82,9 @@ The table below benchmarks the proposed design against seminal and state-of-the-
 
 ## 3. What the Simulated Design Actually Shows
 
-1. **High isolation without baluns or decoupling structures.** Both coupling slots lie on the x = 0 symmetry plane with opposite field parity, so the ports decouple by symmetry: ≥ 41.5 dB across n78 (≥ 41.0 dB in the hardware model) with a single-ended two-port microstrip feed. The exported fields confirm it: port 1's field under the patch is 99.94% odd about that plane and port 2's 99.95% even. The CDGR of the original concept was not needed and is left out of the final design.
-2. **Polarization purity.** Broadside XPD is 42.8–86.2 dB, and cross-polarization stays at least 26.5 dB below broadside co-pol within the half-power beam.
-3. **Gain and efficiency on FR4.** Printing the patch and metasurface on the underside of their boards keeps the strongest fields in air. The result is 8.04–8.52 dBi realized gain and 83.5–89.1% radiation efficiency on FR4 with tan δ = 0.02, against 44% for a patch printed directly on 1.6 mm FR4. The 4.0 mm and 4.5 mm air spacers are near-field coupling gaps; they do not form a Fabry–Perot cavity, which would need about λ/2 ≈ 43 mm.
+1. **High isolation without baluns or decoupling structures.** Both coupling slots lie on the x = 0 symmetry plane with opposite field parity, so the ports decouple by symmetry: ≥ 46.3 dB across n78 (≥ 43.3 dB in the hardware model) with two single-ended feeds. The exported fields confirm it: port 1's field under the patch is 99.95% odd about that plane and port 2's 99.94% even. The CDGR of the original concept was not needed and is left out of the final design.
+2. **Polarization purity.** Broadside XPD is 36.6–51.7 dB, and cross-polarization stays at least 22.3 dB below broadside co-pol within the half-power beam.
+3. **Gain and efficiency on FR4.** Printing the patch and metasurface on the underside of their boards keeps the strongest fields in air, and semi-rigid coax under the feed board leaves only 5–10 mm of microstrip on FR4. The result is 8.07–8.87 dBi realized gain and 90.3–93.7% radiation efficiency on FR4 with tan δ = 0.02, against 44% for a patch printed directly on 1.6 mm FR4. The 4.0 mm and 4.5 mm air spacers are near-field coupling gaps; they do not form a Fabry–Perot cavity, which would need about λ/2 ≈ 43 mm.
 4. **Trade-off.** The profile grows from the originally quoted 0.075 λ0 to 0.127 λ0 (10.9 mm). No out-of-band filtering ("filtenna") behavior was simulated, so none is claimed.
 
 ---
@@ -125,9 +125,9 @@ When simulation completes in HFSS, your rectangular S-parameter plot should clos
 
 Rubric written before simulation, now filled in with the converged FR4 Iteration 1 results:
 
-- [ ] **Resonant Centering**: $S_{11}$ and $S_{22}$ minimums within $3.45 - 3.55\text{ GHz}$. *Not applicable as written:* both ports are double-tuned, so the match is a broad loop rather than a single minimum. Port 1 stays between −11.8 and −12.9 dB across n78; port 2's deepest point is −27.0 dB at 3.80 GHz.
-- [~] **Operating Bandwidth**: $S_{11}, S_{22} \le -15\text{ dB}$ from 3.30 to 3.80 GHz. *Met on port 2 (worst −15.54 dB), not on port 1 (worst −11.75 dB; −12.69 dB in the hardware model).* The standard ≤ −10 dB is met over all of n78 on both ports.
-- [~] **Port Isolation**: $S_{21} \le -40\text{ dB}$ across n78 is *met* (≥ 41.5 dB). The stretch of ≤ −48 dB near 3.5 GHz is *not met* (44.75 dB at 3.5 GHz, 46.0 dB at best).
-- [~] **Broadside Gain**: 8.5–9.0 dBi. *Not met in the low-profile design:* 8.17 / 8.39 dBi realized at 3.5 GHz (8.04–8.52 dBi across n78). With the 15 mm reflector, port 2 reaches 8.62–9.11 dBi and port 1 8.11–8.39 dBi.
-- [x] **Cross-Pol Level**: ≥ 30 dB below co-pol at broadside. *Met:* 42.8–86.2 dB.
-- [~] **Radiation Efficiency**: ≥ 88%. *Port 2 meets it at 3.4–3.8 GHz (88.6–89.1%); port 1 reaches 83.5–87.4%.* The limit is FR4's loss tangent.
+- [ ] **Resonant Centering**: $S_{11}$ and $S_{22}$ minimums within $3.45 - 3.55\text{ GHz}$. *Not applicable as written:* both ports are double-tuned, so the match is a broad loop rather than a single minimum. Port 1 stays between −11.8 and −14.4 dB across n78; port 2's deepest point is −22.1 dB at 3.43 GHz.
+- [~] **Operating Bandwidth**: $S_{11}, S_{22} \le -15\text{ dB}$ from 3.30 to 3.80 GHz. *Met on port 2 (worst −16.20 dB), not on port 1 (worst −11.76 dB; −12.13 dB in the hardware model).* The standard ≤ −10 dB is met over all of n78 on both ports.
+- [~] **Port Isolation**: $S_{21} \le -40\text{ dB}$ across n78 is *met* (≥ 46.3 dB). The stretch of ≤ −48 dB near 3.5 GHz is *not met* (46.85 dB at 3.5 GHz, 57.2 dB at best in band).
+- [~] **Broadside Gain**: 8.5–9.0 dBi. *Not met in the low-profile design:* 8.64 / 8.67 dBi realized at 3.5 GHz (8.07–8.87 dBi across n78). With the 15 mm reflector, port 2 reaches 8.75–9.49 dBi and port 1 8.69–8.82 dBi.
+- [x] **Cross-Pol Level**: ≥ 30 dB below co-pol at broadside. *Met:* 36.6–51.7 dB.
+- [x] **Radiation Efficiency**: ≥ 88%. *Met on both ports:* 90.3–93.4% (port 1) and 91.8–93.7% (port 2), thanks to the coax feed; 89.0–92.7% in the hardware model. The limit is FR4's loss tangent.

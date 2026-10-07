@@ -1,6 +1,8 @@
 # Equivalent-Circuit Model (Iteration 1, FR4)
 
-This folder explains why each port covers all of n78, using a compact circuit fitted to HFSS and then tested against 12 separate HFSS runs. Each run changes one dimension of the final design (port-1 stub 4.5 mm).
+This folder explains why each port covers all of n78, using a compact circuit fitted to HFSS and then tested against 12 separate HFSS runs. Each run changes one dimension of the **analysis model**: the antenna fed by microstrip from the board edges, with lumped ports there and stubs of 4.5 mm (port 1) and 3.5 mm (port 2). That is the design before the coax feed (`..\coax_feed\`).
+
+The circuit describes the slot-plane impedance, which does not depend on how the microstrip is fed, so it holds for the coax-fed design too. The coax feed changes only what is connected in front of the slot plane: a shorter microstrip, the coax transition and longer stubs (5.5 / 3.75 mm). `circuit_model.py` reads `hfss_runs\c2_ref.s2p` and the c2 perturbations, not the current design files.
 
 ## Model
 
