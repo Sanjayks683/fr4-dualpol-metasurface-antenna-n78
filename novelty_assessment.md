@@ -35,6 +35,7 @@ That claim stands only if two things hold:
 | L | Gao S.-P. et al., IEEE TAP 2003 | Aperture-coupled stacked patches, H-shaped aperture | 24.4% | > 30 dB | F/B > 22 dB | Measured |
 | M | Liang, Zhong, Wang, MOTL 2005 | Slot-coupled stacked patch, orthogonal H-slots | 8.8–9.8 GHz | > 40.5 dB | — | Measured |
 | N | Rostan & Wiesbeck, IEEE APS 1995 | Design study: isolation falls as bandwidth rises | — | > 45 dB (subarray) | — | Study |
+| O | Huang, Li, Liu, IEEE TAP 2020 | Patch with four triangular slots on three substrates; two crosswise coupled lines for symmetry; **single-ended**, no differential network | 5G NR | "high" (value not given) | 0.06 λ0 profile, 1 × 2 subarray also tested | Measured |
 | — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.135–3.985 / 3.175–4.110 GHz (23.9% / 25.7%) | **≥ 43.3 dB** | 7.92–8.78 dBi, **89–93% on FR4**, XPD ≥ 38 dB | Simulated |
 
 ## 3. Claim by claim
@@ -45,7 +46,7 @@ That claim stands only if two things hold:
 | Symmetric T-slot arrangement for isolation | **Not new** | J uses a T formation; orthogonal-slot symmetry is classic (L, M, N) |
 | Equivalent-circuit model of a metasurface dual-pol n78 antenna | **Not new on its own** | E extracts one. What this work adds is a validated predictive model, described in the next row. |
 | Two-resonance (parallel + series) circuit that **predicts** the stub-length response without refitting, with a measured dimension-to-element map | **Supporting contribution** | Validated against 12 one-dimension HFSS runs: patch length and width move only their own port's patch resonance (−60 and −51 MHz/mm, cross-terms ≤ 4 MHz/mm), and each slot sets its own port's coupling. This turns the design into a method and suits a paper's analysis section rather than its title. |
-| **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Likely new** | The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown. |
+| **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Likely new** | The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown, and from O's: O is single-ended, targets 5G NR and reports "high isolation" without a value in its abstract. |
 | > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 81–86% → 89–93% progression on FR4 is a strong supporting figure. |
 | Isolation robust to assembly misalignment (≤ 1.5 dB for 0.5 mm offsets, ≥ 41.8 dB) | **Supporting contribution** | Rarely reported for symmetry-based isolation; supports the practicality of the single-ended approach |
 
@@ -61,7 +62,7 @@ That claim stands only if two things hold:
 
 **Before submitting:**
 - Measure the prototype. Isolation of about 38 dB or better keeps claim 1 credible against D's 32 dB; the title's "over 40 dB" needs at least 40 dB measured.
-- Read the full texts of A, C, D and E to confirm their feed types and substrates. If any single-ended design reports over 40 dB at n78, narrow claim 1 to the FR4 and efficiency angle.
+- Read the full texts of A, C, D, E and O to confirm their feed types, substrates and isolation values. O (Huang 2020, single-ended, 5G NR) is the most important: found in October 2026, after the first search. If any single-ended design reports over 40 dB at n78, narrow claim 1 to the FR4 and efficiency angle.
 - Cite A, B, D and E directly in the paper's comparison table. A reviewer will know them.
 
 ## 5. References (verified)
@@ -80,3 +81,4 @@ That claim stands only if two things hold:
 12. S.-P. Gao, J. L.-W. Li, M. S. Leong, T.-S. Yeo, "A broad-band dual-polarized microstrip patch antenna with aperture coupling," *IEEE Trans. Antennas Propag.*, 2003. doi:10.1109/TAP.2003.811080
 13. X. Liang, S.-S. Zhong, W. Wang, "Design of a high isolation dual-polarized slot-coupled microstrip antenna," *Microw. Opt. Technol. Lett.*, vol. 47, pp. 212–215, 2005. doi:10.1002/mop.21126
 14. F. Rostan, W. Wiesbeck, "Design considerations for dual polarized aperture-coupled microstrip patch antennas," *IEEE APS Int. Symp.*, 1995. doi:10.1109/APS.1995.531005
+15. H. Huang, X. Li, Y. Liu, "A low-profile, single-ended and dual-polarized patch antenna for 5G application," *IEEE Trans. Antennas Propag.*, 2020. doi:10.1109/TAP.2019.2948743
