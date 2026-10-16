@@ -1,0 +1,14 @@
+BATCH f1: 6 variants, 2026-10-16 16:43
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f1_ref.aedt
+f1_ref                 cov=100.0/100.0% worst11=-11.76 worst22=-16.20 iso_min= 46.34@3.570 iso_peak= 57.20 dS=0.0095941  2.2 min  | 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f1_lumped.aedt
+f1_lumped              cov=100.0/100.0% worst11=-10.17 worst22=-11.58 iso_min= 55.72@3.315 iso_peak= 62.53 dS=0.0079292  1.6 min  | PORT_MODEL = "lumped"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f1_dcoax.aedt
+f1_dcoax               cov=100.0/100.0% worst11=-12.00 worst22=-16.65 iso_min= 50.99@3.300 iso_peak= 62.71 dS=0.0090706  1.7 min  | DUMMY_COAX = True
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f1_dstrip.aedt
+f1_dstrip              cov=100.0/100.0% worst11=-11.73 worst22=-16.49 iso_min= 45.34@3.535 iso_peak= 51.78 dS=0.0092448  1.7 min  | DUMMY_STRIP = "gap"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f1_dcoax_dstrip.aedt
+f1_dcoax_dstrip        cov=100.0/100.0% worst11=-11.86 worst22=-15.77 iso_min= 46.13@3.385 iso_peak= 50.51 dS=0.0057738  1.9 min  | DUMMY_COAX = True; DUMMY_STRIP = "gap"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f1_dcoax_short.aedt
+f1_dcoax_short         cov=100.0/100.0% worst11=-12.00 worst22=-16.68 iso_min= 46.42@3.355 iso_peak= 51.42 dS=0.008555  1.6 min  | DUMMY_COAX = True; DUMMY_STRIP = "short"
+BATCH DONE 16:54

@@ -1,0 +1,20 @@
+BATCH f2: 9 variants, 2026-10-16 16:55
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_pr18.aedt
+f2_pr18                cov=100.0/100.0% worst11=-11.80 worst22=-16.72 iso_min= 49.00@3.540 iso_peak= 58.69 dS=0.0093328  1.9 min  | SETUP_PERCENT_REFINEMENT = 18
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_tet3500.aedt
+f2_tet3500             cov=100.0/100.0% worst11=-11.71 worst22=-16.25 iso_min= 45.57@3.555 iso_peak= 52.53 dS=0.0064565  2.0 min  | SETUP_MAX_TET_INCREASE = 3500
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_dcoax_pr18.aedt
+f2_dcoax_pr18          cov=100.0/100.0% worst11=-11.87 worst22=-16.22 iso_min= 44.34@3.535 iso_peak= 45.62 dS=0.0098671  2.0 min  | DUMMY_COAX = True; SETUP_PERCENT_REFINEMENT = 18
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_dcoax_tet3500.aedt
+f2_dcoax_tet3500       cov=100.0/100.0% worst11=-12.21 worst22=-17.51 iso_min= 48.81@3.700 iso_peak= 53.84 dS=0.0068253  1.5 min  | DUMMY_COAX = True; SETUP_MAX_TET_INCREASE = 3500
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_ds005.aedt
+f2_ds005               cov=100.0/100.0% worst11=-11.74 worst22=-15.97 iso_min= 47.40@3.570 iso_peak= 59.96 dS=0.0049528  2.2 min  | SETUP_MAX_DELTA_S = 0.005; SETUP_MAX_PASSES = 19
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_bo2.aedt
+f2_bo2                 cov=100.0/100.0% worst11=-10.89 worst22=-13.88 iso_min= 46.76@3.595 iso_peak= 53.33 dS=0.0038192  5.8 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_bo2_pr18.aedt
+f2_bo2_pr18            cov=100.0/100.0% worst11=-10.89 worst22=-14.07 iso_min= 45.94@3.570 iso_peak= 51.43 dS=0.0043716  4.9 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; SETUP_PERCENT_REFINEMENT = 18
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_dcoax_bo2.aedt
+f2_dcoax_bo2           cov=100.0/100.0% worst11=-11.03 worst22=-13.70 iso_min= 49.21@3.330 iso_peak= 57.06 dS=0.0036932  6.0 min  | DUMMY_COAX = True; SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f2_mixed.aedt
+f2_mixed               cov=100.0/100.0% worst11=-11.75 worst22=-15.68 iso_min= 45.94@3.570 iso_peak= 53.94 dS=0.0061731  2.4 min  | SETUP_BASIS_ORDER = -1; SETUP_MAX_DELTA_S = 0.005
+BATCH DONE 17:24

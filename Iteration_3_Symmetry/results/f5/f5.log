@@ -1,0 +1,14 @@
+BATCH f5: 6 variants, 2026-10-16 22:10
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f5_dc_ms_p05.aedt
+f5_dc_ms_p05           cov=100.0/100.0% worst11=-11.08 worst22=-13.78 iso_min= 49.20@3.335 iso_peak= 52.62 dS=0.0042678  5.8 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; HARDWARE_VARS = [(k, {'ms_dx': '0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f5_dc_ms_m05.aedt
+f5_dc_ms_m05           cov=100.0/100.0% worst11=-11.02 worst22=-13.71 iso_min= 48.31@3.310 iso_peak= 56.35 dS=0.0022792  6.4 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; HARDWARE_VARS = [(k, {'ms_dx': '-0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f5_dc_pa_p05.aedt
+f5_dc_pa_p05           cov=100.0/100.0% worst11=-10.98 worst22=-13.61 iso_min= 46.83@3.300 iso_peak= 51.47 dS=0.0044704  6.5 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; HARDWARE_VARS = [(k, {'patch_dx': '0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f5_dc_pa_m05.aedt
+f5_dc_pa_m05           cov=100.0/100.0% worst11=-11.00 worst22=-13.61 iso_min= 52.93@3.795 iso_peak= 56.32 dS=0.0040611  6.3 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; HARDWARE_VARS = [(k, {'patch_dx': '-0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f5_ms_p05.aedt
+f5_ms_p05              cov=100.0/100.0% worst11=-10.81 worst22=-13.73 iso_min= 46.07@3.570 iso_peak= 51.93 dS=0.0029157  5.9 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; HARDWARE_VARS = [(k, {'ms_dx': '0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f5_ms_m05.aedt
+f5_ms_m05              cov=100.0/100.0% worst11=-10.84 worst22=-13.82 iso_min= 45.51@3.610 iso_peak= 52.62 dS=0.0048369  5.7 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; HARDWARE_VARS = [(k, {'ms_dx': '-0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+BATCH DONE 22:47

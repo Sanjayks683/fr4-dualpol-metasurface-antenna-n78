@@ -1,0 +1,221 @@
+{
+  "S11": {
+    "at_3p5_dB": -11.92,
+    "worst_in_band_dB": -11.35,
+    "band_coverage_pct": 100.0,
+    "minus10dB_band_GHz": [
+      3.16,
+      3.985
+    ],
+    "fractional_bw_pct": 23.1
+  },
+  "S22": {
+    "at_3p5_dB": -18.04,
+    "worst_in_band_dB": -14.02,
+    "band_coverage_pct": 100.0,
+    "minus10dB_band_GHz": [
+      3.205,
+      4.155
+    ],
+    "fractional_bw_pct": 25.8
+  },
+  "S21": {
+    "at_3p5_dB": -53.8,
+    "worst_isolation_in_band_dB": 52.06,
+    "best_isolation_in_band_dB": 58.23
+  },
+  "ECC_max_in_band": 6.62e-07,
+  "consistency": {
+    "reciprocity_max_abs_S21_minus_S12": 0.0,
+    "power_balance_max_abs_error_P1": 0.00375,
+    "power_balance_max_abs_error_P2": 0.00289
+  },
+  "Zin_3p5_ohm": {
+    "P1": [
+      67.5,
+      24.9
+    ],
+    "P2": [
+      42.2,
+      -8.6
+    ]
+  },
+  "far_field": {
+    "P1": {
+      "freq_GHz": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8
+      ],
+      "peak_realized_gain_dBi": [
+        8.15,
+        8.35,
+        8.44,
+        8.48,
+        8.5,
+        8.48
+      ],
+      "broadside_copol_realized_gain_dBi": [
+        8.15,
+        8.35,
+        8.44,
+        8.48,
+        8.49,
+        8.46
+      ],
+      "broadside_XPD_dB": [
+        50.4,
+        49.7,
+        49.0,
+        48.8,
+        49.0,
+        49.9
+      ],
+      "radiation_efficiency_pct": [
+        87.8,
+        89.2,
+        89.6,
+        89.1,
+        88.0,
+        86.4
+      ],
+      "total_efficiency_pct": [
+        83.9,
+        84.6,
+        83.6,
+        82.4,
+        81.4,
+        80.1
+      ],
+      "cuts": {
+        "E-plane 3.3GHz": {
+          "HPBW_deg": 56.0,
+          "broadside_copol_dBi": 8.15,
+          "front_to_back_dB": 13.2,
+          "max_cross_within_HPBW_rel_dB": -30.2
+        },
+        "E-plane 3.5GHz": {
+          "HPBW_deg": 54.0,
+          "broadside_copol_dBi": 8.44,
+          "front_to_back_dB": 12.8,
+          "max_cross_within_HPBW_rel_dB": -36.5
+        },
+        "E-plane 3.8GHz": {
+          "HPBW_deg": 52.0,
+          "broadside_copol_dBi": 8.46,
+          "front_to_back_dB": 10.9,
+          "max_cross_within_HPBW_rel_dB": -29.1
+        },
+        "H-plane 3.3GHz": {
+          "HPBW_deg": 72.0,
+          "broadside_copol_dBi": 8.15,
+          "front_to_back_dB": 13.2,
+          "max_cross_within_HPBW_rel_dB": -48.1
+        },
+        "H-plane 3.5GHz": {
+          "HPBW_deg": 72.0,
+          "broadside_copol_dBi": 8.44,
+          "front_to_back_dB": 12.8,
+          "max_cross_within_HPBW_rel_dB": -48.0
+        },
+        "H-plane 3.8GHz": {
+          "HPBW_deg": 70.0,
+          "broadside_copol_dBi": 8.46,
+          "front_to_back_dB": 10.9,
+          "max_cross_within_HPBW_rel_dB": -49.8
+        }
+      }
+    },
+    "P2": {
+      "freq_GHz": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8
+      ],
+      "peak_realized_gain_dBi": [
+        7.68,
+        8.1,
+        8.39,
+        8.6,
+        8.73,
+        8.76
+      ],
+      "broadside_copol_realized_gain_dBi": [
+        7.55,
+        7.99,
+        8.3,
+        8.51,
+        8.62,
+        8.61
+      ],
+      "broadside_XPD_dB": [
+        45.9,
+        46.9,
+        47.6,
+        47.7,
+        47.3,
+        46.8
+      ],
+      "radiation_efficiency_pct": [
+        87.3,
+        89.0,
+        89.9,
+        90.3,
+        90.2,
+        89.8
+      ],
+      "total_efficiency_pct": [
+        83.6,
+        87.2,
+        88.6,
+        89.0,
+        89.1,
+        88.6
+      ],
+      "cuts": {
+        "E-plane 3.3GHz": {
+          "HPBW_deg": 56.0,
+          "broadside_copol_dBi": 7.55,
+          "front_to_back_dB": 10.4,
+          "max_cross_within_HPBW_rel_dB": -45.8
+        },
+        "E-plane 3.5GHz": {
+          "HPBW_deg": 54.0,
+          "broadside_copol_dBi": 8.3,
+          "front_to_back_dB": 10.6,
+          "max_cross_within_HPBW_rel_dB": -47.6
+        },
+        "E-plane 3.8GHz": {
+          "HPBW_deg": 52.0,
+          "broadside_copol_dBi": 8.61,
+          "front_to_back_dB": 9.6,
+          "max_cross_within_HPBW_rel_dB": -46.7
+        },
+        "H-plane 3.3GHz": {
+          "HPBW_deg": 72.0,
+          "broadside_copol_dBi": 7.55,
+          "front_to_back_dB": 10.4,
+          "max_cross_within_HPBW_rel_dB": -22.9
+        },
+        "H-plane 3.5GHz": {
+          "HPBW_deg": 72.0,
+          "broadside_copol_dBi": 8.3,
+          "front_to_back_dB": 10.6,
+          "max_cross_within_HPBW_rel_dB": -24.1
+        },
+        "H-plane 3.8GHz": {
+          "HPBW_deg": 68.0,
+          "broadside_copol_dBi": 8.61,
+          "front_to_back_dB": 9.6,
+          "max_cross_within_HPBW_rel_dB": -22.0
+        }
+      }
+    }
+  }
+}

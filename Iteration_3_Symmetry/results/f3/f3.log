@@ -1,0 +1,14 @@
+BATCH f3: 6 variants, 2026-10-16 17:24
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f3_dcoax_pr18.aedt
+f3_dcoax_pr18          cov=100.0/100.0% worst11=-10.95 worst22=-13.65 iso_min= 49.87@3.375 iso_peak= 50.95 dS=0.0029905  7.0 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; SETUP_PERCENT_REFINEMENT = 18
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f3_lumped.aedt
+f3_lumped              cov= 95.0/100.0% worst11= -9.52 worst22=-10.60 iso_min= 54.05@3.345 iso_peak= 62.12 dS=0.0044843  4.4 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; PORT_MODEL = "lumped"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f3_dcoax_dstrip.aedt
+f3_dcoax_dstrip        cov=100.0/100.0% worst11=-11.01 worst22=-13.68 iso_min= 48.26@3.310 iso_peak= 57.73 dS=0.0032817  6.1 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; DUMMY_STRIP = "gap"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f3_dcoax_short.aedt
+f3_dcoax_short         cov=100.0/100.0% worst11=-11.05 worst22=-13.70 iso_min= 49.02@3.310 iso_peak= 56.97 dS=0.0036495  6.4 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; DUMMY_STRIP = "short"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f3_dstrip.aedt
+f3_dstrip              cov=100.0/100.0% worst11=-10.86 worst22=-13.98 iso_min= 46.44@3.595 iso_peak= 52.68 dS=0.0048319  4.6 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_STRIP = "gap"
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f3_dcoax_ext1.aedt
+f3_dcoax_ext1          cov=100.0/100.0% worst11=-10.64 worst22=-13.06 iso_min= 48.47@3.655 iso_peak= 52.13 dS=0.0045285  5.3 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; DUMMY_COAX = True; HARDWARE_VARS = [(k, "1mm" if k == "coax_ext" else v) for k, v in HARDWARE_VARS]
+BATCH DONE 17:58

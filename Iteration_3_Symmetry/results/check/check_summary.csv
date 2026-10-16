@@ -1,0 +1,3 @@
+run,S11_worst_n78_dB,S22_worst_n78_dB,S11_cov_n78_pct,S22_cov_n78_pct,iso_min_n78_dB,iso_min_at_GHz,iso_min_3p2_4p0_dB,iso_peak_n78_dB,max_abs_dS21_vs_ref_dB
+f1_ref,-11.76,-16.2,100.0,100.0,46.34,3.57,46.34,57.2,
+main_design,-11.76,-16.2,100.0,100.0,46.29,3.575,46.29,57.2,-91.0

@@ -1,0 +1,10 @@
+BATCH v1: 4 variants, 2026-10-16 17:59
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_v1_hw.aedt
+v1_hw                  cov=100.0/100.0% worst11=-11.07 worst22=-14.00 iso_min= 47.33@3.590 iso_peak= 58.31 dS=0.0049092  8.8 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_v1_hw_pr18.aedt
+v1_hw_pr18             cov=100.0/100.0% worst11=-11.01 worst22=-13.87 iso_min= 46.26@3.595 iso_peak= 55.63 dS=0.0035888  10.6 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; SETUP_PERCENT_REFINEMENT = 18
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_v1_hw_h375.aedt
+v1_hw_h375             cov=100.0/100.0% worst11=-10.18 worst22=-13.22 iso_min= 45.97@3.585 iso_peak= 54.22 dS=0.0042481  8.4 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; DESIGN_VARS = [(k, "3.75mm" if k == "air_h1" else val) for k, val in DESIGN_VARS]
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_v1_hw_h425.aedt
+v1_hw_h425             cov=100.0/100.0% worst11=-11.01 worst22=-14.91 iso_min= 45.73@3.600 iso_peak= 55.63 dS=0.0041897  10.7 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; DESIGN_VARS = [(k, "4.25mm" if k == "air_h1" else val) for k, val in DESIGN_VARS]
+BATCH DONE 18:37
