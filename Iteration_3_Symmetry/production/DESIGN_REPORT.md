@@ -16,7 +16,7 @@ The ports are decoupled by symmetry. A passive **mirror cable** and a **0.45 mm 
 | Peak realized gain | 8.34–8.53 dBi (port 1), 7.93–8.63 dBi (port 2) |
 | Radiation efficiency | 85.8–89.8% |
 | Broadside cross-polarization | ≥ 36.3 dB below co-pol |
-| Front-to-back ratio | 8.9–13.0 dB |
+| Front-to-back ratio | 8.9–13.0 dB (17.2–29.5 dB with the optional reflector, Section 4b) |
 | Envelope correlation coefficient | ≤ 9 × 10⁻⁶ |
 
 All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 with second-order elements and a mesh adapted at 3.3, 3.55 and 3.8 GHz.
@@ -67,6 +67,23 @@ Figures in `figures/`: `sparams.png`, `gain_efficiency.png`, `patterns.png`.
 
 Beamwidth: 50–56° in the E-plane, 68–72° in the H-plane. Front-to-back ratio: 10.8–13.0 dB (port 1), 8.9–10.5 dB (port 2).
 
+## 4b. Optional reflector
+
+The antenna radiates partly backward through its slots, which limits the front-to-back ratio to 9–13 dB. A plain aluminium plate, 70 × 70 mm, mounted below the feed board on nylon spacers raises it to 17–30 dB and adds some gain. The boards are unchanged, and the cables stay between the feed board and the plate. Figure: `figures/reflector_option.png`. Same model and solver settings as above; the isolation values are single-mesh values with the same uncertainty described above.
+
+| Quantity (3.3–3.8 GHz) | No reflector | Reflector 10 mm below | Reflector 15 mm below |
+| :--- | :---: | :---: | :---: |
+| Total height | 10.9 mm | 20.9 mm | 25.9 mm |
+| Front-to-back ratio | 8.9–13.0 dB | 17.9–27.9 dB | 17.2–29.5 dB |
+| Peak realized gain, port 1 / port 2 | 8.34–8.53 / 7.93–8.63 dBi | 8.38–8.64 / 8.18–8.68 dBi | 8.54–8.70 / 8.42–9.16 dBi |
+| Worst S11 / S22 | −12.25 / −16.83 dB | −10.78 / −14.74 dB | −11.10 / −15.07 dB |
+| −10 dB band, port 1 / port 2 | 25.6% / 25.1% | 23.0% / 26.2% | 23.2% / 24.6% |
+| Radiation efficiency | 85.8–89.8% | 85.3–90.1% | 85.3–90.0% |
+| Broadside cross-polarization | ≥ 36.3 dB | ≥ 39.5 dB | ≥ 40.4 dB |
+| Isolation (one mesh) | 36.5 dB | 45.9 dB | 50.8 dB |
+
+**Use the low-profile antenna** where height matters. **Add the 15 mm reflector** for a base-station panel, where a ground plate is normally present anyway: it gives the highest gain and front-to-back ratio. The 10 mm option is a compromise, but its port-1 match margin is only 0.8 dB. Parts: items 12 and 13 of `bill_of_materials.csv`.
+
 ## 5. Tolerances
 
 Hardware model, strict mesh, one case per run. Every case keeps both ports matched across all of n78.
@@ -114,7 +131,7 @@ Profiles are in wavelengths at each design's centre frequency (Le Thi: 12.5 mm a
 - **Balanced single-ended feed.** A passive mirror cable plus a printed patch offset compensate the single-ended feed's own asymmetry. Balancing cables with dummy lines is known in other antenna types (US 3,041,606, 1962); its combination with a compensating patch offset in a slot-coupled metasurface stack is the specific feature of this design.
 - **All-FR4 with about 86–90% efficiency.** Air-facing radiators and coax-fed short microstrips keep the fields out of the lossy laminate.
 - **Wider bandwidth than the single-ended designs** (25% against 12–20%).
-- **Behind on:** profile (0.127 λ against 0.045–0.08 λ for metasurface-radiator designs) and front-to-back ratio (9–13 dB without a reflector). The isolation advantage over single-ended designs must be confirmed by measurement.
+- **Behind on:** profile (0.127 λ against 0.045–0.08 λ for metasurface-radiator designs), and front-to-back ratio without the optional reflector (9–13 dB; 17–30 dB with it). The isolation advantage over single-ended designs must be confirmed by measurement.
 
 ## 9. Production and test
 

@@ -193,3 +193,29 @@ fig.tight_layout()
 fig.savefig(os.path.join(OUT, "patterns.png"), dpi=160)
 plt.close(fig)
 print("figures written to", OUT)
+
+
+# --- reflector option: co-pol realized gain at 3.5 GHz, E-planes, without and with the reflector ---
+CFG = [("p7_final_strict", "No reflector (10.9 mm)", "#9aa5b1", "-"),
+       ("p7_final_refl10", "Reflector 10 mm below (20.9 mm)", C3, "--"),
+       ("p7_final_refl15", "Reflector 15 mm below (25.9 mm)", C1, "-")]
+fig, axes = plt.subplots(1, 2, figsize=(11, 5), subplot_kw={"projection": "polar"})
+for ax, (p, phi, title) in zip(axes, (("P1", "0deg", "Port 1, E-plane"), ("P2", "90deg", "Port 2, E-plane"))):
+    for d, lab, col, ls in CFG:
+        cuts = pd.read_csv(os.path.join(EXP, "results", "phase7", d, "farfield_cuts_%s.csv" % p))
+        th = cuts.iloc[:, 0].values.astype(float)
+        o = np.argsort(th)
+        rg = column(cuts, "dB(RealizedGainTotal)", Freq="3.5GHz", Phi=phi)[o]
+        ax.plot(np.deg2rad(th[o]), np.clip(rg, -30, 12), color=col, lw=2, ls=ls, label=lab)
+    ax.set_theta_zero_location("N")
+    ax.set_theta_direction(-1)
+    ax.set_ylim(-30, 12)
+    ax.set_yticks([-20, -10, 0, 10])
+    ax.tick_params(labelsize=8)
+    ax.set_title(title, color=INK, fontsize=11, pad=12)
+axes[1].legend(loc="lower right", bbox_to_anchor=(1.35, -0.12), frameon=False, fontsize=9)
+fig.suptitle("Realized gain (dBi) at 3.5 GHz: optional reflector", color=INK, fontsize=12)
+fig.tight_layout()
+fig.savefig(os.path.join(OUT, "reflector_option.png"), dpi=160)
+plt.close(fig)
+print("reflector figure written")

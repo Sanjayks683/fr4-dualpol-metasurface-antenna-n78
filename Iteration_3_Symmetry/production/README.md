@@ -50,6 +50,23 @@ All values are for the hardware model: 35 µm rough copper, nylon standoffs and 
 
 **Isolation accuracy.** At 36–50 dB, |S21| is 0.003–0.016, comparable to the mesh stopping criterion. Within the Student licence's 64,000-element limit, the same design gives different isolation on different meshes. Three strict meshes gave 36.5, 38.8 and 46.3 dB. Match, gain, efficiency and patterns agree within about 1 dB. The isolation is therefore quoted as a range, and the measurement sets the value.
 
+## Optional reflector
+
+The antenna radiates partly backward through its slots, which limits the front-to-back ratio to 9–13 dB. A plain aluminium plate, 70 × 70 mm, mounted below the feed board on nylon spacers raises it to 17–30 dB and adds some gain. The boards are unchanged, and the cables stay between the feed board and the plate. Figure: `figures/reflector_option.png`. Same model and solver settings as above; the isolation values are single-mesh values with the same uncertainty described in the note above.
+
+| Quantity (3.3–3.8 GHz) | No reflector | Reflector 10 mm below | Reflector 15 mm below |
+| :--- | :---: | :---: | :---: |
+| Total height | 10.9 mm | 20.9 mm | 25.9 mm |
+| Front-to-back ratio | 8.9–13.0 dB | 17.9–27.9 dB | 17.2–29.5 dB |
+| Peak realized gain, port 1 / port 2 | 8.34–8.53 / 7.93–8.63 dBi | 8.38–8.64 / 8.18–8.68 dBi | 8.54–8.70 / 8.42–9.16 dBi |
+| Worst S11 / S22 | −12.25 / −16.83 dB | −10.78 / −14.74 dB | −11.10 / −15.07 dB |
+| −10 dB band, port 1 / port 2 | 25.6% / 25.1% | 23.0% / 26.2% | 23.2% / 24.6% |
+| Radiation efficiency | 85.8–89.8% | 85.3–90.1% | 85.3–90.0% |
+| Broadside cross-polarization | ≥ 36.3 dB | ≥ 39.5 dB | ≥ 40.4 dB |
+| Isolation (one mesh) | 36.5 dB | 45.9 dB | 50.8 dB |
+
+**Use the low-profile antenna** where height matters. **Add the 15 mm reflector** for a base-station panel, where a ground plate is normally present anyway: it gives the highest gain and front-to-back ratio. The 10 mm option is a compromise, but its port-1 match margin is only 0.8 dB. Parts: items 12 and 13 of `bill_of_materials.csv`.
+
 ## Tolerances
 
 Hardware model, strict mesh, one case per run. Every case keeps both ports matched across all of n78.

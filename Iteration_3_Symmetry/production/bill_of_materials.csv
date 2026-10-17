@@ -10,3 +10,5 @@ item,description,qty_per_antenna,suggested_order_qty,notes
 9,"Nylon M3 hex nut",4,10,"Never metal"
 10,"Nylon or PTFE M3 shim washers, 0.1 mm and 0.2 mm thick",0,10 of each,"For levelling the stack and retuning port 1 after measurement"
 11,"50 Ohm SMA termination (gender to suit the cable assemblies)",1,1,"Terminates the port not being measured; usually available in the lab"
+12,"Optional reflector: aluminium plate 70 x 70 x 1.5 mm, four 3.2 mm holes at (+-31, +-31) mm",1,2,"Only for the reflector configuration (front-to-back ratio about 17-30 dB, gain up to 9.2 dBi)"
+13,"Optional reflector spacers: nylon, unthreaded, M3 bore, 15.0 mm long (or 10.0 mm for the low-profile reflector option)",4,8,"Replace the nuts under the feed board; use M3 x 35 nylon screws, trimmed, with the nuts under the plate. Keep the coax cables and the mirror cable between the feed board and the plate, flat against the board"

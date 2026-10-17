@@ -22,6 +22,14 @@ VARIANTS = [
     ("p7_final_strict", HW + 'SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\n'
      'SETUP_MAX_PASSES = 16\nSETUP_MAX_TET_INCREASE = 3500\n'
      'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")'),
+    # final design with the optional 70 x 70 mm aluminium reflector, 15 mm and 10 mm below the feed board (strict mesh)
+    ("p7_final_refl15", HW + 'SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\n'
+     'SETUP_MAX_PASSES = 16\nSETUP_MAX_TET_INCREASE = 3500\nINCLUDE_REFLECTOR = True\n'
+     'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")'),
+    ("p7_final_refl10", HW + 'SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\n'
+     'SETUP_MAX_PASSES = 16\nSETUP_MAX_TET_INCREASE = 3500\nINCLUDE_REFLECTOR = True\n'
+     'DESIGN_VARS = [(k, "10mm" if k == "refl_h" else v) for k, v in DESIGN_VARS]\n'
+     'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")'),
 ]
 _only = os.environ.get("SYM_ONLY", "").split()
 if _only:
