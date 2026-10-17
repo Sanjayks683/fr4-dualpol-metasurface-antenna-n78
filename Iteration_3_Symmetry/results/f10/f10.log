@@ -1,0 +1,6 @@
+BATCH f10: 2 variants, 2026-10-17 04:24
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f10_cand_round.aedt
+f10_cand_round         cov=100.0/100.0% worst11=-11.24 worst22=-13.85 iso_min= 52.87@3.585 iso_peak= 56.83 dS=0.0048441  11.3 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; execfile(r"C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\candidate_design.py"); COAX_SHAPE = "round"; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f10_cand_mf.aedt
+f10_cand_mf            cov=100.0/100.0% worst11=-12.04 worst22=-17.34 iso_min= 46.33@3.785 iso_peak= 54.11 dS=0.0032282  26.6 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; execfile(r"C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\candidate_design.py"); SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]; SETUP_MIN_CONVERGED = 2; SETUP_MAX_PASSES = 20; 
+BATCH DONE 05:01

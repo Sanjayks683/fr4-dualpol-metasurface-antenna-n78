@@ -1,0 +1,14 @@
+BATCH f8: 6 variants, 2026-10-17 03:29
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f8_hw_dummy_only.aedt
+f8_hw_dummy_only       cov=100.0/100.0% worst11=-11.34 worst22=-13.92 iso_min= 49.25@3.730 iso_peak= 52.54 dS=0.0041733  8.5 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; DUMMY_COAX = True; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f8_hw_dummy_only_pr18.aedt
+f8_hw_dummy_only_pr18  cov=100.0/100.0% worst11=-11.29 worst22=-13.85 iso_min= 49.58@3.300 iso_peak= 60.16 dS=0.0042205  10.3 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; DUMMY_COAX = True; SETUP_PERCENT_REFINEMENT = 18; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f8_hw_offset_only.aedt
+f8_hw_offset_only      cov=100.0/100.0% worst11=-11.14 worst22=-13.90 iso_min= 46.47@3.655 iso_peak= 52.90 dS=0.0048648  9.3 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; HARDWARE_VARS = [(k, {'patch_dx': '-0.45mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f8_hw_offset_only_pr18.aedt
+f8_hw_offset_only_pr18 cov=100.0/100.0% worst11=-11.11 worst22=-14.02 iso_min= 45.27@3.630 iso_peak= 50.45 dS=0.0036625  11.0 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; HARDWARE_VARS = [(k, {'patch_dx': '-0.45mm'}.get(k, v)) for k, v in HARDWARE_VARS]; SETUP_PERCENT_REFINEMENT = 18; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f8_hw_nodummy_pa_p05.aedt
+f8_hw_nodummy_pa_p05   cov=100.0/100.0% worst11=-11.08 worst22=-13.88 iso_min= 43.55@3.565 iso_peak= 49.71 dS=0.0033662  8.0 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; HARDWARE_VARS = [(k, {'patch_dx': '0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f8_hw_nodummy_pa_m05.aedt
+f8_hw_nodummy_pa_m05   cov=100.0/100.0% worst11=-11.26 worst22=-14.21 iso_min= 49.41@3.620 iso_peak= 53.72 dS=0.004066  7.1 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; HARDWARE_VARS = [(k, {'patch_dx': '-0.5mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+BATCH DONE 04:23

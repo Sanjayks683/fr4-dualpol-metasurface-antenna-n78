@@ -6,7 +6,7 @@
 
 ## How it works
 
-The isolation comes from parity. Port 1's field is odd about the x = 0 symmetry plane and port 2's is even, so an exact mirror-symmetric antenna could not couple them. The only parts that are not mirror-symmetric are port 1's microstrip and its coax, which come in from the −x side. The experiment adds passive mirror copies of those parts on the +x side. They carry no signal, and their only job is to restore the symmetry.
+The isolation comes from parity. Port 1's field is odd about the x = 0 symmetry plane and port 2's is even, so an exact mirror-symmetric antenna could not couple them. The only parts that are not mirror-symmetric are port 1's microstrip and its coax, which come in from the −x side. The experiment adds passive mirror copies of those parts on the +x side. They carry no signal, and their job is to restore the symmetry. The design that worked best also moves the printed patch 0.45 mm off the symmetry line on purpose. It is therefore not exactly mirror-symmetric: the dummy removes part of the asymmetry, and the patch offset adds a small one that partly cancels what remains.
 
 ## Files
 
@@ -16,15 +16,18 @@ The isolation comes from parity. Port 1's field is odd about the x = 0 symmetry 
 | `Build_Symmetry.py` | Copy of the main build script, plus the dummy parts and the mesh settings. |
 | `Phase7_Symmetry.py` | Copy of the main far-field script, reading the values file in this folder. |
 | `run_batch.py` | IronPython batch runner. For each variant it builds, solves the S-parameter sweep and exports to `results\<batch>\`. |
-| `batch_f1.py` … `batch_f7.py`, `batch_v1.py` | Variant lists (each file says what its batch tests). |
+| `batch_f1.py` … `batch_f13.py`, `batch_v1.py` | Variant lists (each file says what its batch tests). `batch_f8b.py`, `batch_f9.py` and `batch_f12.py` were stopped or never run and have no results. |
+| `candidate_design.py` | The candidate (dummy coax + printed patch offset −0.45 mm), applied after the values file. |
 | `run_phase7.py` | Builds and runs the full Phase 7 far-field export for chosen variants, into `results\phase7\`. |
 | `summarize.py` | Match, isolation and the complex change in S21 against a reference run. |
 | `noise_check.py` | Compares complex S21 between runs, to separate real changes from mesh noise. |
 | `trim_model.py` | Per-frequency linear/quadratic model of S21 against the board offsets; finds the best trim. |
 | `route_launch_scan.py` | Port-1 launch scan for the symmetric routing, using the main design's fitted launch model (read-only). |
-| `sketch_feed.py`, `plot_isolation.py` | `feed_routing.png` and `isolation_comparison.png`. |
+| `sketch_feed.py`, `plot_isolation.py` | `feed_routing.png` and `isolation_comparison.png` (3.5 GHz-only meshes; see the review response). |
+| `factorial.py`, `paired.py`, `beam_xpd.py` | 2 × 2 ablation, like-for-like main/candidate pairs, in-beam cross-polarization. |
+| `audit_20261017/` | Independent review of commit a04afd8 and its audit scripts and data. |
 
-The trimmed design is: `DUMMY_COAX = True`, plus `patch_dx = -0.45mm` in `HARDWARE_VARS`, with the rest unchanged from the main design.
+The trimmed design is: `DUMMY_COAX = True`, plus `patch_dx = -0.45mm` in `HARDWARE_VARS`, with the rest unchanged from the main design. `patch_dx` moves only the printed patch copper; the patch board's FR4 and its screw holes stay where they are. In fabrication this means shifting the patch 0.45 mm in the patch board's artwork, not moving the board or redrilling holes. `candidate_design.py` names this configuration.
 
 HFSS projects go to `..\_sym_work\`, which git ignores. Run a batch from a command prompt:
 
@@ -55,7 +58,7 @@ All runs use the design model: coax feed, perfect conductors, no standoffs, with
 
 ### Accuracy at this isolation level
 
-At 46 dB, |S21| is about 0.005, below the adaptive-mesh target (ΔS ≤ 0.01). In the main design's assembly-tolerance runs (`..\Iteration_1_FR4\prefab_check\assembly_tolerance\`, hardware model), offsets that keep the mirror symmetry changed the complex S21 by 62–89% of its own size. Offsets that break the symmetry changed it by 22–68%. Run-to-run differences of a few dB at this level can therefore be mesh noise rather than physics.
+At 46 dB, |S21| is about 0.005, below the adaptive-mesh target (ΔS ≤ 0.01). In the main design's assembly-tolerance runs (`..\Iteration_1_FR4\prefab_check\assembly_tolerance\`, hardware model), offsets that keep the mirror symmetry changed the complex S21 by 62–89% of its own size. Offsets that break the symmetry changed it by 22–68%. That comparison cannot separate noise from physics: a change that keeps the symmetry can still alter the coupling this already asymmetric antenna has. Batch f2 measures the mesh noise properly, by solving the same geometry on different mesh paths.
 
 ### f2: mesh noise, and a more accurate solver
 
@@ -83,11 +86,11 @@ Batch f2 solved the same geometries again, changing only how the mesh is refined
 | + dummy coax, strip joined to it | −11.05 / −13.70 dB | 49.0 dB | 49.0 / 49.6 / 51.2 / 53.3 / 55.3 / 57.0 |
 | + dummy coax, cables end 1 mm past the board | −10.64 / −13.06 dB | 48.5 dB | 52.1 / 50.1 / 49.1 / 48.6 / 48.5 / 49.1 |
 | Dummy strip only | −10.86 / −13.98 dB | 46.4 dB | 52.7 / 49.5 / 47.3 / 46.4 / 47.4 / 50.5 |
-| No coax at all (lumped ports): the ceiling | −9.52 / −10.60 dB | **54.1 dB** | 54.1 / 54.2 / 54.9 / 56.3 / 58.4 / 62.1 |
+| No coax at all (lumped ports at the microstrip start) | −9.52 / −10.60 dB | **54.1 dB** | 54.1 / 54.2 / 54.9 / 56.3 / 58.4 / 62.1 |
 
 - **The dummy coax gives a repeatable +3 dB** in worst-case isolation (five runs, 48.3–49.9 dB). The dummy strip adds nothing.
 - **The cable beyond the board edge is not the problem;** the coax lying under the board is.
-- **A passive dummy recovers only about 3 of the 7–8 dB the cables cost.** It mirrors the cable's shape but not the current that the launch drives onto port 1's shield. The cleaner fix is to put port 1's cable on the symmetry line itself (batch f4).
+- **A passive dummy recovers about 3 dB.** Removing the coaxes altogether gives about 54 dB, but that run also changes the excitation, the loading and the match, so it is a comparison point, not a strict upper limit. A likely reason the dummy falls short is that it mirrors the cable's shape but not the current that the launch drives onto port 1's shield. Batch f4 tests putting port 1's cable on the symmetry line instead.
 
 ### v1: the main design re-checked with second-order elements
 
@@ -148,7 +151,7 @@ The hardware model adds 35 µm rough copper and the nylon standoffs, as for the 
 | Spacer 3.75 mm (−0.25) | −10.30 / −12.96 dB | 100% / 100% | 53.8 dB |
 | Spacer 4.25 mm (+0.25) | −11.22 / −14.88 dB | 100% / 100% | 52.5 dB |
 
-**Every case keeps at least 51.7 dB across n78,** about 5–6 dB above the main design, with the same match margins. The ±0.15 mm offset tolerance is wider than M3 screws in 3.2 mm holes need, so the patch offset can be set by where the patch board's holes are drilled; no adjustable trim is required.
+**Each tested case keeps at least 51.7 dB across n78,** about 5–6 dB above the main design, with similar match margins. Each error was varied on its own; combined errors, FR4 permittivity, board rotation and y offsets were not tested here (batch f9). The thin-spacer case keeps only 0.3 dB of port-1 match margin, as weak as the main design's. The patch offset is set by the PCB artwork, but the patch board must still be registered to the feed board within about ±0.15 mm. M3 screws in 3.2 mm holes alone do not guarantee that; locating pins or a tolerance stack-up would be needed.
 
 ### Far field: trimmed design against the main design
 
@@ -161,14 +164,15 @@ Both designs solved with `run_phase7.py` (hardware model, second-order elements)
 | Realized gain P1 / P2 | 8.05–8.29 / 7.73–8.73 dBi | 8.15–8.50 / 7.68–8.76 dBi |
 | Radiation efficiency P1 / P2 | 86.4–89.6 / 87.3–90.2% | 86.4–89.6 / 87.3–90.3% |
 | Broadside XPD P1 / P2 | ≥ 38.6 / ≥ 38.9 dB | **≥ 48.8 / ≥ 45.9 dB** |
+| Worst co/cross ratio inside the 3 dB beam (principal planes) | 18.9 dB (P2 H-plane) | 19.1 dB (P2 H-plane) |
 | F/B P1 / P2 | 10.7–13.6 / 9.6–10.7 dB | 10.9–13.2 / 9.6–10.6 dB |
 | HPBW E / H at 3.5 GHz | 54–56° / 70–72° | 54° / 72° |
 
-The trim costs nothing elsewhere. Gain, efficiency, front-to-back ratio and beamwidth are unchanged, and port-1 gain rises 0.1–0.2 dB. **Broadside cross-polarization improves by 7–10 dB.** That is the same parity improvement seen from the radiation side: a purer odd/even split means less coupling between the ports and less cross-polarization.
+The trim costs nothing elsewhere. Gain, efficiency, front-to-back ratio and beamwidth are unchanged, and port-1 gain rises 0.1–0.2 dB. **Broadside cross-polarization improves by 7–10 dB**, and so does the in-beam ratio in three of the four principal planes (P1 H-plane 47–50 dB against 25–36 dB). Port 2's H-plane does not improve: its co/cross ratio inside the beam stays near 19–21 dB in both designs (`beam_xpd.py`). Describe the improvement as broadside polarization purity, not as 45–50 dB across the whole beam.
 
-The second-order solution also gives the main design about 2.5 points less radiation efficiency (86–90%) and 0.1–0.25 dB less gain than its documented first-order values (89–93%, 7.9–8.8 dBi). Expect the prototype to fall between the two.
+The second-order solution also gives the main design about 2.5 points less radiation efficiency (86–90%) and 0.1–0.25 dB less gain than its documented first-order values (89–93%, 7.9–8.8 dBi). Neither solution brackets the hardware; quote the second-order values as the current best estimate. Total efficiency including mismatch is about 80–89%.
 
-## Conclusions
+## Conclusions at commit a04afd8 (superseded by the review response below)
 
 1. **The idea works in simulation.** A passive dummy coax, mirroring port 1's coax about the symmetry plane, plus a −0.45 mm x offset of the patch board raise the worst-case isolation across n78 from 46–47 dB to **52–55 dB** in the hardware model. It stays at **≥ 51.7 dB** with the patch offset off by ±0.15 mm or the spacer off by ±0.25 mm. Match, gain, efficiency and front-to-back ratio are unchanged, and broadside XPD improves by 7–10 dB.
 2. **What does not work:** a mirrored dummy microstrip (no effect); routing port 1's cable along the symmetry line (−4 dB, because the longer microstrip adds asymmetry); trimming with the metasurface board (its effect is 90° out of phase with the residual coupling).
@@ -176,7 +180,7 @@ The second-order solution also gives the main design about 2.5 points less radia
 4. **Simulation accuracy:** isolation above about 45 dB needs second-order elements in the Student edition. First-order results vary ±3 dB from mesh to mesh at that level.
 5. **The main design is unchanged** and still ready to build. On the more accurate solver it covers n78 with 46–47 dB isolation; its thin-spacer case keeps only 0.2 dB of port-1 match margin.
 
-## Not done yet
+## Not done yet (at commit a04afd8)
 
 - Fabrication files for this design: the dummy coax's ground strip and vias on the feed board, and the patch board's mounting holes moved by 0.45 mm. The main fabrication package is untouched.
 - A measured prototype. Isolation above 50 dB is sensitive to how the cables are routed and to assembly; the result has to be measured.
@@ -185,3 +189,72 @@ The second-order solution also gives the main design about 2.5 points less radia
 ## Result folders
 
 Each `results\<batch>\` holds that batch's Touchstone and convergence files, its log and `<batch>_summary.csv`, plus copies of the reference runs it was compared against.
+
+## Review response and stricter checks (17 October 2026)
+
+An independent review of commit a04afd8 is in `audit_20261017/REVIEW.md`, with its audit code and data. Its findings, and what was done about each:
+
+| Review finding | What was done | Outcome |
+| :--- | :--- | :--- |
+| The > 50 dB result is not established against mesh error | Solved again with the mesh adapted at 3.3, 3.55 and 3.8 GHz and two consecutive converged passes (batches f10, f11, f13). A finer step (f12) was stopped because such meshes exceed the Student limit: `f11_dummy_mf` was rejected at 64,130 tetrahedra. | **Isolation depends strongly on how the mesh is adapted (below). The > 50 dB figures are withdrawn.** |
+| The dummy is a square PEC bar, not a real part | `COAX_SHAPE = "round"`: 16-sided copper shields for the driven coaxes and the dummy, on an explicit 3 mm copper strip with a solder fillet (`f10_cand_round`) | 52.9 dB against 52.1–54.6 dB for the square model on the same mesh setting. The simplification did not change the result at that setting. |
+| No offset-only case, so the mechanism is unproven | 2 × 2 ablation on both mesh settings (`factorial.py`, batches f8 and f13) | Not resolved: the two mesh settings disagree (below). |
+| The patch offset was described as a board move | Wording corrected; `candidate_design.py` defines the candidate | The model shifts only the printed patch copper. |
+| XPD was quoted at broadside only | `beam_xpd.py` | Confirmed: inside the beam, port 2's H-plane co/cross ratio is 19–21 dB in both designs. |
+| The noise analysis was overstated; "ceiling"; "prototype between two solutions" | Wording corrected above | — |
+| Tolerances were varied one at a time; port 1 has a thin-spacer margin of 0.3 dB | `batch_f9.py` (combined errors on the 3.5 GHz mesh) was stopped, because that mesh setting is now in doubt. The thin-spacer match was re-checked on the strict mesh (f13). | See below. |
+
+### Isolation depends on how the mesh is adapted
+
+Like-for-like pairs: same settings and same mesh path for the main design and the candidate, hardware model unless stated (`paired.py`).
+
+| Setting | Mesh | Worst isolation, main / candidate | Band average (rms S21), main / candidate |
+| :--- | :--- | :---: | :---: |
+| Design model, 2nd order, adapted at 3.5 GHz | 1 | 46.8 / 51.3 dB (+4.6) | 48.4 / 52.4 dB (+4.0) |
+| Design model, 2nd order, adapted at 3.5 GHz | 2 | 45.9 / 51.1 dB (+5.1) | 47.5 / 53.0 dB (+5.6) |
+| Hardware model, 2nd order, adapted at 3.5 GHz | 1 | 47.3 / 52.1 dB (+4.7) | 49.4 / 53.5 dB (+4.2) |
+| Hardware model, 2nd order, adapted at 3.5 GHz | 2 | 46.3 / 54.6 dB (+8.4) | 48.1 / 55.4 dB (+7.3) |
+| **Hardware model, 2nd order, adapted at 3 frequencies, 2 converged passes** | 1 | **36.3 / 46.3 dB (+10.1)** | 37.1 / 48.3 dB (+11.2) |
+| **Hardware model, 2nd order, adapted at 3 frequencies, 2 converged passes** | 2 | **36.0 / 38.8 dB (+2.8)** | 36.6 / 39.2 dB (+2.6) |
+
+Ablation on the strict mesh (`factorial.py mf`), hardware model:
+
+| Case | Worst isolation | Worst S11 / S22 |
+| :--- | :---: | :---: |
+| Main design (two meshes) | 36.0–36.3 dB | −11.50 to −11.82 / −16.80 to −17.19 dB |
+| Dummy coax only | 39.8 dB | −11.75 / −16.37 dB |
+| Patch offset −0.45 mm only | 41.2 dB | −11.71 / −17.55 dB |
+| Both (candidate, two meshes) | 38.8–46.3 dB | −12.04 to −12.18 / −17.18 to −17.34 dB |
+
+What this shows:
+- **The two mesh settings give systematically different isolation.** For the main design, meshes adapted at 3.5 GHz only (35–41k tetrahedra) give 46–47 dB; the strict meshes (46–54k) give 36 dB, repeatable to 0.3 dB on two mesh paths. The strict meshes are larger and adapted where the worst isolation occurs. They need two converged passes, and at 36 dB |S21| ≈ 0.015 is several times their convergence step. They are therefore the more trustworthy of the two, but still not a converged answer: the next step up exceeds the Student limit.
+- **On the strict mesh, the candidate is not repeatable:** 46.3 and 38.8 dB on two mesh paths.
+- **Every like-for-like comparison favours the candidate,** by 2.6 to 11 dB. On the strict mesh, each modification alone also beats the main design (dummy +3.5 dB, offset +5 dB). Which combination is best cannot be resolved with this solver: on the 3.5 GHz meshes only the combination helped; on the strict mesh each part helps alone.
+
+### What this means for the main design (not changed here)
+
+The main design's documented isolation (≥ 43.3 dB, first-order elements, adapted at 3.5 GHz) and the paper's "at least 43 dB" are not supported by the strictest solution this licence allows, which gives about 36 dB in the hardware model. Until the design is measured, or solved on a licence without the mesh limit, its simulated isolation should be treated as somewhere between about 36 and 47 dB depending on solver settings. On the strict mesh its match is −11.5 to −11.8 / −16.8 to −17.2 dB, better than on the 3.5 GHz-only second-order mesh. The main-design files and documents were not edited.
+
+### Thin spacer on the strict mesh
+
+| Case (spacer 3.75 mm, hardware model) | Worst S11 / S22 | Worst isolation |
+| :--- | :---: | :---: |
+| Main design | −11.09 / −16.04 dB | 43.1 dB |
+| Candidate | −11.26 / −15.34 dB | 45.8 dB |
+
+On the strict mesh both designs keep about 1.1–1.3 dB of port-1 match margin with a 0.25 mm thin spacer. The 0.2–0.3 dB margins found on the 3.5 GHz-only second-order meshes (batches v1, f7) were a band-edge mesh effect. The main design's isolation moves from 36 dB at the nominal spacer to 43 dB at the thin one, another sign of how sensitive isolation is at this level.
+
+### Current conclusions
+
+1. **The modifications improve isolation in every comparison made,** by about 3 to 11 dB, but **the absolute isolation of either design cannot be pinned down** with the Student licence: about 36–55 dB depending on the mesh. No "> 50 dB" claim is supported.
+2. **The mechanism is not resolved.** It is unknown whether the dummy, the offset or the combination matters most. The offset alone costs nothing in hardware (a shift in the patch artwork); the dummy adds a part.
+3. **The decisive next step is outside this licence:** solve both designs without the mesh limit (a full or academic HFSS licence) until S21 stops changing, or build and measure the main design and the candidate on the same fixture.
+4. **Prior art:** US3041606A (Collins Radio, 1962) already uses passive dummy coax lines mirroring real ones to balance induced currents and decouple two orthogonally polarized antennas. The dummy-coax principle is not new. Any patent claim would have to rest on the specific combination, and an examiner would likely treat it as known balancing plus routine tuning.
+5. **Matching is not the problem:** on the strict mesh both designs cover n78 with about 1.1–1.8 dB of port-1 margin, including the thin-spacer case.
+
+## Not done yet
+
+- A solution of both designs without the Student mesh limit, refined until the complex S21 stops changing (the review suggests below about 1 × 10⁻⁴ across the band).
+- A measured comparison of the main design and the candidate on the same fixture and cables. Building the candidate's feed board with the dummy coax removable, and the patch offset in the artwork, would allow dummy on/off and offset on/off to be measured.
+- Fabrication files for the candidate (the main fabrication package is untouched).
+- Combined tolerance cases and FR4 permittivity on the strict mesh (`batch_f9.py` was written for the 3.5 GHz mesh and stopped).

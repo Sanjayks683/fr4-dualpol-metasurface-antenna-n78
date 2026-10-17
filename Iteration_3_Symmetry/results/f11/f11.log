@@ -1,0 +1,18 @@
+BATCH f11: 4 variants, 2026-10-17 05:03
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f11_base_mf.aedt
+f11_base_mf            cov=100.0/100.0% worst11=-11.82 worst22=-16.80 iso_min= 36.26@3.615 iso_peak= 39.98 dS=0.0032702  23.8 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]; SETUP_MIN_CONVERGED = 2; SETUP_MAX_PASSES = 20; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f11_cand_mf_pr18.aedt
+f11_cand_mf_pr18       cov=100.0/100.0% worst11=-12.18 worst22=-17.18 iso_min= 38.78@3.800 iso_peak= 39.48 dS=0.0029468  20.4 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]; SETUP_MIN_CONVERGED = 2; SETUP_MAX_PASSES = 20; execfile(r"C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\candidate_design.py"); SETUP_PERCENT_REFINEMENT = 18; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f11_base_mf_pr18.aedt
+f11_base_mf_pr18       cov=100.0/100.0% worst11=-11.50 worst22=-17.19 iso_min= 36.01@3.525 iso_peak= 38.49 dS=0.0028003  24.0 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]; SETUP_MIN_CONVERGED = 2; SETUP_MAX_PASSES = 20; SETUP_PERCENT_REFINEMENT = 18; 
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_f11_dummy_mf.aedt
+f11_dummy_mf           FAILED
+Traceback (most recent call last):
+  File "C:/Users/Slegion/Documents/Ansoft/Iteration_3_Symmetry/run_batch.py", line 61, in <module>
+    oDesign.Analyze("Setup1 : Sweep1")
+Exception: Analyze(string simulationName, [bool isBlocking /*optional*/]) -> long(Setup1 : Sweep1) - call failed. Logs or message window might have more details
+   Project: *Global - Messages, [error]  Error in command execution
+   Project: Sym_f11_dummy_mf, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Setup1: Mesh size (64130 volume elements) is greater than the limit for simulation in Ansys Electronics Desktop Student. (06:27:42 AM  Oct 17, 2026)
+   Project: Sym_f11_dummy_mf, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Simulation completed with execution error on server: Local Machine. (06:27:42 AM  Oct 17, 2026)
+   Project: Sym_f11_dummy_mf, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Script macro error: Simulation for Sym_f11_dummy_mf : DualPol_Patch_3p5GHz_FR4 : Setup1 : Sweep1 has failed with execution error.  (06:27:42 AM  Oct 17, 2026)
+BATCH DONE 06:27

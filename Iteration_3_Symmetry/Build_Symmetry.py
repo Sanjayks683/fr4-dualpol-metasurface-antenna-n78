@@ -222,6 +222,36 @@ def create_box(name, x, y, z, xs, ys, zs, material):
         ["NAME:Attributes", "Name:=", name, "MaterialName:=", material, "SolveInside:=", material != "pec"]
     )
 
+# Round coax shields (COAX_SHAPE "round"): 16-sided metal prisms, copper in the hardware model, not meshed inside,
+# joined to an explicit bottom-layer ground strip by a solder fillet. Strips are collected for one metal boundary.
+COAX_STRIPS = []
+
+def _shield_metal():
+    return "copper" if METAL_MODEL == "copper" else "pec"
+
+def create_round_shield(name, x, y, length, axis, board_from, board_len):
+    """Shield of diameter coax_od along axis "X" or "Y", starting at (x, y) on its axis; the fillet and strip run
+    over the on-board part, from board_from for board_len (both along the axis)."""
+    z_c = "-sub1_h - coax_od/2"
+    oEditor.CreateCylinder(
+        ["NAME:CylinderParameters", "XCenter:=", x, "YCenter:=", y, "ZCenter:=", z_c, "Radius:=", "coax_od/2",
+         "Height:=", length, "WhichAxis:=", axis, "NumSides:=", "16"],
+        ["NAME:Attributes", "Name:=", name, "MaterialName:=", _shield_metal(), "SolveInside:=", False])
+    if axis == "X":
+        fx, fy, fw, fh = board_from, y + " - fil_w/2", board_len, "fil_w"
+        sx, sy, sw, sh = board_from, y + " - strip_w/2", board_len, "strip_w"
+    else:
+        fx, fy, fw, fh = x + " - fil_w/2", board_from, "fil_w", board_len
+        sx, sy, sw, sh = x + " - strip_w/2", board_from, "strip_w", board_len
+    oEditor.CreateBox(
+        ["NAME:BoxParameters", "XPosition:=", fx, "YPosition:=", fy, "ZPosition:=", "-sub1_h - fil_h",
+         "XSize:=", fw, "YSize:=", fh, "ZSize:=", "fil_h"],
+        ["NAME:Attributes", "Name:=", name + "_Fillet", "MaterialName:=", _shield_metal(), "SolveInside:=", False])
+    oEditor.Unite(["NAME:Selections", "Selections:=", name + "," + name + "_Fillet"],
+                  ["NAME:UniteParameters", "KeepOriginals:=", False])
+    create_sheet(name + "_Strip", sx, sy, "-sub1_h", sw, sh)
+    COAX_STRIPS.append(name + "_Strip")
+
 def subtract(blanks, tools, keep_tools=True):
     oEditor.Subtract(
         ["NAME:Selections", "Blank Parts:=", ",".join(blanks), "Tool Parts:=", ",".join(tools)],
@@ -484,8 +514,13 @@ def create_coax_feed(port_name, along_x):
         junction = -dims_mm["ms_len1"]
         far = "-gnd_size/2 - coax_ext"
         shield_end = "-ms_len1 - coax_gap"
-        create_box(port_name + "_Coax_Shield", far + " - 1mm", slot1_y + " - coax_od/2", z_c + " - coax_od/2",
-                   "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "coax_od", "coax_od", "pec")
+        if COAX_SHAPE == "round":
+            create_round_shield(port_name + "_Coax_Shield", far + " - 1mm", slot1_y,
+                                "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "X",
+                                "-gnd_size/2", "gnd_size/2 - ms_len1 - coax_gap")
+        else:
+            create_box(port_name + "_Coax_Shield", far + " - 1mm", slot1_y + " - coax_od/2", z_c + " - coax_od/2",
+                       "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "coax_od", "coax_od", "pec")
         create_cylinder(port_name + "_Coax_PTFE", far, slot1_y, z_c, "coax_diel_d/2",
                         "gnd_size/2 + coax_ext - ms_len1 - coax_gap", "X", "SMA_PTFE", "12")
         create_cylinder(port_name + "_Coax_Pin", far, slot1_y, z_c, "coax_pin_d/2",
@@ -501,8 +536,13 @@ def create_coax_feed(port_name, along_x):
     else:
         junction = dims_mm["slot2_y"] + dims_mm["ms_len2"]
         far = "gnd_size/2 + coax_ext"
-        create_box(port_name + "_Coax_Shield", "-coax_od/2", "slot2_y + ms_len2 + coax_gap", z_c + " - coax_od/2",
-                   "coax_od", "gnd_size/2 + coax_ext + 1mm - slot2_y - ms_len2 - coax_gap", "coax_od", "pec")
+        if COAX_SHAPE == "round":
+            create_round_shield(port_name + "_Coax_Shield", "0mm", "slot2_y + ms_len2 + coax_gap",
+                                "gnd_size/2 + coax_ext + 1mm - slot2_y - ms_len2 - coax_gap", "Y",
+                                "slot2_y + ms_len2 + coax_gap", "gnd_size/2 - slot2_y - ms_len2 - coax_gap")
+        else:
+            create_box(port_name + "_Coax_Shield", "-coax_od/2", "slot2_y + ms_len2 + coax_gap", z_c + " - coax_od/2",
+                       "coax_od", "gnd_size/2 + coax_ext + 1mm - slot2_y - ms_len2 - coax_gap", "coax_od", "pec")
         create_cylinder(port_name + "_Coax_PTFE", "0mm", "slot2_y + ms_len2 + coax_gap", z_c, "coax_diel_d/2",
                         "gnd_size/2 + coax_ext - slot2_y - ms_len2 - coax_gap", "Y", "SMA_PTFE", "12")
         create_cylinder(port_name + "_Coax_Pin", "0mm", "slot2_y + ms_len2 - coax_pin_d", z_c, "coax_pin_d/2",
@@ -607,8 +647,13 @@ def create_dummy_coax():
     # No centre conductor and no port. DUMMY_STRIP "short" adds the mirrored bare pin and riser, which join the
     # dummy strip's outer end to the shield.
     z_c = "-sub1_h - coax_od/2"
-    create_box("Dummy_Coax_Shield", "ms_len1 + coax_gap", slot1_y + " - coax_od/2", z_c + " - coax_od/2",
-               "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "coax_od", "coax_od", "pec")
+    if COAX_SHAPE == "round":
+        create_round_shield("Dummy_Coax_Shield", "ms_len1 + coax_gap", slot1_y,
+                            "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "X",
+                            "ms_len1 + coax_gap", "gnd_size/2 - ms_len1 - coax_gap")
+    else:
+        create_box("Dummy_Coax_Shield", "ms_len1 + coax_gap", slot1_y + " - coax_od/2", z_c + " - coax_od/2",
+                   "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "coax_od", "coax_od", "pec")
     vias = []
     x = dims_mm["ms_len1"] + dims_mm["coax_gap"] + dims_mm["via_d"]
     while x < half - 1.0:
@@ -653,6 +698,8 @@ if PORT_MODEL == "sma" and FEED_MODEL == "coax":
     create_coax_feed("Port2", False)
     if DUMMY_COAX:
         create_dummy_coax()
+    if COAX_STRIPS:
+        assign_metal("Metal_Coax_Strips", COAX_STRIPS)
 elif PORT_MODEL == "sma":
     create_sma("Port1", True)
     create_sma("Port2", False)
@@ -699,15 +746,20 @@ else:
 # (74,320 tetrahedra was rejected). 20% growth capped at 4000 tets/pass over 18 passes keeps the
 # final mesh near 42k at most. Delta S plateaus near 0.007-0.008 for this model, so 0.01 is the
 # tightest reliable target. Check the exported .conv file to confirm it was reached.
+_setup_freq = ["Frequency:=", "3.5GHz"]
+if SETUP_ADAPT_FREQS:
+    _mf = []
+    for _f in SETUP_ADAPT_FREQS:
+        _mf += [_f + ":=", [SETUP_MAX_DELTA_S]]
+    _setup_freq = ["SolveType:=", "MultiFrequency", "MultipleAdaptiveFreqsSetup:=", _mf]
 oAnalysis.InsertSetup("HfssDriven", [
-    "NAME:Setup1",
-    "Frequency:=", "3.5GHz",
+    "NAME:Setup1"] + _setup_freq + [
     "PortsOnly:=", False,
     "MaxDeltaS:=", SETUP_MAX_DELTA_S,
     "UseMatrixConv:=", False,
     "MaximumPasses:=", SETUP_MAX_PASSES,
     "MinimumPasses:=", 3,
-    "MinimumConvergedPasses:=", 1,
+    "MinimumConvergedPasses:=", SETUP_MIN_CONVERGED,
     "PercentRefinement:=", SETUP_PERCENT_REFINEMENT,
     "IsEnabled:=", True,
     "BasisOrder:=", SETUP_BASIS_ORDER,

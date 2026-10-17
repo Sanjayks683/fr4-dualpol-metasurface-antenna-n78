@@ -1,0 +1,86 @@
+! Touchstone file exported from HFSS 2025.2.4
+!        File:           C:/Users/Slegion/Documents/Ansoft/_sym_work/Sym_p7_trim1_hw.aedt
+!        Generated:      03:10:37 AM Oct 17, 2026
+!        Design:         DualPol_Patch_3p5GHz_FR4
+!        Project:        Sym_p7_trim1_hw
+!
+! Variables:
+!        air_gap = 4.5mm
+!        air_h1 = 4mm
+!        air_pad = 27mm
+!        cdgr_l = 6.5mm
+!        cdgr_w = 0.8mm
+!        coax_diel_d = 1.68mm
+!        coax_ext = 10mm
+!        coax_gap = 1mm
+!        coax_od = 2.2mm
+!        coax_pin_d = 0.51mm
+!        dummy_gap = 1mm
+!        f_center = 3.5GHz
+!        gnd_size = 70mm
+!        ms_dx = 0mm
+!        ms_dy = 0mm
+!        ms_gap = 0.5mm
+!        ms_len1 = 9.5mm
+!        ms_len2 = 5mm
+!        ms_wx = 9mm
+!        ms_wy = 9.5mm
+!        p1_coax_gap = 1.5mm
+!        p1_drop = 12mm
+!        p1_side = 3mm
+!        pad1_w = 1.53mm
+!        pad2_w = 2.5mm
+!        pad_l = 1.5mm
+!        patch_dx = -0.45mm
+!        patch_dy = 0mm
+!        patch_l = 29.25mm
+!        patch_w = 27mm
+!        refl_h = 15mm
+!        refl_size = 70mm
+!        screw_d = 3mm
+!        screw_head_d = 5.5mm
+!        screw_head_h = 2.4mm
+!        slot1_arm = 2mm
+!        slot1_l = 17.25mm
+!        slot1_w = 1.5mm
+!        slot2_l = 21.5mm
+!        slot2_w = 1.5mm
+!        slot2_y = 9mm
+!        sma_body = 6.35mm
+!        sma_diel_d = 4.25mm
+!        sma_len = 10mm
+!        sma_pin_d = 1.27mm
+!        sma_pin_over = 2mm
+!        spacer_d = 6mm
+!        spacer_inset = 4mm
+!        stub1_l = 5.5mm
+!        stub2_l = 3.75mm
+!        sub1_h = 0.8mm
+!        sub2_h = 0.8mm
+!        sub3_h = 0.8mm
+!        via_d = 0.6mm
+!        via_pitch = 4mm
+!        w_feed = 1.53mm
+!
+# GHz S MA R 50.000000
+! Terminal data exported
+! Port[1] = Port1
+! Port[2] = Port2
+3.3                            0.217027         164.256          0.00122555       14.1054          0.00122555       14.1054          0.198969         10.4951          
+! Gamma         0.0100227        100.227          0.0100227        100.227          
+! Port Impedance         50               0                50               0                
+3.4                            0.229052         97.4354          0.00179194       -12.3935         0.00179194       -12.3935         0.135883         -58.4423         
+! Gamma         0.0103264        103.264          0.0103264        103.264          
+! Port Impedance         50               0                50               0                
+3.5                            0.253376         42.9352          0.00204233       -36.9109         0.00204233       -36.9109         0.125381         -127.19          
+! Gamma         0.0106301        106.301          0.0106301        106.301          
+! Port Impedance         50               0                50               0                
+3.6                            0.266336         -5.51523         0.00222257       -58.6381         0.00222257       -58.6381         0.124545         176.057          
+! Gamma         0.0109338        109.338          0.0109338        109.338          
+! Port Impedance         50               0                50               0                
+3.7                            0.268622         -52.8663         0.00241308       -82.0289         0.00241308       -82.0289         0.11447          121.899          
+! Gamma         0.0112375        112.375          0.0112375        112.375          
+! Port Impedance         50               0                50               0                
+3.8                            0.270718         -101.537         0.00249473       -108.59          0.00249473       -108.59          0.107349         59.7873          
+! Gamma         0.0115412        115.412          0.0115412        115.412          
+! Port Impedance         50               0                50               0                

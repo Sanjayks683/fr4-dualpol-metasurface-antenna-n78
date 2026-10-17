@@ -90,6 +90,9 @@ SMA_PTFE_EPS_R = 2.1
 DUMMY_COAX = False             # mirror of port 1's coax: solid shield on its own via-stitched strip, coax_ext past the edge
 DUMMY_STRIP = "none"           # "gap": floating mirror of port 1's microstrip beyond its stub, dummy_gap from the stub end;
                                # "short": that strip joined to the dummy shield by a mirrored launch pin (needs DUMMY_COAX)
+COAX_SHAPE = "square"          # "square": PEC square shields whose top face is the ground strip (main design);
+                               # "round": 16-sided shields (copper in the hardware model) on an explicit 3 mm
+                               #   copper strip with a solder fillet, for the driven coaxes and the dummy alike
 P1_ROUTE = "side"              # "side": port 1's coax comes in along y = SLOT1_Y from the -x edge (main design);
                                # "symmetric": it runs along x = 0 from the -y edge, like port 2's from the +y edge, and
                                #   the microstrip turns around the lower end of slot 1 (p1_drop, p1_side)
@@ -113,6 +116,9 @@ HARDWARE_VARS = [
     ("via_d", "0.6mm"),         # Ground-strip stitching vias (square in the model)
     ("via_pitch", "4mm"),       # Via spacing along the coax
     ("dummy_gap", "1mm"),       # Gap between port 1's stub end and the dummy strip (DUMMY_STRIP)
+    ("strip_w", "3mm"),         # COAX_SHAPE "round": bottom-layer ground strip under each coax (as in the Gerbers)
+    ("fil_w", "1.2mm"),         # COAX_SHAPE "round": solder fillet width joining shield and strip
+    ("fil_h", "0.3mm"),         # COAX_SHAPE "round": solder fillet height below the strip
     ("p1_drop", "12mm"),        # P1_ROUTE "symmetric": coax junction this far below the slot-1 centre (on x = 0)
     ("p1_side", "3mm"),         # P1_ROUTE "symmetric": the microstrip's vertical run at x = -p1_side
     ("p1_coax_gap", "1.5mm"),   # P1_ROUTE "symmetric": shield end to junction; the line leaves the junction sideways,
@@ -134,6 +140,8 @@ SETUP_MAX_PASSES = 18
 SETUP_PERCENT_REFINEMENT = 20
 SETUP_MAX_TET_INCREASE = 4000
 SETUP_BASIS_ORDER = 1           # 1 first-order elements, 2 second-order, -1 mixed order
+SETUP_MIN_CONVERGED = 1         # consecutive passes that must meet SETUP_MAX_DELTA_S
+SETUP_ADAPT_FREQS = []          # e.g. ["3.3GHz", "3.55GHz", "3.8GHz"]: adapt the mesh at several frequencies
 
 SWEEP_START = "2.8GHz"
 SWEEP_STOP = "4.2GHz"

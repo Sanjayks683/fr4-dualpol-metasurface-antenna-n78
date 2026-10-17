@@ -1,0 +1,734 @@
+{
+  "total_files": 57,
+  "unique_file_hashes": 46,
+  "passivity_max_singular_value": 0.9990537380356603,
+  "unconverged_records": [
+    "results/f2/f2_mixed.s2p"
+  ],
+  "selected_networks": [
+    {
+      "path": "results/f7/f7_hw.s2p",
+      "sha256": "2545b92c423238263f9bfad12eacbd96366a0097242efb61335e08baba9a470b",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.349689426564371,
+      "s22_worst_n78_db": -14.023025767617787,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 52.05350776236326,
+      "isolation_max_n78_db": 58.24678472609668,
+      "isolation_worst_freq_ghz": 3.795,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7787734410948585,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0043386",
+        "Converged": "Yes",
+        "passes": 11,
+        "elements": 34660
+      }
+    },
+    {
+      "path": "results/f7/f7_hw_h375.s2p",
+      "sha256": "f6daf95be0bc051e1e30d41714e6e0a88f3c14f668600073b241c6dae53b3718",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.300116895737194,
+      "s22_worst_n78_db": -12.957353398571556,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.75852723483112,
+      "isolation_max_n78_db": 90.66294404472208,
+      "isolation_worst_freq_ghz": 3.8,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7839641113529188,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0040866",
+        "Converged": "Yes",
+        "passes": 11,
+        "elements": 34077
+      }
+    },
+    {
+      "path": "results/f7/f7_hw_h425.s2p",
+      "sha256": "1f18dbaac1fd1b6003719a582a66c57cb3ef6880c1d1f5f6fb492148ff1a96a8",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.21584170107273,
+      "s22_worst_n78_db": -14.883699316087998,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 52.520366022399365,
+      "isolation_max_n78_db": 56.076586877748305,
+      "isolation_worst_freq_ghz": 3.68,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7756650741079713,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0037439",
+        "Converged": "Yes",
+        "passes": 12,
+        "elements": 38338
+      }
+    },
+    {
+      "path": "results/f7/f7_hw_pa030.s2p",
+      "sha256": "cb72776d10f798f52401564dd99b338b6cdd00e4c21fba4ca50dc22d91a2efff",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.280884182215257,
+      "s22_worst_n78_db": -13.856499759193099,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.010464195213366,
+      "isolation_max_n78_db": 57.05049282809061,
+      "isolation_worst_freq_ghz": 3.745,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7789992974056729,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0040201",
+        "Converged": "Yes",
+        "passes": 12,
+        "elements": 38667
+      }
+    },
+    {
+      "path": "results/f7/f7_hw_pa060.s2p",
+      "sha256": "b6ec3efd9a97735b7202a5b080fa2b7340515be3748b7a72a518abf17d0699fd",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.201099759964412,
+      "s22_worst_n78_db": -13.717765885715846,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 51.743467094109164,
+      "isolation_max_n78_db": 64.05884768527501,
+      "isolation_worst_freq_ghz": 3.8,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7785400308361389,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0029589",
+        "Converged": "Yes",
+        "passes": 13,
+        "elements": 41461
+      }
+    },
+    {
+      "path": "results/f7/f7_hw_pr18.s2p",
+      "sha256": "0a4934b656178f1fbb130d917e360f5b6b68089e2422eb8130b12834f07ab7b7",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.274711045313314,
+      "s22_worst_n78_db": -13.816086886962378,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.627645016212696,
+      "isolation_max_n78_db": 57.58924523018052,
+      "isolation_worst_freq_ghz": 3.8,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7786263100249181,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0025945",
+        "Converged": "Yes",
+        "passes": 13,
+        "elements": 39683
+      }
+    },
+    {
+      "path": "results/f7/v1_hw.s2p",
+      "sha256": "b8251a079c730cecbde3c34f97e9d09b9e2d6bae4aaca93a92ad57a01f466714",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.070778997191828,
+      "s22_worst_n78_db": -14.004233768610401,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 47.327520684843435,
+      "isolation_max_n78_db": 58.31040485350891,
+      "isolation_worst_freq_ghz": 3.59,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.778589184012921,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0049092",
+        "Converged": "Yes",
+        "passes": 12,
+        "elements": 36654
+      }
+    },
+    {
+      "path": "results/f7/v1_hw_pr18.s2p",
+      "sha256": "745730fc6845ce42cf9b667c807f9e871693fabfba541bb941d484475aee3a9a",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.014752893822276,
+      "s22_worst_n78_db": -13.868111540503678,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 46.26120019099844,
+      "isolation_max_n78_db": 55.62855472451584,
+      "isolation_worst_freq_ghz": 3.595,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7787502858117522,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0035888",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 41379
+      }
+    },
+    {
+      "path": "results/phase7/p7_current_hw/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p",
+      "sha256": "b058a0ce4801bb589850a55b4e4b9487db49405372d62116d34ce1956dec1988",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.07074792638864,
+      "s22_worst_n78_db": -14.004974214672552,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 47.28893784488868,
+      "isolation_max_n78_db": 58.37161351730132,
+      "isolation_worst_freq_ghz": 3.59,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.778589184012921,
+      "convergence": null
+    },
+    {
+      "path": "results/phase7/p7_trim1_hw/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p",
+      "sha256": "1994fd6b1ef0e76aab9c3921d5597f2d9e82e1cc457902a10b7acd4f4f86e842",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.34965734186487,
+      "s22_worst_n78_db": -14.024291655492657,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 52.05869344099449,
+      "isolation_max_n78_db": 58.23337931400501,
+      "isolation_worst_freq_ghz": 3.795,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7787734410948585,
+      "convergence": null
+    },
+    {
+      "path": "results/v1/v1_hw.s2p",
+      "sha256": "b8251a079c730cecbde3c34f97e9d09b9e2d6bae4aaca93a92ad57a01f466714",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.070778997191828,
+      "s22_worst_n78_db": -14.004233768610401,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 47.327520684843435,
+      "isolation_max_n78_db": 58.31040485350891,
+      "isolation_worst_freq_ghz": 3.59,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.778589184012921,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0049092",
+        "Converged": "Yes",
+        "passes": 12,
+        "elements": 36654
+      }
+    },
+    {
+      "path": "results/v1/v1_hw_h375.s2p",
+      "sha256": "0d3a372b3064ea87d6fb798d5c973378139659660b599870cf8cbff640303b71",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.176072994588987,
+      "s22_worst_n78_db": -13.22437805922296,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 45.9665165735898,
+      "isolation_max_n78_db": 54.21638452660243,
+      "isolation_worst_freq_ghz": 3.585,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7831748315370453,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0042481",
+        "Converged": "Yes",
+        "passes": 11,
+        "elements": 33505
+      }
+    },
+    {
+      "path": "results/v1/v1_hw_h425.s2p",
+      "sha256": "caaa21a040a82e68d3c2063a40f01fcca8f1bc0a8c026473c3292f1010755954",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.007038548289636,
+      "s22_worst_n78_db": -14.905510682703644,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 45.72766941959899,
+      "isolation_max_n78_db": 55.63118062155379,
+      "isolation_worst_freq_ghz": 3.6,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7746680217771916,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0041897",
+        "Converged": "Yes",
+        "passes": 13,
+        "elements": 40873
+      }
+    },
+    {
+      "path": "results/v1/v1_hw_pr18.s2p",
+      "sha256": "745730fc6845ce42cf9b667c807f9e871693fabfba541bb941d484475aee3a9a",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.014752893822276,
+      "s22_worst_n78_db": -13.868111540503678,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 46.26120019099844,
+      "isolation_max_n78_db": 55.62855472451584,
+      "isolation_worst_freq_ghz": 3.595,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7787502858117522,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0035888",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 41379
+      }
+    }
+  ],
+  "comparisons": {
+    "nominal_hardware_meshes": {
+      "a": "results/f7/f7_hw.s2p",
+      "b": "results/f7/f7_hw_pr18.s2p",
+      "s21_complex_delta_rms": 0.0007274324105820485,
+      "s21_complex_delta_max": 0.000779472759977268,
+      "s21_delta_rms_over_a_rms": 0.3455187376611013,
+      "isolation_pointwise_difference_max_db": 2.728019892058363,
+      "b_isolation_improvement_min_db": -0.6575394959161542,
+      "b_isolation_improvement_max_db": 2.728019892058363
+    },
+    "baseline_hardware_meshes": {
+      "a": "results/v1/v1_hw.s2p",
+      "b": "results/v1/v1_hw_pr18.s2p",
+      "s21_complex_delta_rms": 0.0007192366794761597,
+      "s21_complex_delta_max": 0.0007534370377359824,
+      "s21_delta_rms_over_a_rms": 0.21185044711509698,
+      "isolation_pointwise_difference_max_db": 2.6818501289930765,
+      "b_isolation_improvement_min_db": -2.6818501289930765,
+      "b_isolation_improvement_max_db": -1.0252862306229318
+    },
+    "trim_design_meshes": {
+      "a": "results/f6/f6_trim1.s2p",
+      "b": "results/f6/f6_trim1_pr18.s2p",
+      "s21_complex_delta_rms": 0.000476809902699178,
+      "s21_complex_delta_max": 0.0006026245706231217,
+      "s21_delta_rms_over_a_rms": 0.19862675426478482,
+      "isolation_pointwise_difference_max_db": 3.2730010261114373,
+      "b_isolation_improvement_min_db": -0.2726392282843264,
+      "b_isolation_improvement_max_db": 3.2730010261114373
+    },
+    "dummy_design_meshes": {
+      "a": "results/f2/f2_dcoax_bo2.s2p",
+      "b": "results/f3/f3_dcoax_pr18.s2p",
+      "s21_complex_delta_rms": 0.0014788150148099131,
+      "s21_complex_delta_max": 0.0015543435603324145,
+      "s21_delta_rms_over_a_rms": 0.5591823340883392,
+      "isolation_pointwise_difference_max_db": 6.11048038771429,
+      "b_isolation_improvement_min_db": -6.11048038771429,
+      "b_isolation_improvement_max_db": 0.898903719467576
+    },
+    "hardware_improvement_20pct": {
+      "a": "results/v1/v1_hw.s2p",
+      "b": "results/f7/f7_hw.s2p",
+      "s21_complex_delta_rms": 0.002284734344209452,
+      "s21_complex_delta_max": 0.0030222151960606885,
+      "s21_delta_rms_over_a_rms": 0.6729662240147667,
+      "isolation_pointwise_difference_max_db": 5.924526729329955,
+      "b_isolation_improvement_min_db": -1.1354855769404395,
+      "b_isolation_improvement_max_db": 5.924526729329955
+    },
+    "hardware_improvement_18pct": {
+      "a": "results/v1/v1_hw_pr18.s2p",
+      "b": "results/f7/f7_hw_pr18.s2p",
+      "s21_complex_delta_rms": 0.0031818664000008395,
+      "s21_complex_delta_max": 0.003980272766062947,
+      "s21_delta_rms_over_a_rms": 0.8118032289143557,
+      "isolation_pointwise_difference_max_db": 9.324240303598543,
+      "b_isolation_improvement_min_db": 1.9606905056646866,
+      "b_isolation_improvement_max_db": 9.324240303598543
+    }
+  },
+  "far_fields": {
+    "p7_trim1_hw": {
+      "P1": {
+        "freq_ghz": [
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8
+        ],
+        "peak_realized_gain_db": [
+          8.147357942611496,
+          8.351334011533076,
+          8.438329490976935,
+          8.480754149744968,
+          8.496379744581029,
+          8.475401524128042
+        ],
+        "radiation_efficiency_percent": [
+          87.8030198606964,
+          89.2161928606408,
+          89.5976306328645,
+          89.1044242089288,
+          87.9572892614282,
+          86.3888375484583
+        ],
+        "total_efficiency_percent": [
+          83.92637568495527,
+          84.56602269094802,
+          83.60459548823567,
+          82.44869681597379,
+          81.40754331758042,
+          80.11969030116045
+        ],
+        "broadside_xpd_db": [
+          50.37442815453457,
+          49.68890248137442,
+          49.03690998611617,
+          48.818203236515046,
+          49.04763202904815,
+          49.87847370988684
+        ],
+        "eta_power_identity_max_error": 8.881784197001252e-16,
+        "gain_mismatch_identity_max_error": 9.992007221626409e-16,
+        "interpolated_network_vs_discrete_accepted_power_max_error": 0.00374803031929849,
+        "sphere_integral_total_efficiency_3p5": 0.837477605413538,
+        "power_total_efficiency_3p5": 0.8360459548823567,
+        "sphere_grid_peak_realized_gain_3p5_db": 8.43800830420325
+      },
+      "P2": {
+        "freq_ghz": [
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8
+        ],
+        "peak_realized_gain_db": [
+          7.678753363569303,
+          8.096410684361414,
+          8.388994135686115,
+          8.604284185489842,
+          8.732053067192515,
+          8.762178698845961
+        ],
+        "radiation_efficiency_percent": [
+          87.34582119916399,
+          88.9847047507922,
+          89.91701348952161,
+          90.2724660995668,
+          90.1867143088686,
+          89.7516094691685
+        ],
+        "total_efficiency_percent": [
+          83.63504678147423,
+          87.24348823830574,
+          88.60039700490768,
+          89.03384260604942,
+          89.07990588414182,
+          88.63840443191802
+        ],
+        "broadside_xpd_db": [
+          45.85719570638861,
+          46.872764408365114,
+          47.63908873511829,
+          47.71359473872741,
+          47.30080409937785,
+          46.75610790691188
+        ],
+        "eta_power_identity_max_error": 7.771561172376096e-16,
+        "gain_mismatch_identity_max_error": 1.5543122344752192e-15,
+        "interpolated_network_vs_discrete_accepted_power_max_error": 0.002893543679627353,
+        "sphere_integral_total_efficiency_3p5": 0.8949321846831161,
+        "power_total_efficiency_3p5": 0.8860039700490768,
+        "sphere_grid_peak_realized_gain_3p5_db": 8.39183999078647
+      }
+    },
+    "p7_current_hw": {
+      "P1": {
+        "freq_ghz": [
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8
+        ],
+        "peak_realized_gain_db": [
+          8.051779684444021,
+          8.223855014689402,
+          8.275860178159872,
+          8.288670604066485,
+          8.284441704488017,
+          8.251706383923583
+        ],
+        "radiation_efficiency_percent": [
+          87.7267598847338,
+          89.1760118552263,
+          89.597624393953,
+          89.132088252983,
+          87.990738605088,
+          86.4068702040835
+        ],
+        "total_efficiency_percent": [
+          83.69936702764613,
+          84.28907163398225,
+          83.25355386076997,
+          82.03384384242172,
+          80.96929818613279,
+          79.70523893251769
+        ],
+        "broadside_xpd_db": [
+          45.09870370739326,
+          42.40058763503175,
+          40.15352877667091,
+          38.889490382666736,
+          38.59961083660754,
+          39.00139209525915
+        ],
+        "eta_power_identity_max_error": 1.1102230246251565e-15,
+        "gain_mismatch_identity_max_error": 7.771561172376096e-16,
+        "interpolated_network_vs_discrete_accepted_power_max_error": 0.0038677319624461637,
+        "sphere_integral_total_efficiency_3p5": 0.8342655642601517,
+        "power_total_efficiency_3p5": 0.8325355386076997,
+        "sphere_grid_peak_realized_gain_3p5_db": 8.27497322612973
+      },
+      "P2": {
+        "freq_ghz": [
+          3.3,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8
+        ],
+        "peak_realized_gain_db": [
+          7.73000941062225,
+          8.14113125166784,
+          8.414430544578215,
+          8.60200913091509,
+          8.70860744899857,
+          8.732343161525288
+        ],
+        "radiation_efficiency_percent": [
+          87.25989326253621,
+          88.8960431695711,
+          89.8355735538675,
+          90.2109901446472,
+          90.1441111740597,
+          89.7194721587243
+        ],
+        "total_efficiency_percent": [
+          83.53904944323575,
+          87.16188431551963,
+          88.54423876792418,
+          88.99060775864594,
+          89.03939249365116,
+          88.60348514512692
+        ],
+        "broadside_xpd_db": [
+          38.937710471690686,
+          39.11007459157332,
+          40.456899008398686,
+          43.57061320364633,
+          48.241402800868954,
+          46.213532108754166
+        ],
+        "eta_power_identity_max_error": 6.661338147750939e-16,
+        "gain_mismatch_identity_max_error": 8.881784197001252e-16,
+        "interpolated_network_vs_discrete_accepted_power_max_error": 0.002874338707627988,
+        "sphere_integral_total_efficiency_3p5": 0.8939864265610614,
+        "power_total_efficiency_3p5": 0.8854423876792419,
+        "sphere_grid_peak_realized_gain_3p5_db": 8.41753841884083
+      }
+    }
+  },
+  "discrete_vs_interpolated": {
+    "p7_trim1_hw": {
+      "freq_ghz": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8
+      ],
+      "discrete_s11_db": [
+        -13.269724657446254,
+        -12.80131823535047,
+        -11.924690485278164,
+        -11.491402540942913,
+        -11.417168434437816,
+        -11.34965734186487
+      ],
+      "discrete_s22_db": [
+        -14.024291655492657,
+        -17.33669746844184,
+        -18.03536541370097,
+        -18.09347406042136,
+        -18.8261663436154,
+        -19.384039936805177
+      ],
+      "discrete_isolation_db": [
+        58.23337931400501,
+        54.93353072054436,
+        53.79748166418102,
+        53.06289104013591,
+        52.34856559677973,
+        52.059529007667734
+      ],
+      "interpolated_isolation_db": [
+        58.23337931400501,
+        54.93038061253766,
+        53.79748166418102,
+        53.073918706791865,
+        52.34856559677973,
+        52.059529007667734
+      ],
+      "s21_complex_delta_max": 1.2801000131029114e-05,
+      "isolation_pointwise_discrepancy_max_db": 0.01102766665595567,
+      "s11_pointwise_discrepancy_max_db": 0.001175631740752081,
+      "s22_pointwise_discrepancy_max_db": 0.004859417937439048,
+      "note": "Six discrete frequencies on the saved mesh; no independent remeshing and no whole-band bound."
+    },
+    "p7_current_hw": {
+      "freq_ghz": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8
+      ],
+      "discrete_s11_db": [
+        -13.105436368833116,
+        -12.58134134370222,
+        -11.66958629127912,
+        -11.206305510787338,
+        -11.11716715676394,
+        -11.07074792638864
+      ],
+      "discrete_s22_db": [
+        -14.004974214672552,
+        -17.362560352754336,
+        -18.131986591906298,
+        -18.157171336541825,
+        -18.826393984135855,
+        -19.359961379345968
+      ],
+      "discrete_isolation_db": [
+        58.37161351730132,
+        51.61731457841758,
+        48.24598269940406,
+        47.328065899768106,
+        48.65114386660723,
+        53.31442416505274
+      ],
+      "interpolated_isolation_db": [
+        58.37161351730132,
+        51.700933937049236,
+        48.24598269940406,
+        47.298351154945706,
+        48.65114386660723,
+        53.31442416505274
+      ],
+      "s21_complex_delta_max": 2.8017432057095416e-05,
+      "isolation_pointwise_discrepancy_max_db": 0.08361935863165826,
+      "s11_pointwise_discrepancy_max_db": 0.00025881287938922526,
+      "s22_pointwise_discrepancy_max_db": 0.006156976173613771,
+      "note": "Six discrete frequencies on the saved mesh; no independent remeshing and no whole-band bound."
+    }
+  },
+  "local_xpd_within_copol_3db_beam_db": {
+    "p7_trim1_hw": {
+      "P1_3.3GHz_phi0deg": 27.447778678718258,
+      "P1_3.3GHz_phi90deg": 47.42657905803777,
+      "P1_3.5GHz_phi0deg": 33.859425795064446,
+      "P1_3.5GHz_phi90deg": 47.484772757937115,
+      "P1_3.8GHz_phi0deg": 26.17092436562063,
+      "P1_3.8GHz_phi90deg": 49.76699318080202,
+      "P2_3.3GHz_phi0deg": 20.015236267793625,
+      "P2_3.3GHz_phi90deg": 43.70251332975474,
+      "P2_3.5GHz_phi0deg": 21.25561573989242,
+      "P2_3.5GHz_phi90deg": 45.93002647309055,
+      "P2_3.8GHz_phi0deg": 19.1297096431056,
+      "P2_3.8GHz_phi90deg": 44.79339060193693
+    },
+    "p7_current_hw": {
+      "P1_3.3GHz_phi0deg": 26.32252112358733,
+      "P1_3.3GHz_phi90deg": 35.81815144180052,
+      "P1_3.5GHz_phi0deg": 27.978863510360213,
+      "P1_3.5GHz_phi90deg": 30.574245325020087,
+      "P1_3.8GHz_phi0deg": 24.223248402067895,
+      "P1_3.8GHz_phi90deg": 25.174650857368093,
+      "P2_3.3GHz_phi0deg": 20.59599381487508,
+      "P2_3.3GHz_phi90deg": 29.720578984130384,
+      "P2_3.5GHz_phi0deg": 20.55329035855126,
+      "P2_3.5GHz_phi90deg": 32.44449830912638,
+      "P2_3.8GHz_phi0deg": 18.904420831050544,
+      "P2_3.8GHz_phi90deg": 40.22484614790664
+    }
+  }
+}
