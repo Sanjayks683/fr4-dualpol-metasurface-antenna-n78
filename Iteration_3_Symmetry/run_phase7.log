@@ -25,3 +25,21 @@ Project directory: C:\Users\Slegion\Documents\Ansoft
 [info] Project:Sym_p7_current_hw, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_3_Symmetry/results/phase7/p7_current_hw/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p" (12:27:54 AM  Oct 17, 2026)
 [info] Phase 7 finished: all exports written to C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\phase7\p7_current_hw (check the .conv file for mesh convergence)
 Stopping Batch Run: 12:28:10 AM  Oct 17, 2026
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_3_Symmetry/run_phase7.py
+Starting Batch Run: 4:19:45 PM  Oct 17, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_p7_final_strict.aedt
+[info] Phase 7: Solving Iteration 1 FR4 Model (Setup1, Sweep1, Sweep_FF)...
+[info] Project:Sym_p7_final_strict, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), A discrete frequency sweep with 6 point(s) has been started using HFSS - Solving Distributed. (04:46:32 PM  Oct 17, 2026)
+[info] Project:Sym_p7_final_strict, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Discrete frequency sweep complete. (04:46:32 PM  Oct 17, 2026)
+[info] Project:Sym_p7_final_strict, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (04:46:32 PM  Oct 17, 2026)
+[info] Project:Sym_p7_final_strict, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (04:46:32 PM  Oct 17, 2026)
+[info] Project:Sym_p7_final_strict, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (04:46:32 PM  Oct 17, 2026)
+[info] Project:Sym_p7_final_strict, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_3_Symmetry/results/phase7/p7_final_strict/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p" (04:46:33 PM  Oct 17, 2026)
+[info] Phase 7 finished: all exports written to C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\phase7\p7_final_strict (check the .conv file for mesh convergence)
+Stopping Batch Run: 4:46:52 PM  Oct 17, 2026

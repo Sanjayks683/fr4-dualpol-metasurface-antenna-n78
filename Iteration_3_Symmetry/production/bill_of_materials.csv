@@ -1,0 +1,12 @@
+item,description,qty_per_antenna,suggested_order_qty,notes
+1,"Feed board PCB (FeedBoard_gerbers.zip): FR4 0.8 mm, 2 layers, 1 oz copper, 70 x 70 mm",1,5,"5 is the usual minimum order; includes the mirror-cable ground strip (bottom, +x side)"
+2,"Patch board PCB (PatchBoard_gerbers.zip): FR4 0.8 mm, 2 layers (top copper empty), 1 oz, 70 x 70 mm",1,5,"Patch printed 0.45 mm off-centre toward -x by design"
+3,"Metasurface board PCB (MetasurfaceBoard_gerbers.zip): FR4 0.8 mm, 2 layers (top copper empty), 1 oz, 70 x 70 mm",1,5,
+4,"Semi-rigid (or hand-formable) coax cable assembly, 0.086 in (RG-405 / UT-085 type: 2.2 mm OD, PTFE, 50 Ohm), SMA connector on one end, other end cut square, at least 100 mm long",2,6,"The shield lies on the 3.0 mm ground strip on the underside of the feed board; a jack (female) SMA end lets lab cables connect directly"
+5,"Mirror cable: solid copper rod, 2.2 mm diameter, cut to 34.5 mm",1,3,"Soldered along the 'MIRROR CABLE' strip, 10 mm overhanging the board edge; carries no signal. A 0.086 in semi-rigid offcut works only with both ends soldered shut (an open-ended piece resonates near 3 GHz)"
+6,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, hex 5-5.5 mm across flats or round <= 6 mm OD, 4.0 mm long",4,12,"Ground-to-patch gap: 4.0 +/- 0.25 mm; check with calipers"
+7,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, 4.5 mm long (or a 4.0 mm spacer + 0.5 mm nylon washer)",4,12,"Patch-to-metasurface gap: 4.5 +/- 0.25 mm"
+8,"Nylon M3 x 14 mm screw (pan or hex head)",4,10,"Never metal"
+9,"Nylon M3 hex nut",4,10,"Never metal"
+10,"Nylon or PTFE M3 shim washers, 0.1 mm and 0.2 mm thick",0,10 of each,"For levelling the stack and retuning port 1 after measurement"
+11,"50 Ohm SMA termination (gender to suit the cable assemblies)",1,1,"Terminates the port not being measured; usually available in the lab"

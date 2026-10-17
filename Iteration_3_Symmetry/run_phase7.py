@@ -18,6 +18,10 @@ VARIANTS = [
     ("p7_trim1_hw", HW + 'DUMMY_COAX = True\n'
      'HARDWARE_VARS = [(k, {"patch_dx": "-0.45mm"}.get(k, v)) for k, v in HARDWARE_VARS]'),
     ("p7_current_hw", HW),
+    # final design on the strict mesh (adapted at 3.3/3.55/3.8 GHz, two converged passes, capped under the Student limit)
+    ("p7_final_strict", HW + 'SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\n'
+     'SETUP_MAX_PASSES = 16\nSETUP_MAX_TET_INCREASE = 3500\n'
+     'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")'),
 ]
 _only = os.environ.get("SYM_ONLY", "").split()
 if _only:

@@ -1,0 +1,17 @@
+M48
+; FR4 dual-polarized antenna (n78) - non-plated holes
+; FORMAT={-:-/ absolute / metric / decimal}
+; #@! TF.FileFunction,NonPlated,1,2,NPTH
+FMAT,2
+METRIC
+T1C3.200
+%
+G90
+G05
+T1
+X-31.000Y-31.000
+X-31.000Y31.000
+X31.000Y-31.000
+X31.000Y31.000
+T0
+M30
