@@ -1,5 +1,7 @@
 # Coax Feed: Short Microstrip, Semi-Rigid Coax Under the Feed Board
 
+> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](../../Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+
 The original feed ran 50 Ω microstrip from the board edges to the slots: 35 mm for port 1 and 26 mm for port 2. On 0.8 mm FR4 (tan δ = 0.02) that line loses about 0.13 dB/cm at 3.5 GHz. The line alone therefore cost 0.45 dB on port 1 and 0.33 dB on port 2, roughly half of all the antenna's loss.
 
 The slots must stay on the x = 0 symmetry plane, because that is what isolates the ports. So the feeds cannot be shortened by moving the slots, and edge connectors cannot sit closer. A vertical SMA does not fit either: the traces are on the underside of the feed board, so the connector's flange would sit on the trace. The other side is the ground plane, facing the patch across a 4 mm gap.

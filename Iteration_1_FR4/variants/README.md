@@ -1,5 +1,7 @@
 # Iteration 1 (FR4) Variants
 
+> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](../../Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+
 Each folder holds the full Phase 7 export of the final design (coax feed, design model) with one change. All were solved with the same scripts and converged to Max ΔS ≤ 0.0095. Analysis is in `final_design_report.md`, Section 8.
 
 | Folder | Change | Key result |

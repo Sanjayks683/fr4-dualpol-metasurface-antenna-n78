@@ -2,21 +2,28 @@
 
 Two-port, dual linearly polarized (0°/90°; ±45° when mounted rotated by 45°) patch antenna with a 3×3 metasurface, built entirely on FR4 and simulated in Ansys HFSS 2025 R2 (Student). **Iteration 1 is the main design.**
 
-Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the semi-rigid coax feed, 35 µm rough copper and nylon corner standoffs of the real prototype; every solve is mesh-converged:
-- **Match:** S11 ≤ −12.1 dB and S22 ≤ −16.9 dB (−10 dB bands 3.135–3.985 and 3.175–4.110 GHz).
-- **Isolation:** ≥ 43.3 dB, with single-ended feeds and no decoupling structure.
-- **Realized gain:** 7.9–8.8 dBi (8.6–9.4 dBi with the optional reflector).
-- **Efficiency:** 89.0–92.7% radiation efficiency on standard FR4.
+Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the semi-rigid coax feed, 35 µm rough copper and nylon corner standoffs of the real prototype:
+- **Match:** S11 ≤ −11.0 dB and S22 ≤ −13.9 dB on every solver setting tried. The most refined solution gives −11.5 to −11.8 / −16.8 to −17.2 dB; the −10 dB bands are about 3.14–3.98 and 3.18–4.11 GHz.
+- **Isolation:** **36–47 dB simulated, depending on how finely the mesh is refined.** Single-ended feeds, no decoupling structure. The most refined solution the Student licence allows gives about 36 dB; see *Solver accuracy* below. The prototype measurement decides.
+- **Realized gain:** 7.7–8.8 dBi (8.6–9.4 dBi with the optional reflector).
+- **Efficiency:** 86–90% radiation efficiency on standard FR4 with second-order elements (89–93% with first-order elements).
 - **Polarization:** broadside XPD ≥ 38.5 dB.
 - **Size:** 70 × 70 × 10.9 mm.
 
-The design model (perfect metal, unsupported air gaps; Max ΔS 0.0096) gives S11 ≤ −11.76 dB, S22 ≤ −16.2 dB, isolation ≥ 46.3 dB and 8.1–8.9 dBi. An optional reflector 15 mm below the feed board raises the front-to-back ratio from 8.7–12.4 dB to 16.5–25.7 dB.
+**Solver accuracy (added 17 October 2026).** Most numbers in this project come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. A later check ([Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), "Review response") found that port isolation above about 40 dB is not resolved within the Student edition's 64,000-element mesh limit:
+- The hardware model gives 43–47 dB with meshes adapted at 3.5 GHz, but about 36 dB, repeatable on two meshes, with the strictest mesh available (adapted at 3.3, 3.55 and 3.8 GHz, two converged passes).
+- Second-order elements give about 2.5 points less radiation efficiency and 0.1–0.25 dB less gain.
+- Match, bandwidth, gain and patterns agree within about 1 dB across settings.
 
-**Coax feed:** each port is fed by a 0.086 in semi-rigid coax that lies along the underside of the feed board, so only 9.5 mm (port 1) and 5 mm (port 2) of lossy FR4 microstrip remain. Compared with the original microstrip-from-the-edge feed, this raises radiation efficiency by 6–9 points (from 80.7–86.3%) and isolation from 41.0 to 43.3 dB. A fitted launch model set the junction positions, stubs and a port-2 launch pad for robustness ([Iteration_1_FR4/coax_feed/README.md](Iteration_1_FR4/coax_feed/README.md)).
+Isolation figures quoted elsewhere in this repository (e.g. "≥ 43.3 dB", "≥ 46.3 dB") are first-order values and should be read with this in mind.
+
+The design model (perfect metal, unsupported air gaps) gives S11 ≤ −11.76 dB, S22 ≤ −16.2 dB, isolation ≥ 46.3 dB (first order) and 8.1–8.9 dBi. An optional reflector 15 mm below the feed board raises the front-to-back ratio from 8.7–12.4 dB to 16.5–25.7 dB.
+
+**Coax feed:** each port is fed by a 0.086 in semi-rigid coax that lies along the underside of the feed board, so only 9.5 mm (port 1) and 5 mm (port 2) of lossy FR4 microstrip remain. Compared with the original microstrip-from-the-edge feed, this raises radiation efficiency by 6–9 points in like-for-like first-order solutions (80.7–86.3% → 89.0–92.7%). A fitted launch model set the junction positions, stubs and a port-2 launch pad for robustness ([Iteration_1_FR4/coax_feed/README.md](Iteration_1_FR4/coax_feed/README.md)).
 
 **Pre-fabrication check:**
-- **Spacer tolerance:** a ±0.25 mm error in the ground-to-patch spacer still leaves port 1 at −11.3 dB worst case.
-- **Board misalignment:** offsets up to 0.5 mm keep isolation ≥ 41.8 dB.
+- **Spacer tolerance:** a ±0.25 mm error in the ground-to-patch spacer still leaves port 1 at about −11.1 to −11.3 dB worst case.
+- **Board misalignment:** offsets up to 0.5 mm keep full n78 coverage. Their effect on isolation is within the solver uncertainty described above.
 - **Hardware:** standoffs and screws must be nylon, not metal.
 
 Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/README.md).
@@ -38,6 +45,7 @@ Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/R
 | Coax feed and pre-fabrication hardware model | Done | `Iteration_1_FR4/coax_feed/`, `Iteration_1_FR4/prefab_check/` |
 | Fabrication files (Gerbers, drill, assembly drawing, parts list) | **Ready to order** (verified, 94/94 checks) | [Fabrication/README.md](Fabrication/README.md) |
 | Measurement plan and comparison script | Ready | [Iteration_1_FR4/measurement/README.md](Iteration_1_FR4/measurement/README.md) |
+| Iteration 3 (separate experiment): dummy coax and patch offset for higher isolation; A/B test boards | Simulated, better than the main design in every like-for-like comparison but not resolved in absolute terms; boards ready | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), [Iteration_3_Symmetry/fabrication/](Iteration_3_Symmetry/fabrication/README.md) |
 | Conference-paper draft | Drafted; needs measured data | [paper/README.md](paper/README.md) |
 | Order boards and parts; book lab time | **To do (you)** | `Fabrication/bill_of_materials.csv` |
 | Assemble, measure, run `compare_measured.py` | To do | `Iteration_1_FR4/measurement/` |

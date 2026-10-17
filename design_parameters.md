@@ -1,5 +1,7 @@
 # Design Parameters & Specifications: Dual-Polarized Aperture-Coupled Patch Antenna (FR4, Iteration 1)
 
+> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+
 Section 1 gives the converged HFSS solution of the final design in the **design model**: fed through its semi-rigid coax lines, with perfect metal and unsupported air gaps (Max ΔS = 0.0096 at 37,348 tetrahedra, `Iteration_1_FR4\convergence_Iteration1_FR4.conv`). Section 6 gives the **hardware model** (adds 35 µm copper and nylon standoffs), which is the realistic prediction for the prototype and the model the feed was tuned on.
 - Dimensions: `fr4_design_values.py`.
 - Metrics: `Iteration_1_FR4\metrics_Iteration1_FR4.json`, computed by `generate_all_champion_plots.py` from the HFSS exports.

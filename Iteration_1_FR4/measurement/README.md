@@ -1,5 +1,7 @@
 # Measurement Plan — Iteration 1 FR4 Prototype
 
+> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](../../Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+
 This plan says how to measure the prototype and what result to expect. It also says what to do when a measurement disagrees with the simulation.
 
 Every expected value comes from the **hardware model** (`..\prefab_check\`), which includes the coax feed, copper loss and nylon standoffs. Compare measurements with it, not with the idealized design model. Any remaining difference then points to the prototype rather than to simplifications in the simulation.
@@ -45,12 +47,12 @@ Every expected value comes from the **hardware model** (`..\prefab_check\`), whi
 | :--- | :---: | :---: | :---: |
 | Worst S11 | ≤ −10 dB | −12.13 dB | −11.31 to −12.41 dB |
 | Worst S22 | ≤ −10 dB | −16.87 dB | −15.03 to −17.35 dB |
-| Minimum isolation (−S21) | ≥ 30 dB | 43.3 dB | 41.8 to 51.6 dB |
+| Minimum isolation (−S21) | ≥ 30 dB | 36–47 dB, depending on mesh refinement (43.3 dB first order) | 41.8 to 51.6 dB (first order) |
 | Port 1 −10 dB band | covers 3.3–3.8 GHz | 3.135–3.985 GHz | lower edge 3.125–3.160 GHz, upper edge 3.905–4.070 GHz |
 
 Port 1's match is deliberately flat (about −12.1 to −14.4 dB across the band) rather than one deep dip.
 
-Published prototypes typically lose 4–7 dB of isolation between simulation and measurement, so 36–39 dB would be a normal result. Below 30 dB, something is wrong (section 6).
+Published prototypes typically lose 4–7 dB of isolation between simulation and measurement. With the simulated value itself uncertain (36–47 dB), a measured 30–40 dB is within expectation; record it carefully, because the measurement is now the reference for the isolation claim. Below 30 dB, something is wrong (section 6).
 
 Then run:
 ```cmd

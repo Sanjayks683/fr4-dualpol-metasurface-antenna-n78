@@ -1,5 +1,7 @@
 # Pre-Fabrication Check (Hardware Model)
 
+> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](../../Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+
 The design model in `Iteration_1_FR4\` already includes the feed as built: a 0.086 in semi-rigid coax per port, lying on the underside of the feed board up to a short microstrip (`..\coax_feed\`). It still idealizes two things a real prototype has:
 - zero-thickness perfect conductors instead of copper;
 - nothing holding the boards apart across the two air gaps.
@@ -39,7 +41,7 @@ F/B is taken from the principal-plane cuts at 3.3, 3.5 and 3.8 GHz. ECC stays be
 
 ### Findings
 
-- **The hardware model meets every n78 target the design model meets.** Both ports are matched across all of n78, with worst cases of −12.13 and −16.87 dB. Isolation stays at or above 43.3 dB, realized gain is 7.92–8.78 dBi and radiation efficiency 89.0–92.7%.
+- **The hardware model meets every n78 target the design model meets.** Both ports are matched across all of n78, with worst cases of −12.13 and −16.87 dB. Isolation stays at or above 43.3 dB in these first-order solutions, realized gain is 7.92–8.78 dBi and radiation efficiency 89.0–92.7%.
 - **Copper** costs only about 1 point of radiation efficiency, against about 3 points with the edge feed: most of the copper loss was in the long feed lines.
 - **Nylon standoffs** barely touch matching, gain or efficiency.
 - **Isolation above 40 dB is fragile.** It comes from the cancellation of small residual couplings, so every perturbation moves it a few dB either way across the band. Expect the measured isolation to land in the mid-to-high 30s, consistent with the 4–7 dB simulation-to-measurement loss reported for published prototypes.
