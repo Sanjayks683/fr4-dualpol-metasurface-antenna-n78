@@ -8,7 +8,7 @@ Two-port, dual linearly polarized (0°/90°; ±45° when mounted rotated by 45°
 
 Simulated across n78 (hardware model: coax feed, 35 µm rough copper, nylon standoffs; second-order elements, mesh adapted at 3.3/3.55/3.8 GHz, every run converged):
 - **Match:** S11 ≤ −11.71 dB, S22 ≤ −13.85 dB; −10 dB bands 3.21–3.92 GHz (20.1%) and 3.21–4.16 GHz (25.9%).
-- **Isolation:** **54.0 dB**; 50.6–55.1 dB over 12 manufacturing-tolerance cases and the as-built conductor model, with both ports matched across n78 in every case.
+- **Isolation:** **54.0 dB**; 50.6–56.2 dB over 19 manufacturing-tolerance cases (including the as-built conductor model and a misplaced hand-soldered mirror rod), with both ports matched across n78 in every case.
 - **Realized gain:** 7.7–8.8 dBi (8.3–9.3 dBi with the optional 15 mm reflector).
 - **Efficiency:** 86–90% radiation efficiency on standard FR4.
 - **Polarization:** broadside XPD ≥ 48.2 dB; ≥ 19.4 dB anywhere inside the 3 dB beam.
@@ -59,7 +59,7 @@ Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/R
 | :--- | :--- | :--- |
 | Base design and full-wave validation | Done (228 HFSS exploration and validation runs) | `final_design_report.md` |
 | Coax feed and pre-fabrication hardware model | Done | `Iteration_1_FR4/coax_feed/`, `Iteration_1_FR4/prefab_check/` |
-| **Final design** (mirror cable, patch offset, 6.0 mm port-1 stub): release validation with the corrected solver setup | **Done** (54.0 dB; 50.6–55.1 dB over tolerances, against 48.4 dB for the base design on the same settings) | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md) |
+| **Final design** (mirror cable, patch offset, 6.0 mm port-1 stub): release validation with the corrected solver setup | **Done** (54.0 dB; 50.6–56.2 dB over tolerances, against 48.4 dB for the base design on the same settings) | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md) |
 | **Final-design production package** (Gerbers, drill, assembly drawing, parts list, design report) | **Ready to order** (18/18 checks on top of the base package's 94/94) | [Iteration_3_Symmetry/production/](Iteration_3_Symmetry/production/README.md) |
 | Base-design fabrication files (fallback) | Ready to order (94/94 checks) | [Fabrication/README.md](Fabrication/README.md) |
 | A/B test boards (mirror-cable and offset comparison on hardware) | Ready | [Iteration_3_Symmetry/fabrication/](Iteration_3_Symmetry/fabrication/README.md) |

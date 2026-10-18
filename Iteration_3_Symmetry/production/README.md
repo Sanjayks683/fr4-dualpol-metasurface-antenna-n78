@@ -28,7 +28,7 @@ Follow `assembly_drawing.pdf`:
 1. Solder the two coax cables.
 2. Solder the mirror cable: a 2.2 mm copper rod, 34.5 mm long, on the strip marked "MIRROR CABLE".
 3. Stack the boards with the chamfers aligned.
-4. Check the ground–patch gap with calipers: 4.0 ± 0.1 mm.
+4. Check both gaps with calipers: 4.0 ± 0.1 mm (ground–patch) and 4.5 ± 0.1 mm (patch–metasurface).
 
 The patch's 0.45 mm offset is in the artwork; it needs no adjustment.
 
@@ -42,7 +42,7 @@ Full tables, tolerances, the ablation and the reflector trade-offs are in `DESIG
 | :--- | :--- |
 | −10 dB band, port 1 / port 2 | 3.21–3.92 GHz (20.1%) / 3.21–4.16 GHz (25.9%) |
 | Worst S11 / S22 in n78 | −11.71 / −13.85 dB |
-| Port isolation | **54.0 dB** worst in band; 50.6–55.1 dB over all tolerance cases and the as-built conductor model |
+| Port isolation | **54.0 dB** worst in band; 50.6–56.2 dB over all tolerance cases and the as-built conductor model |
 | Peak realized gain, port 1 / port 2 | 8.10–8.61 / 7.66–8.77 dBi |
 | Radiation efficiency, port 1 / port 2 | 86.2–89.6% / 87.3–90.2% |
 | Cross-polarization | ≥ 48.2 dB at broadside; ≥ 19.4 dB inside the 3 dB beam |
@@ -52,13 +52,19 @@ Full tables, tolerances, the ablation and the reflector trade-offs are in `DESIG
 
 The board stack is 70 × 70 × 10.9 mm; the coax, mirror rod, connectors and screws extend beyond it (see the assembly drawing).
 
-**Tolerances.** A ±0.25 mm spacer error, a ±0.15 mm patch-offset error, FR4 εr 4.2–4.6, spacer and permittivity errors together, a 0.5 mm metasurface shift and the as-built round conductors all keep both ports matched across n78 (port 1 margin ≥ 0.68 dB) and isolation at 50.6–55.1 dB.
+**Tolerances.** ±0.25 mm errors in either air spacer, a ±0.15 mm patch-offset error, FR4 εr 4.2–4.6, several errors together, a 0.5 mm metasurface shift, the as-built round conductors and a misplaced mirror rod (1 mm along, 0.3 mm sideways) all keep both ports matched across n78 and isolation at 50.6–56.2 dB (19 cases). Port 1 keeps ≥ 0.68 dB of margin with one or two errors and 0.24 dB with three at their limits at once, hence ±0.1 mm on both spacers.
 
 **Optional reflector.** A 70 × 70 mm aluminium plate 15 mm below the feed board raises the front-to-back ratio to 17.8–30.7 dB and the gain to 8.3–9.3 dBi, but lowers isolation to 48.1 dB, port-1 margin to 1.2 dB and beam-edge cross-polarization to 13.5 dB (10 mm spacing: 42.7 dB isolation). Parts: items 12 and 13 of `bill_of_materials.csv`.
 
 ## Measurement
 
-1. Measure the leakage floor: terminate both cables in loads, in their measurement positions, and record S21.
+**Cables matter at this isolation level.** The simulation ends each coax 10 mm past the board edge; a real cable continues to the VNA, and current on the outside of its shield radiates and couples to the other cable. At −54 dB that path can be stronger than the antenna's own coupling, so:
+- lead each cable straight away from its board edge (port 1 along −x, port 2 along +y), then away behind the antenna; never run the two cables side by side near it;
+- wrap the first 10–15 cm of each cable in RF absorber (foam sheet or tube); ferrite sleeves help little at 3.5 GHz, most ferrite grades lose their effect above about 1 GHz;
+- keep metal (clamps, the VNA, the bench) at least 30 cm away, or put absorber under and around the antenna;
+- repeat the S21 measurement with the cables moved or the absorber removed: if it changes by more than a few dB, the cables, not the antenna, are setting the result.
+
+1. Measure the leakage floor: terminate both cables in loads, in their measurement positions, and record S21. It must be at least 10 dB below the expected coupling, so ≤ −65 dB; use an IF bandwidth of 1 kHz or less and averaging if needed.
 2. Measure the full 2-port at 50 Ω from 3.0 to 4.1 GHz (at least 201 points; the script needs both n78 edges and no gap above 20 MHz, and the 3.0–4.1 GHz span for the spacer estimate).
 3. Save it as `measurement\data\antenna.s2p`.
 4. Run:

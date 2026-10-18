@@ -102,13 +102,20 @@ BATCH = {
     "g3_s60_eps42": "FR4 er 4.2", "g4_eps46": "FR4 er 4.6",
     "g3_s60_h375_eps42": "Spacer -0.25 mm + FR4 er 4.2", "g4_h425_eps46": "Spacer +0.25 mm + FR4 er 4.6",
     "g4_ms05": "Metasurface board 0.5 mm off in x",
+    "g5_gap425": "Patch-metasurface spacer -0.25 mm", "g5_gap475": "Patch-metasurface spacer +0.25 mm",
+    "g5_rod_dx10": "Mirror rod inner end 1 mm further out", "g5_rod_dxm05": "Mirror rod inner end 0.5 mm closer",
+    "g5_rod_dy03": "Mirror rod 0.3 mm sideways",
+    "g5_h375_eps42_gap425": "Spacer -0.25 + er 4.2 + metasurface spacer -0.25 mm",
+    "g5_h375_eps42_gap475": "Spacer -0.25 + er 4.2 + metasurface spacer +0.25 mm",
     "g3_s60": "Final design, nominal (S-parameter run)",
     "g_base": "Ablation (stub 5.5): neither", "g_dummy": "Ablation (stub 5.5): mirror cable only",
     "g_offset": "Ablation (stub 5.5): patch offset only",
     "g3_cur_h375_eps42": "Before stub retune: spacer -0.25 mm + FR4 er 4.2",
 }
 TOLERANCE = ["g3_s60_h375", "g4_h425", "g4_pa030", "g4_pa060", "g4_h375_pa030", "g4_h375_pa060", "g3_s60_eps42",
-             "g4_eps46", "g3_s60_h375_eps42", "g4_h425_eps46", "g4_ms05", "g4_round"]
+             "g4_eps46", "g3_s60_h375_eps42", "g4_h425_eps46", "g4_ms05", "g4_round",
+             "g5_gap425", "g5_gap475", "g5_rod_dx10", "g5_rod_dxm05", "g5_rod_dy03",
+             "g5_h375_eps42_gap425", "g5_h375_eps42_gap475"]
 
 runs = {}
 for name, label in PHASE7.items():

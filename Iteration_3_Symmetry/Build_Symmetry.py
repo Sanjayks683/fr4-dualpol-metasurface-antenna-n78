@@ -652,8 +652,11 @@ def create_dummy_coax():
                             "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "X",
                             "ms_len1 + coax_gap", "gnd_size/2 - ms_len1 - coax_gap")
     else:
-        create_box("Dummy_Coax_Shield", "ms_len1 + coax_gap", slot1_y + " - coax_od/2", z_c + " - coax_od/2",
-                   "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap", "coax_od", "coax_od", "pec")
+        # dummy_dx / dummy_dy (0 by default) model a hand-soldered rod placed off its nominal position: the inner end
+        # moves by dummy_dx (far end fixed past the board edge), the whole rod by dummy_dy across its strip.
+        create_box("Dummy_Coax_Shield", "ms_len1 + coax_gap + dummy_dx", slot1_y + " - coax_od/2 + dummy_dy",
+                   z_c + " - coax_od/2", "gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap - dummy_dx",
+                   "coax_od", "coax_od", "pec")
     vias = []
     x = dims_mm["ms_len1"] + dims_mm["coax_gap"] + dims_mm["via_d"]
     while x < half - 1.0:

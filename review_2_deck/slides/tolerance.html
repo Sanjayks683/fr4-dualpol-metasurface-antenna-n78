@@ -4,14 +4,15 @@
 <tr style="border-bottom:2px solid #14213D"><th style="width:52%;text-align:left">Case (hardware model)</th><th style="width:28%;text-align:left">Worst S11 / S22 in n78</th><th style="width:20%;text-align:left">Isolation</th></tr>
 <tr style="border-bottom:1px solid #DCE2EA;background:#EEF3FA"><td><b>Nominal</b></td><td><b>−11.71 / −13.85 dB</b></td><td><b>54.0 dB</b></td></tr>
 <tr style="border-bottom:1px solid #DCE2EA"><td>As built: round copper conductors, solder fillets</td><td>−11.72 / −13.84 dB</td><td>50.6 dB</td></tr>
-<tr style="border-bottom:1px solid #DCE2EA"><td>Ground–patch spacer −0.25 mm / +0.25 mm</td><td>−10.69 / −12.87 dB</td><td>53.7 / 54.1 dB</td></tr>
+<tr style="border-bottom:1px solid #DCE2EA"><td>Ground–patch spacer −0.25 / +0.25 mm</td><td>−10.69 / −12.87 dB</td><td>53.7 / 54.1 dB</td></tr>
+<tr style="border-bottom:1px solid #DCE2EA"><td>Patch–metasurface spacer −0.25 / +0.25 mm</td><td>−11.24 / −13.72 dB</td><td>54.8 / 55.1 dB</td></tr>
 <tr style="border-bottom:1px solid #DCE2EA"><td>Patch offset ±0.15 mm</td><td>−11.68 / −13.83 dB</td><td>54.5 / 54.4 dB</td></tr>
-<tr style="border-bottom:1px solid #DCE2EA"><td>Thin spacer + offset error (two cases)</td><td>−10.74 / −12.88 dB</td><td>53.3 / 52.8 dB</td></tr>
 <tr style="border-bottom:1px solid #DCE2EA"><td>FR4 permittivity 4.2 / 4.6</td><td>−10.85 / −13.37 dB</td><td>55.1 / 53.9 dB</td></tr>
-<tr style="border-bottom:1px solid #DCE2EA"><td>Spacer and permittivity errors together (two cases)</td><td>−10.68 / −12.53 dB</td><td>54.3 / 53.9 dB</td></tr>
+<tr style="border-bottom:1px solid #DCE2EA"><td>Mirror rod misplaced (three cases)</td><td>−11.71 / −13.89 dB</td><td>53.4–56.2 dB</td></tr>
+<tr style="border-bottom:1px solid #DCE2EA"><td>Several errors together (six cases)</td><td>−10.24 / −12.45 dB</td><td>52.2–54.6 dB</td></tr>
 <tr><td>Metasurface board shifted 0.5 mm</td><td>−11.64 / −13.82 dB</td><td>52.2 dB</td></tr>
 </table>
 <p style="font-size:30px;color:#14213D;line-height:1.4"><b>Every case keeps both ports matched across n78 and isolation ≥ 50.6 dB.</b></p>
-<p style="font-size:26px;color:#4A5568;line-height:1.4">Port 1 keeps at least 0.68 dB of match margin, even with a thin spacer and low-permittivity FR4 together.</p>
-<aside>Thirteen cases were solved: the real round copper conductors with solder fillets, the air spacer a quarter of a millimetre thin or thick, the patch offset 0.15 millimetres short or long, spacer and offset errors together, the FR4 permittivity at both ends of its usual spread, spacer and permittivity errors together, and the metasurface board shifted half a millimetre. Isolation stays between 50.6 and 55.1 decibels in every case, and both ports stay matched across n78. Port 1’s feed stub was sized for exactly this: the worst combination, a thin spacer with low-permittivity FR4, still leaves it two thirds of a decibel inside the limit. Values in a row are the worst over the cases in that row.</aside>
+<p style="font-size:26px;color:#4A5568;line-height:1.4">Port 1’s tightest case, three errors at their limits at once, still keeps 0.24 dB of margin; both spacers are specified to ±0.1 mm.</p>
+<aside>Twenty cases were solved: the nominal design and nineteen errors. They cover the real round copper conductors with solder fillets, each air spacer a quarter of a millimetre thin or thick, the patch offset 0.15 millimetres short or long, the FR4 permittivity at both ends of its usual spread, the hand-soldered mirror rod a millimetre off along its strip or 0.3 millimetres sideways, the metasurface board shifted half a millimetre, and six combinations of several errors at once. Isolation stays between 50.6 and 56.2 decibels in every case, and both ports stay matched across n78. The mirror rod’s exact position does not matter much. Port 1 is closest to the limit when the ground–patch spacer is thin, the FR4 permittivity low and the patch–metasurface spacer thin, all at once; it still has a quarter of a decibel left, and machining both spacers to a tenth of a millimetre keeps it well clear. Values in a row are the worst over the cases in that row.</aside>
 </section>

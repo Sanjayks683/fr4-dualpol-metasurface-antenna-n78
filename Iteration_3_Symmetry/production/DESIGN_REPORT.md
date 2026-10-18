@@ -19,14 +19,14 @@ A two-port, dual linearly polarized antenna for 5G NR n78 (3.3–3.8 GHz) on sta
 | :--- | :--- |
 | Matched band (−10 dB), port 1 / port 2 | 3.21–3.92 GHz (20.1%) / 3.21–4.16 GHz (25.9%) |
 | Worst S11 / S22 | −11.71 / −13.85 dB |
-| Port isolation | 54.0 dB nominal; 50.6–55.1 dB over all tolerance cases and the as-built conductor model (Section 5) |
+| Port isolation | 54.0 dB nominal; 50.6–56.2 dB over all tolerance cases and the as-built conductor model (Section 5) |
 | Peak realized gain | 8.10–8.61 dBi (port 1), 7.66–8.77 dBi (port 2) |
 | Radiation efficiency | 86.2–90.2% (total efficiency, including mismatch, 80.5–89.0%) |
 | Cross-polarization | ≥ 48.2 dB below co-pol at broadside; ≥ 19.4 dB anywhere inside the 3 dB beam |
 | Front-to-back ratio | 9.6–13.3 dB (17.8–30.7 dB with the optional reflector, Section 4b) |
 | Envelope correlation coefficient | ≤ 5 × 10⁻⁷ |
 
-All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 Student with second-order elements and the mesh adapted at 3.3, 3.55 and 3.8 GHz until ΔS ≤ 0.005 on two consecutive passes. Every run converged, at 39,700–43,500 elements.
+All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 Student with second-order elements and the mesh adapted at 3.3, 3.55 and 3.8 GHz until ΔS ≤ 0.005 on two consecutive passes. Every run converged, at 39,200–44,300 elements.
 
 ## 2. Structure
 
@@ -97,7 +97,7 @@ The antenna radiates partly backward through its slots, which limits the front-t
 
 ## 5. Tolerances and as-built check
 
-Hardware model, same solver settings, one case per run (`..\results\g3\`, `..\results\g4\`; scripts `..\batch_g3.py`, `..\batch_g4.py`).
+Hardware model, same solver settings, one case per run (`..\results\g3\`, `..\results\g4\`, `..\results\g5\`; scripts `..\batch_g3.py`, `..\batch_g4.py`, `..\batch_g5.py`).
 
 | Case | Worst S11 / S22 in n78 | Worst isolation in n78 |
 | :--- | :---: | :---: |
@@ -114,10 +114,17 @@ Hardware model, same solver settings, one case per run (`..\results\g3\`, `..\re
 | Spacer 3.75 mm + FR4 εr 4.2 | −10.68 / −12.53 dB | 54.3 dB |
 | Spacer 4.25 mm + FR4 εr 4.6 | −11.10 / −15.40 dB | 53.9 dB |
 | Metasurface board 0.5 mm off in x | −11.64 / −13.82 dB | 52.2 dB |
+| Patch–metasurface spacer 4.25 mm (−0.25) | −11.24 / −13.72 dB | 54.8 dB |
+| Patch–metasurface spacer 4.75 mm (+0.25) | −12.17 / −13.94 dB | 55.1 dB |
+| Mirror rod's inner end 1 mm further out | −11.71 / −13.89 dB | 56.2 dB |
+| Mirror rod's inner end 0.5 mm closer | −11.74 / −13.95 dB | 54.4 dB |
+| Mirror rod 0.3 mm sideways on its strip | −11.74 / −13.89 dB | 53.4 dB |
+| Spacer 3.75 mm + FR4 εr 4.2 + patch–metasurface spacer 4.25 mm | −10.24 / −12.45 dB | 54.6 dB |
+| Spacer 3.75 mm + FR4 εr 4.2 + patch–metasurface spacer 4.75 mm | −10.99 / −12.58 dB | 52.2 dB |
 
-- **Both ports stay matched across n78 in every case:** port 1 keeps at least 0.68 dB of margin, port 2 at least 2.5 dB.
-- **Isolation is robust:** 50.6–55.1 dB in every case. The as-built conductor geometry gives the lowest value.
-- **Assembly:** a 4.0 ± 0.1 mm ground–patch spacer is still the target (`bill_of_materials.csv`), and `measurement/compare_measured.py` estimates a spacer correction from a measured S11.
+- **Both ports stay matched across n78 in every case.** Port 1 keeps at least 0.68 dB of margin with any one or two errors, and 0.24 dB with three at their limits together (thin ground–patch spacer, FR4 εr 4.2 and thin patch–metasurface spacer); port 2 keeps at least 2.4 dB.
+- **Isolation is robust:** 50.6–56.2 dB in every case. The as-built conductor geometry gives the lowest value; the hand-soldered mirror rod's position (1 mm along, 0.3 mm sideways) is not critical (53.4–56.2 dB).
+- **Assembly:** both spacers are specified to ± 0.1 mm (4.0 mm ground–patch, 4.5 mm patch–metasurface; `bill_of_materials.csv`), which keeps the triple-error corner well away from the limit, and `measurement/compare_measured.py` estimates a spacer correction from a measured S11.
 
 ## 6. Port-1 stub retune
 
@@ -144,9 +151,9 @@ Same model and solver settings, each feature switched on and off; these runs pre
 | no | yes | −10.96 / −13.90 dB | 46.7 dB |
 | **yes** | **yes** | **−11.17 / −13.83 dB** | **53.1 dB** |
 
-Only the combination improves isolation, by about 5 dB; each feature alone changes it by less than the spread of the tolerance cases (about 4.5 dB). The gain is real in these runs but modest, of the same order as the run-to-run scatter, and the A/B test boards (`..\fabrication\`, built with the 5.5 mm stub so that they compare like for like with the main boards) are there to confirm it on hardware.
+Only the combination improves isolation, by about 5 dB; each feature alone changes it by less than the spread of the tolerance cases (about 5.5 dB). The gain is real in these runs but modest, of the same order as the run-to-run scatter, and the A/B test boards (`..\fabrication\`, built with the 5.5 mm stub so that they compare like for like with the main boards) are there to confirm it on hardware.
 
-**Accuracy.** At 50 dB, |S21| is about 0.003, comparable to the ΔS stopping criterion (0.0021–0.0042 at convergence). The thirteen runs of Section 5 are independent meshes of slightly different geometries; their 50.6–55.1 dB spread is the best available estimate of the simulation uncertainty at this level. Match, gain, efficiency and patterns are much less sensitive. The prototype measurement sets the final figure.
+**Accuracy.** At 50 dB, |S21| is about 0.003, comparable to the ΔS stopping criterion (0.0021–0.0042 at convergence). The twenty runs of Section 5 are independent meshes of slightly different geometries; their 50.6–56.2 dB spread is the best available estimate of the simulation uncertainty at this level. Match, gain, efficiency and patterns are much less sensitive. The prototype measurement sets the final figure.
 
 ## 8. Comparison with published designs
 
@@ -167,7 +174,7 @@ Profiles are board-stack heights in wavelengths at each design's centre frequenc
 ## 9. Differentiating factors
 
 - **Feed.** Two plain single-ended coax feeds with no balun, hybrid or differential network; one passive compensation conductor. The published designs above 43 dB use a differential feed network or a balun with decoupling structures.
-- **Isolation with single-ended feeds.** In simulation, 51–55 dB, in the range the differential designs report as measured (43–53 dB) and above the single-ended designs (> 32 and > 35 dB). This needs the prototype measurement before it is claimed.
+- **Isolation with single-ended feeds.** In simulation, 51–56 dB, in the range the differential designs report as measured (43–53 dB) and above the single-ended designs (> 32 and > 35 dB). This needs the prototype measurement before it is claimed.
 - **All-FR4 with 86–90% radiation efficiency.** Air-facing radiators and coax-fed short microstrips keep the fields out of the lossy laminate.
 - **Bandwidth.** 20% / 26% per port: comparable to the best single-ended design (20.4%), well above the other (12%), and narrower than the differential ones (28–36%).
 - **Behind on:** profile (0.127 λ against 0.045–0.08 λ for the metasurface-radiator designs) and front-to-back ratio without the optional reflector (10–13 dB).
@@ -176,3 +183,5 @@ Profiles are board-stack heights in wavelengths at each design's centre frequenc
 ## 10. Production and test
 
 Production files, parts list, assembly drawing and the measurement comparison script are in this folder (`README.md`). The feed board differs from the main design's only by the mirror strip with its 6 vias and the 0.5 mm longer port-1 stub (`verify_production.py`: 18/18 checks). The measurement script checks that a measured file is a 2-port, 50 Ω S-parameter set spanning both n78 edges without gaps before it reports any result, and returns a failing exit status if any acceptance check fails.
+
+**Measuring the isolation.** The model ends each coax 10 mm past the board edge, but real test cables continue to the VNA, and current on the outside of their shields radiates and couples. At −54 dB (|S21| ≈ 0.002) that path can exceed the antenna's own coupling, so the measurement steps in `README.md` require routing the cables away on separate sides, RF absorber on the first 10–15 cm of each cable, a leakage floor of −65 dB or better, and a repeat with the cables moved: a result that changes by more than a few dB is set by the cables, not the antenna.

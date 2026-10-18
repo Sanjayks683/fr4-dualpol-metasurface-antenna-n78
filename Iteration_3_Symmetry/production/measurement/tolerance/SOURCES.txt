@@ -1,16 +1,23 @@
 Tolerance runs of the released final design (hardware model, port-1 stub 6.0 mm), copied from ..\..\..\results.
 Solved 18 Oct 2026 with the corrected multi-frequency setup (second order, mesh adapted at 3.3/3.55/3.8 GHz, verified in
 each saved project, 2 converged passes).
-m1_metasurface_dx_05   g4/g4_ms05           metasurface board 0.5 mm off in x
-m1_patch_offset_030    g4/g4_pa030          printed patch offset -0.30 mm (0.15 mm short)
-m1_patch_offset_060    g4/g4_pa060          printed patch offset -0.60 mm (0.15 mm long)
-m2_h1_375              g3/g3_s60_h375       ground-patch spacer 3.75 mm
-m2_h1_425              g4/g4_h425           ground-patch spacer 4.25 mm
-m3_eps_42              g3/g3_s60_eps42      FR4 permittivity 4.2
-m3_eps_46              g4/g4_eps46          FR4 permittivity 4.6
-m4_h375_offset_030     g4/g4_h375_pa030     spacer 3.75 mm + offset -0.30 mm
-m4_h375_offset_060     g4/g4_h375_pa060     spacer 3.75 mm + offset -0.60 mm
-m5_h375_eps_42         g3/g3_s60_h375_eps42 spacer 3.75 mm + FR4 er 4.2
-m5_h425_eps_46         g4/g4_h425_eps46     spacer 4.25 mm + FR4 er 4.6
-m6_as_built_round      g4/g4_round          round copper rod/shields, explicit ground strips, solder fillets
+m1_metasurface_dx_05     g4/g4_ms05               metasurface board 0.5 mm off in x
+m1_patch_offset_030      g4/g4_pa030              printed patch offset -0.30 mm (0.15 mm short)
+m1_patch_offset_060      g4/g4_pa060              printed patch offset -0.60 mm (0.15 mm long)
+m2_h1_375                g3/g3_s60_h375           ground-patch spacer 3.75 mm
+m2_h1_425                g4/g4_h425               ground-patch spacer 4.25 mm
+m3_eps_42                g3/g3_s60_eps42          FR4 permittivity 4.2
+m3_eps_46                g4/g4_eps46              FR4 permittivity 4.6
+m4_h375_offset_030       g4/g4_h375_pa030         spacer 3.75 mm + offset -0.30 mm
+m4_h375_offset_060       g4/g4_h375_pa060         spacer 3.75 mm + offset -0.60 mm
+m5_h375_eps_42           g3/g3_s60_h375_eps42     spacer 3.75 mm + FR4 er 4.2
+m5_h425_eps_46           g4/g4_h425_eps46         spacer 4.25 mm + FR4 er 4.6
+m6_as_built_round        g4/g4_round              round copper rod/shields, explicit ground strips, solder fillets
+m7_ms_gap_425            g5/g5_gap425             patch-metasurface spacer 4.25 mm
+m7_ms_gap_475            g5/g5_gap475             patch-metasurface spacer 4.75 mm
+m8_rod_dx_10             g5/g5_rod_dx10           mirror rod's inner end 1 mm further out
+m8_rod_dx_m05            g5/g5_rod_dxm05          mirror rod's inner end 0.5 mm closer
+m8_rod_dy_03             g5/g5_rod_dy03           mirror rod 0.3 mm sideways on its strip
+m9_h375_eps_42_gap_425   g5/g5_h375_eps42_gap425  spacer 3.75 mm + FR4 er 4.2 + patch-metasurface spacer 4.25 mm
+m9_h375_eps_42_gap_475   g5/g5_h375_eps42_gap475  spacer 3.75 mm + FR4 er 4.2 + patch-metasurface spacer 4.75 mm
 Reference (..\reference): results\phase7\p9_final.

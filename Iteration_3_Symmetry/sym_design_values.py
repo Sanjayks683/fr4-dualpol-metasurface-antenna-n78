@@ -116,6 +116,8 @@ HARDWARE_VARS = [
     ("via_d", "0.6mm"),         # Ground-strip stitching vias (square in the model)
     ("via_pitch", "4mm"),       # Via spacing along the coax
     ("dummy_gap", "1mm"),       # Gap between port 1's stub end and the dummy strip (DUMMY_STRIP)
+    ("dummy_dx", "0mm"),        # DUMMY_COAX placement error (square model): rod's inner end moved this far in +x
+    ("dummy_dy", "0mm"),        # DUMMY_COAX placement error (square model): rod moved sideways on its strip (vias fixed)
     ("strip_w", "3mm"),         # COAX_SHAPE "round": bottom-layer ground strip under each coax (as in the Gerbers)
     ("fil_w", "1.2mm"),         # COAX_SHAPE "round": solder fillet width joining shield and strip
     ("fil_h", "0.3mm"),         # COAX_SHAPE "round": solder fillet height below the strip
