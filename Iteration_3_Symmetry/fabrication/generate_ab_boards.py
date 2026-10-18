@@ -30,6 +30,8 @@ spec.loader.exec_module(fg)          # defines functions and reads ..\fr4_design
 ns = {}
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "sym_design_values.py")).read().replace("execfile", "#"), ns)
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "candidate_design.py")).read(), ns)
+# These control boards reproduce the pre-retune ablation, not the 6 mm production feed.
+ns["DESIGN_VARS"] = [(k, "5.5mm" if k == "stub1_l" else v) for k, v in ns["DESIGN_VARS"]]
 CV = {k: float(v[:-2]) for k, v in ns["DESIGN_VARS"] + ns["HARDWARE_VARS"] if v.endswith("mm")}
 assert ns["DUMMY_COAX"] and ns["P1_ROUTE"] == "side"
 for k in ("w_feed", "ms_len1", "stub1_l", "coax_gap", "via_d", "via_pitch", "patch_l", "patch_w", "gnd_size"):

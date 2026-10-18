@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "all_passed": true,
+    "passed_check_count": 94
+  },
+  "final": {
+    "all_passed": true,
+    "passed_check_count": 18
+  },
+  "ab_controls": {
+    "all_passed": true,
+    "passed_check_count": 11
+  },
+  "ab_generator_dry_run": {
+    "all_passed": true,
+    "stub1_mm": 5.5
+  }
+}

@@ -1,0 +1,13 @@
+FeedBoard_Dummy against the main FeedBoard:
+  [PASS] bottom copper grows by exactly the dummy strip: 72.750000 mm2 (expected 72.750000)
+  [PASS] dummy strip is the exact mirror (x -> -x) of port 1's coax strip (60,600 probe points)
+  [PASS] bottom copper identical to the main feed board outside the dummy strip
+  [PASS] top copper (ground plane and slots) identical to the main feed board
+  [PASS] all 11 vias of the main feed board kept
+  [PASS] 6 added vias = mirror images of port 1's 6 coax vias
+  [PASS] mounting holes identical
+  [PASS] dummy strip starts 5.00 mm beyond port 1's stub end (no coupling to the feed line)
+PatchBoard_Offset against the main PatchBoard:
+  [PASS] patch area unchanged: 789.7500 mm2
+  [PASS] patch edges at x = -15.075 / 14.175 mm (shift -0.45 mm), y edges unchanged (6 probes, +-0.01 mm)
+  [PASS] mounting holes identical (board not moved)

@@ -1,0 +1,22 @@
+FeedBoard:
+  [PASS] bottom copper = main + mirror strip + 0.50 mm stub extension exactly (+73.5150 mm2)
+  [PASS] port-1 stub ends at x = 6.00 mm (main board 5.50 mm)
+  [PASS] mirror strip is the exact x -> -x image of port 1's coax strip (60,600 probes)
+  [PASS] bottom copper identical to the main board elsewhere
+  [PASS] top copper (ground plane, slots) identical to the main board
+  [PASS] plated vias = main 11 + 6 mirror vias
+  [PASS] mounting holes identical
+PatchBoard:
+  [PASS] patch area 789.7500 mm2 (29.25 x 27.00 mm)
+  [PASS] patch edges at x = -15.075 / 14.175 mm (offset -0.45 mm), y edges +-13.500 mm
+  [PASS] top copper empty
+  [PASS] mounting holes identical
+MetasurfaceBoard:
+  [PASS] GBL identical to the main board
+  [PASS] GTL identical to the main board
+  [PASS] GKO identical to the main board
+  [PASS] mounting holes identical
+All boards:
+  [PASS] FeedBoard outline (70 x 70 mm, orientation chamfer) identical to the main board
+  [PASS] PatchBoard outline (70 x 70 mm, orientation chamfer) identical to the main board
+  [PASS] MetasurfaceBoard outline (70 x 70 mm, orientation chamfer) identical to the main board

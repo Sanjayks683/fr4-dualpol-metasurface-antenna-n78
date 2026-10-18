@@ -19,5 +19,6 @@ VARIANTS = [
     ("g3_s60_h375", BASE + dv(stub1_l="6mm", air_h1="3.75mm")),
     ("g3_s60_eps42", BASE + dv(stub1_l="6mm") + EPS42),
     ("g3_s60_h375_eps42", BASE + dv(stub1_l="6mm", air_h1="3.75mm") + EPS42),
-    ("g3_cur_h375_eps42", BASE + dv(air_h1="3.75mm") + EPS42),
+    # Keep the pre-retune control at 5.5 mm when candidate_design.py changes.
+    ("g3_cur_h375_eps42", BASE + dv(stub1_l="5.5mm", air_h1="3.75mm") + EPS42),
 ]

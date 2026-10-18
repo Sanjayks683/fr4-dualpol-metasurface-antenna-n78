@@ -4,6 +4,8 @@ These boards let one prototype measure the main design and the Iteration 3 chang
 
 The main design's fabrication package in `..\..\Fabrication\` is unchanged and still complete on its own.
 
+These A/B boards retain the **5.5 mm port-1 stub** used by the four-way ablation. The final production board in `..\production\` has the retuned 6.0 mm stub; use that package to build the released design.
+
 ## What to order
 
 | Board | Source | Quantity | What differs from the main design |

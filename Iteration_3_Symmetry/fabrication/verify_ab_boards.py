@@ -32,6 +32,8 @@ parse, inside, exact_area, render, read_drill = (G[k] for k in ("parse_primitive
 ns = {}
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "sym_design_values.py")).read().replace("execfile", "#"), ns)
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "candidate_design.py")).read(), ns)
+# Match the saved 5.5 mm ablation boards even when the released candidate changes.
+ns["DESIGN_VARS"] = [(k, "5.5mm" if k == "stub1_l" else v) for k, v in ns["DESIGN_VARS"]]
 V = {k: float(v[:-2]) for k, v in ns["DESIGN_VARS"] + ns["HARDWARE_VARS"] if v.endswith("mm")}
 Y1 = ns["SLOT1_Y_MM"]
 H = V["gnd_size"] / 2
