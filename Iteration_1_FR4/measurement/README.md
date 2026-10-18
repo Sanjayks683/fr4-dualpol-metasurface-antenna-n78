@@ -1,5 +1,7 @@
 # Measurement Plan — Iteration 1 FR4 Prototype
 
+> **Final design (18 October 2026).** This plan and script are for the base design. For the released final design use `Iteration_3_Symmetry/production/measurement/compare_measured.py` (it validates the measured file and compares with the final design's simulation); see [the production package](../../Iteration_3_Symmetry/production/README.md).
+
 > **Solver accuracy (added 17 October 2026, corrected 18 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. With second-order elements and the mesh adapted across n78 (3.3, 3.55 and 3.8 GHz, two converged passes), the hardware model gives 48.4 dB isolation, against 43–47 dB here, so 43–48 dB across solver settings. (The note of 17 October gave about 36 dB; that came from a solver-setup error found by a review on 18 October.) Second-order elements give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](../../Iteration_3_Symmetry/README.md), "Release validation". The prototype measurement decides.
 
 This plan says how to measure the prototype and what result to expect. It also says what to do when a measurement disagrees with the simulation.

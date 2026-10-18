@@ -1,5 +1,7 @@
 # Expected Results & Competitor Literature Benchmarking
 
+> **Final design (18 October 2026).** This document describes the base design. The released final design adds a passive mirror cable, a 0.45 mm printed patch offset and a 6.0 mm port-1 stub: S11 / S22 ≤ −11.71 / −13.85 dB, −10 dB bands 20.1% / 25.9%, isolation 54.0 dB (50.6–55.1 dB over manufacturing tolerances), 7.7–8.8 dBi, 86–90% radiation efficiency, all simulated. See [DESIGN_REPORT.md](Iteration_3_Symmetry/production/DESIGN_REPORT.md).
+
 This document outlines the **stage-by-stage electromagnetic performance evolution** of the antenna inside ANSYS HFSS and provides a **rigorous comparative benchmark against state-of-the-art published IEEE literature**.
 Location: C:\Users\Slegion\Documents\Ansoft\expected_results_and_benchmarks.md
 

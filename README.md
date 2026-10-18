@@ -1,8 +1,24 @@
 # Dual-Polarized Aperture-Coupled Patch Antenna on FR4 — 5G NR n78 (3.3–3.8 GHz)
 
-Two-port, dual linearly polarized (0°/90°; ±45° when mounted rotated by 45°) patch antenna with a 3×3 metasurface, built entirely on FR4 and simulated in Ansys HFSS 2025 R2 (Student). **Iteration 1 is the main design.**
+Two-port, dual linearly polarized (0°/90°; ±45° when mounted rotated by 45°) patch antenna with a 3×3 metasurface, built entirely on FR4 and simulated in Ansys HFSS 2025 R2 (Student).
 
-Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the semi-rigid coax feed, 35 µm rough copper and nylon corner standoffs of the real prototype:
+## Final design (release)
+
+**The final design is the base design below plus a passive mirror cable, a 0.45 mm printed patch offset and a 6.0 mm port-1 stub.** Its production package (Gerbers, parts list, assembly drawing, design report, measurement script) is in [Iteration_3_Symmetry/production/](Iteration_3_Symmetry/production/README.md); full results in [DESIGN_REPORT.md](Iteration_3_Symmetry/production/DESIGN_REPORT.md).
+
+Simulated across n78 (hardware model: coax feed, 35 µm rough copper, nylon standoffs; second-order elements, mesh adapted at 3.3/3.55/3.8 GHz, every run converged):
+- **Match:** S11 ≤ −11.71 dB, S22 ≤ −13.85 dB; −10 dB bands 3.21–3.92 GHz (20.1%) and 3.21–4.16 GHz (25.9%).
+- **Isolation:** **54.0 dB**; 50.6–55.1 dB over 12 manufacturing-tolerance cases and the as-built conductor model, with both ports matched across n78 in every case.
+- **Realized gain:** 7.7–8.8 dBi (8.3–9.3 dBi with the optional 15 mm reflector).
+- **Efficiency:** 86–90% radiation efficiency on standard FR4.
+- **Polarization:** broadside XPD ≥ 48.2 dB; ≥ 19.4 dB anywhere inside the 3 dB beam.
+- **Size:** 70 × 70 × 10.9 mm board stack.
+
+Presentation: https://claude.ai/artifact/E1JrFgN6djZTesQEZdHJys (the Review-2 link, https://claude.ai/artifact/4Pkjhz3ED3js8txXuzyBeZ, shows the same deck; source in `review_2_deck/`). All values are simulated; the prototype measurement is the next step.
+
+## Base design (Iteration 1)
+
+The design everything above builds on, and the fallback: its own fabrication package in `Fabrication/` stays ready to order. Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the semi-rigid coax feed, 35 µm rough copper and nylon corner standoffs of the real prototype:
 - **Match:** S11 ≤ −11.0 dB and S22 ≤ −13.9 dB on every solver setting tried. The most refined solution gives −10.99 / −14.00 dB; the −10 dB bands are about 3.15–3.98 and 3.18–4.17 GHz.
 - **Isolation:** **43–48 dB simulated across solver settings; 48.4 dB on the most refined mesh.** Single-ended feeds, no decoupling structure. See *Solver accuracy* below. The prototype measurement decides.
 - **Realized gain:** 7.7–8.8 dBi (8.6–9.4 dBi with the optional reflector).
@@ -41,14 +57,17 @@ Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/R
 
 | Step | Status | Where |
 | :--- | :--- | :--- |
-| Design and full-wave validation | Done (228 HFSS exploration and validation runs) | `final_design_report.md` |
+| Base design and full-wave validation | Done (228 HFSS exploration and validation runs) | `final_design_report.md` |
 | Coax feed and pre-fabrication hardware model | Done | `Iteration_1_FR4/coax_feed/`, `Iteration_1_FR4/prefab_check/` |
-| Fabrication files (Gerbers, drill, assembly drawing, parts list) | **Ready to order** (verified, 94/94 checks) | [Fabrication/README.md](Fabrication/README.md) |
-| Measurement plan and comparison script | Ready | [Iteration_1_FR4/measurement/README.md](Iteration_1_FR4/measurement/README.md) |
-| Iteration 3: mirror cable and patch offset for higher isolation (chosen final design, production package in [Iteration_3_Symmetry/production/](Iteration_3_Symmetry/production/README.md)); A/B test boards | Simulated: 54.0 dB nominal, 50.6–55.1 dB over tolerances, against 48.4 dB for the main design on the same settings; boards ready | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), [Iteration_3_Symmetry/fabrication/](Iteration_3_Symmetry/fabrication/README.md) |
-| Conference-paper draft | Drafted; needs measured data | [paper/README.md](paper/README.md) |
-| Order boards and parts; book lab time | **To do (you)** | `Fabrication/bill_of_materials.csv` |
-| Assemble, measure, run `compare_measured.py` | To do | `Iteration_1_FR4/measurement/` |
+| **Final design** (mirror cable, patch offset, 6.0 mm port-1 stub): release validation with the corrected solver setup | **Done** (54.0 dB; 50.6–55.1 dB over tolerances, against 48.4 dB for the base design on the same settings) | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md) |
+| **Final-design production package** (Gerbers, drill, assembly drawing, parts list, design report) | **Ready to order** (18/18 checks on top of the base package's 94/94) | [Iteration_3_Symmetry/production/](Iteration_3_Symmetry/production/README.md) |
+| Base-design fabrication files (fallback) | Ready to order (94/94 checks) | [Fabrication/README.md](Fabrication/README.md) |
+| A/B test boards (mirror-cable and offset comparison on hardware) | Ready | [Iteration_3_Symmetry/fabrication/](Iteration_3_Symmetry/fabrication/README.md) |
+| Measurement comparison script (input validation, pass/fail exit status) | Ready | `Iteration_3_Symmetry/production/measurement/compare_measured.py` |
+| Presentation (final design only) | Done | https://claude.ai/artifact/E1JrFgN6djZTesQEZdHJys |
+| Conference paper | Not yet rewritten for the final design; needs measured data | [paper/README.md](paper/README.md) |
+| Order boards and parts; book lab time | **To do (you)** | `Iteration_3_Symmetry/production/bill_of_materials.csv` |
+| Assemble, measure, run `compare_measured.py` | To do | `Iteration_3_Symmetry/production/measurement/` |
 
 ## Workflow
 
@@ -77,7 +96,9 @@ The Student edition aborts a solve whose mesh exceeds its limit (74,320 tetrahed
 | `Build_Dual_Polarized_Patch.py` | Parametric HFSS model (IronPython 2.7) |
 | `Phase7_FarField_Validation.py` | Solve + exports: S-parameters, convergence, far fields per port |
 | `calculate_dimensions.py` | Analytical estimates and layout checks |
-| `Iteration_1_FR4/` | Final results, figures, metrics |
+| `Iteration_3_Symmetry/production/` | **Final design:** Gerbers, parts list, assembly drawing, `DESIGN_REPORT.md`, figures, measurement script |
+| `Iteration_3_Symmetry/` | Final-design development: build/solve scripts, release validation runs (`results/`, `release_summary.py`), A/B test boards |
+| `Iteration_1_FR4/` | Base design: results, figures, metrics |
 | `Iteration_1_FR4/design_exploration/` | Log of all exploration runs, milestone data, design-evolution figure |
 | `Iteration_1_FR4/variants/` | Final design with the metasurface removed / with a rear reflector |
 | `Iteration_1_FR4/coax_feed/` | Coax feed: tuning runs, launch model, edge-feed vs coax-feed comparison |
@@ -85,9 +106,9 @@ The Student edition aborts a solve whose mesh exceeds its limit (74,320 tetrahed
 | `Iteration_1_FR4/circuit_model/` | Equivalent-circuit model, its validation runs and sensitivities |
 | `Iteration_1_FR4/field_plots/` | Field export and the parity (symmetry) figure |
 | `Iteration_1_FR4/measurement/` | Measurement plan; `compare_measured.py` (put measured files in `data\`) |
-| `Fabrication/` | Gerber/drill files per board (zipped for upload), verification, assembly drawing, parts list |
-| `paper/` | Conference-paper draft (`main.tex`) and its figures |
-| `review_2_deck/` | Slides for the next project review (16 slides), published at https://claude.ai/artifact/4Pkjhz3ED3js8txXuzyBeZ; this folder keeps the slide source (images are stored with the published deck) |
+| `Fabrication/` | Base design: Gerber/drill files per board (zipped for upload), verification, assembly drawing, parts list |
+| `paper/` | Conference-paper draft (`main.tex`, still describes the base design) and its figures |
+| `review_2_deck/` | Presentation of the final design (12 slides), published at https://claude.ai/artifact/E1JrFgN6djZTesQEZdHJys and at the Review-2 link https://claude.ai/artifact/4Pkjhz3ED3js8txXuzyBeZ; this folder keeps the slide source of the Review-2 link (images are stored with the published deck) |
 | `Iteration_1_FR4/direct_port_baseline/` | First FR4 attempt (original geometry ported directly; not matched) |
 | `ansys_cli_and_scripting_reference.md` | AEDT command line and scripting notes |
 

@@ -1,5 +1,7 @@
 # Novelty Assessment: Iteration 1 FR4 Dual-Polarized Antenna
 
+> **Final design (18 October 2026).** The "This work" values in this document are for the base design. The released final design (passive mirror cable, 0.45 mm patch offset, 6.0 mm port-1 stub) gives S11 / S22 ≤ −11.71 / −13.85 dB, −10 dB bands 20.1% / 25.9%, isolation 54.0 dB (50.6–55.1 dB over manufacturing tolerances), 7.7–8.8 dBi, 86–90% radiation efficiency, all simulated; its comparison with the same literature is in [DESIGN_REPORT.md](Iteration_3_Symmetry/production/DESIGN_REPORT.md), Section 8.
+
 What can and cannot be claimed as new, based on a prior-art search of the published literature (October 2026).
 
 **Bottom line.** The headline numbers alone are not new: over 40 dB isolation at n78 with a metasurface has already been published and measured. What may be new is high isolation with **single-ended microstrip feeds** (no differential feeding, baluns or hybrids), on **all-FR4**, with over 80% radiation efficiency, plus a predictive circuit explanation.

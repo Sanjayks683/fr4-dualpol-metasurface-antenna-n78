@@ -1,5 +1,7 @@
 # Literature Review (Verified References)
 
+> **Final design (18 October 2026).** The "This work" values in this document are for the base design. The released final design (passive mirror cable, 0.45 mm patch offset, 6.0 mm port-1 stub) gives S11 / S22 ≤ −11.71 / −13.85 dB, −10 dB bands 20.1% / 25.9%, isolation 54.0 dB (50.6–55.1 dB over manufacturing tolerances), 7.7–8.8 dBi, 86–90% radiation efficiency, all simulated; its comparison with the same literature is in [DESIGN_REPORT.md](Iteration_3_Symmetry/production/DESIGN_REPORT.md), Section 8.
+
 This review replaces the Review 1 literature section. Five of the six papers cited there could not be found in Crossref or OpenAlex ([literature_comparison.md](literature_comparison.md), Section 1). Every reference below exists, with the DOI given, and each was found through OpenAlex in October 2026. The figures quoted come from the papers' abstracts, which report measured results unless noted otherwise. The method of the search and the claim-by-claim novelty analysis are in [novelty_assessment.md](novelty_assessment.md).
 
 ## 1. Aperture-coupled patch antennas

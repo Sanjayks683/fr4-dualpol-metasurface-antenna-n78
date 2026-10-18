@@ -1,5 +1,7 @@
 # Fabrication Package — Iteration 1 FR4 Dual-Polarized Patch Antenna (5G n78)
 
+> **Final design (18 October 2026).** These are the base design's boards, kept as the fallback. The boards to order for the released final design (mirror-cable strip, 0.45 mm patch offset, 6.0 mm port-1 stub) are in [the production package](../Iteration_3_Symmetry/production/README.md).
+
 Everything needed to order, assemble and inspect the prototype. The board artwork is generated from `fr4_design_values.py`, the same file the HFSS model is built from, so the fabricated copper matches the simulated geometry exactly. It is checked against those values before release (see "Verification" below).
 
 The defaults assume a JLCPCB-style standard 2-layer FR4 process. Each port is fed by a short length of 0.086 in semi-rigid coax that lies along the underside of the feed board, so only the last few millimetres of each feed run on lossy FR4 (see "Feed" below).
