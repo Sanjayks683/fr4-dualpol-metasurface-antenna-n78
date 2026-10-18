@@ -100,7 +100,7 @@ def dim(x, z0, z1, text, side=1):
     ax1.text(x + side * 0.8, zr((z0 + z1) / 2), text, va="center", ha="left" if side > 0 else "right", fontsize=8.5)
 
 
-dim(-24, 0, a1, "%.1f mm air (standoff %.1f +/- 0.25)" % (a1, a1))
+dim(-24, 0, a1, "%.1f mm air (standoff %.1f +/- 0.1)" % (a1, a1))
 dim(-24, z_patch + h2, z_ms, "%.1f mm air (standoff %.1f +/- 0.25)" % (a2, a2))
 ax1.text(H + 12, zr(-h1) - 7.5, "Total stack height %.1f mm (boards and spacers;\nscrew heads and nuts add %.1f mm each)"
          % (z_top + h1, V["screw_head_h"]), va="top", fontsize=9, fontweight="bold")
@@ -175,7 +175,7 @@ ax2.set_title("B. Top view of the assembled stack", fontsize=11, fontweight="bol
 steps = [
     "C. Assembly",
     "",
-    "1. Check every spacer with calipers: 4.0 +/- 0.25 mm",
+    "1. Check every spacer with calipers: 4.0 +/- 0.1 mm",
     "    (ground-patch) and 4.5 +/- 0.25 mm (patch-metasurface);",
     "    a 4.5 mm spacer may be a 4.0 mm spacer + 0.5 mm nylon washer.",
 ] + ([

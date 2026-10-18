@@ -1,6 +1,6 @@
 # HFSS Simulation Results & Electromagnetic Analysis — Iteration 1 (FR4)
 
-> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+> **Solver accuracy (added 17 October 2026, corrected 18 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. With second-order elements and the mesh adapted across n78 (3.3, 3.55 and 3.8 GHz, two converged passes), the hardware model gives 48.4 dB isolation, against 43–47 dB here, so 43–48 dB across solver settings. (The note of 17 October gave about 36 dB; that came from a solver-setup error found by a review on 18 October.) Second-order elements give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), "Release validation". The prototype measurement decides.
 
 **Project**: `Project_FR4.aedt`, design `DualPol_Patch_3p5GHz_FR4` (HFSS 2025 R2 Student, Driven Modal)
 **Mesh**: converged, Max ΔS = 0.0096 at 37,348 tetrahedra (adaptive at 3.5 GHz)
@@ -74,7 +74,7 @@ Odd and even fields cannot couple, and only port 1's feed breaks the symmetry. W
 
 Re-solved with 35 µm rough copper and nylon corner standoffs, the antenna:
 - covers n78 on both ports (worst −12.13 / −16.87 dB);
-- keeps isolation ≥ 43.3 dB (first order; about 36 dB on the most refined mesh) and broadside XPD ≥ 38.5 dB;
+- keeps isolation ≥ 43.3 dB (first order; 48.4 dB on the most refined mesh) and broadside XPD ≥ 38.5 dB;
 - has realized gain of 7.92–8.78 dBi and radiation efficiency of 89.0–92.7% (first order; 86–90% with second-order elements).
 
 Copper loss accounts for about 1 point of efficiency. Port 1 stays at −11.31 dB or better under a ±0.25 mm spacer error, and isolation stays at 41.8 dB or more under 0.5 mm board misalignment. Against the original edge-fed hardware model, efficiency is 6–9 points higher and isolation 2.3 dB higher; the front-to-back ratio is about 2 dB lower. Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/README.md), [Iteration_1_FR4/coax_feed/README.md](Iteration_1_FR4/coax_feed/README.md).

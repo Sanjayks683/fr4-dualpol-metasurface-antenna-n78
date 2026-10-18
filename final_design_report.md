@@ -1,6 +1,6 @@
 # Final Design Report: Dual-Polarized Aperture-Coupled Patch Antenna on FR4 for 5G NR n78
 
-> **Solver accuracy (added 17 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. Isolation above about 40 dB is not resolved by such solutions. The strictest mesh the Student licence allows (second-order elements, adapted at 3.3, 3.55 and 3.8 GHz, two converged passes) gives the hardware model about 36 dB, against 43–47 dB here. Second-order elements also give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), "Review response". Read the isolation and efficiency values below as first-order results; the prototype measurement decides.
+> **Solver accuracy (added 17 October 2026, corrected 18 October 2026).** The values in this document come from HFSS solutions with first-order elements and a mesh adapted at 3.5 GHz. With second-order elements and the mesh adapted across n78 (3.3, 3.55 and 3.8 GHz, two converged passes), the hardware model gives 48.4 dB isolation, against 43–47 dB here, so 43–48 dB across solver settings. (The note of 17 October gave about 36 dB; that came from a solver-setup error found by a review on 18 October.) Second-order elements give about 2.5 points less radiation efficiency (86–90% in the hardware model) and 0.1–0.25 dB less gain. Match, bandwidth and patterns agree within about 1 dB. Details: [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), "Release validation". The prototype measurement decides.
 
 **Iteration 1 (FR4)** · Ansys HFSS 2025 R2 Student · Project `Project_FR4.aedt`, design `DualPol_Patch_3p5GHz_FR4`
 
@@ -18,7 +18,7 @@ This document replaces the earlier report on the Rogers version of the design; t
 | :--- | :---: | :---: |
 | S ≤ −10 dB band (hardware model) | 3.135–3.985 GHz (23.9%) | 3.175–4.110 GHz (25.7%) |
 | Worst match in n78 (hardware model) | −12.13 dB | −16.87 dB |
-| Port isolation (hardware model) | ≥ 43.3 dB (first order); about 36 dB on the most refined mesh | |
+| Port isolation (hardware model) | ≥ 43.3 dB (first order); 48.4 dB on the most refined mesh | |
 | Realized gain (hardware model) | 8.29–8.60 dBi | 7.92–8.78 dBi |
 | Radiation efficiency (hardware model) | 89.0–92.2% (first order); 86.4–89.6% (second order) | 90.2–92.7% (first order); 87.3–90.2% (second order) |
 | Broadside XPD (hardware model) | ≥ 39.9 dB | ≥ 38.5 dB |
@@ -30,7 +30,7 @@ This document replaces the earlier report on the Rogers version of the design; t
 
 **Original Rogers design vs this design:**
 - **Match:** S11 ≈ −3 dB at 3.5 GHz before; worst in-band −11.76 dB (design model) and −12.13 dB (hardware model) now.
-- **Worst in-band isolation:** 20.2 dB before; 46.3 dB (design model) and 43.3 dB (hardware model) now, in first-order solutions. The most refined mesh available gives the hardware model about 36 dB (see the note above).
+- **Worst in-band isolation:** 20.2 dB before; 46.3 dB (design model) and 43.3 dB (hardware model) now, in first-order solutions. The most refined mesh gives the hardware model 48.4 dB (see the note above).
 - **Realized gain at 3.5 GHz:** 5.3 dBi before; 8.6–8.7 dBi now.
 - **Total efficiency at 3.5 GHz:** 52% before; 88–93% now, on FR4 instead of Rogers laminates.
 - **Mesh:** both original solves were unconverged; every design-model and hardware-model solve here converged to Max ΔS ≤ 0.01.
@@ -348,12 +348,12 @@ The verification of the Review 1 citations and the first comparison are in [lite
 | Chen J. H. et al. 2023, dual-pol patch (n78) | Slot + balun, decoupling | covers n78 | 45 dB | — | Measured |
 | Zhang et al. 2026, 3×3 metasurface | Single-ended | 3.30–4.05 GHz / 20.4% | > 32 dB | — | Measured |
 | Guo et al. 2023, patch with metasurface cover | Single-ended (hybrid) | 3.24–3.66 GHz / 12% | > 35 dB | 5.3 dBi | Measured |
-| **This work (hardware model)** | **Single-ended** | **3.135–3.985 / 3.175–4.110 GHz (23.9% / 25.7%)** | **36–47 dB** (depends on mesh refinement) | **7.7–8.8 dBi** | **Simulated** |
+| **This work (hardware model)** | **Single-ended** | **3.135–3.985 / 3.175–4.110 GHz (23.9% / 25.7%)** | **43–48 dB** (across solver settings) | **7.7–8.8 dBi** | **Simulated** |
 
 - **Isolation.** The design reaches the isolation of the differential-fed designs with plain single-ended feeds, 8–11 dB above the single-ended metasurface designs. Over 40 dB with a metasurface at n78 is not new by itself; doing it single-ended on FR4 appears to be.
 - **Efficiency.** 89–93% radiation efficiency on standard FR4 comes from two choices: air-facing radiators, and a coax feed that leaves only 5–10 mm of microstrip on the laminate.
 - **Where it trails.** The best measured designs reach 45–53 dB with differential feeds or decoupling networks, and the metasurface-radiator designs are lower profile (0.045–0.08 λ0 against 0.127 λ0).
-- **Simulation vs measurement.** Published prototypes lost 4–7 dB of isolation between simulation and measurement. The hardware model already includes the feed, copper and standoffs, so a prototype is expected near 36–39 dB.
+- **Simulation vs measurement.** Published prototypes lost 4–7 dB of isolation between simulation and measurement. The hardware model already includes the feed, copper and standoffs, so a prototype is expected near 39–44 dB.
 
 ## 10. Limitations
 

@@ -18,6 +18,9 @@ VARIANTS = [
     ("p7_trim1_hw", HW + 'DUMMY_COAX = True\n'
      'HARDWARE_VARS = [(k, {"patch_dx": "-0.45mm"}.get(k, v)) for k, v in HARDWARE_VARS]'),
     ("p7_current_hw", HW),
+    # NOTE (audit_20261018): the three p7_final* runs below were built with the flat MultipleAdaptiveFreqsSetup form,
+    # which AEDT saved as the default Broadband 2-20 GHz adaptive setup, not 3.3/3.55/3.8 GHz. They are kept as a
+    # record only. The p8_* runs at the end repeat them with the corrected setup (checked by read-back in the build).
     # final design on the strict mesh (adapted at 3.3/3.55/3.8 GHz, two converged passes, capped under the Student limit)
     ("p7_final_strict", HW + 'SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\n'
      'SETUP_MAX_PASSES = 16\nSETUP_MAX_TET_INCREASE = 3500\n'
@@ -30,6 +33,17 @@ VARIANTS = [
      'SETUP_MAX_PASSES = 16\nSETUP_MAX_TET_INCREASE = 3500\nINCLUDE_REFLECTOR = True\n'
      'DESIGN_VARS = [(k, "10mm" if k == "refl_h" else v) for k, v in DESIGN_VARS]\n'
      'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")'),
+]
+# Corrected multi-frequency adaptation (really at 3.3/3.55/3.8 GHz): two converged passes, growth capped at 3200 per
+# pass so 16 passes from the ~11k initial mesh stay under 60k (the Student limit rejected 64,130).
+MF8 = ('SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\nSETUP_MAX_PASSES = 16\n'
+       'SETUP_MAX_TET_INCREASE = 3200\n')
+CAND = 'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")\n'
+VARIANTS += [
+    ("p8_final", HW + MF8 + CAND),
+    ("p8_final_refl15", HW + MF8 + 'INCLUDE_REFLECTOR = True\n' + CAND),
+    ("p8_final_refl10", HW + MF8 + 'INCLUDE_REFLECTOR = True\n'
+     'DESIGN_VARS = [(k, "10mm" if k == "refl_h" else v) for k, v in DESIGN_VARS]\n' + CAND),
 ]
 _only = os.environ.get("SYM_ONLY", "").split()
 if _only:

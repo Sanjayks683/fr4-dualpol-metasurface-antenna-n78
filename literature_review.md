@@ -40,7 +40,7 @@ Le Thi et al. fed a magneto-electric dipole through a crossed slot over a high-i
 | Single-ended feeds with a metasurface [20], [22] | 32–35 dB | Simple |
 | Decoupling networks or structures [5], [7] | 45–48 dB | Extra circuitry and layout area |
 | Differential feeding [9], [17], [18] | 40–53 dB | Baluns or 180° hybrids per port |
-| **This work: single-ended feeds, symmetric T-slots, 3×3 metasurface, all FR4** | **36–47 dB (simulated, hardware model; depends on mesh refinement)** | **Simple; no balun, hybrid or decoupling structure** |
+| **This work: single-ended feeds, symmetric T-slots, 3×3 metasurface, all FR4** | **43–48 dB (simulated, hardware model, across solver settings)** | **Simple; no balun, hybrid or decoupling structure** |
 
 This work keeps the single-ended feed of [22] but uses slot parity to reach the isolation of the differential-fed designs. It also keeps 89–93% radiation efficiency on FR4 by printing the radiators on the air-facing sides of their boards and feeding them through semi-rigid coax that leaves only 5–10 mm of microstrip on the laminate. Whether that combination holds up in hardware is the purpose of the prototype ([Iteration_1_FR4/measurement/README.md](Iteration_1_FR4/measurement/README.md)).
 

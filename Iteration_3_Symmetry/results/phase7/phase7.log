@@ -261,3 +261,166 @@ Exported farfield_3d_P2.csv
 Phase 7 finished: all exports written to C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\phase7\p7_final_refl10 (check the .conv file for mesh convergence)
 VARIANT p7_final_refl10 OK  28.4 min
 ALL DONE 20:27
+=== p8_final: Build_Symmetry.py
+=== p8_final: Build_Symmetry.py
+Adaptive setup verified in saved project: MultiFrequency at ['3.3ghz', '3.55ghz', '3.8ghz']
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_p8_final.aedt
+=== p8_final: Phase7_Symmetry.py
+Active Design: DualPol_Patch_3p5GHz_FR4
+Set variable: f_center = 3.5GHz
+Set variable: gnd_size = 70mm
+Set variable: sub1_h = 0.8mm
+Set variable: air_h1 = 4mm
+Set variable: sub2_h = 0.8mm
+Set variable: air_gap = 4.5mm
+Set variable: sub3_h = 0.8mm
+Set variable: air_pad = 27mm
+Set variable: w_feed = 1.53mm
+Set variable: patch_l = 29.25mm
+Set variable: patch_w = 27mm
+Set variable: slot1_l = 17.25mm
+Set variable: slot1_w = 1.5mm
+Set variable: slot1_arm = 2mm
+Set variable: stub1_l = 5.5mm
+Set variable: slot2_l = 21.5mm
+Set variable: slot2_w = 1.5mm
+Set variable: slot2_y = 9mm
+Set variable: stub2_l = 3.75mm
+Set variable: ms_len1 = 9.5mm
+Set variable: ms_len2 = 5mm
+Set variable: pad_l = 1.5mm
+Set variable: pad1_w = 1.53mm
+Set variable: pad2_w = 2.5mm
+Set variable: ms_wx = 9mm
+Set variable: ms_wy = 9.5mm
+Set variable: ms_gap = 0.5mm
+Set variable: cdgr_l = 6.5mm
+Set variable: cdgr_w = 0.8mm
+Set variable: refl_h = 15mm
+Set variable: refl_size = 70mm
+Solving Iteration 1 FR4 Model Setup1 ...
+Solve completed.
+Exported mesh convergence.
+Exported s_parameters_Iteration1_FR4.csv
+Exported Touchstone S2P.
+Excitation: Port1 = 1 W, other port terminated
+Exported farfield_cuts_P1.csv
+Exported antenna_parameters_P1.csv
+Exported broadside_P1.csv
+Exported farfield_3d_P1.csv
+Excitation: Port2 = 1 W, other port terminated
+Exported farfield_cuts_P2.csv
+Exported antenna_parameters_P2.csv
+Exported broadside_P2.csv
+Exported farfield_3d_P2.csv
+Phase 7 finished: all exports written to C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\phase7\p8_final (check the .conv file for mesh convergence)
+VARIANT p8_final OK  24.0 min
+ALL DONE 05:46
+=== p8_final_refl15: Build_Symmetry.py
+Adaptive setup verified in saved project: MultiFrequency at ['3.3ghz', '3.55ghz', '3.8ghz']
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_p8_final_refl15.aedt
+=== p8_final_refl15: Phase7_Symmetry.py
+Active Design: DualPol_Patch_3p5GHz_FR4
+Set variable: f_center = 3.5GHz
+Set variable: gnd_size = 70mm
+Set variable: sub1_h = 0.8mm
+Set variable: air_h1 = 4mm
+Set variable: sub2_h = 0.8mm
+Set variable: air_gap = 4.5mm
+Set variable: sub3_h = 0.8mm
+Set variable: air_pad = 27mm
+Set variable: w_feed = 1.53mm
+Set variable: patch_l = 29.25mm
+Set variable: patch_w = 27mm
+Set variable: slot1_l = 17.25mm
+Set variable: slot1_w = 1.5mm
+Set variable: slot1_arm = 2mm
+Set variable: stub1_l = 5.5mm
+Set variable: slot2_l = 21.5mm
+Set variable: slot2_w = 1.5mm
+Set variable: slot2_y = 9mm
+Set variable: stub2_l = 3.75mm
+Set variable: ms_len1 = 9.5mm
+Set variable: ms_len2 = 5mm
+Set variable: pad_l = 1.5mm
+Set variable: pad1_w = 1.53mm
+Set variable: pad2_w = 2.5mm
+Set variable: ms_wx = 9mm
+Set variable: ms_wy = 9.5mm
+Set variable: ms_gap = 0.5mm
+Set variable: cdgr_l = 6.5mm
+Set variable: cdgr_w = 0.8mm
+Set variable: refl_h = 15mm
+Set variable: refl_size = 70mm
+Solving Iteration 1 FR4 Model Setup1 ...
+Solve completed.
+Exported mesh convergence.
+Exported s_parameters_Iteration1_FR4.csv
+Exported Touchstone S2P.
+Excitation: Port1 = 1 W, other port terminated
+Exported farfield_cuts_P1.csv
+Exported antenna_parameters_P1.csv
+Exported broadside_P1.csv
+Exported farfield_3d_P1.csv
+Excitation: Port2 = 1 W, other port terminated
+Exported farfield_cuts_P2.csv
+Exported antenna_parameters_P2.csv
+Exported broadside_P2.csv
+Exported farfield_3d_P2.csv
+Phase 7 finished: all exports written to C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\phase7\p8_final_refl15 (check the .conv file for mesh convergence)
+VARIANT p8_final_refl15 OK  21.7 min
+ALL DONE 07:59
+=== p8_final_refl10: Build_Symmetry.py
+Adaptive setup verified in saved project: MultiFrequency at ['3.3ghz', '3.55ghz', '3.8ghz']
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_p8_final_refl10.aedt
+=== p8_final_refl10: Phase7_Symmetry.py
+Active Design: DualPol_Patch_3p5GHz_FR4
+Set variable: f_center = 3.5GHz
+Set variable: gnd_size = 70mm
+Set variable: sub1_h = 0.8mm
+Set variable: air_h1 = 4mm
+Set variable: sub2_h = 0.8mm
+Set variable: air_gap = 4.5mm
+Set variable: sub3_h = 0.8mm
+Set variable: air_pad = 27mm
+Set variable: w_feed = 1.53mm
+Set variable: patch_l = 29.25mm
+Set variable: patch_w = 27mm
+Set variable: slot1_l = 17.25mm
+Set variable: slot1_w = 1.5mm
+Set variable: slot1_arm = 2mm
+Set variable: stub1_l = 5.5mm
+Set variable: slot2_l = 21.5mm
+Set variable: slot2_w = 1.5mm
+Set variable: slot2_y = 9mm
+Set variable: stub2_l = 3.75mm
+Set variable: ms_len1 = 9.5mm
+Set variable: ms_len2 = 5mm
+Set variable: pad_l = 1.5mm
+Set variable: pad1_w = 1.53mm
+Set variable: pad2_w = 2.5mm
+Set variable: ms_wx = 9mm
+Set variable: ms_wy = 9.5mm
+Set variable: ms_gap = 0.5mm
+Set variable: cdgr_l = 6.5mm
+Set variable: cdgr_w = 0.8mm
+Set variable: refl_h = 10mm
+Set variable: refl_size = 70mm
+Solving Iteration 1 FR4 Model Setup1 ...
+Solve completed.
+Exported mesh convergence.
+Exported s_parameters_Iteration1_FR4.csv
+Exported Touchstone S2P.
+Excitation: Port1 = 1 W, other port terminated
+Exported farfield_cuts_P1.csv
+Exported antenna_parameters_P1.csv
+Exported broadside_P1.csv
+Exported farfield_3d_P1.csv
+Excitation: Port2 = 1 W, other port terminated
+Exported farfield_cuts_P2.csv
+Exported antenna_parameters_P2.csv
+Exported broadside_P2.csv
+Exported farfield_3d_P2.csv
+Phase 7 finished: all exports written to C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\phase7\p8_final_refl10 (check the .conv file for mesh convergence)
+VARIANT p8_final_refl10 OK  20.2 min
+ALL DONE 10:31

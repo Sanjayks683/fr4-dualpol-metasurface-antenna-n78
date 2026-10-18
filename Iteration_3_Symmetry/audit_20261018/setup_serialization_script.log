@@ -1,0 +1,7 @@
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Audit_Setup_Original.aedt
+BUILD_ONLY_OK Audit_Setup_Original
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Audit_Setup_NamedArray.aedt
+BUILD_ONLY_OK Audit_Setup_NamedArray
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Audit_Setup_LegacyNamed.aedt
+BUILD_ONLY_OK Audit_Setup_LegacyNamed
+DONE: no Analyze call or existing project modification

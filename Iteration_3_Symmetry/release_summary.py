@@ -1,0 +1,139 @@
+"""Release-validation summary of the final design (corrected multi-frequency adaptive setup, audit_20261018).
+
+Reads results\\phase7\\p8_* (nominal and reflectors, with far fields; run generate_all_champion_plots.py on each first)
+and results\\g1, results\\g2 (ablation, tolerance, round conductor), checks every run converged, and writes
+results\\release_validation.json plus a printed table. All released numbers (production report, figures, deck) come
+from this file.
+
+Usage:  py -3.11 release_summary.py
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, "results")
+BAND = (3.3, 3.8)
+
+
+def touchstone(path):
+    v = []
+    for line in open(path):
+        s = line.split("!")[0].split()
+        if s and not s[0].startswith("#"):
+            v += [float(x) for x in s]
+    a = np.array(v).reshape(-1, 9)
+    return a[:, 0], a[:, 1], a[:, 3], a[:, 7]
+
+
+def network(path):
+    f, m11, m21, m22 = touchstone(path)
+    b = (f >= BAND[0] - 1e-9) & (f <= BAND[1] + 1e-9)
+    out = {}
+    for name, m in (("S11", m11), ("S22", m22)):
+        d = 20 * np.log10(m)
+        ok = d <= -10
+        k = int(np.argmin(np.where(b, d, 0)))
+        lo = hi = k
+        while lo > 0 and ok[lo - 1]:
+            lo -= 1
+        while hi < len(f) - 1 and ok[hi + 1]:
+            hi += 1
+        out[name + "_worst_dB"] = round(float(d[b].max()), 2)
+        out[name + "_worst_at_GHz"] = round(float(f[b][np.argmax(d[b])]), 3)
+        out[name + "_band_GHz"] = [float(f[lo]), float(f[hi])]
+        out[name + "_bw_pct"] = round(200 * (f[hi] - f[lo]) / (f[hi] + f[lo]), 1)
+        out[name + "_covers_n78"] = bool(ok[b].all())
+    iso = -20 * np.log10(m21)
+    out["isolation_min_dB"] = round(float(iso[b].min()), 2)
+    out["isolation_min_at_GHz"] = round(float(f[b][np.argmin(iso[b])]), 3)
+    out["S21_max_mag"] = round(float(m21[b].max()), 5)
+    return out
+
+
+def convergence(path):
+    t = open(path).read()
+    rows = re.findall(r"^\s+(\d+)\|\s+(\d+)\|\s+([\d.N/A]+)\|", t, re.M)
+    return {"passes": int(re.search(r"Completed : (\d+)", t).group(1)),
+            "converged": re.search(r"Converged : (\w+)", t).group(1) == "Yes",
+            "elements": int(rows[-1][1]), "final_delta_S": float(rows[-1][2])}
+
+
+def beam_local_xpd_min(folder):
+    out = subprocess.run([sys.executable, os.path.join(HERE, "beam_xpd.py"), folder], capture_output=True, text=True).stdout
+    return min(float(x) for x in re.findall(r"local ([\d.]+)", out))
+
+
+def far_field(folder):
+    m = json.load(open(os.path.join(folder, "metrics_Iteration1_FR4.json")))["far_field"]
+    r = {}
+    for p in ("P1", "P2"):
+        d = m[p]
+        cuts = d["cuts"].values()
+        r[p] = {"peak_gain_dBi": [min(d["peak_realized_gain_dBi"]), max(d["peak_realized_gain_dBi"])],
+                "broadside_gain_dBi": [min(d["broadside_copol_realized_gain_dBi"]), max(d["broadside_copol_realized_gain_dBi"])],
+                "rad_eff_pct": [min(d["radiation_efficiency_pct"]), max(d["radiation_efficiency_pct"])],
+                "total_eff_pct": [min(d["total_efficiency_pct"]), max(d["total_efficiency_pct"])],
+                "broadside_xpd_min_dB": min(d["broadside_XPD_dB"]),
+                "front_to_back_dB": [min(c["front_to_back_dB"] for c in cuts), max(c["front_to_back_dB"] for c in cuts)],
+                "hpbw_E_deg": [min(v["HPBW_deg"] for k, v in d["cuts"].items() if k.startswith("E")),
+                               max(v["HPBW_deg"] for k, v in d["cuts"].items() if k.startswith("E"))],
+                "hpbw_H_deg": [min(v["HPBW_deg"] for k, v in d["cuts"].items() if k.startswith("H")),
+                               max(v["HPBW_deg"] for k, v in d["cuts"].items() if k.startswith("H"))]}
+    r["beam_local_xpd_min_dB"] = beam_local_xpd_min(folder)
+    return r
+
+
+LABELS = {
+    "p8_final": "Final design, nominal", "p8_final_refl15": "Reflector 15 mm below", "p8_final_refl10": "Reflector 10 mm below",
+    "g_base": "Ablation: neither (original design)", "g_dummy": "Ablation: mirror cable only",
+    "g_offset": "Ablation: patch offset only", "g_round": "As built: round copper rod/shields, strips, fillets",
+    "g_h375": "Spacer -0.25 mm", "g_h425": "Spacer +0.25 mm", "g_pa030": "Patch offset -0.30 mm (0.15 short)",
+    "g_pa060": "Patch offset -0.60 mm (0.15 long)", "g_h375_pa030": "Spacer -0.25 mm + offset -0.30 mm",
+    "g_h375_pa060": "Spacer -0.25 mm + offset -0.60 mm", "g_eps42": "FR4 er 4.2", "g_eps46": "FR4 er 4.6",
+    "g_ms05": "Metasurface board 0.5 mm off in x",
+}
+TOLERANCE = ["g_h375", "g_h425", "g_pa030", "g_pa060", "g_h375_pa030", "g_h375_pa060", "g_eps42", "g_eps46", "g_ms05"]
+
+runs = {}
+for name in ("p8_final", "p8_final_refl15", "p8_final_refl10"):
+    d = os.path.join(RES, "phase7", name)
+    runs[name] = {"label": LABELS[name], "network": network(glob.glob(os.path.join(d, "*.s2p"))[0]),
+                  "convergence": convergence(glob.glob(os.path.join(d, "*.conv"))[0]), "far_field": far_field(d)}
+for name in [k for k in LABELS if k.startswith("g_")]:
+    s2p = glob.glob(os.path.join(RES, "g*", name + ".s2p"))[0]
+    runs[name] = {"label": LABELS[name], "network": network(s2p), "convergence": convergence(s2p[:-4] + ".conv")}
+
+bad = [k for k, v in runs.items() if not v["convergence"]["converged"]]
+nom = runs["p8_final"]["network"]
+tol = [runs[k]["network"] for k in TOLERANCE]
+summary = {
+    "setup": "HFSS 2025 R2 Student, hardware model (35 um rough copper, nylon standoffs, coax), 2nd-order elements, "
+             "MultiFrequency adaptation at 3.3/3.55/3.8 GHz (verified in each saved project), dS 0.005, "
+             "2 consecutive converged passes, max 16 passes, 3200 tets/pass",
+    "all_converged": not bad, "not_converged": bad,
+    "nominal_and_tolerance_isolation_range_dB": [min([nom["isolation_min_dB"]] + [t["isolation_min_dB"] for t in tol]),
+                                                 max([nom["isolation_min_dB"]] + [t["isolation_min_dB"] for t in tol])],
+    "tolerance_worst_S11_dB": max(t["S11_worst_dB"] for t in tol),
+    "tolerance_worst_S22_dB": max(t["S22_worst_dB"] for t in tol),
+    "tolerance_all_cover_n78": all(t["S11_covers_n78"] and t["S22_covers_n78"] for t in tol),
+    "runs": runs,
+}
+json.dump(summary, open(os.path.join(RES, "release_validation.json"), "w"), indent=1)
+
+print("%-52s %8s %8s %6s %6s %8s %7s %7s" % ("Run", "S11", "S22", "BW1%", "BW2%", "Iso", "elems", "dS"))
+for k, v in runs.items():
+    n, c = v["network"], v["convergence"]
+    print("%-52s %8.2f %8.2f %6.1f %6.1f %8.2f %7d %7.4f%s" % (v["label"], n["S11_worst_dB"], n["S22_worst_dB"], n["S11_bw_pct"],
+          n["S22_bw_pct"], n["isolation_min_dB"], c["elements"], c["final_delta_S"], "" if c["converged"] else "  NOT CONVERGED"))
+for k in ("p8_final", "p8_final_refl15", "p8_final_refl10"):
+    print(k, json.dumps(runs[k]["far_field"]))
+print("isolation range, nominal + 9 tolerance cases: %s dB; worst S11/S22 in tolerance: %.2f / %.2f dB; all cover n78: %s"
+      % (summary["nominal_and_tolerance_isolation_range_dB"], summary["tolerance_worst_S11_dB"],
+         summary["tolerance_worst_S22_dB"], summary["tolerance_all_cover_n78"]))
+print("all converged:", summary["all_converged"])

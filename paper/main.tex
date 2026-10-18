@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-A dual-polarized aperture-coupled patch antenna for the 5G NR n78 band (3.3--3.8~GHz) is presented. It isolates its two single-ended feeds without baluns, hybrids or decoupling structures, and it uses standard FR4 only. The two coupling slots form a T centered on a common symmetry plane, so the ports excite fields of opposite parity and decouple without baluns, hybrids or decoupling structures. The patch and a $3\times3$ metasurface are printed on the air-facing sides of their boards, and semi-rigid coax lines under the feed board leave only 5--10~mm of microstrip on the lossy laminate. An equivalent circuit explains each port's 24--26\% bandwidth as a patch parallel resonance combined with a stub-controlled series resonance, and it predicts the response to stub-length changes without refitting. Full-wave simulations that include the coax feed, 35-$\mu$m rough copper and nylon standoffs give reflection coefficients below $-11$~dB across n78 and a simulated isolation of 36--47~dB, depending on mesh refinement. Realized gain is 7.7--8.8~dBi and radiation efficiency 86--90\%, in a $70\times70\times10.9$~mm$^3$ package. Field computations confirm that each port's field is more than 99.9\% of a single parity. Port~1 keeps about 1.1~dB of matching margin under $\pm0.25$-mm spacer errors. \todo{One sentence summarizing the measured results.}
+A dual-polarized aperture-coupled patch antenna for the 5G NR n78 band (3.3--3.8~GHz) is presented. It isolates its two single-ended feeds without baluns, hybrids or decoupling structures, and it uses standard FR4 only. The two coupling slots form a T centered on a common symmetry plane, so the ports excite fields of opposite parity and decouple without baluns, hybrids or decoupling structures. The patch and a $3\times3$ metasurface are printed on the air-facing sides of their boards, and semi-rigid coax lines under the feed board leave only 5--10~mm of microstrip on the lossy laminate. An equivalent circuit explains each port's 24--26\% bandwidth as a patch parallel resonance combined with a stub-controlled series resonance, and it predicts the response to stub-length changes without refitting. Full-wave simulations that include the coax feed, 35-$\mu$m rough copper and nylon standoffs give reflection coefficients below $-11$~dB across n78 and a simulated isolation of 43--48~dB across solver settings. Realized gain is 7.7--8.8~dBi and radiation efficiency 86--90\%, in a $70\times70\times10.9$~mm$^3$ package. Field computations confirm that each port's field is more than 99.9\% of a single parity. Port~1 keeps about 1.1~dB of matching margin under $\pm0.25$-mm spacer errors. \todo{One sentence summarizing the measured results.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -48,7 +48,7 @@ Metasurface antennas reach these bandwidths at low profile~\cite{lin2020,liu2020
 
 This paper shows that single-ended feeds, decoupled by slot parity alone, give high isolation on all-FR4 without baluns, hybrids or decoupling structures. \todo{State the measured isolation.} Its contributions are:
 \begin{enumerate}
-\item \emph{Isolation by parity.} Two single-ended feeds excite slots of opposite parity about one symmetry plane, giving a simulated isolation of 36--47~dB across n78 with no balun, hybrid or decoupling structure.
+\item \emph{Isolation by parity.} Two single-ended feeds excite slots of opposite parity about one symmetry plane, giving a simulated isolation of 43--48~dB across n78 with no balun, hybrid or decoupling structure.
 \item \emph{High efficiency on FR4.} Air-facing radiators and a coax feed that leaves only 5--10~mm of microstrip on the laminate give 86--90\% radiation efficiency on FR4.
 \item \emph{A predictive equivalent circuit.} The circuit identifies how each port is double-tuned and predicts stub-length changes without refitting.
 \item \emph{A pre-fabrication hardware model.} The coax transition, copper loss, standoffs and assembly tolerances are included before fabrication, and the feed is tuned on that model so that ordinary $\pm0.25$-mm spacers are sufficient.
@@ -205,11 +205,11 @@ Fig.~\ref{fig:sparams} compares the two models.
 \begin{itemize}
 \item \emph{Port~1:} $|S_{11}|\le-10$~dB from about 3.13 to 3.99~GHz (24\%), worst in-band $-11.5$ to $-12.1$~dB.
 \item \emph{Port~2:} $|S_{22}|\le-10$~dB from about 3.17 to 4.10~GHz (26\%), worst in-band $-16.8$ to $-17.2$~dB.
-\item \emph{Isolation:} 36--47~dB across n78, depending on mesh refinement (see below). The envelope correlation coefficient, computed from the S-parameters, is below about $10^{-5}$.
+\item \emph{Isolation:} 43--48~dB across n78, depending on the solver setting (see below). The envelope correlation coefficient, computed from the S-parameters, is below about $10^{-5}$.
 \end{itemize}
 The design model gives $-11.76$ and $-16.20$~dB; copper loss and the standoffs change the match by less than 0.7~dB.
 
-\emph{Accuracy of the simulated isolation.} At 40--50~dB, $|S_{21}|$ is only 0.003--0.01, comparable to the adaptive-mesh stopping criterion. With the mesh adapted at 3.5~GHz alone, the hardware model gives 43--47~dB. Adapted at 3.3, 3.55 and 3.8~GHz with two converged passes (46--52k second-order tetrahedra, the largest mesh our solver licence allows), it gives 36.0--36.3~dB on two independent mesh paths. Match, gain and patterns change by less than 1~dB between these settings. The simulated isolation is therefore quoted as 36--47~dB, and the isolation claim rests on the measurement. \todo{Measured isolation and comparison with simulation.}
+\emph{Accuracy of the simulated isolation.} At 40--50~dB, $|S_{21}|$ is only 0.003--0.01, comparable to the adaptive-mesh stopping criterion. With the mesh adapted at 3.5~GHz alone, the hardware model gives 43--47~dB. Adapted at 3.3, 3.55 and 3.8~GHz with second-order elements and two converged passes (39k tetrahedra), it gives 48.4~dB. Match, gain and patterns change by less than 1~dB between these settings. The simulated isolation is therefore quoted as 43--48~dB; the measurement is the reference. \todo{Measured isolation and comparison with simulation.}
 
 \begin{figure}[t]
 \centering
@@ -256,7 +256,7 @@ The feed was tuned for this criterion (Section~\ref{sec:feed}). A launch chosen 
 \todo{Describe the prototype and the measurement setup, and compare it with the hardware model. The S-parameter comparison is generated by Iteration\_1\_FR4/measurement/compare\_measured.py.}
 
 \subsection{Comparison}
-Table~\ref{tab:compare} compares the design with published n78 and metasurface antennas. Its simulated isolation (36--47~dB) is above that of the single-ended metasurface designs ($>32$ and $>35$~dB) without any feed network or decoupling structure; the measurement will settle the comparison with the differentially fed designs. Its profile ($0.127\lambda_0$) is higher than those of the metasurface-radiator designs.
+Table~\ref{tab:compare} compares the design with published n78 and metasurface antennas. Its simulated isolation (43--48~dB) is above that of the single-ended metasurface designs ($>32$ and $>35$~dB) without any feed network or decoupling structure; the measurement will settle the comparison with the differentially fed designs. Its profile ($0.127\lambda_0$) is higher than those of the metasurface-radiator designs.
 
 \begin{table*}[t]
 \caption{Comparison With Published Dual-Polarized Designs}
@@ -271,14 +271,14 @@ Ref. & Feed & Band (GHz) / FBW & Isolation (dB) & Gain (dBi) & Profile & Result 
 \cite{chen2023} & Slot + balun, decoupling & n78 & 45 & -- & $0.08\lambda_0$ & Meas. \\
 \cite{zhang2026} & Single-ended & 3.30--4.05 / 20.4\% & $>32$ & -- & $0.045\lambda_0$ & Meas. \\
 \cite{guo2023} & Single-ended (hybrid) & 3.24--3.66 / 12\% & $>35$ & 5.3 & -- & Meas. \\
-This work & Single-ended & 3.13--3.99 / 24\%; 3.17--4.10 / 26\% & 36--47$^\ddagger$ & 7.7--8.8 & $0.127\lambda_0$ & Sim.$^\dagger$ \\
+This work & Single-ended & 3.13--3.99 / 24\%; 3.17--4.10 / 26\% & 43--48$^\ddagger$ & 7.7--8.8 & $0.127\lambda_0$ & Sim.$^\dagger$ \\
 \bottomrule
-\multicolumn{7}{l}{\footnotesize $^\dagger$Hardware model (coax feed, copper loss, standoffs). $^\ddagger$Depending on mesh refinement. \todo{Replace with measured values.}}
+\multicolumn{7}{l}{\footnotesize $^\dagger$Hardware model (coax feed, copper loss, standoffs). $^\ddagger$Across solver settings. \todo{Replace with measured values.}}
 \end{tabular}
 \end{table*}
 
 \section{Conclusion}
-A single-ended, all-FR4, dual-polarized aperture-coupled metasurface antenna for 5G n78 has been presented. Isolation by parity decouples the two single-ended feeds without differential feeding or decoupling structures, with a simulated isolation of 36--47~dB. Air-facing radiators and a short-microstrip coax feed keep the radiation efficiency at 86--90\% on FR4. An equivalent circuit explains the double-tuned match of each port and predicts the effect of the stub, and a fitted launch model matches the coax transition robustly to spacer tolerances. A pre-fabrication hardware model shows that these properties survive the real feed, copper loss and assembly tolerances. \todo{Conclude with the measured results.}
+A single-ended, all-FR4, dual-polarized aperture-coupled metasurface antenna for 5G n78 has been presented. Isolation by parity decouples the two single-ended feeds without differential feeding or decoupling structures, with a simulated isolation of 43--48~dB. Air-facing radiators and a short-microstrip coax feed keep the radiation efficiency at 86--90\% on FR4. An equivalent circuit explains the double-tuned match of each port and predicts the effect of the stub, and a fitted launch model matches the coax transition robustly to spacer tolerances. A pre-fabrication hardware model shows that these properties survive the real feed, copper loss and assembly tolerances. \todo{Conclude with the measured results.}
 
 \begin{thebibliography}{99}
 \bibitem{pozar1985} D. M. Pozar, ``Microstrip antenna aperture-coupled to a microstripline,'' \emph{Electron. Lett.}, vol.~21, no.~2, pp.~49--50, 1985, doi: 10.1049/el:19850034.

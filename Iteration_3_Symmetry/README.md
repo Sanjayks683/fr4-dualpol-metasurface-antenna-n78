@@ -4,6 +4,32 @@
 
 **This folder is separate from the main design.** The main design, `..\fr4_design_values.py`, `..\Build_Dual_Polarized_Patch.py`, `..\Project_FR4.aedt` and everything in `..\Iteration_1_FR4\`, is not changed by anything here. If the experiment fails, the main design stays ready for fabrication as it is.
 
+## Release validation (18 October 2026): current status
+
+**This design (mirror cable + 0.45 mm patch offset) is the chosen final design.** Its production package is in `production\` (Gerbers 17/17 on top of the main 94/94, BOM, assembly drawing, `DESIGN_REPORT.md`, measurement script).
+
+A second review (`audit_20261018\STATUS_REVIEW.md`) found that the multi-frequency mesh setting used by every "strict mesh" run (`*_mf`, f14, `p7_final*`) was passed to HFSS in a form it accepts silently but saves as its default **2–20 GHz broadband** setting, so those meshes were never adapted in n78. `Build_Symmetry.py` now uses the named-array form and reads the setup back from the saved project, stopping if it differs from the request. Everything the release depends on was solved again (`run_phase7.py` p8_*, `batch_g1.py`, `batch_g2.py`, run by `run_release_validation.ps1`; all 16 runs converged, 36.6k–46.2k elements, setup verified in each). `release_summary.py` collects them in `resultselease_validation.json`.
+
+| Run (hardware model, 2nd order, adapted at 3.3/3.55/3.8 GHz) | Worst S11 / S22 | Worst isolation in n78 |
+| :--- | :---: | :---: |
+| Final design (p8_final) | −11.17 / −13.83 dB | **53.1 dB** |
+| Original design, no mirror cable or offset (g_base) | −10.99 / −14.00 dB | 48.4 dB |
+| Mirror cable only / offset only | −11.16 / −13.81, −10.96 / −13.90 dB | 47.8 / 46.7 dB |
+| Final design, 9 tolerance cases + as-built round conductors | worst −10.09 / −12.88 dB | 49.7–53.5 dB |
+| Reflector 15 mm / 10 mm | −10.72 / −14.23, −10.44 / −14.94 dB | 46.9 / 41.3 dB |
+
+What changed:
+- **The 36 dB "strict mesh" isolation (both designs) was an artefact of the setup error.** With meshes adapted in n78, the original design gives 48.4 dB and the final design 53.1 dB, in line with the earlier 3.5 GHz-only second-order meshes (46–47 and 51–55 dB). The main-design documents were corrected again (43–48 dB across solver settings).
+- **Isolation is now consistent across runs:** the 11 final-design runs span only 49.7–53.5 dB.
+- **The improvement comes from the combination only:** +4.7 dB over the original design; each feature alone is within the run-to-run scatter. The A/B boards in `fabrication\` test this on hardware.
+- **Port 1's match margin is thin at the tolerance extremes:** 0.09–0.15 dB with a 0.25 mm thin spacer or FR4 εr 4.2 (it was 1.26 dB on the faulty meshes). The BOM now asks for 4.0 ± 0.1 mm spacers.
+- **The reflector costs isolation and beam-edge cross-polarization** (local XPD inside the 3 dB beam: 19.5 dB without, 13.8 / 11.4 dB with the 15 / 10 mm plate).
+- `production\measurement\compare_measured.py` now rejects measured files that miss a band edge, have gaps, are not 2-port 50 Ω S-parameters or contain bad values, and returns a failing exit status when a check fails.
+
+Still open: a measured prototype (the decisive test), the paper rewritten around this design, and a professional prior-art opinion before any patent filing (dummy-cable balancing is known: US 3,041,606; US 10,148,014 B2).
+
+Sections below "Review response" describe work done before this correction. Their strict-mesh numbers (f10–f14, `p7_final*`) were solved with the faulty broadband setting and are kept only as a record.
+
 ## How it works
 
 The isolation comes from parity. Port 1's field is odd about the x = 0 symmetry plane and port 2's is even, so an exact mirror-symmetric antenna could not couple them. The only parts that are not mirror-symmetric are port 1's microstrip and its coax, which come in from the −x side. The experiment adds passive mirror copies of those parts on the +x side. They carry no signal, and their job is to restore the symmetry. The design that worked best also moves the printed patch 0.45 mm off the symmetry line on purpose. It is therefore not exactly mirror-symmetric: the dummy removes part of the asymmetry, and the patch offset adds a small one that partly cancels what remains.
@@ -190,7 +216,7 @@ The second-order solution also gives the main design about 2.5 points less radia
 
 Each `results\<batch>\` holds that batch's Touchstone and convergence files, its log and `<batch>_summary.csv`, plus copies of the reference runs it was compared against.
 
-## Review response and stricter checks (17 October 2026)
+## Review response and stricter checks (17 October 2026; strict-mesh results superseded, see Release validation)
 
 An independent review of commit a04afd8 is in `audit_20261017/REVIEW.md`, with its audit code and data. Its findings, and what was done about each:
 
@@ -244,7 +270,7 @@ The main design's documented isolation (≥ 43.3 dB, first-order elements, adapt
 
 On the strict mesh both designs keep about 1.1–1.3 dB of port-1 match margin with a 0.25 mm thin spacer. The 0.2–0.3 dB margins found on the 3.5 GHz-only second-order meshes (batches v1, f7) were a band-edge mesh effect. The main design's isolation moves from 36 dB at the nominal spacer to 43 dB at the thin one, another sign of how sensitive isolation is at this level.
 
-### Current conclusions
+### Conclusions of 17 October (superseded by Release validation)
 
 1. **The modifications improve isolation in every comparison made,** by about 3 to 11 dB, but **the absolute isolation of either design cannot be pinned down** with the Student licence: about 36–55 dB depending on the mesh. No "> 50 dB" claim is supported.
 2. **The mechanism is not resolved.** It is unknown whether the dummy, the offset or the combination matters most. The offset alone costs nothing in hardware (a shift in the patch artwork); the dummy adds a part.
@@ -252,7 +278,7 @@ On the strict mesh both designs keep about 1.1–1.3 dB of port-1 match margin w
 4. **Prior art:** US3041606A (Collins Radio, 1962) already uses passive dummy coax lines mirroring real ones to balance induced currents and decouple two orthogonally polarized antennas. The dummy-coax principle is not new. Any patent claim would have to rest on the specific combination, and an examiner would likely treat it as known balancing plus routine tuning.
 5. **Matching is not the problem:** on the strict mesh both designs cover n78 with about 1.1–1.8 dB of port-1 margin, including the thin-spacer case.
 
-## Not done yet
+## Not done yet (17 October; superseded by Release validation)
 
 - A solution of both designs without the Student mesh limit, refined until the complex S21 stops changing (the review suggests below about 1 × 10⁻⁴ across the band).
 - A measured comparison of the main design and the candidate on the same fixture and cables. Building the candidate's feed board with the dummy coax removable, and the patch offset in the artwork, would allow dummy on/off and offset on/off to be measured.

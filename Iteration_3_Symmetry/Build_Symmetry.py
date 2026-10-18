@@ -29,7 +29,7 @@
 #   INCLUDE_SPACERS = True   corner standoff stacks holding the two air gaps
 # ==============================================================================
 
-import os
+import os, re
 import ScriptEnv
 ScriptEnv.Initialize("Ansoft.ElectronicsDesktop")
 
@@ -751,7 +751,9 @@ if SETUP_ADAPT_FREQS:
     _mf = []
     for _f in SETUP_ADAPT_FREQS:
         _mf += [_f + ":=", [SETUP_MAX_DELTA_S]]
-    _setup_freq = ["SolveType:=", "MultiFrequency", "MultipleAdaptiveFreqsSetup:=", _mf]
+    # The named nested array is required: the flat "MultipleAdaptiveFreqsSetup:=", _mf form is accepted silently
+    # but saved as the default Broadband 2-20 GHz setup (audit_20261018). The read-back check below enforces this.
+    _setup_freq = ["SolveType:=", "MultiFrequency", ["NAME:MultipleAdaptiveFreqsSetup"] + _mf]
 oAnalysis.InsertSetup("HfssDriven", [
     "NAME:Setup1"] + _setup_freq + [
     "PortsOnly:=", False,
@@ -825,6 +827,23 @@ oRadField.InsertInfiniteSphereSetup([
 ])
 
 oProject.Save()
+
+# Read the adaptive setup back from the saved project and stop if AEDT stored something other than what was asked.
+_txt = open(project_path).read()
+_i = _txt.find("SetupType='HfssDriven'")
+_blk = _txt[_i:_txt.find("$end 'Setup1'", _i)] if _i >= 0 else ""
+_solve = re.search(r"SolveType='(\w+)'", _blk)
+_solve = _solve.group(1) if _solve else None
+if SETUP_ADAPT_FREQS:
+    _want = ("MultiFrequency", [f.replace(" ", "").lower() for f in SETUP_ADAPT_FREQS])
+    _got = (_solve, [f.lower() for f in re.findall(r"\$begin 'AdaptAt'\s*Frequency='([^']+)'", _blk)])
+else:
+    _want = ("Single", ["3.5ghz"])
+    _f1 = re.search(r"\n\s*Frequency='([^']+)'", _blk)
+    _got = (_solve, [_f1.group(1).lower()] if _f1 else [])
+if _got != _want:
+    raise Exception("Saved adaptive setup %r differs from the requested %r in %s" % (_got, _want, project_path))
+print("Adaptive setup verified in saved project: %s at %s" % _got)
 
 try:
     oDesktop.AddMessage("", "", 0, "Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to " + project_path)

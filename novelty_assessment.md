@@ -4,7 +4,7 @@ What can and cannot be claimed as new, based on a prior-art search of the publis
 
 **Bottom line.** The headline numbers alone are not new: over 40 dB isolation at n78 with a metasurface has already been published and measured. What may be new is high isolation with **single-ended microstrip feeds** (no differential feeding, baluns or hybrids), on **all-FR4**, with over 80% radiation efficiency, plus a predictive circuit explanation.
 
-**Update, 17 October 2026: the isolation level is not settled.** The simulated isolation of the hardware model is 36–47 dB, depending on how finely HFSS refines the mesh. The most refined solution the Student licence allows gives about 36 dB (see `Iteration_3_Symmetry/README.md`, "Review response"). The earlier figure of ≥ 43.3 dB came from a coarser, first-order solution. A claim of "over 40 dB", the level of the differentially fed designs, therefore rests entirely on the measurement.
+**Update, 18 October 2026.** The simulated isolation of the hardware model is 43–48 dB across solver settings; the most refined solution gives 48.4 dB (see `Iteration_3_Symmetry/README.md`, "Release validation"). The "about 36 dB" noted on 17 October came from a solver-setup error and is withdrawn. A claim of "over 40 dB" is supported in simulation and still needs the measurement.
 
 That claim stands only if two things hold:
 - the prototype measures roughly 38 dB isolation or better (40 dB or better for "over 40 dB");
@@ -38,7 +38,7 @@ That claim stands only if two things hold:
 | M | Liang, Zhong, Wang, MOTL 2005 | Slot-coupled stacked patch, orthogonal H-slots | 8.8–9.8 GHz | > 40.5 dB | — | Measured |
 | N | Rostan & Wiesbeck, IEEE APS 1995 | Design study: isolation falls as bandwidth rises | — | > 45 dB (subarray) | — | Study |
 | O | Huang, Li, Liu, IEEE TAP 2020 | Patch with four triangular slots on three substrates; two crosswise coupled lines for symmetry; **single-ended**, no differential network | 5G NR | "high" (value not given) | 0.06 λ0 profile, 1 × 2 subarray also tested | Measured |
-| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.135–3.985 / 3.175–4.110 GHz (23.9% / 25.7%) | **36–47 dB** (depends on mesh refinement) | 7.7–8.8 dBi, **86–90% on FR4**, XPD ≥ 38 dB | Simulated |
+| — | **This work (hardware model)** | 3×3 metasurface, symmetric T-slots, **single-ended microstrip**, all FR4 | 3.135–3.985 / 3.175–4.110 GHz (23.9% / 25.7%) | **43–48 dB** (across solver settings) | 7.7–8.8 dBi, **86–90% on FR4**, XPD ≥ 38 dB | Simulated |
 
 ## 3. Claim by claim
 
@@ -48,7 +48,7 @@ That claim stands only if two things hold:
 | Symmetric T-slot arrangement for isolation | **Not new** | J uses a T formation; orthogonal-slot symmetry is classic (L, M, N) |
 | Equivalent-circuit model of a metasurface dual-pol n78 antenna | **Not new on its own** | E extracts one. What this work adds is a validated predictive model, described in the next row. |
 | Two-resonance (parallel + series) circuit that **predicts** the stub-length response without refitting, with a measured dimension-to-element map | **Supporting contribution** | Validated against 12 one-dimension HFSS runs: patch length and width move only their own port's patch resonance (−60 and −51 MHz/mm, cross-terms ≤ 4 MHz/mm), and each slot sets its own port's coupling. This turns the design into a method and suits a paper's analysis section rather than its title. |
-| **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Possibly new, if measured** | The simulated isolation (36–47 dB) does not establish > 40 dB. The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown, and from O's: O is single-ended, targets 5G NR and reports "high isolation" without a value in its abstract. |
+| **> 40 dB isolation with single-ended feeds** (no differential feed, balun or hybrid) | **Possibly new, if measured** | The simulated isolation (43–48 dB) supports > 40 dB; the measurement must confirm it. The closest single-ended metasurface design (D) reaches > 32 dB; the > 40 dB designs (A, B, G) use differential feeding. Needs confirmation from C's full text, whose feed type is unknown, and from O's: O is single-ended, targets 5G NR and reports "high isolation" without a value in its abstract. |
 | > 80% radiation efficiency on all-FR4 | **Possibly new, unconfirmed** | E reports > 84% and K > 90%, but their abstracts don't name the substrate. This work's 44% → 81–86% → 89–93% progression on FR4 is a strong supporting figure. |
 | Isolation robust to assembly misalignment | **Not established** | The first-order result (≤ 1.5 dB loss for 0.5 mm offsets) is smaller than the solver uncertainty at this isolation level. Measure it instead. |
 
@@ -57,7 +57,7 @@ That claim stands only if two things hold:
 **Title direction:** *"A Single-Ended, All-FR4 Dual-Polarized Metasurface Antenna with High Port Isolation for 5G n78."* Put a number in the title only after measuring it.
 
 **Contribution statements, in order:**
-1. **Isolation without differential feeding:** two single-ended microstrip feeds decoupled by the parity of a symmetric T-slot layout, with no baluns, hybrids or decoupling structures. State the measured level; simulation gives 36–47 dB.
+1. **Isolation without differential feeding:** two single-ended microstrip feeds decoupled by the parity of a symmetric T-slot layout, with no baluns, hybrids or decoupling structures. State the measured level; simulation gives 43–48 dB.
 2. **Efficiency on FR4:** 86–90% radiation efficiency (hardware model, second-order elements; 89–93% with first-order elements) on standard FR4. The patch and metasurface are printed on the air-facing sides of their boards (44% when the patch is printed on 1.6 mm FR4), and semi-rigid coax under the feed board leaves only 5–10 mm of lossy microstrip (81–86% with microstrip from the board edges).
 3. **Design method:** an equivalent circuit explains each port's broadband match as a patch parallel resonance plus a stub-controlled series resonance. It predicts the effect of stub length without refitting.
 4. **Robustness:** the coax transition, copper loss and nylon standoffs are modelled before fabrication, and the feed was tuned on that model, so port 1 keeps about 1.1 dB of match margin with ordinary ±0.25 mm spacers. Isolation robustness is left to the measurement (see the update above).

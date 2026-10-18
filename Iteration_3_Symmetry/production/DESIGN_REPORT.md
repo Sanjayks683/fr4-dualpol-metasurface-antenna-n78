@@ -1,25 +1,30 @@
 # Design Report: Single-Ended Dual-Polarized Metasurface Antenna on FR4 for 5G NR n78
 
+> **Revision, 18 October 2026.** An independent review found that the multi-frequency mesh setting used for the
+> previous version of this report had been saved by HFSS as a default 2–20 GHz broadband setting, so those meshes were
+> not adapted in n78. Every simulation was repeated with the setting corrected and checked in each saved project. All
+> values below come from those runs (`..\results\release_validation.json`, written by `..\release_summary.py`). The
+> previous isolation figure of 36.5 dB was an artefact of the faulty setting.
+
 ## 1. Summary
 
-A two-port, dual linearly polarized antenna for 5G NR n78 (3.3–3.8 GHz) on standard FR4, 70 × 70 × 10.9 mm:
-- an aperture-coupled patch under a 3 × 3 metasurface;
-- two single-ended 50 Ω feeds, with no balun, hybrid or decoupling structure.
-
-The ports are decoupled by symmetry. A passive **mirror cable** and a **0.45 mm patch offset** compensate for the one asymmetric part of the feed.
+A two-port, dual linearly polarized antenna for 5G NR n78 (3.3–3.8 GHz) on standard FR4:
+- an aperture-coupled patch under a 3 × 3 metasurface, in a 70 × 70 × 10.9 mm board stack;
+- two single-ended 50 Ω coax feeds, with no balun, hybrid or differential feed network;
+- one passive compensation conductor (the **mirror cable**) and a **0.45 mm printed patch offset**.
 
 | Quantity (3.3–3.8 GHz, simulated) | Value |
 | :--- | :--- |
-| Matched band (−10 dB), port 1 / port 2 | 3.11–4.03 GHz (25.6%) / 3.17–4.08 GHz (25.1%) |
-| Worst S11 / S22 | −12.25 / −16.83 dB |
-| Port isolation | ≥ 36.5 dB (36.5–46.3 dB across independent meshes; Section 6) |
-| Peak realized gain | 8.34–8.53 dBi (port 1), 7.93–8.63 dBi (port 2) |
-| Radiation efficiency | 85.8–89.8% |
-| Broadside cross-polarization | ≥ 36.3 dB below co-pol |
-| Front-to-back ratio | 8.9–13.0 dB (17.2–29.5 dB with the optional reflector, Section 4b) |
-| Envelope correlation coefficient | ≤ 9 × 10⁻⁶ |
+| Matched band (−10 dB), port 1 / port 2 | 3.16–3.98 GHz (23.0%) / 3.21–4.17 GHz (26.1%) |
+| Worst S11 / S22 | −11.17 / −13.83 dB |
+| Port isolation | 53.1 dB nominal; 49.7–53.5 dB over all tolerance cases (Section 5) |
+| Peak realized gain | 8.13–8.48 dBi (port 1), 7.65–8.76 dBi (port 2) |
+| Radiation efficiency | 86.5–90.2% (total efficiency, including mismatch, 79.9–89.0%) |
+| Cross-polarization | ≥ 44.9 dB below co-pol at broadside; ≥ 19.5 dB anywhere inside the 3 dB beam |
+| Front-to-back ratio | 9.7–13.2 dB (17.6–30.9 dB with the optional reflector, Section 4b) |
+| Envelope correlation coefficient | ≤ 1 × 10⁻⁶ |
 
-All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 with second-order elements and a mesh adapted at 3.3, 3.55 and 3.8 GHz.
+All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 Student with second-order elements and the mesh adapted at 3.3, 3.55 and 3.8 GHz until ΔS ≤ 0.005 on two consecutive passes. Every run converged, at 36,600–46,200 elements.
 
 ## 2. Structure
 
@@ -45,13 +50,14 @@ Three FR4 boards (εr 4.4, tan δ 0.02, 0.8 mm), stacked with nylon M3 hardware 
 | Mirror cable | 2.2 mm copper rod, x = +10.5 to +45 mm at y = −6 mm, on a 3 mm via-stitched strip |
 | Patch offset | −0.45 mm in x (printed) |
 
+**Size.** 70 × 70 × 10.9 mm is the board stack. The installed envelope is larger: the coax and the mirror rod extend 10 mm past the board edge, and the coax connectors, screw heads and nuts add height above and below the stack. The optional reflector adds its spacing and plate thickness (Section 4b). See `assembly_drawing.pdf`.
+
 ## 3. How it works
 
 1. **Isolation by parity.** Both slots lie on the plane x = 0. Port 1's feed crosses its slot from the side, so the field it excites is odd about x = 0. Port 2's feed runs along the plane, so its field is even. An odd field cannot drive an even one, so a perfectly symmetric antenna would not couple the ports at all.
-2. **The one asymmetric part.** Port 1's coax comes in from the −x side only. Its shield carries induced currents that break the symmetry and set the residual coupling.
-3. **Mirror cable.** A passive copper rod on a matching via-stitched strip on the +x side mirrors the port-1 cable, so the cable's geometry becomes symmetric. It carries no signal.
-4. **Patch offset.** The 0.45 mm shift of the printed patch adds a small, controlled asymmetry. Its coupling is close to opposite in phase to what the mirror cable leaves.
-5. **Match and efficiency.** Each port's broadband match combines the patch resonance with a stub-tuned slot resonance. The patch and metasurface face air, and the coax brings the signal to within 5–10 mm of each slot, so little energy is lost in the FR4.
+2. **The asymmetric parts.** Port 1's coax comes in from the −x side only, and its shield carries induced currents that break the symmetry and set the residual coupling.
+3. **Mirror cable and patch offset.** A passive copper rod on a matching via-stitched strip on the +x side mirrors the port-1 cable; it carries no signal. The 0.45 mm shift of the printed patch adds a small, controlled asymmetry. In like-for-like simulations the two together lower the worst-case coupling by about 5 dB; neither does so alone (Section 6). The antenna is therefore not exactly mirror-symmetric: the compensation is a tuned combination, not a restored symmetry.
+4. **Match and efficiency.** Each port's broadband match combines the patch resonance with a stub-tuned slot resonance. The patch and metasurface face air, and the coax brings the signal to within 5–10 mm of each slot, so little energy is lost in the FR4.
 
 ## 4. Simulated results
 
@@ -59,55 +65,70 @@ Figures in `figures/`: `sparams.png`, `gain_efficiency.png`, `patterns.png`.
 
 | Frequency (GHz) | 3.3 | 3.4 | 3.5 | 3.6 | 3.7 | 3.8 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Realized gain, port 1 (dBi) | 8.34 | 8.48 | 8.52 | 8.53 | 8.52 | 8.48 |
-| Realized gain, port 2 (dBi) | 7.93 | 8.27 | 8.48 | 8.60 | 8.63 | 8.56 |
-| Radiation efficiency, port 1 (%) | 88.5 | 89.4 | 89.3 | 88.5 | 87.2 | 85.8 |
-| Radiation efficiency, port 2 (%) | 88.1 | 89.3 | 89.8 | 89.7 | 89.3 | 88.6 |
-| Broadside XPD, port 1 / port 2 (dB) | 39.7 / 42.6 | 39.0 / 42.1 | 38.2 / 41.4 | 37.4 / 41.0 | 36.8 / 40.7 | 36.3 / 40.3 |
+| Peak realized gain, port 1 (dBi) | 8.13 | 8.34 | 8.42 | 8.46 | 8.48 | 8.46 |
+| Peak realized gain, port 2 (dBi) | 7.65 | 8.07 | 8.37 | 8.59 | 8.72 | 8.76 |
+| Radiation efficiency, port 1 (%) | 87.8 | 89.2 | 89.6 | 89.2 | 88.1 | 86.5 |
+| Radiation efficiency, port 2 (%) | 87.2 | 88.9 | 89.8 | 90.2 | 90.2 | 89.8 |
+| Broadside XPD, port 1 / port 2 (dB) | 52.6 / 44.9 | 50.6 / 45.8 | 49.2 / 46.8 | 48.4 / 47.2 | 48.0 / 46.8 | 48.1 / 45.8 |
 
-Beamwidth: 50–56° in the E-plane, 68–72° in the H-plane. Front-to-back ratio: 10.8–13.0 dB (port 1), 8.9–10.5 dB (port 2).
+Beamwidth: 52–56° in the E-plane, 68–72° in the H-plane. Front-to-back ratio: 10.9–13.2 dB (port 1), 9.7–10.6 dB (port 2). Gain values are peak realized gain at the sampled frequencies; broadside realized gain is up to 0.14 dB lower.
+
+**Polarization inside the beam.** At broadside the cross-polarization is at least 44.9 dB below co-pol. Within the 3 dB beam of the principal planes, the local co/cross ratio falls to 19.5 dB at the beam edge of port 2's H-plane (26.0 dB for port 1's E-plane). Check this against the angular coverage an application needs.
 
 ## 4b. Optional reflector
 
-The antenna radiates partly backward through its slots, which limits the front-to-back ratio to 9–13 dB. A plain aluminium plate, 70 × 70 mm, mounted below the feed board on nylon spacers raises it to 17–30 dB and adds some gain. The boards are unchanged, and the cables stay between the feed board and the plate. Figure: `figures/reflector_option.png`. Same model and solver settings as above; the isolation values are single-mesh values with the same uncertainty described above.
+The antenna radiates partly backward through its slots, which limits the front-to-back ratio to 10–13 dB. A plain aluminium plate, 70 × 70 mm, mounted below the feed board on nylon spacers raises it to 18–31 dB and adds some gain. The boards are unchanged, and the cables stay between the feed board and the plate. Figure: `figures/reflector_option.png`.
 
 | Quantity (3.3–3.8 GHz) | No reflector | Reflector 10 mm below | Reflector 15 mm below |
 | :--- | :---: | :---: | :---: |
-| Total height | 10.9 mm | 20.9 mm | 25.9 mm |
-| Front-to-back ratio | 8.9–13.0 dB | 17.9–27.9 dB | 17.2–29.5 dB |
-| Peak realized gain, port 1 / port 2 | 8.34–8.53 / 7.93–8.63 dBi | 8.38–8.64 / 8.18–8.68 dBi | 8.54–8.70 / 8.42–9.16 dBi |
-| Worst S11 / S22 | −12.25 / −16.83 dB | −10.78 / −14.74 dB | −11.10 / −15.07 dB |
-| −10 dB band, port 1 / port 2 | 25.6% / 25.1% | 23.0% / 26.2% | 23.2% / 24.6% |
-| Radiation efficiency | 85.8–89.8% | 85.3–90.1% | 85.3–90.0% |
-| Broadside cross-polarization | ≥ 36.3 dB | ≥ 39.5 dB | ≥ 40.4 dB |
-| Isolation (one mesh) | 36.5 dB | 45.9 dB | 50.8 dB |
+| Board stack + reflector spacing | 10.9 mm | 20.9 mm | 25.9 mm |
+| Front-to-back ratio | 9.7–13.2 dB | 18.1–27.6 dB | 17.6–30.9 dB |
+| Peak realized gain, port 1 / port 2 | 8.13–8.48 / 7.65–8.76 dBi | 8.42–8.61 / 8.04–8.83 dBi | 8.51–8.63 / 8.26–9.28 dBi |
+| Worst S11 / S22 | −11.17 / −13.83 dB | −10.44 / −14.94 dB | −10.72 / −14.23 dB |
+| −10 dB band, port 1 / port 2 | 23.0% / 26.1% | 21.6% / 26.7% | 21.7% / 25.3% |
+| Radiation efficiency | 86.5–90.2% | 86.0–90.6% | 86.0–90.4% |
+| Broadside cross-polarization | ≥ 44.9 dB | ≥ 38.6 dB | ≥ 42.8 dB |
+| Worst cross-polarization inside the 3 dB beam | 19.5 dB | 11.4 dB | 13.8 dB |
+| Worst isolation | 53.1 dB | 41.3 dB | 46.9 dB |
 
-**Use the low-profile antenna** where height matters. **Add the 15 mm reflector** for a base-station panel, where a ground plate is normally present anyway: it gives the highest gain and front-to-back ratio. The 10 mm option is a compromise, but its port-1 match margin is only 0.8 dB. Parts: items 12 and 13 of `bill_of_materials.csv`.
+**Trade-offs.** The reflector improves the front-to-back ratio and gain but costs isolation (the plate reflects part of each port's back radiation into the other), port-1 match margin (0.4–0.7 dB left) and polarization purity at the beam edge. **Use the low-profile antenna** where height or isolation matters most. **Add the 15 mm reflector** for a base-station panel where a ground plate is present anyway and back radiation matters more; it beats the 10 mm option on gain, isolation, port-1 match and polarization purity, while the 10 mm option has the slightly higher minimum front-to-back ratio and the wider port-2 band. Parts: items 12 and 13 of `bill_of_materials.csv`.
 
-## 5. Tolerances
+## 5. Tolerances and as-built check
 
-Hardware model, strict mesh, one case per run. Every case keeps both ports matched across all of n78.
+Hardware model, same solver settings, one case per run (`..\results\g1\`, `..\results\g2\`; scripts `..\batch_g1.py`, `..\batch_g2.py`).
 
 | Case | Worst S11 / S22 in n78 | Worst isolation in n78 |
 | :--- | :---: | :---: |
-| Nominal | −12.25 / −16.83 dB | 36.5 dB |
-| Ground–patch spacer 3.75 mm (−0.25) | −11.26 / −15.34 dB | 45.8 dB |
-| Ground–patch spacer 4.25 mm (+0.25) | −11.53 / −14.55 dB | 47.9 dB |
-| Patch offset −0.30 mm (0.15 mm short) | −12.10 / −16.69 dB | 40.3 dB |
-| Patch offset −0.60 mm (0.15 mm long) | −14.56 / −15.94 dB | 35.7 dB |
-| Spacer 3.75 mm + patch offset −0.30 mm | −11.53 / −15.01 dB | 30.0 dB |
-| Spacer 3.75 mm + patch offset −0.60 mm | −11.54 / −13.21 dB | 48.3 dB |
-| FR4 εr 4.2 | −11.33 / −16.26 dB | 56.7 dB |
-| FR4 εr 4.6 | −13.60 / −14.40 dB | 47.2 dB |
-| Metasurface board 0.5 mm off in x | −12.06 / −16.53 dB | 40.1 dB |
+| Nominal | −11.17 / −13.83 dB | 53.1 dB |
+| As built: round copper rod and shields, explicit ground strips, solder fillets | −11.04 / −13.80 dB | 51.8 dB |
+| Ground–patch spacer 3.75 mm (−0.25) | −10.09 / −12.92 dB | 51.8 dB |
+| Ground–patch spacer 4.25 mm (+0.25) | −11.16 / −14.93 dB | 51.9 dB |
+| Patch offset −0.30 mm (0.15 mm short) | −11.19 / −13.79 dB | 52.9 dB |
+| Patch offset −0.60 mm (0.15 mm long) | −11.18 / −13.84 dB | 52.5 dB |
+| Spacer 3.75 mm + patch offset −0.30 mm | −10.14 / −12.99 dB | 51.5 dB |
+| Spacer 3.75 mm + patch offset −0.60 mm | −10.15 / −12.88 dB | 49.7 dB |
+| FR4 εr 4.2 | −10.14 / −13.36 dB | 53.3 dB |
+| FR4 εr 4.6 | −12.04 / −14.09 dB | 53.5 dB |
+| Metasurface board 0.5 mm off in x | −11.24 / −14.01 dB | 52.9 dB |
 
-- **Matching is robust:** port 1 keeps at least 1.26 dB of margin and port 2 at least 3.2 dB in every case.
-- **Isolation stays at or above 30 dB in every case.** It scatters between 30.0 and 56.7 dB without a physical trend (for example, a lower FR4 permittivity gives the highest value), which is the same mesh sensitivity described in Section 6. The combined case of a thin spacer with a short offset is the lowest, at 30.0 dB.
-- Runs: `..\results\f14\` and `..\results\f13\f13_cand_h375_mf` (scripts `..\batch_f14.py`, `..\batch_f13.py`).
+- **Isolation is robust:** 49.7–53.5 dB in every case, including the as-built conductor geometry.
+- **Both ports stay matched across n78 in every case, but port 1's margin is thin at the extremes:** 0.09–0.15 dB with a 0.25 mm thin spacer or FR4 εr 4.2. There the mid-band level near 3.6 GHz rises to about −10.1 dB; the −10 dB band itself still spans 3.19–4.06 GHz. Port 2 keeps at least 2.9 dB.
+- **What to do about it:** order the standoffs machined to ±0.1 mm (item in `bill_of_materials.csv`), check the assembled ground–patch gap, and use `measurement/compare_measured.py`, which estimates the spacer correction from a measured S11. A thicker spacer improves port 1 (−11.16 dB at 4.25 mm).
 
-## 6. Accuracy of the simulated isolation
+## 6. Effect of the mirror cable and offset (ablation)
 
-At 36–50 dB, |S21| is only 0.003–0.016, comparable to the stopping criterion of the adaptive mesh. The Student edition of HFSS limits the mesh to 64,000 elements. Within that limit, independent meshes of the same design give different isolation: 36.5, 38.8 and 46.3 dB on three strict meshes. Match, gain, efficiency and patterns agree within about 1 dB. The isolation is therefore quoted as a range with ≥ 36.5 dB as the safe value, and the prototype measurement sets the final figure.
+Same model and solver settings, each feature switched on and off (`..\results\g1\`):
+
+| Mirror cable | Patch offset | Worst S11 / S22 | Worst isolation |
+| :---: | :---: | :---: | :---: |
+| no | no | −10.99 / −14.00 dB | 48.4 dB |
+| yes | no | −11.16 / −13.81 dB | 47.8 dB |
+| no | yes | −10.96 / −13.90 dB | 46.7 dB |
+| **yes** | **yes** | **−11.17 / −13.83 dB** | **53.1 dB** |
+
+Only the combination improves isolation, by about 5 dB; each feature alone changes it by less than the 4 dB spread of the tolerance cases. The gain is real in these runs but modest, of the same order as the run-to-run scatter, and the A/B test boards (`..\fabrication\`) are there to confirm it on hardware.
+
+**Accuracy.** At 50 dB, |S21| is about 0.003, comparable to the ΔS stopping criterion (0.0018–0.0047 at convergence). The eleven runs of Section 5 are independent meshes of slightly different geometries; their 49.7–53.5 dB spread is the best available estimate of the simulation uncertainty at this level. Match, gain, efficiency and patterns are much less sensitive. The prototype measurement sets the final figure.
 
 ## 7. Comparison with published designs
 
@@ -121,18 +142,19 @@ Published values are measured, quoted from each paper's abstract; n/s means not 
 | Le Thi et al., IJRMCAE 2021 | Crossed-slot ME dipole, HIS reflector | 33% | > 25 dB | 7.9–8.5 dBi | 0.146 λ |
 | Guo et al., PIER Lett. 2023 | Single-ended (hybrid coupling) | 12% | > 35 dB | 5.3 dBi | n/s |
 | Zhang et al., IEEE AWPL 2026 | Single-ended | 20.4% | > 32 dB | n/s | 0.045 λ |
-| **This work (simulated)** | **Single-ended; passive mirror cable** | **25%** | **36.5–46.3 dB** | **7.9–8.6 dBi** | **0.127 λ** |
+| **This work (simulated)** | **Single-ended; passive mirror cable** | **23% / 26%** | **53 dB (≥ 49.7 over tolerances)** | **7.7–8.8 dBi** | **0.127 λ** |
 
-Profiles are in wavelengths at each design's centre frequency (Le Thi: 12.5 mm at 3.5 GHz); the papers define λ slightly differently, so profiles compare only roughly.
+Profiles are board-stack heights in wavelengths at each design's centre frequency (Le Thi: 12.5 mm at 3.5 GHz); the papers define λ and height slightly differently, so profiles compare only roughly. Simulated values typically lose several dB of isolation on a prototype (4–7 dB in published comparisons).
 
-## 8. Novelty and differentiating factors
+## 8. Differentiating factors
 
-- **No feed network.** Two plain single-ended feeds with no balun, hybrid or decoupling structure. The designs above 43 dB all need one.
-- **Balanced single-ended feed.** A passive mirror cable plus a printed patch offset compensate the single-ended feed's own asymmetry. Balancing cables with dummy lines is known in other antenna types (US 3,041,606, 1962); its combination with a compensating patch offset in a slot-coupled metasurface stack is the specific feature of this design.
-- **All-FR4 with about 86–90% efficiency.** Air-facing radiators and coax-fed short microstrips keep the fields out of the lossy laminate.
-- **Wider bandwidth than the single-ended designs** (25% against 12–20%).
-- **Behind on:** profile (0.127 λ against 0.045–0.08 λ for metasurface-radiator designs), and front-to-back ratio without the optional reflector (9–13 dB; 17–30 dB with it). The isolation advantage over single-ended designs must be confirmed by measurement.
+- **Feed.** Two plain single-ended coax feeds with no balun, hybrid or differential network; one passive compensation conductor. The published designs above 43 dB use a differential feed network or a balun with decoupling structures.
+- **Isolation with single-ended feeds.** In simulation, 50–53 dB, in the range the differential designs report as measured (43–53 dB) and above the single-ended designs (> 32 and > 35 dB). This needs the prototype measurement before it is claimed.
+- **All-FR4 with 86–90% radiation efficiency.** Air-facing radiators and coax-fed short microstrips keep the fields out of the lossy laminate.
+- **Bandwidth.** 23% / 26% per port, wider than the single-ended designs (12–20%) and narrower than the differential ones (28–36%).
+- **Behind on:** profile (0.127 λ against 0.045–0.08 λ for the metasurface-radiator designs), front-to-back ratio without the optional reflector (10–13 dB), and port-1 match margin at the tolerance extremes (Section 5).
+- **Prior art.** Balancing or decoupling with passive dummy cables and mirrored dummy feeds is known (US 3,041,606, 1962; US 10,148,014 B2; dummy-cable balancing in dipole baluns, 2019). Novelty, if any, is limited to the specific combination with a compensating patch offset in a single-ended slot-coupled metasurface stack and has not been assessed by a patent professional.
 
 ## 9. Production and test
 
-Production files, parts list, assembly drawing and the measurement comparison script are in this folder (`README.md`).
+Production files, parts list, assembly drawing and the measurement comparison script are in this folder (`README.md`). The measurement script checks that a measured file is a 2-port, 50 Ω S-parameter set spanning both n78 edges without gaps before it reports any result, and returns a failing exit status if any acceptance check fails.

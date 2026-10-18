@@ -1,0 +1,11 @@
+--- a/Iteration_3_Symmetry/Build_Symmetry.py
++++ b/Iteration_3_Symmetry/Build_Symmetry.py
+@@ -752,7 +752,7 @@
+     _mf = []
+     for _f in SETUP_ADAPT_FREQS:
+         _mf += [_f + ":=", [SETUP_MAX_DELTA_S]]
+-    _setup_freq = ["SolveType:=", "MultiFrequency", "MultipleAdaptiveFreqsSetup:=", _mf]
++    _setup_freq = ["SolveType:=", "MultiFrequency", ["NAME:MultipleAdaptiveFreqsSetup"] + _mf]
+ oAnalysis.InsertSetup("HfssDriven", [
+     "NAME:Setup1"] + _setup_freq + [
+     "PortsOnly:=", False,

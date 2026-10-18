@@ -1,0 +1,12 @@
+Tolerance runs of the final design (hardware model), copied from ..\..\..\results. Solved 18 Oct 2026 with the corrected
+multi-frequency setup (second order, mesh adapted at 3.3/3.55/3.8 GHz, verified in each saved project, 2 converged passes).
+m1_metasurface_dx_05   g2/g_ms05        metasurface board 0.5 mm off in x
+m1_patch_offset_030    g2/g_pa030       printed patch offset -0.30 mm (0.15 mm short)
+m1_patch_offset_060    g1/g_pa060       printed patch offset -0.60 mm (0.15 mm long)
+m2_h1_375              g1/g_h375        ground-patch spacer 3.75 mm
+m2_h1_425              g2/g_h425        ground-patch spacer 4.25 mm
+m3_eps_42              g2/g_eps42       FR4 permittivity 4.2
+m3_eps_46              g2/g_eps46       FR4 permittivity 4.6
+m4_h375_offset_030     g1/g_h375_pa030  spacer 3.75 mm + offset -0.30 mm
+m4_h375_offset_060     g2/g_h375_pa060  spacer 3.75 mm + offset -0.60 mm
+Reference (..\reference): results\phase7\p8_final.
