@@ -2,6 +2,7 @@
 # multi-frequency setup (same settings as g1 and p8_final).
 BATCH_NAME = "g2"
 CAND = 'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")\n'
+CAND += 'DESIGN_VARS = [(k, "5.5mm" if k == "stub1_l" else v) for k, v in DESIGN_VARS]\n'   # solved before the port-1 stub retune
 BASE = ('SETUP_BASIS_ORDER = 2\nSETUP_MAX_DELTA_S = 0.005\nMETAL_MODEL = "copper"\nINCLUDE_SPACERS = True\n'
         'SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\nSETUP_MAX_PASSES = 16\n'
         'SETUP_MAX_TET_INCREASE = 3200\n' + CAND)

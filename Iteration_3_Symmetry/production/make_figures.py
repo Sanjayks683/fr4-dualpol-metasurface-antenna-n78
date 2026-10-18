@@ -2,7 +2,7 @@
 
 Sources (all hardware model: 35 um copper, nylon standoffs, coax feed; HFSS second-order elements, mesh adapted at
 3.3 / 3.55 / 3.8 GHz with two converged passes):
-  ..\\results\\phase7\\p8_final\\   S-parameters, gain/efficiency, principal-plane cuts
+  ..\\results\\phase7\\p9_final\\   S-parameters, gain/efficiency, principal-plane cuts
   ..\\sym_design_values.py + ..\\candidate_design.py   geometry
 Writes figures\\geometry.png, sparams.png, gain_efficiency.png, patterns.png.
 """
@@ -19,7 +19,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
-SRC = os.path.join(EXP, "results", "phase7", "p8_final")
+SRC = os.path.join(EXP, "results", "phase7", "p9_final")
 OUT = os.path.join(HERE, "figures")
 os.makedirs(OUT, exist_ok=True)
 INK, MUTED, GRID, BAND = "#14213D", "#6b7785", "#e4e7eb", "#f2e6b8"
@@ -196,9 +196,9 @@ print("figures written to", OUT)
 
 
 # --- reflector option: co-pol realized gain at 3.5 GHz, E-planes, without and with the reflector ---
-CFG = [("p8_final", "No reflector (10.9 mm)", "#9aa5b1", "-"),
-       ("p8_final_refl10", "Reflector 10 mm below (20.9 mm)", C3, "--"),
-       ("p8_final_refl15", "Reflector 15 mm below (25.9 mm)", C1, "-")]
+CFG = [("p9_final", "No reflector (10.9 mm)", "#9aa5b1", "-"),
+       ("p9_final_refl10", "Reflector 10 mm below (20.9 mm)", C3, "--"),
+       ("p9_final_refl15", "Reflector 15 mm below (25.9 mm)", C1, "-")]
 fig, axes = plt.subplots(1, 2, figsize=(11, 5), subplot_kw={"projection": "polar"})
 for ax, (p, phi, title) in zip(axes, (("P1", "0deg", "Port 1, E-plane"), ("P2", "90deg", "Port 2, E-plane"))):
     for d, lab, col, ls in CFG:

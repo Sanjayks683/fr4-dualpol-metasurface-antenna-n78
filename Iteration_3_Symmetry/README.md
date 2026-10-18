@@ -6,23 +6,26 @@
 
 ## Release validation (18 October 2026): current status
 
-**This design (mirror cable + 0.45 mm patch offset) is the chosen final design.** Its production package is in `production\` (Gerbers 17/17 on top of the main 94/94, BOM, assembly drawing, `DESIGN_REPORT.md`, measurement script).
+**This design (mirror cable + 0.45 mm patch offset + 6.0 mm port-1 stub) is the chosen final design.** Its production package is in `production\` (Gerbers 18/18 on top of the main 94/94, BOM, assembly drawing, `DESIGN_REPORT.md`, measurement script).
 
-A second review (`audit_20261018\STATUS_REVIEW.md`) found that the multi-frequency mesh setting used by every "strict mesh" run (`*_mf`, f14, `p7_final*`) was passed to HFSS in a form it accepts silently but saves as its default **2–20 GHz broadband** setting, so those meshes were never adapted in n78. `Build_Symmetry.py` now uses the named-array form and reads the setup back from the saved project, stopping if it differs from the request. Everything the release depends on was solved again (`run_phase7.py` p8_*, `batch_g1.py`, `batch_g2.py`, run by `run_release_validation.ps1`; all 16 runs converged, 36.6k–46.2k elements, setup verified in each). `release_summary.py` collects them in `resultselease_validation.json`.
+A second review (`audit_20261018\STATUS_REVIEW.md`) found that the multi-frequency mesh setting used by every "strict mesh" run (`*_mf`, f14, `p7_final*`) was passed to HFSS in a form it accepts silently but saves as its default **2–20 GHz broadband** setting, so those meshes were never adapted in n78. `Build_Symmetry.py` now uses the named-array form and reads the setup back from the saved project, stopping if it differs from the request. Everything the release depends on was solved again (`run_phase7.py` p8_*, `batch_g1.py`, `batch_g2.py`, run by `run_release_validation.ps1`; all 16 runs converged, 36.6k–46.2k elements, setup verified in each). `release_summary.py` collects them in `results\release_validation.json`.
 
 | Run (hardware model, 2nd order, adapted at 3.3/3.55/3.8 GHz) | Worst S11 / S22 | Worst isolation in n78 |
 | :--- | :---: | :---: |
-| Final design (p8_final) | −11.17 / −13.83 dB | **53.1 dB** |
-| Original design, no mirror cable or offset (g_base) | −10.99 / −14.00 dB | 48.4 dB |
-| Mirror cable only / offset only | −11.16 / −13.81, −10.96 / −13.90 dB | 47.8 / 46.7 dB |
-| Final design, 9 tolerance cases + as-built round conductors | worst −10.09 / −12.88 dB | 49.7–53.5 dB |
-| Reflector 15 mm / 10 mm | −10.72 / −14.23, −10.44 / −14.94 dB | 46.9 / 41.3 dB |
+| **Released final design, 6.0 mm port-1 stub (p9_final)** | **−11.71 / −13.85 dB** | **54.0 dB** |
+| Released design, 12 tolerance cases incl. stacked spacer + εr and as-built round conductors (g3, g4) | worst −10.68 / −12.53 dB | 50.6–55.1 dB |
+| Released design, reflector 15 mm / 10 mm (p9_final_refl15/10) | −11.16 / −14.18, −10.92 / −14.88 dB | 48.1 / 42.7 dB |
+| Before the stub retune, 5.5 mm stub (p8_final) | −11.17 / −13.83 dB | 53.1 dB |
+| Original design, no mirror cable or offset (g_base, 5.5 mm stub) | −10.99 / −14.00 dB | 48.4 dB |
+| Mirror cable only / offset only (5.5 mm stub) | −11.16 / −13.81, −10.96 / −13.90 dB | 47.8 / 46.7 dB |
+| 5.5 mm stub, 9 tolerance cases + as-built round conductors (g1, g2) | worst −10.09 / −12.88 dB | 49.7–53.5 dB |
+| 5.5 mm stub, thin spacer + εr 4.2 (g3_cur_h375_eps42) | −9.43 / −12.50 dB (fails n78) | 54.8 dB |
 
 What changed:
 - **The 36 dB "strict mesh" isolation (both designs) was an artefact of the setup error.** With meshes adapted in n78, the original design gives 48.4 dB and the final design 53.1 dB, in line with the earlier 3.5 GHz-only second-order meshes (46–47 and 51–55 dB). The main-design documents were corrected again (43–48 dB across solver settings).
-- **Isolation is now consistent across runs:** the 11 final-design runs span only 49.7–53.5 dB.
+- **Isolation is now consistent across runs:** the 13 released-design runs span only 50.6–55.1 dB (49.7–53.5 dB with the 5.5 mm stub).
 - **The improvement comes from the combination only:** +4.7 dB over the original design; each feature alone is within the run-to-run scatter. The A/B boards in `fabrication\` test this on hardware.
-- **Port 1's match margin is thin at the tolerance extremes:** 0.09–0.15 dB with a 0.25 mm thin spacer or FR4 εr 4.2 (it was 1.26 dB on the faulty meshes). The BOM now asks for 4.0 ± 0.1 mm spacers.
+- **Port 1's match margin was thin at the tolerance extremes:** 0.09–0.15 dB with a 0.25 mm thin spacer or FR4 εr 4.2 (it was 1.26 dB on the faulty meshes), and both together gave −9.43 dB (`g3_cur_h375_eps42`), outside n78. **Fixed by lengthening port 1's open stub from 5.5 to 6.0 mm** (`candidate_design.py`), chosen with `port1_retune_screen.py` (the coax-launch circuit model inverted on all corrected runs; HFSS agreed within 0.25 dB). With it (`p9_final`, `batch_g3.py`, `batch_g4.py`, `run_stub6_validation.ps1`): nominal −11.71 / −13.85 dB, worst over 12 tolerance cases −10.68 dB (stacked thin spacer + εr 4.2 included), isolation 54.0 dB nominal and 50.6–55.1 dB over all cases. Cost: port 1's −10 dB band narrows from 23.0% to 20.1% (3.21–3.92 GHz, still 95–120 MHz outside n78). Runs before g3 used 5.5 mm and pin it explicitly.
 - **The reflector costs isolation and beam-edge cross-polarization** (local XPD inside the 3 dB beam: 19.5 dB without, 13.8 / 11.4 dB with the 15 / 10 mm plate).
 - `production\measurement\compare_measured.py` now rejects measured files that miss a band edge, have gaps, are not 2-port 50 Ω S-parameters or contain bad values, and returns a failing exit status when a check fails.
 

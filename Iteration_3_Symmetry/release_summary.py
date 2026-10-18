@@ -1,7 +1,8 @@
 """Release-validation summary of the final design (corrected multi-frequency adaptive setup, audit_20261018).
 
-Reads results\\phase7\\p8_* (nominal and reflectors, with far fields; run generate_all_champion_plots.py on each first)
-and results\\g1, results\\g2 (ablation, tolerance, round conductor), checks every run converged, and writes
+Reads results\\phase7\\p9_* (released design with the 6.0 mm port-1 stub, nominal and reflectors, with far fields;
+run generate_all_champion_plots.py on each first), results\\g3 and results\\g4 (tolerances, round conductor) and the
+pre-retune runs p8_final and results\\g1 (5.5 mm stub: ablation, before/after), checks every run converged, and writes
 results\\release_validation.json plus a printed table. All released numbers (production report, figures, deck) come
 from this file.
 
@@ -89,34 +90,45 @@ def far_field(folder):
     return r
 
 
-LABELS = {
-    "p8_final": "Final design, nominal", "p8_final_refl15": "Reflector 15 mm below", "p8_final_refl10": "Reflector 10 mm below",
-    "g_base": "Ablation: neither (original design)", "g_dummy": "Ablation: mirror cable only",
-    "g_offset": "Ablation: patch offset only", "g_round": "As built: round copper rod/shields, strips, fillets",
-    "g_h375": "Spacer -0.25 mm", "g_h425": "Spacer +0.25 mm", "g_pa030": "Patch offset -0.30 mm (0.15 short)",
-    "g_pa060": "Patch offset -0.60 mm (0.15 long)", "g_h375_pa030": "Spacer -0.25 mm + offset -0.30 mm",
-    "g_h375_pa060": "Spacer -0.25 mm + offset -0.60 mm", "g_eps42": "FR4 er 4.2", "g_eps46": "FR4 er 4.6",
-    "g_ms05": "Metasurface board 0.5 mm off in x",
+# Released final design: port-1 stub 6.0 mm (p9, g3_s60*, g4). Pre-retune runs (stub 5.5 mm: p8, g1, g2) are kept as
+# the ablation and as the before/after reference of the stub retune.
+PHASE7 = {"p9_final": "Final design, nominal", "p9_final_refl15": "Reflector 15 mm below",
+          "p9_final_refl10": "Reflector 10 mm below", "p8_final": "Before stub retune (5.5 mm), nominal"}
+BATCH = {
+    "g4_round": "As built: round copper rod/shields, strips, fillets",
+    "g3_s60_h375": "Spacer -0.25 mm", "g4_h425": "Spacer +0.25 mm",
+    "g4_pa030": "Patch offset -0.30 mm (0.15 short)", "g4_pa060": "Patch offset -0.60 mm (0.15 long)",
+    "g4_h375_pa030": "Spacer -0.25 mm + offset -0.30 mm", "g4_h375_pa060": "Spacer -0.25 mm + offset -0.60 mm",
+    "g3_s60_eps42": "FR4 er 4.2", "g4_eps46": "FR4 er 4.6",
+    "g3_s60_h375_eps42": "Spacer -0.25 mm + FR4 er 4.2", "g4_h425_eps46": "Spacer +0.25 mm + FR4 er 4.6",
+    "g4_ms05": "Metasurface board 0.5 mm off in x",
+    "g3_s60": "Final design, nominal (S-parameter run)",
+    "g_base": "Ablation (stub 5.5): neither", "g_dummy": "Ablation (stub 5.5): mirror cable only",
+    "g_offset": "Ablation (stub 5.5): patch offset only",
+    "g3_cur_h375_eps42": "Before stub retune: spacer -0.25 mm + FR4 er 4.2",
 }
-TOLERANCE = ["g_h375", "g_h425", "g_pa030", "g_pa060", "g_h375_pa030", "g_h375_pa060", "g_eps42", "g_eps46", "g_ms05"]
+TOLERANCE = ["g3_s60_h375", "g4_h425", "g4_pa030", "g4_pa060", "g4_h375_pa030", "g4_h375_pa060", "g3_s60_eps42",
+             "g4_eps46", "g3_s60_h375_eps42", "g4_h425_eps46", "g4_ms05", "g4_round"]
 
 runs = {}
-for name in ("p8_final", "p8_final_refl15", "p8_final_refl10"):
+for name, label in PHASE7.items():
     d = os.path.join(RES, "phase7", name)
-    runs[name] = {"label": LABELS[name], "network": network(glob.glob(os.path.join(d, "*.s2p"))[0]),
+    runs[name] = {"label": label, "network": network(glob.glob(os.path.join(d, "*.s2p"))[0]),
                   "convergence": convergence(glob.glob(os.path.join(d, "*.conv"))[0]), "far_field": far_field(d)}
-for name in [k for k in LABELS if k.startswith("g_")]:
+for name, label in BATCH.items():
     s2p = glob.glob(os.path.join(RES, "g*", name + ".s2p"))[0]
-    runs[name] = {"label": LABELS[name], "network": network(s2p), "convergence": convergence(s2p[:-4] + ".conv")}
+    runs[name] = {"label": label, "network": network(s2p), "convergence": convergence(s2p[:-4] + ".conv")}
 
 bad = [k for k, v in runs.items() if not v["convergence"]["converged"]]
-nom = runs["p8_final"]["network"]
+nom = runs["p9_final"]["network"]
 tol = [runs[k]["network"] for k in TOLERANCE]
 summary = {
+    "design": "final design: mirror cable, patch offset -0.45 mm, port-1 stub 6.0 mm (candidate_design.py)",
     "setup": "HFSS 2025 R2 Student, hardware model (35 um rough copper, nylon standoffs, coax), 2nd-order elements, "
              "MultiFrequency adaptation at 3.3/3.55/3.8 GHz (verified in each saved project), dS 0.005, "
              "2 consecutive converged passes, max 16 passes, 3200 tets/pass",
     "all_converged": not bad, "not_converged": bad,
+    "tolerance_cases": TOLERANCE,
     "nominal_and_tolerance_isolation_range_dB": [min([nom["isolation_min_dB"]] + [t["isolation_min_dB"] for t in tol]),
                                                  max([nom["isolation_min_dB"]] + [t["isolation_min_dB"] for t in tol])],
     "tolerance_worst_S11_dB": max(t["S11_worst_dB"] for t in tol),
@@ -131,9 +143,9 @@ for k, v in runs.items():
     n, c = v["network"], v["convergence"]
     print("%-52s %8.2f %8.2f %6.1f %6.1f %8.2f %7d %7.4f%s" % (v["label"], n["S11_worst_dB"], n["S22_worst_dB"], n["S11_bw_pct"],
           n["S22_bw_pct"], n["isolation_min_dB"], c["elements"], c["final_delta_S"], "" if c["converged"] else "  NOT CONVERGED"))
-for k in ("p8_final", "p8_final_refl15", "p8_final_refl10"):
+for k in ("p9_final", "p9_final_refl15", "p9_final_refl10"):
     print(k, json.dumps(runs[k]["far_field"]))
-print("isolation range, nominal + 9 tolerance cases: %s dB; worst S11/S22 in tolerance: %.2f / %.2f dB; all cover n78: %s"
-      % (summary["nominal_and_tolerance_isolation_range_dB"], summary["tolerance_worst_S11_dB"],
+print("isolation range, nominal + %d tolerance cases: %s dB; worst S11/S22 in tolerance: %.2f / %.2f dB; all cover n78: %s"
+      % (len(TOLERANCE), summary["nominal_and_tolerance_isolation_range_dB"], summary["tolerance_worst_S11_dB"],
          summary["tolerance_worst_S22_dB"], summary["tolerance_all_cover_n78"]))
 print("all converged:", summary["all_converged"])

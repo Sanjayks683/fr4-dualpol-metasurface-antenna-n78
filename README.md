@@ -45,7 +45,7 @@ Details: [Iteration_1_FR4/prefab_check/README.md](Iteration_1_FR4/prefab_check/R
 | Coax feed and pre-fabrication hardware model | Done | `Iteration_1_FR4/coax_feed/`, `Iteration_1_FR4/prefab_check/` |
 | Fabrication files (Gerbers, drill, assembly drawing, parts list) | **Ready to order** (verified, 94/94 checks) | [Fabrication/README.md](Fabrication/README.md) |
 | Measurement plan and comparison script | Ready | [Iteration_1_FR4/measurement/README.md](Iteration_1_FR4/measurement/README.md) |
-| Iteration 3: mirror cable and patch offset for higher isolation (chosen final design, production package in [Iteration_3_Symmetry/production/](Iteration_3_Symmetry/production/README.md)); A/B test boards | Simulated: 53.1 dB nominal, 49.7–53.5 dB over tolerances, against 48.4 dB for the main design on the same settings; boards ready | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), [Iteration_3_Symmetry/fabrication/](Iteration_3_Symmetry/fabrication/README.md) |
+| Iteration 3: mirror cable and patch offset for higher isolation (chosen final design, production package in [Iteration_3_Symmetry/production/](Iteration_3_Symmetry/production/README.md)); A/B test boards | Simulated: 54.0 dB nominal, 50.6–55.1 dB over tolerances, against 48.4 dB for the main design on the same settings; boards ready | [Iteration_3_Symmetry/README.md](Iteration_3_Symmetry/README.md), [Iteration_3_Symmetry/fabrication/](Iteration_3_Symmetry/fabrication/README.md) |
 | Conference-paper draft | Drafted; needs measured data | [paper/README.md](paper/README.md) |
 | Order boards and parts; book lab time | **To do (you)** | `Fabrication/bill_of_materials.csv` |
 | Assemble, measure, run `compare_measured.py` | To do | `Iteration_1_FR4/measurement/` |

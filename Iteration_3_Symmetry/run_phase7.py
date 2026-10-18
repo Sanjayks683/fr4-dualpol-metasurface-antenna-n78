@@ -39,10 +39,17 @@ VARIANTS = [
 MF8 = ('SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]\nSETUP_MIN_CONVERGED = 2\nSETUP_MAX_PASSES = 16\n'
        'SETUP_MAX_TET_INCREASE = 3200\n')
 CAND = 'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")\n'
+# p8_* were solved before the port-1 stub retune (stub1_l 5.5 mm); candidate_design.py now sets 6.0 mm, so pin 5.5.
+S55 = 'DESIGN_VARS = [(k, "5.5mm" if k == "stub1_l" else v) for k, v in DESIGN_VARS]\n'
 VARIANTS += [
-    ("p8_final", HW + MF8 + CAND),
-    ("p8_final_refl15", HW + MF8 + 'INCLUDE_REFLECTOR = True\n' + CAND),
+    ("p8_final", HW + MF8 + CAND + S55),
+    ("p8_final_refl15", HW + MF8 + 'INCLUDE_REFLECTOR = True\n' + CAND + S55),
     ("p8_final_refl10", HW + MF8 + 'INCLUDE_REFLECTOR = True\n'
+     'DESIGN_VARS = [(k, "10mm" if k == "refl_h" else v) for k, v in DESIGN_VARS]\n' + CAND + S55),
+    # the released final design: port-1 stub 6.0 mm (from candidate_design.py)
+    ("p9_final", HW + MF8 + CAND),
+    ("p9_final_refl15", HW + MF8 + 'INCLUDE_REFLECTOR = True\n' + CAND),
+    ("p9_final_refl10", HW + MF8 + 'INCLUDE_REFLECTOR = True\n'
      'DESIGN_VARS = [(k, "10mm" if k == "refl_h" else v) for k, v in DESIGN_VARS]\n' + CAND),
 ]
 _only = os.environ.get("SYM_ONLY", "").split()

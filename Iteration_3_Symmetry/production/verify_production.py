@@ -2,7 +2,8 @@ r"""
 Independent check of the production package. The main design's boards pass the full 94-check verifier
 (..\..\Fabrication\verify_and_preview.py); this script reads the production Gerber and Excellon files back and proves
 that each production board equals the corresponding main board except for exactly the intended changes:
-  FeedBoard         + the mirror strip (x -> -x image of port 1's coax strip) and its 6 stitching vias
+  FeedBoard         + the mirror strip (x -> -x image of port 1's coax strip) and its 6 stitching vias,
+                    + port 1's open stub lengthened from 5.5 to 6.0 mm (18 Oct 2026 retune)
   PatchBoard        patch shifted by patch_dx = -0.45 mm; outline, holes and top layers unchanged
   MetasurfaceBoard  identical
 Expected values come from the design values, not from the generator. Writes production_preview.png.
@@ -32,6 +33,7 @@ parse, inside, exact_area, render, read_drill = (G[k] for k in ("parse_primitive
 
 ns = {}
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "sym_design_values.py")).read().replace("execfile", "#"), ns)
+STUB_MAIN = [float(v[:-2]) for k, v in ns["DESIGN_VARS"] if k == "stub1_l"][0]
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "candidate_design.py")).read(), ns)
 V = {k: float(v[:-2]) for k, v in ns["DESIGN_VARS"] + ns["HARDWARE_VARS"] if v.endswith("mm")}
 Y1, H, EDGE, STRIP_W = ns["SLOT1_Y_MM"], V["gnd_size"] / 2, 0.25, 3.0
@@ -61,11 +63,16 @@ print("FeedBoard:")
 nb, ob = parse(f("FeedBoard", "GBL")), parse(f("FeedBoard", "GBL", True))
 x0, x1 = V["ms_len1"] + V["coax_gap"], H - EDGE
 d_area = exact_area(nb) - exact_area(ob)
-check(abs(d_area - (x1 - x0) * STRIP_W) < 1e-6, "bottom copper = main + mirror strip exactly (+%.4f mm2)" % d_area)
+S0, S1, WF = STUB_MAIN, V["stub1_l"], V["w_feed"]
+check(abs(d_area - (x1 - x0) * STRIP_W - (S1 - S0) * WF) < 1e-6,
+      "bottom copper = main + mirror strip + %.2f mm stub extension exactly (+%.4f mm2)" % (S1 - S0, d_area))
+e = 0.01
+check(inside(nb, [S1 - e], [Y1])[0] and not inside(nb, [S1 + e], [Y1])[0] and inside(ob, [S0 - e], [Y1])[0]
+      and not inside(ob, [S0 + e], [Y1])[0], "port-1 stub ends at x = %.2f mm (main board %.2f mm)" % (S1, S0))
 X, Y = np.meshgrid(np.linspace(-H + 0.01, -x0 + 0.5, 600), np.linspace(Y1 - 2.5, Y1 + 2.5, 101))
 check(np.array_equal(inside(ob, X.ravel(), Y.ravel()), inside(nb, -X.ravel(), Y.ravel())),
       "mirror strip is the exact x -> -x image of port 1's coax strip (60,600 probes)")
-band = (PTS[0] >= x0 - 1e-9) & (PTS[0] <= x1 + 1e-9) & (np.abs(PTS[1] - Y1) <= STRIP_W / 2 + 1e-9)
+band = ((PTS[0] >= x0 - 1e-9) & (PTS[0] <= x1 + 1e-9) & (np.abs(PTS[1] - Y1) <= STRIP_W / 2 + 1e-9)) |        ((PTS[0] >= S0 - 1e-9) & (PTS[0] <= S1 + 1e-9) & (np.abs(PTS[1] - Y1) <= WF / 2 + 1e-9))
 check(np.array_equal(inside(nb, *PTS)[~band], inside(ob, *PTS)[~band]), "bottom copper identical to the main board elsewhere")
 check(same_layer("FeedBoard", "GTL"), "top copper (ground plane, slots) identical to the main board")
 old_pth, new_pth = read_drill(f("FeedBoard", "-PTH.DRL", True)), read_drill(f("FeedBoard", "-PTH.DRL"))

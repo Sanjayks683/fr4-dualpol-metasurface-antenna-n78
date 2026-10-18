@@ -6,7 +6,8 @@ Run:      py -3.11 Iteration_3_Symmetry\production\make_production_package.py
 Output:   production\<Board>\, production\<Board>_gerbers.zip, production\fab_geometry.json
 
   FeedBoard         ground plane with the two slots (top); feed lines, launch pads, the port-1 and port-2 coax ground
-                    strips with stitching vias, and the mirror strip + vias for the passive dummy cable (bottom)
+                    strips with stitching vias, and the mirror strip + vias for the passive dummy cable (bottom);
+                    port 1's open stub is 6.0 mm (main design 5.5 mm), the 18 Oct 2026 retune
   PatchBoard        patch on the underside, shifted patch_dx = -0.45 mm in x relative to the board and its holes
   MetasurfaceBoard  3x3 cells on the underside (identical to the main design's)
 """
@@ -27,10 +28,12 @@ exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "sym_design_values.py")).
 exec(open(os.path.join(ANSOFT, "Iteration_3_Symmetry", "candidate_design.py")).read(), ns)
 CV = {k: float(v[:-2]) for k, v in ns["DESIGN_VARS"] + ns["HARDWARE_VARS"] if v.endswith("mm")}
 assert ns["DUMMY_COAX"] and ns["P1_ROUTE"] == "side" and ns["FEED_MODEL"] == "coax"
+FINAL_ONLY = ("patch_dx", "stub1_l")      # the only values where the final design differs from the main boards
 for k, v in fg.V.items():
-    if k not in ("patch_dx",):
+    if k not in FINAL_ONLY:
         assert abs(CV.get(k, v) - v) < 1e-12, "final design differs from the board generator's values in %s" % k
 PATCH_DX = CV["patch_dx"]
+fg.V["stub1_l"] = CV["stub1_l"]            # in memory only: the main generator and its files are not changed
 
 
 def feed_board():
