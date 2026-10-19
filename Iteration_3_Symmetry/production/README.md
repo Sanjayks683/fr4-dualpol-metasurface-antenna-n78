@@ -22,6 +22,8 @@ Order 5 of each board: FR4, 0.8 mm, 2 layers, 1 oz copper, no solder mask over c
 - the patch is shifted −0.45 mm in x, with outline and holes unchanged;
 - the metasurface board is identical.
 
+**Optional control board** (`controls\FeedBoard_Control_gerbers.zip`, from `make_control_board.py`, 7/7 checks in `verify_control_board.py`): the main feed board with the released 6.0 mm stub and no mirror strip. Order it only for the matched hardware test of what the mirror cable and patch offset do (`DESIGN_REPORT.md`, Section 7); it is not part of the antenna.
+
 ## Assembly
 
 Follow `assembly_drawing.pdf`:
@@ -42,7 +44,7 @@ Full tables, tolerances, the ablation and the reflector trade-offs are in `DESIG
 | :--- | :--- |
 | −10 dB band, port 1 / port 2 | 3.21–3.92 GHz (20.1%) / 3.21–4.16 GHz (25.9%) |
 | Worst S11 / S22 in n78 | −11.71 / −13.85 dB |
-| Port isolation | **54.0 dB** worst in band; 50.6–56.2 dB over all tolerance cases and the as-built conductor model |
+| Port isolation | **54.0 dB** worst in band (53.2–55.4 dB across mesh settings on this geometry); 50.6–56.2 dB over all tolerance cases and the as-built conductor model |
 | Peak realized gain, port 1 / port 2 | 8.10–8.61 / 7.66–8.77 dBi |
 | Radiation efficiency, port 1 / port 2 | 86.2–89.6% / 87.3–90.2% |
 | Cross-polarization | ≥ 48.2 dB at broadside; ≥ 19.4 dB inside the 3 dB beam |

@@ -1,0 +1,10 @@
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_3_Symmetry/export_discrete_p9.py
+Starting Batch Run: 4:57:36 AM  Oct 19, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Project:Sym_p9_final, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_3_Symmetry/results/g6/p9_final_discrete.s2p" (04:57:58 AM  Oct 19, 2026)
+Stopping Batch Run: 4:58:08 AM  Oct 19, 2026

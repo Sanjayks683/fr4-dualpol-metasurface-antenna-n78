@@ -8,7 +8,7 @@ Two-port, dual linearly polarized (0°/90°; ±45° when mounted rotated by 45°
 
 Simulated across n78 (hardware model: coax feed, 35 µm rough copper, nylon standoffs; second-order elements, mesh adapted at 3.3/3.55/3.8 GHz, every run converged):
 - **Match:** S11 ≤ −11.71 dB, S22 ≤ −13.85 dB; −10 dB bands 3.21–3.92 GHz (20.1%) and 3.21–4.16 GHz (25.9%).
-- **Isolation:** **54.0 dB**; 50.6–56.2 dB over 19 manufacturing-tolerance cases (including the as-built conductor model and a misplaced hand-soldered mirror rod), with both ports matched across n78 in every case.
+- **Isolation:** **54.0 dB** (53.2–55.4 dB across mesh settings on the same geometry); 50.6–56.2 dB over 19 manufacturing-tolerance cases (including the as-built conductor model and a misplaced hand-soldered mirror rod), with both ports matched across n78 in every case. The mirror cable and patch offset together add 8.2 dB over the same antenna without them.
 - **Realized gain:** 7.7–8.8 dBi (8.3–9.3 dBi with the optional 15 mm reflector).
 - **Efficiency:** 86–90% radiation efficiency on standard FR4.
 - **Polarization:** broadside XPD ≥ 48.2 dB; ≥ 19.4 dB anywhere inside the 3 dB beam.

@@ -111,7 +111,16 @@ BATCH = {
     "g_base": "Ablation (stub 5.5): neither", "g_dummy": "Ablation (stub 5.5): mirror cable only",
     "g_offset": "Ablation (stub 5.5): patch offset only",
     "g3_cur_h375_eps42": "Before stub retune: spacer -0.25 mm + FR4 er 4.2",
+    "g6_abl_neither": "Ablation (stub 6.0): neither", "g6_abl_dummy": "Ablation (stub 6.0): mirror cable only",
+    "g6_abl_offset": "Ablation (stub 6.0): patch offset only",
+    "g6_mesh_ds0025": "Mesh check: one more refinement pass (dS 0.0025 / 3 conv. passes)",
+    "g6_mesh_r30": "Mesh check: 30% refinement path, 12 passes",
 }
+# Fixed-geometry mesh study of the nominal design (not part of the release convergence flag: g6_mesh_r30 stops at its
+# pass limit by design). g6_mesh_3conv followed exactly the same refinement as g6_mesh_ds0025 and is not repeated.
+MESH_STUDY = ["p9_final", "g3_s60", "g6_mesh_ds0025", "g6_mesh_r30"]
+ABLATION_S60 = {"neither": "g6_abl_neither", "mirror cable only": "g6_abl_dummy", "patch offset only": "g6_abl_offset",
+                "both (released)": "p9_final"}
 TOLERANCE = ["g3_s60_h375", "g4_h425", "g4_pa030", "g4_pa060", "g4_h375_pa030", "g4_h375_pa060", "g3_s60_eps42",
              "g4_eps46", "g3_s60_h375_eps42", "g4_h425_eps46", "g4_ms05", "g4_round",
              "g5_gap425", "g5_gap475", "g5_rod_dx10", "g5_rod_dxm05", "g5_rod_dy03",
@@ -126,8 +135,13 @@ for name, label in BATCH.items():
     s2p = glob.glob(os.path.join(RES, "g*", name + ".s2p"))[0]
     runs[name] = {"label": label, "network": network(s2p), "convergence": convergence(s2p[:-4] + ".conv")}
 
-bad = [k for k, v in runs.items() if not v["convergence"]["converged"]]
+bad = [k for k, v in runs.items() if not v["convergence"]["converged"] and not k.startswith("g6_mesh")]
 nom = runs["p9_final"]["network"]
+mesh = {k: {"isolation_min_dB": runs[k]["network"]["isolation_min_dB"], "S11_worst_dB": runs[k]["network"]["S11_worst_dB"],
+            "S22_worst_dB": runs[k]["network"]["S22_worst_dB"], "elements": runs[k]["convergence"]["elements"],
+            "final_delta_S": runs[k]["convergence"]["final_delta_S"], "converged": runs[k]["convergence"]["converged"]}
+        for k in MESH_STUDY}
+fp = os.path.join(RES, "fields_p9", "parity_metrics.json")
 tol = [runs[k]["network"] for k in TOLERANCE]
 summary = {
     "design": "final design: mirror cable, patch offset -0.45 mm, port-1 stub 6.0 mm (candidate_design.py)",
@@ -141,6 +155,11 @@ summary = {
     "tolerance_worst_S11_dB": max(t["S11_worst_dB"] for t in tol),
     "tolerance_worst_S22_dB": max(t["S22_worst_dB"] for t in tol),
     "tolerance_all_cover_n78": all(t["S11_covers_n78"] and t["S22_covers_n78"] for t in tol),
+    "mesh_study_nominal": mesh,
+    "mesh_study_isolation_range_dB": [min(m["isolation_min_dB"] for m in mesh.values()),
+                                      max(m["isolation_min_dB"] for m in mesh.values())],
+    "ablation_stub_6mm_isolation_dB": {k: runs[v]["network"]["isolation_min_dB"] for k, v in ABLATION_S60.items()},
+    "field_parity_3p5GHz": json.load(open(fp)) if os.path.exists(fp) else None,
     "runs": runs,
 }
 json.dump(summary, open(os.path.join(RES, "release_validation.json"), "w"), indent=1)
@@ -155,4 +174,8 @@ for k in ("p9_final", "p9_final_refl15", "p9_final_refl10"):
 print("isolation range, nominal + %d tolerance cases: %s dB; worst S11/S22 in tolerance: %.2f / %.2f dB; all cover n78: %s"
       % (len(TOLERANCE), summary["nominal_and_tolerance_isolation_range_dB"], summary["tolerance_worst_S11_dB"],
          summary["tolerance_worst_S22_dB"], summary["tolerance_all_cover_n78"]))
-print("all converged:", summary["all_converged"])
+print("all release runs converged:", summary["all_converged"], summary["not_converged"])
+print("mesh study (nominal geometry):", json.dumps(summary["mesh_study_isolation_range_dB"]),
+      {k: (m["isolation_min_dB"], m["elements"], m["converged"]) for k, m in mesh.items()})
+print("ablation at 6.0 mm stub:", summary["ablation_stub_6mm_isolation_dB"])
+print("field parity at 3.5 GHz:", summary["field_parity_3p5GHz"])

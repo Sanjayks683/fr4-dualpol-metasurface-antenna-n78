@@ -1,0 +1,4 @@
+variables: stub1_l=6mm patch_dx=-0.45mm air_h1=4mm
+exported C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\fields_p9\Ez_Port1.fld
+exported C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\results\fields_p9\Ez_Port2.fld
+EXPORT OK

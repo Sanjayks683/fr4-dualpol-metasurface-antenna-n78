@@ -26,7 +26,7 @@ A two-port, dual linearly polarized antenna for 5G NR n78 (3.3–3.8 GHz) on sta
 | Front-to-back ratio | 9.6–13.3 dB (17.8–30.7 dB with the optional reflector, Section 4b) |
 | Envelope correlation coefficient | ≤ 5 × 10⁻⁷ |
 
-All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 Student with second-order elements and the mesh adapted at 3.3, 3.55 and 3.8 GHz until ΔS ≤ 0.005 on two consecutive passes. Every run converged, at 39,200–44,300 elements.
+All values are for the full hardware model (35 µm rough copper, nylon standoffs, semi-rigid coax feed), solved in Ansys HFSS 2025 R2 Student with second-order elements and the mesh adapted at 3.3, 3.55 and 3.8 GHz until ΔS ≤ 0.005 on two consecutive passes. Every release run converged, at 39,100–44,300 elements (the mesh checks of Section 7b go to 46,400).
 
 ## 2. Structure
 
@@ -58,7 +58,7 @@ Three FR4 boards (εr 4.4, tan δ 0.02, 0.8 mm), stacked with nylon M3 hardware 
 
 1. **Isolation by parity.** Both slots lie on the plane x = 0. Port 1's feed crosses its slot from the side, so the field it excites is odd about x = 0. Port 2's feed runs along the plane, so its field is even. An odd field cannot drive an even one, so a perfectly symmetric antenna would not couple the ports at all.
 2. **The asymmetric parts.** Port 1's coax comes in from the −x side only, and its shield carries induced currents that break the symmetry and set the residual coupling.
-3. **Mirror cable and patch offset.** A passive copper rod on a matching via-stitched strip on the +x side mirrors the port-1 cable; it carries no signal. The 0.45 mm shift of the printed patch adds a small, controlled asymmetry. In like-for-like simulations the two together lower the worst-case coupling by about 5 dB; neither does so alone (Section 7). The antenna is therefore not exactly mirror-symmetric: the compensation is a tuned combination, not a restored symmetry.
+3. **Mirror cable and patch offset.** A passive copper rod on a matching via-stitched strip on the +x side mirrors the port-1 cable; it carries no signal. The 0.45 mm shift of the printed patch adds a small, controlled asymmetry. In like-for-like simulations at the released geometry, each alone raises the worst-case isolation by 2–2.5 dB and the two together by 8.2 dB (Section 7). The antenna is therefore not exactly mirror-symmetric: the compensation is a tuned combination, not a restored symmetry. The fields show the parity directly (`..\results\fields_p9\field_parity_final.png`, `..\plot_fields_p9.py`): at 3.5 GHz, 99.72% of port 1's |Ez|² in the air gap under the patch is odd about x = 0 and 99.93% of port 2's is even. The small even part of port 1's field includes the deliberate imbalance from the patch offset.
 4. **Match and efficiency.** Each port's broadband match combines the patch resonance with a stub-tuned slot resonance. The patch and metasurface face air, and the coax brings the signal to within 5–10 mm of each slot, so little energy is lost in the FR4.
 
 ## 4. Simulated results
@@ -142,18 +142,43 @@ The cost is out-of-band bandwidth: the band edges move about 50 MHz inward but s
 
 ## 7. Effect of the mirror cable and offset (ablation)
 
-Same model and solver settings, each feature switched on and off; these runs predate the stub retune and use the 5.5 mm stub (`..\results\g1\`, `..\results\phase7\p8_final\`):
+Same model and solver settings at the released 6.0 mm stub, each feature switched on and off (`..\results\g6\`, `..\results\phase7\p9_final\`):
 
 | Mirror cable | Patch offset | Worst S11 / S22 | Worst isolation |
 | :---: | :---: | :---: | :---: |
-| no | no | −10.99 / −14.00 dB | 48.4 dB |
-| yes | no | −11.16 / −13.81 dB | 47.8 dB |
-| no | yes | −10.96 / −13.90 dB | 46.7 dB |
-| **yes** | **yes** | **−11.17 / −13.83 dB** | **53.1 dB** |
+| no | no | −11.60 / −14.03 dB | 45.8 dB |
+| yes | no | −11.77 / −13.97 dB | 48.3 dB |
+| no | yes | −11.54 / −13.97 dB | 47.7 dB |
+| **yes** | **yes** | **−11.71 / −13.85 dB** | **54.0 dB** |
 
-Only the combination improves isolation, by about 5 dB; each feature alone changes it by less than the spread of the tolerance cases (about 5.5 dB). The gain is real in these runs but modest, of the same order as the run-to-run scatter, and the A/B test boards (`..\fabrication\`, built with the 5.5 mm stub so that they compare like for like with the main boards) are there to confirm it on hardware.
+Each feature alone raises the worst-case isolation by 2–2.5 dB; together they raise it by 8.2 dB, more than the sum, as expected from two corrections that cancel the same residual coupling together. The improvement is well above the fixed-geometry mesh variation (about ±1 dB, Section 7b), and matching is nearly unaffected (within 0.25 dB). An earlier ablation with the 5.5 mm stub (`..\results\g1\`) gave a smaller result (48.4 → 53.1 dB with both, each alone within the scatter): the size of the benefit depends on the rest of the feed.
 
-**Accuracy.** At 50 dB, |S21| is about 0.003, comparable to the ΔS stopping criterion (0.0021–0.0042 at convergence). The twenty runs of Section 5 are independent meshes of slightly different geometries; their 50.6–56.2 dB spread is the best available estimate of the simulation uncertainty at this level. Match, gain, efficiency and patterns are much less sensitive. The prototype measurement sets the final figure.
+**Hardware check.** A matched four-way experiment at the released geometry needs one extra board, `controls\FeedBoard_Control`: the main feed board with the 6.0 mm stub and no mirror strip (`make_control_board.py`; 7/7 checks in `verify_control_board.py`).
+
+| Configuration | Feed board | Patch board |
+| :--- | :--- | :--- |
+| Neither | `controls\FeedBoard_Control` | main `..\..\Fabrication\PatchBoard` |
+| Mirror cable only | production FeedBoard with the copper rod | main PatchBoard |
+| Patch offset only | `controls\FeedBoard_Control` | production PatchBoard |
+| Both (released) | production FeedBoard with the copper rod | production PatchBoard |
+
+Assemble each configuration at least twice and keep the cables fixed (Section 10), so that a few-dB feature effect can be told apart from assembly and cable scatter. The A/B boards in `..\fabrication\` reproduce the older 5.5 mm ablation.
+
+## 7b. Numerical accuracy of the isolation
+
+At 54 dB, |S21| is about 0.002, the same order as the ΔS stopping criterion (0.0021–0.0042 at convergence), so a converged solution is not by itself an error bound on S21. The nominal geometry was therefore solved along different mesh paths (`..\results\g6\`, `..\batch_g6.py`):
+
+| Nominal geometry, solved with | Elements | Worst isolation |
+| :--- | :---: | :---: |
+| The release setting (ΔS ≤ 0.005, two converged passes) | 43,388 | 54.0 dB |
+| The same setting, a separate run | 43,388 | 54.0 dB |
+| One more refinement pass (ΔS ≤ 0.0025, or three converged passes: identical runs) | 46,367 | 53.2 dB |
+| A different refinement path (30% per pass; stopped at 12 passes, ΔS 0.0056) | 45,427 | 55.4 dB |
+| Directly solved frequencies 3.3–3.8 GHz against the interpolating sweep | — | within 0.03 dB |
+
+- **On a fixed geometry the isolation varies by 53.2–55.4 dB with the mesh**, about ±1 dB around 54 dB; matching changes by less than 0.1 dB.
+- **The 50.6–56.2 dB spread of Section 5 is a sensitivity study across changed geometries**, not a numerical error bound; it contains this mesh variation.
+- The Student licence caps the mesh near 60,000 elements, so S21 cannot be refined further here. The measured isolation, taken with the cable precautions of Section 10, is the reference for any isolation claim.
 
 ## 8. Comparison with published designs
 

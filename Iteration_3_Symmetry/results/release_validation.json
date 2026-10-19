@@ -31,6 +31,60 @@
  "tolerance_worst_S11_dB": -10.24,
  "tolerance_worst_S22_dB": -12.45,
  "tolerance_all_cover_n78": true,
+ "mesh_study_nominal": {
+  "p9_final": {
+   "isolation_min_dB": 53.96,
+   "S11_worst_dB": -11.71,
+   "S22_worst_dB": -13.85,
+   "elements": 43388,
+   "final_delta_S": 0.0021415,
+   "converged": true
+  },
+  "g3_s60": {
+   "isolation_min_dB": 53.99,
+   "S11_worst_dB": -11.71,
+   "S22_worst_dB": -13.85,
+   "elements": 43388,
+   "final_delta_S": 0.0021415,
+   "converged": true
+  },
+  "g6_mesh_ds0025": {
+   "isolation_min_dB": 53.24,
+   "S11_worst_dB": -11.69,
+   "S22_worst_dB": -13.78,
+   "elements": 46367,
+   "final_delta_S": 0.0021653,
+   "converged": true
+  },
+  "g6_mesh_r30": {
+   "isolation_min_dB": 55.42,
+   "S11_worst_dB": -11.69,
+   "S22_worst_dB": -13.8,
+   "elements": 45427,
+   "final_delta_S": 0.0055886,
+   "converged": false
+  }
+ },
+ "mesh_study_isolation_range_dB": [
+  53.24,
+  55.42
+ ],
+ "ablation_stub_6mm_isolation_dB": {
+  "neither": 45.76,
+  "mirror cable only": 48.26,
+  "patch offset only": 47.72,
+  "both (released)": 53.96
+ },
+ "field_parity_3p5GHz": {
+  "Port1": {
+   "odd_fraction_about_x0": 0.9971888298362489,
+   "even_fraction_about_x0": 0.0028111701637511728
+  },
+  "Port2": {
+   "odd_fraction_about_x0": 0.0006764752448159377,
+   "even_fraction_about_x0": 0.9993235247551842
+  }
+ },
  "runs": {
   "p9_final": {
    "label": "Final design, nominal",
@@ -1130,6 +1184,156 @@
     "converged": true,
     "elements": 39557,
     "final_delta_S": 0.0035198
+   }
+  },
+  "g6_abl_neither": {
+   "label": "Ablation (stub 6.0): neither",
+   "network": {
+    "S11_worst_dB": -11.6,
+    "S11_worst_at_GHz": 3.8,
+    "S11_band_GHz": [
+     3.21,
+     3.915
+    ],
+    "S11_bw_pct": 19.8,
+    "S11_covers_n78": true,
+    "S22_worst_dB": -14.03,
+    "S22_worst_at_GHz": 3.3,
+    "S22_band_GHz": [
+     3.2,
+     4.165
+    ],
+    "S22_bw_pct": 26.2,
+    "S22_covers_n78": true,
+    "isolation_min_dB": 45.76,
+    "isolation_min_at_GHz": 3.58,
+    "S21_max_mag": 0.00515
+   },
+   "convergence": {
+    "passes": 14,
+    "converged": true,
+    "elements": 39179,
+    "final_delta_S": 0.004026
+   }
+  },
+  "g6_abl_dummy": {
+   "label": "Ablation (stub 6.0): mirror cable only",
+   "network": {
+    "S11_worst_dB": -11.77,
+    "S11_worst_at_GHz": 3.8,
+    "S11_band_GHz": [
+     3.205,
+     3.92
+    ],
+    "S11_bw_pct": 20.1,
+    "S11_covers_n78": true,
+    "S22_worst_dB": -13.97,
+    "S22_worst_at_GHz": 3.3,
+    "S22_band_GHz": [
+     3.205,
+     4.165
+    ],
+    "S22_bw_pct": 26.1,
+    "S22_covers_n78": true,
+    "isolation_min_dB": 48.26,
+    "isolation_min_at_GHz": 3.31,
+    "S21_max_mag": 0.00386
+   },
+   "convergence": {
+    "passes": 14,
+    "converged": true,
+    "elements": 40653,
+    "final_delta_S": 0.0031686
+   }
+  },
+  "g6_abl_offset": {
+   "label": "Ablation (stub 6.0): patch offset only",
+   "network": {
+    "S11_worst_dB": -11.54,
+    "S11_worst_at_GHz": 3.8,
+    "S11_band_GHz": [
+     3.21,
+     3.915
+    ],
+    "S11_bw_pct": 19.8,
+    "S11_covers_n78": true,
+    "S22_worst_dB": -13.97,
+    "S22_worst_at_GHz": 3.3,
+    "S22_band_GHz": [
+     3.2,
+     4.17
+    ],
+    "S22_bw_pct": 26.3,
+    "S22_covers_n78": true,
+    "isolation_min_dB": 47.72,
+    "isolation_min_at_GHz": 3.625,
+    "S21_max_mag": 0.00411
+   },
+   "convergence": {
+    "passes": 15,
+    "converged": true,
+    "elements": 42384,
+    "final_delta_S": 0.00314
+   }
+  },
+  "g6_mesh_ds0025": {
+   "label": "Mesh check: one more refinement pass (dS 0.0025 / 3 conv. passes)",
+   "network": {
+    "S11_worst_dB": -11.69,
+    "S11_worst_at_GHz": 3.8,
+    "S11_band_GHz": [
+     3.21,
+     3.92
+    ],
+    "S11_bw_pct": 19.9,
+    "S11_covers_n78": true,
+    "S22_worst_dB": -13.78,
+    "S22_worst_at_GHz": 3.3,
+    "S22_band_GHz": [
+     3.205,
+     4.165
+    ],
+    "S22_bw_pct": 26.1,
+    "S22_covers_n78": true,
+    "isolation_min_dB": 53.24,
+    "isolation_min_at_GHz": 3.415,
+    "S21_max_mag": 0.00218
+   },
+   "convergence": {
+    "passes": 16,
+    "converged": true,
+    "elements": 46367,
+    "final_delta_S": 0.0021653
+   }
+  },
+  "g6_mesh_r30": {
+   "label": "Mesh check: 30% refinement path, 12 passes",
+   "network": {
+    "S11_worst_dB": -11.69,
+    "S11_worst_at_GHz": 3.8,
+    "S11_band_GHz": [
+     3.21,
+     3.92
+    ],
+    "S11_bw_pct": 19.9,
+    "S11_covers_n78": true,
+    "S22_worst_dB": -13.8,
+    "S22_worst_at_GHz": 3.3,
+    "S22_band_GHz": [
+     3.205,
+     4.165
+    ],
+    "S22_bw_pct": 26.1,
+    "S22_covers_n78": true,
+    "isolation_min_dB": 55.42,
+    "isolation_min_at_GHz": 3.785,
+    "S21_max_mag": 0.00169
+   },
+   "convergence": {
+    "passes": 12,
+    "converged": false,
+    "elements": 45427,
+    "final_delta_S": 0.0055886
    }
   }
  }
