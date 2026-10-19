@@ -1,22 +1,28 @@
-<section id="principle" data-transition="fade" style="background:#FFFFFF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<section id="principle" data-transition="fade" style="background:#FFFFFF;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:28px">
 <h2 style="font-size:64px;font-weight:700">How the two ports are isolated</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px">
-<div style="display:flex;flex-direction:column;gap:16px;background:#F5F7FA;border-radius:16px;padding:40px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#F5F7FA;border-radius:16px;padding:28px 32px">
 <p style="font-size:24px;color:#2A78D6;font-weight:600">1 · SYMMETRY</p>
-<h3 style="font-size:36px;font-weight:600;line-height:1.2">Opposite field parity</h3>
-<p style="font-size:26px;color:#4A5568;line-height:1.4">Both slots lie on the plane x = 0. Port 1 excites a field that is odd about it, port 2 one that is even, and an odd field cannot drive an even one.</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Opposite field parity</h3>
+<p style="font-size:24px;color:#4A5568;line-height:1.4">Both slots lie on x = 0. Port 1’s field is odd about it, port 2’s even, so they cannot couple.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:16px;background:#F5F7FA;border-radius:16px;padding:40px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#F5F7FA;border-radius:16px;padding:28px 32px">
 <p style="font-size:24px;color:#2A78D6;font-weight:600">2 · MIRROR CABLE</p>
-<h3 style="font-size:36px;font-weight:600;line-height:1.2">Balance the feed</h3>
-<p style="font-size:26px;color:#4A5568;line-height:1.4">Port 1’s coax breaks the symmetry on one side. A passive copper rod on the opposite side mirrors it; it carries no signal.</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Balance the feed</h3>
+<p style="font-size:24px;color:#4A5568;line-height:1.4">A passive copper rod mirrors port 1’s coax on the other side; it carries no signal.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:16px;background:#F5F7FA;border-radius:16px;padding:40px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#F5F7FA;border-radius:16px;padding:28px 32px">
 <p style="font-size:24px;color:#2A78D6;font-weight:600">3 · PATCH OFFSET</p>
-<h3 style="font-size:36px;font-weight:600;line-height:1.2">Fine compensation</h3>
-<p style="font-size:26px;color:#4A5568;line-height:1.4">The patch is printed 0.45 mm off-centre. Together with the mirror cable it reduces the residual coupling, with no extra part.</p>
+<h3 style="font-size:32px;font-weight:600;line-height:1.2">Fine compensation</h3>
+<p style="font-size:24px;color:#4A5568;line-height:1.4">The patch is printed 0.45 mm off-centre; with the rod it cancels the residual coupling.</p>
 </div>
 </div>
-<p style="font-size:30px;color:#14213D;line-height:1.4">Result: 54 dB simulated isolation from two plain single-ended feeds, with no balun, hybrid or differential feed network.</p>
-<aside>Isolation comes from symmetry. The two slots sit on one symmetry plane, so port 1 drives a field that is odd about that plane and port 2 a field that is even; in a perfectly symmetric antenna these two cannot couple. The single-ended feed breaks the symmetry on one side, through port 1’s coax cable. A passive copper rod mirrors that cable on the other side, and the patch is printed 0.45 millimetres off-centre. The two work as a pair: together they lower the residual coupling to about minus 54 decibels in simulation.</aside>
+<div style="display:flex;gap:40px;align-items:center">
+<img src="/_blob/f7e68ea5638e54d022230b656c9afdba" alt="Simulated vertical electric field under the patch at 3.5 GHz: with port 1 excited the field changes sign across the x = 0 plane (99.72% odd); with port 2 excited it is mirror-symmetric (99.93% even)" style="width:1000px;height:425px;object-fit:contain">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<p style="font-size:28px;line-height:1.4">Simulated field under the patch at 3.5 GHz: <b>99.72%</b> odd for port 1, <b>99.93%</b> even for port 2.</p>
+<p style="font-size:28px;line-height:1.4"><b>Result: 54 dB isolation</b> from two plain single-ended feeds; the rod and offset together add 8.2 dB.</p>
+</div>
+</div>
+<aside>Isolation comes from symmetry. The two slots sit on one symmetry plane, so port 1 drives a field that is odd about that plane and port 2 a field that is even; in a perfectly symmetric antenna these two cannot couple. The field plots show it directly: with port 1 excited, the field under the patch changes sign across the centre line, and with port 2 excited it is mirror-symmetric. The single-ended feed breaks the symmetry on one side, through port 1’s coax cable. A passive copper rod mirrors that cable on the other side, and the patch is printed 0.45 millimetres off-centre. The two work as a pair: on their own each adds about 2 decibels, together they add 8.2, bringing the coupling down to about minus 54 decibels in simulation.</aside>
 </section>
