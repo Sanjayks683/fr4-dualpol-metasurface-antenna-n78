@@ -1,0 +1,431 @@
+{
+  "word_version": "16.0",
+  "pages": 33,
+  "words": 7819,
+  "sections": 2,
+  "tables": 11,
+  "inline_figures_including_logo": 9,
+  "contents_tables": 1,
+  "outline": [
+    {
+      "text": "DECLARATION",
+      "style": "Front Heading",
+      "physical_page": 2,
+      "displayed_page": 2
+    },
+    {
+      "text": "CERTIFICATE",
+      "style": "Front Heading",
+      "physical_page": 3,
+      "displayed_page": 3
+    },
+    {
+      "text": "ABSTRACT",
+      "style": "Front Heading",
+      "physical_page": 4,
+      "displayed_page": 4
+    },
+    {
+      "text": "TABLE OF CONTENTS",
+      "style": "Front Heading",
+      "physical_page": 5,
+      "displayed_page": 5
+    },
+    {
+      "text": "LIST OF FIGURES",
+      "style": "Front Heading",
+      "physical_page": 7,
+      "displayed_page": 7
+    },
+    {
+      "text": "LIST OF TABLES",
+      "style": "Front Heading",
+      "physical_page": 7,
+      "displayed_page": 7
+    },
+    {
+      "text": "CHAPTER 1",
+      "style": "Chapter Label",
+      "physical_page": 8,
+      "displayed_page": 1
+    },
+    {
+      "text": "INTRODUCTION",
+      "style": "Heading 1",
+      "physical_page": 8,
+      "displayed_page": 1
+    },
+    {
+      "text": "1.1 Background and Motivation",
+      "style": "Heading 2",
+      "physical_page": 8,
+      "displayed_page": 1
+    },
+    {
+      "text": "1.2 Problem Statement",
+      "style": "Heading 2",
+      "physical_page": 8,
+      "displayed_page": 1
+    },
+    {
+      "text": "1.3 Project Objectives",
+      "style": "Heading 2",
+      "physical_page": 9,
+      "displayed_page": 2
+    },
+    {
+      "text": "1.4 Scope of the Work",
+      "style": "Heading 2",
+      "physical_page": 9,
+      "displayed_page": 2
+    },
+    {
+      "text": "CHAPTER 2",
+      "style": "Chapter Label",
+      "physical_page": 10,
+      "displayed_page": 3
+    },
+    {
+      "text": "LITERATURE REVIEW",
+      "style": "Heading 1",
+      "physical_page": 10,
+      "displayed_page": 3
+    },
+    {
+      "text": "2.1 Aperture Coupling and Metasurface Loading",
+      "style": "Heading 2",
+      "physical_page": 10,
+      "displayed_page": 3
+    },
+    {
+      "text": "2.2 High Isolation Through Modal Control and Differential Feeding",
+      "style": "Heading 2",
+      "physical_page": 10,
+      "displayed_page": 3
+    },
+    {
+      "text": "2.3 Decoupling Structures and Alternative Radiators",
+      "style": "Heading 2",
+      "physical_page": 11,
+      "displayed_page": 4
+    },
+    {
+      "text": "2.4 Single Ended Metasurface Antennas",
+      "style": "Heading 2",
+      "physical_page": 11,
+      "displayed_page": 4
+    },
+    {
+      "text": "Table 2.1  Relevant published antennas and the present design",
+      "style": "Table Caption",
+      "physical_page": 12,
+      "displayed_page": 5
+    },
+    {
+      "text": "2.5 Research Gap and Project Contribution",
+      "style": "Heading 2",
+      "physical_page": 12,
+      "displayed_page": 5
+    },
+    {
+      "text": "CHAPTER 3",
+      "style": "Chapter Label",
+      "physical_page": 12,
+      "displayed_page": 5
+    },
+    {
+      "text": "DESIGN AND ANALYSIS",
+      "style": "Heading 1",
+      "physical_page": 12,
+      "displayed_page": 5
+    },
+    {
+      "text": "3.1 Substrate Selection and Design Requirements",
+      "style": "Heading 2",
+      "physical_page": 12,
+      "displayed_page": 5
+    },
+    {
+      "text": "Table 3.1  Design requirements and modelling assumptions",
+      "style": "Table Caption",
+      "physical_page": 13,
+      "displayed_page": 6
+    },
+    {
+      "text": "3.2 Theoretical Design and Formulation",
+      "style": "Heading 2",
+      "physical_page": 13,
+      "displayed_page": 6
+    },
+    {
+      "text": "3.3 Antenna Geometry and Layer Stack",
+      "style": "Heading 2",
+      "physical_page": 14,
+      "displayed_page": 7
+    },
+    {
+      "text": "Figure 3.1  Plan view and layer arrangement of the released antenna",
+      "style": "Caption",
+      "physical_page": 15,
+      "displayed_page": 8
+    },
+    {
+      "text": "Table 3.2  Released antenna dimensions",
+      "style": "Table Caption",
+      "physical_page": 15,
+      "displayed_page": 8
+    },
+    {
+      "text": "3.4 Feed Transitions and Passive Compensation",
+      "style": "Heading 2",
+      "physical_page": 16,
+      "displayed_page": 9
+    },
+    {
+      "text": "3.5 Electromagnetic Modelling and Validation Method",
+      "style": "Heading 2",
+      "physical_page": 17,
+      "displayed_page": 10
+    },
+    {
+      "text": "Figure 3.2  Design and validation sequence used for the project",
+      "style": "Caption",
+      "physical_page": 17,
+      "displayed_page": 10
+    },
+    {
+      "text": "3.6 Fabrication and Assembly Preparation",
+      "style": "Heading 2",
+      "physical_page": 18,
+      "displayed_page": 11
+    },
+    {
+      "text": "CHAPTER 4",
+      "style": "Chapter Label",
+      "physical_page": 18,
+      "displayed_page": 11
+    },
+    {
+      "text": "RESULTS AND DISCUSSION",
+      "style": "Heading 1",
+      "physical_page": 18,
+      "displayed_page": 11
+    },
+    {
+      "text": "4.1 Input Matching and Bandwidth",
+      "style": "Heading 2",
+      "physical_page": 18,
+      "displayed_page": 11
+    },
+    {
+      "text": "Figure 4.1  Simulated input matching and interport coupling of the released hardware model",
+      "style": "Caption",
+      "physical_page": 19,
+      "displayed_page": 12
+    },
+    {
+      "text": "Table 4.1  Simulated network response at selected frequencies",
+      "style": "Table Caption",
+      "physical_page": 19,
+      "displayed_page": 12
+    },
+    {
+      "text": "4.2 VSWR Analysis",
+      "style": "Heading 2",
+      "physical_page": 20,
+      "displayed_page": 13
+    },
+    {
+      "text": "Figure 4.2  Voltage standing wave ratio derived from the simulated two-port network",
+      "style": "Caption",
+      "physical_page": 20,
+      "displayed_page": 13
+    },
+    {
+      "text": "4.3 Realized Gain and Efficiency",
+      "style": "Heading 2",
+      "physical_page": 20,
+      "displayed_page": 13
+    },
+    {
+      "text": "Figure 4.3  Peak realized gain and radiation efficiency across n78",
+      "style": "Caption",
+      "physical_page": 21,
+      "displayed_page": 14
+    },
+    {
+      "text": "Table 4.2  Simulated peak gain and radiation efficiency",
+      "style": "Table Caption",
+      "physical_page": 21,
+      "displayed_page": 14
+    },
+    {
+      "text": "4.4 Radiation Patterns and Polarization",
+      "style": "Heading 2",
+      "physical_page": 22,
+      "displayed_page": 15
+    },
+    {
+      "text": "Figure 4.4  Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz",
+      "style": "Caption",
+      "physical_page": 22,
+      "displayed_page": 15
+    },
+    {
+      "text": "Figure 4.5  Electric-field parity of the released design at 3.5 GHz",
+      "style": "Caption",
+      "physical_page": 23,
+      "displayed_page": 16
+    },
+    {
+      "text": "4.5 Contribution of the Mirror Conductor and Patch Offset",
+      "style": "Heading 2",
+      "physical_page": 23,
+      "displayed_page": 16
+    },
+    {
+      "text": "Figure 4.6  Like-for-like isolation comparison with each compensation feature removed",
+      "style": "Caption",
+      "physical_page": 24,
+      "displayed_page": 17
+    },
+    {
+      "text": "Table 4.3  Feature ablation at the same 6.0 mm port-1 stub",
+      "style": "Table Caption",
+      "physical_page": 24,
+      "displayed_page": 17
+    },
+    {
+      "text": "4.6 Mesh Accuracy and Sweep Verification",
+      "style": "Heading 2",
+      "physical_page": 24,
+      "displayed_page": 17
+    },
+    {
+      "text": "Table 4.4  Fixed-geometry mesh and sweep checks",
+      "style": "Table Caption",
+      "physical_page": 25,
+      "displayed_page": 18
+    },
+    {
+      "text": "4.7 Manufacturing Tolerances and As Built Geometry",
+      "style": "Heading 2",
+      "physical_page": 25,
+      "displayed_page": 18
+    },
+    {
+      "text": "Table 4.5  Nineteen tolerance and as-built simulation cases",
+      "style": "Table Caption",
+      "physical_page": 25,
+      "displayed_page": 18
+    },
+    {
+      "text": "4.8 Optional Reflector and Practical Trade Offs",
+      "style": "Heading 2",
+      "physical_page": 26,
+      "displayed_page": 19
+    },
+    {
+      "text": "Table 4.6  Reflector trade-offs for the released boards",
+      "style": "Table Caption",
+      "physical_page": 27,
+      "displayed_page": 20
+    },
+    {
+      "text": "4.9 Overall Assessment and Measurement Readiness",
+      "style": "Heading 2",
+      "physical_page": 27,
+      "displayed_page": 20
+    },
+    {
+      "text": "CHAPTER 5",
+      "style": "Chapter Label",
+      "physical_page": 28,
+      "displayed_page": 21
+    },
+    {
+      "text": "SUSTAINABLE DEVELOPMENT GOALS",
+      "style": "Heading 1",
+      "physical_page": 28,
+      "displayed_page": 21
+    },
+    {
+      "text": "5.1 Connection to the Sustainable Development Goals",
+      "style": "Heading 2",
+      "physical_page": 28,
+      "displayed_page": 21
+    },
+    {
+      "text": "Table 5.1  Project relevance to selected sustainable development goals",
+      "style": "Table Caption",
+      "physical_page": 28,
+      "displayed_page": 21
+    },
+    {
+      "text": "5.2 Responsible Implementation and Limits",
+      "style": "Heading 2",
+      "physical_page": 29,
+      "displayed_page": 22
+    },
+    {
+      "text": "CHAPTER 6",
+      "style": "Chapter Label",
+      "physical_page": 29,
+      "displayed_page": 22
+    },
+    {
+      "text": "COMPLEX ENGINEERING PROBLEM ATTRIBUTES",
+      "style": "Heading 1",
+      "physical_page": 29,
+      "displayed_page": 22
+    },
+    {
+      "text": "6.1 Attribute Mapping",
+      "style": "Heading 2",
+      "physical_page": 29,
+      "displayed_page": 22
+    },
+    {
+      "text": "Table 6.1  Complex engineering problem attributes and project evidence",
+      "style": "Table Caption",
+      "physical_page": 29,
+      "displayed_page": 22
+    },
+    {
+      "text": "6.2 Engineering Judgement Demonstrated",
+      "style": "Heading 2",
+      "physical_page": 30,
+      "displayed_page": 23
+    },
+    {
+      "text": "CHAPTER 7",
+      "style": "Chapter Label",
+      "physical_page": 31,
+      "displayed_page": 24
+    },
+    {
+      "text": "CONCLUSION AND FUTURE SCOPE",
+      "style": "Heading 1",
+      "physical_page": 31,
+      "displayed_page": 24
+    },
+    {
+      "text": "7.1 Conclusion",
+      "style": "Heading 2",
+      "physical_page": 31,
+      "displayed_page": 24
+    },
+    {
+      "text": "7.2 Future Scope",
+      "style": "Heading 2",
+      "physical_page": 31,
+      "displayed_page": 24
+    },
+    {
+      "text": "REFERENCES",
+      "style": "Heading 1",
+      "physical_page": 32,
+      "displayed_page": 25
+    }
+  ]
+}
