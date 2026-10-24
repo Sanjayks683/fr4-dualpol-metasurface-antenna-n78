@@ -1,0 +1,30 @@
+{
+  "source": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\_work\\two_students_20261024\\user_edited_before_completion.docx",
+  "output": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Completed.docx",
+  "students": [
+    [
+      "K S SANJAY SRI RAMNATH",
+      "24BEC0209"
+    ],
+    [
+      "SIDHANT MENON",
+      "24BEC0252"
+    ]
+  ],
+  "guide": "DR. DILIP KUMAR CHOUDHARY",
+  "changes": [
+    "Cover identity: K S SANJAY SRI RAMNATH / 24BEC0209",
+    "Cover identity: SIDHANT MENON / 24BEC0252",
+    "Guide inserted in declaration",
+    "Declaration identity: K S SANJAY SRI RAMNATH / 24BEC0209",
+    "Declaration identity: SIDHANT MENON / 24BEC0252",
+    "Removed third-student signature and certificate entries",
+    "Certificate identity: K S SANJAY SRI RAMNATH / 24BEC0209",
+    "Certificate identity: SIDHANT MENON / 24BEC0252",
+    "Guide name and designation inserted in certificate"
+  ],
+  "signatures_and_signing_date_left_blank": true,
+  "technical_body_identical_before_word_refresh": true,
+  "source_sha256": "f971d330d29faa008ee7e9638fe5bc621d1529086c72a024537a9a83d4621002",
+  "native_math_objects": 53
+}

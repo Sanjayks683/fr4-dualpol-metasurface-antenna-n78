@@ -1,0 +1,44 @@
+{
+  "output": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\Final_Design_Novelty_and_Literature_Comparison.docx",
+  "comparators": 6,
+  "references": [
+    [
+      "1",
+      "S. Liu et al., “High isolation and low cross-polarization of low-profile dual-polarized antennas via metasurface mode optimization,” IEEE TAP 69(5), 2999–3004, 2021.",
+      "10.1109/TAP.2020.3030107"
+    ],
+    [
+      "2",
+      "S. X. Ta et al., “Broadband dual-polarized antenna using metasurface for full-duplex applications,” IEEE AWPL 20(2), 254–258, 2021.",
+      "10.1109/LAWP.2020.3047231"
+    ],
+    [
+      "3",
+      "J. H. Chen et al., “A low-profile dual-polarized patch antenna with simple feed and multiple decoupling techniques,” IEEE AWPL 22(8), 1883–1887, 2023.",
+      "10.1109/LAWP.2023.3268344"
+    ],
+    [
+      "4",
+      "H. Guo et al., “A hybrid-fed dual-polarized patch antenna with metasurface coverage for 5G applications,” PIER Letters 111, 121–129, 2023.",
+      "10.2528/PIERL23040403"
+    ],
+    [
+      "5",
+      "X. Zhang et al., “A metasurface-based dual-polarized filtering antenna with high isolation and wide out-of-band suppression,” IEEE AWPL 25(3), 1169–1173, 2026.",
+      "10.1109/LAWP.2025.3650577"
+    ],
+    [
+      "6",
+      "M. Ciydem and E. A. Miran, “A low-profile hybrid-fed dual-polarized antenna with high isolation and high cross-polar discrimination,” ACES Journal 36(9), 1164–1172, 2021.",
+      "10.47037/2021.aces.j.36097"
+    ],
+    [
+      "7",
+      "G. Wolosinski et al., “High-performance balun for a dual-polarized dipole antenna,” IET Microwaves Antennas and Propagation, 2019.",
+      "10.1049/iet-map.2018.5294"
+    ]
+  ],
+  "purpose": "Two-page standalone supplement; main report unchanged",
+  "final_design": "6.0 mm stub, −0.45 mm patch offset, mirror conductor",
+  "critical_literature_note": "Guo abstract and measured-results section disagree"
+}

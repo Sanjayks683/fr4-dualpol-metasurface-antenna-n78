@@ -1,0 +1,34 @@
+{
+  "deliverable": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Completed.docx",
+  "pages": 33,
+  "checks": {
+    "valid_docx_package": true,
+    "both_student_names_and_ids_in_all_three_sections": true,
+    "guide_name_completed_in_cover_declaration_certificate": true,
+    "no_third_student_or_unfilled_name_registration_fields": true,
+    "only_signatures_and_signing_date_left_blank": true,
+    "all_user_technical_text_and_results_preserved": true,
+    "all_images_preserved_from_user_edited_file": true,
+    "all_53_native_math_objects_preserved": true,
+    "all_8_native_display_equations_preserved": true,
+    "centred_page_block_and_border_geometry_preserved": true,
+    "cover_names_centred_without_space_padding": true,
+    "no_author_metadata_added": true,
+    "contents_and_all_19_figure_table_page_fields_preserved": true,
+    "no_word_field_errors": true,
+    "no_blank_pages": true,
+    "all_33_pages_rendered": true,
+    "two_student_and_one_faculty_signature_lines": true,
+    "border_visible_on_all_pages": true,
+    "updated_heading_caption_page_numbers_correct": true
+  },
+  "remaining_blanks": [
+    "Place: VelloreDate: ____________________",
+    "Signature: __________________________K S SANJAY SRI RAMNATHRegistration No.: 24BEC0209",
+    "Signature: __________________________SIDHANT MENONRegistration No.: 24BEC0252",
+    "Signature of course faculty: __________________________DR. DILIP KUMAR CHOUDHARYAssistant ProfessorSchool of Electronics Engineering (SENSE)Vellore Institute of Technology, Vellore – 632014"
+  ],
+  "heading_page_mismatches": [],
+  "visual_review": "All final page PNGs inspected; student and guide identity blocks checked at native render resolution.",
+  "sha256": "b4aba8db4ea1244197b4891d31f56092c3e9c0f1876e6103178ec91182faf8d8"
+}

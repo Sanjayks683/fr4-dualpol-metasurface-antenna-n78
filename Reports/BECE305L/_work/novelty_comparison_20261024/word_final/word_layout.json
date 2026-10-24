@@ -1,0 +1,35 @@
+{
+  "word_version": "16.0",
+  "pages": 2,
+  "words": 1020,
+  "sections": 1,
+  "tables": 3,
+  "inline_figures_including_logo": 0,
+  "contents_tables": 0,
+  "outline": [
+    {
+      "text": "Table 1  Published performance and the position of the final design",
+      "style": "Caption",
+      "physical_page": 1,
+      "displayed_page": 1
+    },
+    {
+      "text": "Novelty Assessment and Supporting Evidence",
+      "style": "Heading 1",
+      "physical_page": 2,
+      "displayed_page": 2
+    },
+    {
+      "text": "Table 2  Controlled feature comparison with the same released feed stub",
+      "style": "Caption",
+      "physical_page": 2,
+      "displayed_page": 2
+    },
+    {
+      "text": "References",
+      "style": "Heading 1",
+      "physical_page": 2,
+      "displayed_page": 2
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "file": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\Final_Design_Novelty_and_Literature_Comparison.docx",
+  "checks": {
+    "exactly_two_pages": true,
+    "all_pages_rendered": true,
+    "six_published_comparators_and_own_design": true,
+    "three_comparison_evidence_tables": true,
+    "four_way_ablation_complete": true,
+    "final_stub_and_offset": true,
+    "final_model_results_and_stricter_mesh": true,
+    "measured_and_simulated_results_distinguished": true,
+    "guo_summary_discrepancy_disclosed": true,
+    "nonconverged_mesh_labelled": true,
+    "registered_ciydem_doi_correct": true,
+    "seven_references_present": true,
+    "no_word_field_errors": true,
+    "symmetrical_margins": true,
+    "table_headers_repeat_and_rows_do_not_split": true,
+    "no_empty_pages": true
+  },
+  "pages": 2,
+  "word_count": 1020,
+  "visual_review": "Both final page PNGs inspected in full; no clipping or broken rows.",
+  "sources": "Publisher PDFs [4,6]; author-written abstracts [1,2,3,5]; author institution record [7]. Crossref checked publication year [5] and registered DOI [6].",
+  "sha256": "b59ff11c6eb9ca80f2f1e907f3f83324d4ffc0cd547ae452ecd3245e7dcc9cc5"
+}
