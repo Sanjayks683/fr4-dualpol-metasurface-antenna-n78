@@ -1,0 +1,161 @@
+{
+  "date": "2026-10-27",
+  "checks": {
+    "round_native_validation": {
+      "passed": true
+    },
+    "round_two_wave_ports": {
+      "passed": true
+    },
+    "round_no_unclassified_or_nonmodel_parts": {
+      "passed": true
+    },
+    "round_patch_and_stub": {
+      "passed": true
+    },
+    "round_three_FR4_boards": {
+      "passed": true
+    },
+    "reflector15_native_validation": {
+      "passed": true
+    },
+    "reflector15_two_wave_ports": {
+      "passed": true
+    },
+    "reflector15_no_unclassified_or_nonmodel_parts": {
+      "passed": true
+    },
+    "reflector15_patch_and_stub": {
+      "passed": true
+    },
+    "reflector15_three_FR4_boards": {
+      "passed": true
+    },
+    "main_native_validation": {
+      "passed": true
+    },
+    "main_two_wave_ports": {
+      "passed": true
+    },
+    "main_no_unclassified_or_nonmodel_parts": {
+      "passed": true
+    },
+    "main_patch_and_stub": {
+      "passed": true
+    },
+    "main_three_FR4_boards": {
+      "passed": true
+    },
+    "main_equals_reflector15_antenna_geometry": {
+      "passed": true,
+      "differences": {}
+    },
+    "patch_artwork_matches_native_HFSS": {
+      "passed": true,
+      "artwork_bbox": [
+        -15.075,
+        -13.5,
+        14.174999999999999,
+        13.5
+      ]
+    },
+    "all_nine_metasurface_cells_match_native_HFSS": {
+      "passed": true
+    },
+    "port1_stub_ends_at_6mm_in_artwork": {
+      "passed": true
+    },
+    "port2_stub_ends_at_5p25mm_y": {
+      "passed": true
+    },
+    "launch_pad_2p5mm_width": {
+      "passed": true
+    },
+    "mirror_ground_strip_3mm_width": {
+      "passed": true
+    },
+    "four_M3_clearance_holes": {
+      "passed": true
+    },
+    "mirror_rod_BOM_matches_HFSS": {
+      "passed": false,
+      "hfss_length_mm": 35.5,
+      "hfss_x_endpoints_mm": [
+        10.5,
+        46.0
+      ],
+      "hfss_overhang_mm": 11.0,
+      "bom_length_mm": 34.5,
+      "bom_overhang_mm": 10
+    },
+    "reflector15_live_export_matches_archive": {
+      "passed": true,
+      "complex_s_max_abs_difference": 0.0
+    },
+    "round_live_export_matches_archive": {
+      "passed": true,
+      "complex_s_max_abs_difference": 0.0
+    },
+    "main_has_valid_saved_sweep": {
+      "passed": false
+    },
+    "22_archived_release_cases_recomputed": {
+      "passed": true
+    },
+    "production_references_match_archived_release": {
+      "passed": true
+    },
+    "all_production_archives_match_loose_files": {
+      "passed": true
+    }
+  },
+  "passed": 28,
+  "total": 30,
+  "failed": [
+    "mirror_rod_BOM_matches_HFSS",
+    "main_has_valid_saved_sweep"
+  ],
+  "manufacturing_approximations": {
+    "native_ground_xy_bbox_mm": [
+      -35.0,
+      -35.0,
+      35.0,
+      35.0
+    ],
+    "gerber_ground_xy_bbox_mm": [
+      -34.75,
+      -34.75,
+      34.75,
+      34.75
+    ],
+    "ground_outer_bbox_exact_match": false,
+    "gerber_copper_edge_clearance_mm": 0.25,
+    "outline": "Gerber board has a 2 mm orientation chamfer; nominal HFSS substrate is square.",
+    "mounting_holes": "Gerber dielectric drill diameter is 3.2 mm and ground clearance is 3.8 mm. HFSS dielectric is cut by its 3 mm polygonal screw; ground clearance uses 3.2 mm circles.",
+    "interpretation": "These are additional modeling approximations, not covered merely by checking the Gerber ZIPs or by calling the round-shield case fully as-built. Their effect on a precise 54 dB claim has not been isolated."
+  },
+  "source_project_hashes_unchanged_at_check": {
+    "main": true,
+    "reflector15": true,
+    "round": true
+  },
+  "airbox": {
+    "nominal_bounds_mm": [
+      -62.0,
+      -62.0,
+      -27.8,
+      62.0,
+      62.0,
+      37.1
+    ],
+    "closest_conductor_end_clearance_mm": 16.0,
+    "lambda_over_4_at_3p3_GHz_mm": 22.71154984848485,
+    "note": "Clearance to the board edge is 27 mm; clearance to the shield and rod tips is 16 mm. A separate enlarged-domain solve is under way; this geometric observation alone is not proof of a numerical error."
+  },
+  "model_idealizations": [
+    "Nominal shields, pins, and vias use PEC; printed copper uses finite-conductivity boundaries.",
+    "Round-conductor sensitivity case uses copper shields and explicit strips/fillets.",
+    "Reflector is an aluminum impedance sheet with 35 um conductor thickness; the BOM plate is 1.5 mm mechanically thick.",
+    "Physical cables extend beyond the modeled ports and require experimental cable-control checks."
+  ]
+}

@@ -1,0 +1,1273 @@
+{
+  "date": "2026-10-27",
+  "scope": "Independent review of saved release exports; no new EM solve or physical measurements.",
+  "released_networks": {
+    "p9_final": {
+      "path": "results/phase7/p9_final/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p",
+      "sha256": "131aeeb048f5e05de588c88ce34cd4fca52e8fcd8a4cf549caa7c9ca6269f685",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.71270180620182,
+      "s22_worst_n78_db": -13.854059403450002,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.962999249218356,
+      "isolation_max_n78_db": 56.54438135769268,
+      "isolation_worst_freq_ghz": 3.44,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7781267544182593,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0021415",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 43388
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "p9_final_refl15": {
+      "path": "results/phase7/p9_final_refl15/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p",
+      "sha256": "65f13a23197898c5388d9697480fc5c9339a5a4af798ff8c12570265c3881443",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.155078069105787,
+      "s22_worst_n78_db": -14.17941982706445,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 48.05511586352547,
+      "isolation_max_n78_db": 52.46160244439146,
+      "isolation_worst_freq_ghz": 3.35,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.8165058499583695,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0037124",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 40549
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "p9_final_refl10": {
+      "path": "results/phase7/p9_final_refl10/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p",
+      "sha256": "ab9696c03259faa1597b8b1f868eb716b71566c89f049d5830542f581e6b4194",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.922843709300258,
+      "s22_worst_n78_db": -14.882735475585658,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 42.64744518702416,
+      "isolation_max_n78_db": 53.40447860884001,
+      "isolation_worst_freq_ghz": 3.375,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.8240039566681386,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0039741",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 40651
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g3_s60_h375": {
+      "path": "results/g3/g3_s60_h375.s2p",
+      "sha256": "9a2b4109a0dd5e3590f1faca1d6c5cfa22eca67f9ef1e7db62d299527162583f",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.693770905874109,
+      "s22_worst_n78_db": -12.870380835069156,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.64905392377342,
+      "isolation_max_n78_db": 59.17427854962476,
+      "isolation_worst_freq_ghz": 3.54,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7830501997650064,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0031216",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42843
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_h425": {
+      "path": "results/g4/g4_h425.s2p",
+      "sha256": "ecea3eaa7617804b9f887f1e9b005d49c0c485632024a9655691f05ee2d49466",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.06127651423005,
+      "s22_worst_n78_db": -14.935906172811166,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.0545970218306,
+      "isolation_max_n78_db": 56.14508364962613,
+      "isolation_worst_freq_ghz": 3.45,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7739604635929349,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0035831",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42647
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_pa030": {
+      "path": "results/g4/g4_pa030.s2p",
+      "sha256": "bd5f05b68da56a92cc2fde59898b30a97d4a67d079545fb02b24c4708efa6f18",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.744172151683834,
+      "s22_worst_n78_db": -13.89563898641121,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.45483142837216,
+      "isolation_max_n78_db": 58.27814471472792,
+      "isolation_worst_freq_ghz": 3.41,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7778899683675712,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0034094",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 41376
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_pa060": {
+      "path": "results/g4/g4_pa060.s2p",
+      "sha256": "d669941bc43635f93c6737fb994cb98150bc1b913d59e16ee7d27e8be32570d8",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.683445338747775,
+      "s22_worst_n78_db": -13.831187666881483,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.35562663444788,
+      "isolation_max_n78_db": 57.9551001970459,
+      "isolation_worst_freq_ghz": 3.45,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7783005015630022,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0032083",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42631
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_h375_pa030": {
+      "path": "results/g4/g4_h375_pa030.s2p",
+      "sha256": "14234fcffadcf6bb1abd33bc53b5a953a6b4dee199d994314810caff2221f5ad",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.739948119909696,
+      "s22_worst_n78_db": -12.881893812066282,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.29682186199955,
+      "isolation_max_n78_db": 54.82883461251545,
+      "isolation_worst_freq_ghz": 3.76,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7826041522299625,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0041143",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42106
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_h375_pa060": {
+      "path": "results/g4/g4_h375_pa060.s2p",
+      "sha256": "5371ae8e5773902c369617c88be390a792ea0a29f6f322579350538a7324d23f",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.80455341451085,
+      "s22_worst_n78_db": -12.894073623853593,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 52.809095529010285,
+      "isolation_max_n78_db": 57.3405975753727,
+      "isolation_worst_freq_ghz": 3.8,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7827646837927477,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0041539",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 39735
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g3_s60_eps42": {
+      "path": "results/g3/g3_s60_eps42.s2p",
+      "sha256": "cabcf15eb85270bd2afd8da1689a26f9a6b7f6046507ef5f02a99be988ffaa9e",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.853476216465934,
+      "s22_worst_n78_db": -13.365179819244627,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 55.087871483606285,
+      "isolation_max_n78_db": 59.32163825588309,
+      "isolation_worst_freq_ghz": 3.485,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.794747615220066,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0029889",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 40329
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_eps46": {
+      "path": "results/g4/g4_eps46.s2p",
+      "sha256": "c6cfff5bff515e111a806625b8913bf398b11c5eba2f00e3496a35c3f9152cb4",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.769727112784727,
+      "s22_worst_n78_db": -14.179553151540658,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.87497449989801,
+      "isolation_max_n78_db": 57.08420450588433,
+      "isolation_worst_freq_ghz": 3.43,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7609253361432673,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0023912",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 43335
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g3_s60_h375_eps42": {
+      "path": "results/g3/g3_s60_h375_eps42.s2p",
+      "sha256": "fb0b653646d26df859a90375b77cd00a11f39ba5b28a1ba999e348ddddb6698f",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.682146013121553,
+      "s22_worst_n78_db": -12.525985093249602,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.25574859116147,
+      "isolation_max_n78_db": 59.778407414810886,
+      "isolation_worst_freq_ghz": 3.505,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7987984029663859,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0039866",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 39995
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_h425_eps46": {
+      "path": "results/g4/g4_h425_eps46.s2p",
+      "sha256": "98b7141f913f4b4a91e92fc9b9033d514bed17c361e079a974898c65bebf9706",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.098819052155623,
+      "s22_worst_n78_db": -15.403241503302997,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.941957860587664,
+      "isolation_max_n78_db": 57.542450633529924,
+      "isolation_worst_freq_ghz": 3.43,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7564103063664914,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.003581",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42592
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_ms05": {
+      "path": "results/g4/g4_ms05.s2p",
+      "sha256": "cde89ad94381ded81da020f6dddefa212db7c666550726f2800f73a108e8cf01",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.644423415290333,
+      "s22_worst_n78_db": -13.824145901055857,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 52.19525592241658,
+      "isolation_max_n78_db": 55.03440273488966,
+      "isolation_worst_freq_ghz": 3.445,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7787061972445398,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0032878",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42589
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g4_round": {
+      "path": "results/g4/g4_round.s2p",
+      "sha256": "645ee3cf2546e9889b465e07a4df680ab88145f66f1ec8efa37ae4fc00a97afb",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.721236794596903,
+      "s22_worst_n78_db": -13.842338130612617,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 50.590055528084285,
+      "isolation_max_n78_db": 55.6780549085626,
+      "isolation_worst_freq_ghz": 3.43,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7784212013077388,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0028072",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 43499
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_gap425": {
+      "path": "results/g5/g5_gap425.s2p",
+      "sha256": "421046f31e31ccd01938f06b464d7cdd3b099239aeb8d42d793e323d646c0920",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.236718896323193,
+      "s22_worst_n78_db": -13.719198790525493,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.74670750647489,
+      "isolation_max_n78_db": 57.98301232624884,
+      "isolation_worst_freq_ghz": 3.425,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7782423315238084,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0028022",
+        "Converged": "Yes",
+        "passes": 16,
+        "elements": 44274
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_gap475": {
+      "path": "results/g5/g5_gap475.s2p",
+      "sha256": "26d361ea4b31d53424fb44912e1c8dbd9acd4a7dcc68a7b4559cc57f0b266388",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -12.173745124773001,
+      "s22_worst_n78_db": -13.943947249831384,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 55.12218180824992,
+      "isolation_max_n78_db": 60.103612821099325,
+      "isolation_worst_freq_ghz": 3.57,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7781119386987989,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.002841",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 42328
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_rod_dx10": {
+      "path": "results/g5/g5_rod_dx10.s2p",
+      "sha256": "239ff9a95dae553814b73571f757da679d05f9856cb633132224883ae93c415e",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.710795131583776,
+      "s22_worst_n78_db": -13.892886612585952,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 56.194711052671096,
+      "isolation_max_n78_db": 59.98143205679519,
+      "isolation_worst_freq_ghz": 3.715,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7784086610587374,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.002758",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 40800
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_rod_dxm05": {
+      "path": "results/g5/g5_rod_dxm05.s2p",
+      "sha256": "2ca651da278c29cbace547deb17964d6d90f980dd2d5a11fdc3d81f7c1647dc0",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.735111485247927,
+      "s22_worst_n78_db": -13.945071888814004,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.358121348047376,
+      "isolation_max_n78_db": 57.71819361169254,
+      "isolation_worst_freq_ghz": 3.515,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7779144266888142,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0031444",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 39208
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_rod_dy03": {
+      "path": "results/g5/g5_rod_dy03.s2p",
+      "sha256": "bee1ac6116e8d2ca7483f45cee1f7ebb150380fdfabd7442fc053f509cccd5fe",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -11.735312730740855,
+      "s22_worst_n78_db": -13.89452072935429,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 53.353776342318795,
+      "isolation_max_n78_db": 58.524460293897576,
+      "isolation_worst_freq_ghz": 3.415,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7783762922229513,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0028778",
+        "Converged": "Yes",
+        "passes": 15,
+        "elements": 43203
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_h375_eps42_gap425": {
+      "path": "results/g5/g5_h375_eps42_gap425.s2p",
+      "sha256": "b00d8f26a75bd78541a41e0c13d5516a44defcee94e1133e9f2bbb80bf36f559",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.23976511525618,
+      "s22_worst_n78_db": -12.450669369365814,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 54.621891175759714,
+      "isolation_max_n78_db": 64.70188357059197,
+      "isolation_worst_freq_ghz": 3.8,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7988653775593162,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0030604",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 40564
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    },
+    "g5_h375_eps42_gap475": {
+      "path": "results/g5/g5_h375_eps42_gap475.s2p",
+      "sha256": "df796aab2f2683991541bde61f2df5d0466cc8d28c56bafdd9860517164fa1d0",
+      "points": 281,
+      "n78_points": 101,
+      "reference_ohm": 50.0,
+      "frequency_strictly_increasing": true,
+      "finite": true,
+      "s11_worst_n78_db": -10.990860689937868,
+      "s22_worst_n78_db": -12.579862560885836,
+      "s11_n78_coverage_percent": 100.0,
+      "s22_n78_coverage_percent": 100.0,
+      "isolation_min_n78_db": 52.193664630583186,
+      "isolation_max_n78_db": 62.94479026896934,
+      "isolation_worst_freq_ghz": 3.8,
+      "reciprocity_max_abs": 0.0,
+      "passivity_max_singular_value": 0.7986920505621926,
+      "convergence": {
+        "Target": "0.005",
+        "Current": "0.0029173",
+        "Converged": "Yes",
+        "passes": 14,
+        "elements": 40377
+      },
+      "current_consecutive_passes": 2,
+      "stub1_mm_from_convergence": 6.0
+    }
+  },
+  "release_summary_disagreements": [],
+  "saved_setups": {
+    "p9_final": {
+      "project": "Sym_p9_final.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "p9_final_refl15": {
+      "project": "Sym_p9_final_refl15.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "p9_final_refl10": {
+      "project": "Sym_p9_final_refl10.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g3_s60_h375": {
+      "project": "Sym_g3_s60_h375.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_h425": {
+      "project": "Sym_g4_h425.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_pa030": {
+      "project": "Sym_g4_pa030.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_pa060": {
+      "project": "Sym_g4_pa060.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_h375_pa030": {
+      "project": "Sym_g4_h375_pa030.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_h375_pa060": {
+      "project": "Sym_g4_h375_pa060.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g3_s60_eps42": {
+      "project": "Sym_g3_s60_eps42.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_eps46": {
+      "project": "Sym_g4_eps46.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g3_s60_h375_eps42": {
+      "project": "Sym_g3_s60_h375_eps42.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_h425_eps46": {
+      "project": "Sym_g4_h425_eps46.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_ms05": {
+      "project": "Sym_g4_ms05.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g4_round": {
+      "project": "Sym_g4_round.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_gap425": {
+      "project": "Sym_g5_gap425.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_gap475": {
+      "project": "Sym_g5_gap475.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_rod_dx10": {
+      "project": "Sym_g5_rod_dx10.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_rod_dxm05": {
+      "project": "Sym_g5_rod_dxm05.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_rod_dy03": {
+      "project": "Sym_g5_rod_dy03.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_h375_eps42_gap425": {
+      "project": "Sym_g5_h375_eps42_gap425.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    },
+    "g5_h375_eps42_gap475": {
+      "project": "Sym_g5_h375_eps42_gap475.aedt",
+      "solve_type": "MultiFrequency",
+      "single_frequency": "3.3GHz",
+      "low": null,
+      "high": null,
+      "adapt_at_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "delta_s": null,
+      "minimum_converged_passes": "2",
+      "basis_order": "2",
+      "last_adaptive_recorded_ghz": [
+        3.3,
+        3.55,
+        3.8
+      ],
+      "project_saved_stub1_mm": 6.0
+    }
+  },
+  "reference_matches_release": {
+    "network": true,
+    "metrics": true,
+    "P1": true,
+    "P2": true
+  },
+  "tolerance_reference_matches_sources": {
+    "m1_metasurface_dx_05": true,
+    "m1_patch_offset_030": true,
+    "m1_patch_offset_060": true,
+    "m2_h1_375": true,
+    "m2_h1_425": true,
+    "m3_eps_42": true,
+    "m3_eps_46": true,
+    "m4_h375_offset_030": true,
+    "m4_h375_offset_060": true,
+    "m5_h375_eps_42": true,
+    "m5_h425_eps_46": true,
+    "m6_as_built_round": true,
+    "m7_ms_gap_425": true,
+    "m7_ms_gap_475": true,
+    "m8_rod_dx_10": true,
+    "m8_rod_dx_m05": true,
+    "m8_rod_dy_03": true,
+    "m9_h375_eps_42_gap_425": true,
+    "m9_h375_eps_42_gap_475": true
+  },
+  "production_archives": {
+    "FeedBoard": {
+      "matches_loose_files": true,
+      "files": 9,
+      "zip_crc_error": null
+    },
+    "PatchBoard": {
+      "matches_loose_files": true,
+      "files": 8,
+      "zip_crc_error": null
+    },
+    "MetasurfaceBoard": {
+      "matches_loose_files": true,
+      "files": 8,
+      "zip_crc_error": null
+    }
+  },
+  "measured_data_files": [],
+  "measurement_function_probes": {
+    "one_point": {
+      "accepted": false,
+      "reason": "synthetic function probe: sweep 3.500-3.500 GHz does not span n78 (3.30-3.80 GHz)"
+    },
+    "two_band_edges_only": {
+      "accepted": false,
+      "reason": "synthetic function probe: 500 MHz gap between samples in or at the edge of n78 (max 20 MHz)"
+    },
+    "dense_complete": {
+      "accepted": true,
+      "metrics": {
+        "S11_worst_in_band_dB": -20.0,
+        "S11_n78_coverage_pct": 100.0,
+        "S11_minus10dB_band_GHz": [
+          3.0,
+          4.1
+        ],
+        "S11_min_GHz": 3.0,
+        "S22_worst_in_band_dB": -20.0,
+        "S22_n78_coverage_pct": 100.0,
+        "S22_minus10dB_band_GHz": [
+          3.0,
+          4.1
+        ],
+        "S22_min_GHz": 3.0,
+        "isolation_min_dB": 60.0
+      }
+    },
+    "wrong_impedance": {
+      "accepted": false,
+      "reason": "r75.s2p: reference impedance is 75 ohm, expected 50"
+    },
+    "nonfinite": {
+      "accepted": false,
+      "reason": "nan.s2p: contains non-finite values"
+    },
+    "repeated_frequency": {
+      "accepted": false,
+      "reason": "duplicate.s2p: frequencies are not strictly increasing"
+    },
+    "malformed": {
+      "accepted": false,
+      "reason": "broken.s2p: not a 2-port Touchstone file (2 numbers is not a multiple of 9)"
+    }
+  },
+  "far_fields_recomputed": {
+    "P1": {
+      "freq_ghz": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8
+      ],
+      "peak_realized_gain_db": [
+        8.095068683802735,
+        8.40043451653287,
+        8.552416300516512,
+        8.612658996508948,
+        8.602401608156221,
+        8.52027702680281
+      ],
+      "radiation_efficiency_percent": [
+        87.5925812985892,
+        89.16107561377001,
+        89.6253782706402,
+        89.1224045917749,
+        87.8848176874693,
+        86.1731117741402
+      ],
+      "total_efficiency_percent": [
+        82.74717291074896,
+        85.29802247241861,
+        85.5472632240737,
+        84.6598793817699,
+        83.03381347913657,
+        80.51956341361712
+      ],
+      "broadside_xpd_db": [
+        54.76923455959232,
+        52.01843665043487,
+        50.24083219708153,
+        49.34001373341729,
+        49.04156164521476,
+        49.251906162734805
+      ],
+      "eta_power_identity_max_error": 5.551115123125783e-16,
+      "gain_mismatch_identity_max_error": 6.661338147750939e-16,
+      "interpolated_network_vs_discrete_accepted_power_max_error": 0.0033559565878333864,
+      "sphere_integral_total_efficiency_3p5": 0.8571881213336615,
+      "power_total_efficiency_3p5": 0.8554726322407371,
+      "sphere_grid_peak_realized_gain_3p5_db": 8.55241630051651
+    },
+    "P2": {
+      "freq_ghz": [
+        3.3,
+        3.4,
+        3.5,
+        3.6,
+        3.7,
+        3.8
+      ],
+      "peak_realized_gain_db": [
+        7.659970428324685,
+        8.079576394998423,
+        8.376166275195926,
+        8.597969771227088,
+        8.732255296791667,
+        8.769252893763966
+      ],
+      "radiation_efficiency_percent": [
+        87.3178236349804,
+        88.93169251662279,
+        89.8576185853055,
+        90.22001580958799,
+        90.149379083066,
+        89.7341123994151
+      ],
+      "total_efficiency_percent": [
+        83.4660190324041,
+        87.02097233542877,
+        88.38842576816032,
+        88.87221433905447,
+        88.99212525959162,
+        88.6413406438823
+      ],
+      "broadside_xpd_db": [
+        48.530483898590354,
+        49.33412285397141,
+        50.306359719718245,
+        50.445745606459596,
+        49.49903099032377,
+        48.1757283754809
+      ],
+      "eta_power_identity_max_error": 9.992007221626409e-16,
+      "gain_mismatch_identity_max_error": 1.1102230246251565e-15,
+      "interpolated_network_vs_discrete_accepted_power_max_error": 0.00293870655198869,
+      "sphere_integral_total_efficiency_3p5": 0.8923054562380197,
+      "power_total_efficiency_3p5": 0.8838842576816033,
+      "sphere_grid_peak_realized_gain_3p5_db": 8.37910228933837
+    }
+  },
+  "beam_local_xpd_min_db": 19.421024313970378,
+  "nominal_repeat": {
+    "a": "results/g3/g3_s60.s2p",
+    "b": "results/phase7/p9_final/DualPol_Patch_3p5GHz_Iteration1_FR4.s2p",
+    "s21_complex_delta_rms": 3.970878399514595e-06,
+    "s21_complex_delta_max": 8.307226772188056e-06,
+    "s21_delta_rms_over_a_rms": 0.002214481045177329,
+    "isolation_pointwise_difference_max_db": 0.02632704994928048,
+    "b_isolation_improvement_min_db": -0.02632704994928048,
+    "b_isolation_improvement_max_db": 0.0122241832573593
+  },
+  "historical_control_reproducibility": {
+    "current_script_stub": "5.5mm",
+    "saved_control_stub": "5.5mm",
+    "matches": true
+  },
+  "paper_todo_count": 12,
+  "deck_slide_count": 12,
+  "deck_missing_files": []
+}

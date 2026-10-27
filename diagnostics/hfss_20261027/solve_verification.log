@@ -1,0 +1,10 @@
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/diagnostics/hfss_20261027/solve_verification.py
+Starting Batch Run: 5:17:44 PM  Oct 27, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Phase 7: Solving Iteration 1 FR4 Model (Setup1, Sweep1, Sweep_FF)...
+[error] Project:Sym_p9_final, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Solving frequencies for broadband adaptive meshing ... (Nondomain solver), process hf3d exited with code 259. (05:25:50 PM  Oct 27, 2026)

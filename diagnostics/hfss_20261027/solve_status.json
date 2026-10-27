@@ -1,0 +1,15 @@
+{
+  "main_revalidation": {
+    "state": "interrupted_before_convergence",
+    "project": "C:\\Users\\Slegion\\Documents\\Ansoft\\_sym_work\\a27_main\\Sym_p9_final.aedt",
+    "padding": "27mm",
+    "completed_adaptive_passes": 7,
+    "solver_exit_code": 259,
+    "complete_exports": false,
+    "note": "Audit AEDT PID 44296 exited. A separate interactive AEDT PID 36132 subsequently started solving the original project; that solve is not controlled by this audit."
+  },
+  "boundary39": {
+    "state": "not_started",
+    "reason": "Audit run ended before this case. Another interactive solver session is active; no competing solver was launched."
+  }
+}

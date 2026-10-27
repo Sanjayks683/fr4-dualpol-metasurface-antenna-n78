@@ -1,0 +1,9 @@
+{
+  "all_original_aedt_files_unchanged": true,
+  "projects": {
+    "main": true,
+    "reflector15": true,
+    "round": true
+  },
+  "note": "An independently started interactive solve is writing the original main result cache. This audit never opened or saved the original projects in AEDT."
+}

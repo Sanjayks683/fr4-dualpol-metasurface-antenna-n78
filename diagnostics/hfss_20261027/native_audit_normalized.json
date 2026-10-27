@@ -1,0 +1,2185 @@
+{
+  "round": {
+    "objects": {
+      "Port1_Via_6": {
+        "bbox_mm": [
+          -31.4,
+          -6.3,
+          -0.8,
+          -30.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Coax_PTFE": {
+        "bbox_mm": [
+          -0.84,
+          15.0,
+          -2.74,
+          0.84,
+          45.0,
+          -1.06
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"SMA_PTFE\""
+      },
+      "MS_Cell_0_2": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          5.25,
+          9.3,
+          -5.0,
+          14.75,
+          9.3
+        ]
+      },
+      "MS_Cell_0_0": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          -14.75,
+          9.3,
+          -5.0,
+          -5.25,
+          9.3
+        ]
+      },
+      "MS_Cell_0_1": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          -4.75,
+          9.3,
+          -5.0,
+          4.75,
+          9.3
+        ]
+      },
+      "Port1_Coax_Shield_Strip": {
+        "Model": "true",
+        "bbox_mm": [
+          -35.0,
+          -7.5,
+          -0.8,
+          -10.5,
+          -4.5,
+          -0.8
+        ]
+      },
+      "Ground_Plane": {
+        "Model": "true",
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          0.0,
+          35.0,
+          35.0,
+          0.0
+        ]
+      },
+      "Air_Box": {
+        "bbox_mm": [
+          -62.0,
+          -62.0,
+          -27.8,
+          62.0,
+          62.0,
+          37.1
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"vacuum\""
+      },
+      "Dummy_Via_2": {
+        "bbox_mm": [
+          14.8,
+          -6.3,
+          -0.8,
+          15.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_3": {
+        "bbox_mm": [
+          18.8,
+          -6.3,
+          -0.8,
+          19.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_1": {
+        "bbox_mm": [
+          10.8,
+          -6.3,
+          -0.8,
+          11.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_6": {
+        "bbox_mm": [
+          30.8,
+          -6.3,
+          -0.8,
+          31.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_4": {
+        "bbox_mm": [
+          22.8,
+          -6.3,
+          -0.8,
+          23.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_5": {
+        "bbox_mm": [
+          26.8,
+          -6.3,
+          -0.8,
+          27.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Coax_Shield_Strip": {
+        "Model": "true",
+        "bbox_mm": [
+          -1.5,
+          15.0,
+          -0.8,
+          1.5,
+          35.0,
+          -0.8
+        ]
+      },
+      "Port1_Coax_Pin": {
+        "bbox_mm": [
+          -45.0,
+          -6.255,
+          -2.155,
+          -8.99,
+          -5.745,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Coax_Shield": {
+        "bbox_mm": [
+          10.5,
+          -7.1,
+          -3.0,
+          46.0,
+          -4.9,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"copper\""
+      },
+      "Radiating_Patch": {
+        "Model": "true",
+        "bbox_mm": [
+          -15.075,
+          -13.5,
+          4.0,
+          14.175,
+          13.5,
+          4.0
+        ]
+      },
+      "Spacer_2": {
+        "bbox_mm": [
+          -34.0,
+          28.401923788647,
+          -3.2,
+          -28.0,
+          33.598076211353,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port2_Coax_Pin": {
+        "bbox_mm": [
+          -0.255,
+          13.49,
+          -2.155,
+          0.255,
+          45.0,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "FeedLine_Port1": {
+        "Model": "true",
+        "bbox_mm": [
+          -9.5,
+          -6.765,
+          -0.8,
+          6.0,
+          -5.235,
+          -0.8
+        ]
+      },
+      "Port2_Coax_Shield": {
+        "bbox_mm": [
+          -1.1,
+          15.0,
+          -3.0,
+          1.1,
+          46.0,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"copper\""
+      },
+      "FeedLine_Port2": {
+        "Model": "true",
+        "bbox_mm": [
+          -1.25,
+          5.25,
+          -0.8,
+          1.25,
+          14.0,
+          -0.8
+        ]
+      },
+      "MS_Cell_2_0": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          -14.75,
+          9.3,
+          14.0,
+          -5.25,
+          9.3
+        ]
+      },
+      "Substrate_Feed": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          -0.8,
+          35.0,
+          35.0,
+          0.0
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "MS_Cell_2_1": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          -4.75,
+          9.3,
+          14.0,
+          4.75,
+          9.3
+        ]
+      },
+      "MS_Cell_2_2": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          5.25,
+          9.3,
+          14.0,
+          14.75,
+          9.3
+        ]
+      },
+      "Spacer_4": {
+        "bbox_mm": [
+          28.0,
+          28.401923788647,
+          -3.2,
+          34.0,
+          33.598076211353,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port1_Coax_PTFE": {
+        "bbox_mm": [
+          -45.0,
+          -6.84,
+          -2.74,
+          -10.5,
+          -5.16,
+          -1.06
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"SMA_PTFE\""
+      },
+      "Substrate_MS": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          9.3,
+          35.0,
+          35.0,
+          10.1
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "Spacer_1": {
+        "bbox_mm": [
+          -34.0,
+          -33.598076211353,
+          -3.2,
+          -28.0,
+          -28.401923788647,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Substrate_Patch": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          4.0,
+          35.0,
+          35.0,
+          4.8
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "Port2_Via_2": {
+        "bbox_mm": [
+          -0.3,
+          19.3,
+          -0.8,
+          0.3,
+          19.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_3": {
+        "bbox_mm": [
+          -0.3,
+          23.3,
+          -0.8,
+          0.3,
+          23.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_1": {
+        "bbox_mm": [
+          -0.3,
+          15.3,
+          -0.8,
+          0.3,
+          15.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "MS_Cell_1_1": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          -4.75,
+          9.3,
+          4.5,
+          4.75,
+          9.3
+        ]
+      },
+      "MS_Cell_1_0": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          -14.75,
+          9.3,
+          4.5,
+          -5.25,
+          9.3
+        ]
+      },
+      "Port2_Via_4": {
+        "bbox_mm": [
+          -0.3,
+          27.3,
+          -0.8,
+          0.3,
+          27.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Coax_Shield": {
+        "bbox_mm": [
+          -46.0,
+          -7.1,
+          -3.0,
+          -10.5,
+          -4.9,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"copper\""
+      },
+      "Port2_Via_5": {
+        "bbox_mm": [
+          -0.3,
+          31.3,
+          -0.8,
+          0.3,
+          31.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "MS_Cell_1_2": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          5.25,
+          9.3,
+          4.5,
+          14.75,
+          9.3
+        ]
+      },
+      "Dummy_Coax_Shield_Strip": {
+        "Model": "true",
+        "bbox_mm": [
+          10.5,
+          -7.5,
+          -0.8,
+          35.0,
+          -4.5,
+          -0.8
+        ]
+      },
+      "Spacer_3": {
+        "bbox_mm": [
+          28.0,
+          -33.598076211353,
+          -3.2,
+          34.0,
+          -28.401923788647,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port1_Via_1": {
+        "bbox_mm": [
+          -11.4,
+          -6.3,
+          -0.8,
+          -10.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_3": {
+        "bbox_mm": [
+          -19.4,
+          -6.3,
+          -0.8,
+          -18.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_2": {
+        "bbox_mm": [
+          -15.4,
+          -6.3,
+          -0.8,
+          -14.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_5": {
+        "bbox_mm": [
+          -27.4,
+          -6.3,
+          -0.8,
+          -26.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_4": {
+        "bbox_mm": [
+          -23.4,
+          -6.3,
+          -0.8,
+          -22.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      }
+    },
+    "object_groups": {
+      "Unclassified": [],
+      "Non Model": [],
+      "Sheets": [
+        "Ground_Plane",
+        "Radiating_Patch",
+        "FeedLine_Port1",
+        "FeedLine_Port2",
+        "MS_Cell_0_0",
+        "MS_Cell_0_1",
+        "MS_Cell_0_2",
+        "MS_Cell_1_0",
+        "MS_Cell_1_1",
+        "MS_Cell_1_2",
+        "MS_Cell_2_0",
+        "MS_Cell_2_1",
+        "MS_Cell_2_2",
+        "Port1_Coax_Shield_Strip",
+        "Port2_Coax_Shield_Strip",
+        "Dummy_Coax_Shield_Strip"
+      ],
+      "Solids": [
+        "Substrate_Feed",
+        "Substrate_Patch",
+        "Substrate_MS",
+        "Spacer_1",
+        "Spacer_2",
+        "Spacer_3",
+        "Spacer_4",
+        "Air_Box",
+        "Port1_Coax_Shield",
+        "Port1_Coax_PTFE",
+        "Port1_Coax_Pin",
+        "Port1_Via_1",
+        "Port1_Via_2",
+        "Port1_Via_3",
+        "Port1_Via_4",
+        "Port1_Via_5",
+        "Port1_Via_6",
+        "Port2_Coax_Shield",
+        "Port2_Coax_PTFE",
+        "Port2_Coax_Pin",
+        "Port2_Via_1",
+        "Port2_Via_2",
+        "Port2_Via_3",
+        "Port2_Via_4",
+        "Port2_Via_5",
+        "Dummy_Coax_Shield",
+        "Dummy_Via_1",
+        "Dummy_Via_2",
+        "Dummy_Via_3",
+        "Dummy_Via_4",
+        "Dummy_Via_5",
+        "Dummy_Via_6"
+      ]
+    },
+    "sweeps": [
+      "Sweep1",
+      "Sweep_FF"
+    ],
+    "boundaries": [
+      "Metal_Ground",
+      "Finite Conductivity",
+      "Metal_Patch",
+      "Finite Conductivity",
+      "Metal_Feeds",
+      "Finite Conductivity",
+      "Metal_Metasurface",
+      "Finite Conductivity",
+      "Rad_Boundary",
+      "Radiation",
+      "Metal_Coax_Strips",
+      "Finite Conductivity"
+    ],
+    "validation_return": true,
+    "solution_type": "HFSS Hybrid Modal Network",
+    "variables": {
+      "p1_coax_gap": "1.5mm",
+      "slot2_w": "1.5mm",
+      "air_h1": "4mm",
+      "refl_h": "15mm",
+      "pad2_w": "2.5mm",
+      "f_center": "3.5GHz",
+      "strip_w": "3mm",
+      "patch_dx": "-0.45mm",
+      "p1_drop": "12mm",
+      "p1_side": "3mm",
+      "pad_l": "1.5mm",
+      "coax_ext": "10mm",
+      "air_pad": "27mm",
+      "ms_gap": "0.5mm",
+      "slot1_arm": "2mm",
+      "cdgr_l": "6.5mm",
+      "via_d": "0.6mm",
+      "screw_head_h": "2.4mm",
+      "patch_l": "29.25mm",
+      "stub1_l": "6mm",
+      "spacer_inset": "4mm",
+      "ms_dy": "0mm",
+      "ms_dx": "0mm",
+      "pad1_w": "1.53mm",
+      "sma_pin_d": "1.27mm",
+      "sma_diel_d": "4.25mm",
+      "coax_gap": "1mm",
+      "air_gap": "4.5mm",
+      "patch_w": "27mm",
+      "slot1_l": "17.25mm",
+      "coax_od": "2.2mm",
+      "stub2_l": "3.75mm",
+      "sub3_h": "0.8mm",
+      "via_pitch": "4mm",
+      "sma_pin_over": "2mm",
+      "sma_body": "6.35mm",
+      "spacer_d": "6mm",
+      "sub2_h": "0.8mm",
+      "cdgr_w": "0.8mm",
+      "coax_diel_d": "1.68mm",
+      "refl_size": "70mm",
+      "sma_len": "10mm",
+      "sub1_h": "0.8mm",
+      "coax_pin_d": "0.51mm",
+      "dummy_gap": "1mm",
+      "screw_head_d": "5.5mm",
+      "slot1_w": "1.5mm",
+      "ms_len2": "5mm",
+      "screw_d": "3mm",
+      "patch_dy": "0mm",
+      "ms_len1": "9.5mm",
+      "fil_h": "0.3mm",
+      "slot2_l": "21.5mm",
+      "gnd_size": "70mm",
+      "slot2_y": "9mm",
+      "fil_w": "1.2mm",
+      "w_feed": "1.53mm",
+      "ms_wy": "9.5mm",
+      "ms_wx": "9mm"
+    },
+    "convergence_export": null,
+    "messages": [
+      "Project: Sym_g4_round, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [info]  Touchstone export: Writing to \"C:/Users/Slegion/Documents/Ansoft/diagnostics/hfss_20261027/round.s2p\" (05:13:51 PM  Oct 27, 2026)"
+    ],
+    "excitations": [
+      "Port1:1",
+      "Wave Port",
+      "Port2:1",
+      "Wave Port"
+    ],
+    "copy": "C:\\Users\\Slegion\\Documents\\Ansoft\\_sym_work\\a27_round\\Sym_g4_round.aedt",
+    "network_export": null,
+    "available_variations": [
+      "air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='-0.45000000000000001mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='6mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'"
+    ],
+    "nominal_variation": "air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='-0.45000000000000001mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='6mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'"
+  },
+  "reflector15": {
+    "objects": {
+      "Port1_Via_6": {
+        "bbox_mm": [
+          -31.4,
+          -6.3,
+          -0.8,
+          -30.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Coax_PTFE": {
+        "bbox_mm": [
+          -0.84,
+          15.0,
+          -2.74,
+          0.84,
+          45.0,
+          -1.06
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"SMA_PTFE\""
+      },
+      "MS_Cell_0_2": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          5.25,
+          9.3,
+          -5.0,
+          14.75,
+          9.3
+        ]
+      },
+      "MS_Cell_0_0": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          -14.75,
+          9.3,
+          -5.0,
+          -5.25,
+          9.3
+        ]
+      },
+      "MS_Cell_0_1": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          -4.75,
+          9.3,
+          -5.0,
+          4.75,
+          9.3
+        ]
+      },
+      "Ground_Plane": {
+        "Model": "true",
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          0.0,
+          35.0,
+          35.0,
+          0.0
+        ]
+      },
+      "Air_Box": {
+        "bbox_mm": [
+          -62.0,
+          -62.0,
+          -42.8,
+          62.0,
+          62.0,
+          37.1
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"vacuum\""
+      },
+      "Dummy_Via_2": {
+        "bbox_mm": [
+          14.8,
+          -6.3,
+          -0.8,
+          15.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_3": {
+        "bbox_mm": [
+          18.8,
+          -6.3,
+          -0.8,
+          19.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_1": {
+        "bbox_mm": [
+          10.8,
+          -6.3,
+          -0.8,
+          11.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_6": {
+        "bbox_mm": [
+          30.8,
+          -6.3,
+          -0.8,
+          31.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_4": {
+        "bbox_mm": [
+          22.8,
+          -6.3,
+          -0.8,
+          23.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_5": {
+        "bbox_mm": [
+          26.8,
+          -6.3,
+          -0.8,
+          27.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Coax_Pin": {
+        "bbox_mm": [
+          -45.0,
+          -6.255,
+          -2.155,
+          -8.99,
+          -5.745,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Coax_Shield": {
+        "bbox_mm": [
+          10.5,
+          -7.1,
+          -3.0,
+          46.0,
+          -4.9,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Radiating_Patch": {
+        "Model": "true",
+        "bbox_mm": [
+          -15.075,
+          -13.5,
+          4.0,
+          14.175,
+          13.5,
+          4.0
+        ]
+      },
+      "Spacer_2": {
+        "bbox_mm": [
+          -34.0,
+          28.401923788647,
+          -3.2,
+          -28.0,
+          33.598076211353,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port2_Coax_Pin": {
+        "bbox_mm": [
+          -0.255,
+          13.49,
+          -2.155,
+          0.255,
+          45.0,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "FeedLine_Port1": {
+        "Model": "true",
+        "bbox_mm": [
+          -9.5,
+          -6.765,
+          -0.8,
+          6.0,
+          -5.235,
+          -0.8
+        ]
+      },
+      "Reflector": {
+        "Model": "true",
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          -15.8,
+          35.0,
+          35.0,
+          -15.8
+        ]
+      },
+      "Port2_Coax_Shield": {
+        "bbox_mm": [
+          -1.1,
+          15.0,
+          -3.0,
+          1.1,
+          46.0,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "FeedLine_Port2": {
+        "Model": "true",
+        "bbox_mm": [
+          -1.25,
+          5.25,
+          -0.8,
+          1.25,
+          14.0,
+          -0.8
+        ]
+      },
+      "MS_Cell_2_0": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          -14.75,
+          9.3,
+          14.0,
+          -5.25,
+          9.3
+        ]
+      },
+      "Substrate_Feed": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          -0.8,
+          35.0,
+          35.0,
+          0.0
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "MS_Cell_2_1": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          -4.75,
+          9.3,
+          14.0,
+          4.75,
+          9.3
+        ]
+      },
+      "MS_Cell_2_2": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          5.25,
+          9.3,
+          14.0,
+          14.75,
+          9.3
+        ]
+      },
+      "Spacer_4": {
+        "bbox_mm": [
+          28.0,
+          28.401923788647,
+          -3.2,
+          34.0,
+          33.598076211353,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port1_Coax_PTFE": {
+        "bbox_mm": [
+          -45.0,
+          -6.84,
+          -2.74,
+          -10.5,
+          -5.16,
+          -1.06
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"SMA_PTFE\""
+      },
+      "Substrate_MS": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          9.3,
+          35.0,
+          35.0,
+          10.1
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "Spacer_1": {
+        "bbox_mm": [
+          -34.0,
+          -33.598076211353,
+          -3.2,
+          -28.0,
+          -28.401923788647,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Substrate_Patch": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          4.0,
+          35.0,
+          35.0,
+          4.8
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "Port2_Via_2": {
+        "bbox_mm": [
+          -0.3,
+          19.3,
+          -0.8,
+          0.3,
+          19.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_3": {
+        "bbox_mm": [
+          -0.3,
+          23.3,
+          -0.8,
+          0.3,
+          23.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_1": {
+        "bbox_mm": [
+          -0.3,
+          15.3,
+          -0.8,
+          0.3,
+          15.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "MS_Cell_1_1": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          -4.75,
+          9.3,
+          4.5,
+          4.75,
+          9.3
+        ]
+      },
+      "MS_Cell_1_0": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          -14.75,
+          9.3,
+          4.5,
+          -5.25,
+          9.3
+        ]
+      },
+      "Port2_Via_4": {
+        "bbox_mm": [
+          -0.3,
+          27.3,
+          -0.8,
+          0.3,
+          27.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Coax_Shield": {
+        "bbox_mm": [
+          -46.0,
+          -7.1,
+          -3.0,
+          -10.5,
+          -4.9,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_5": {
+        "bbox_mm": [
+          -0.3,
+          31.3,
+          -0.8,
+          0.3,
+          31.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "MS_Cell_1_2": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          5.25,
+          9.3,
+          4.5,
+          14.75,
+          9.3
+        ]
+      },
+      "Spacer_3": {
+        "bbox_mm": [
+          28.0,
+          -33.598076211353,
+          -3.2,
+          34.0,
+          -28.401923788647,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port1_Via_1": {
+        "bbox_mm": [
+          -11.4,
+          -6.3,
+          -0.8,
+          -10.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_3": {
+        "bbox_mm": [
+          -19.4,
+          -6.3,
+          -0.8,
+          -18.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_2": {
+        "bbox_mm": [
+          -15.4,
+          -6.3,
+          -0.8,
+          -14.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_5": {
+        "bbox_mm": [
+          -27.4,
+          -6.3,
+          -0.8,
+          -26.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_4": {
+        "bbox_mm": [
+          -23.4,
+          -6.3,
+          -0.8,
+          -22.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      }
+    },
+    "object_groups": {
+      "Unclassified": [],
+      "Non Model": [],
+      "Sheets": [
+        "Ground_Plane",
+        "Radiating_Patch",
+        "FeedLine_Port1",
+        "FeedLine_Port2",
+        "MS_Cell_0_0",
+        "MS_Cell_0_1",
+        "MS_Cell_0_2",
+        "MS_Cell_1_0",
+        "MS_Cell_1_1",
+        "MS_Cell_1_2",
+        "MS_Cell_2_0",
+        "MS_Cell_2_1",
+        "MS_Cell_2_2",
+        "Reflector"
+      ],
+      "Solids": [
+        "Substrate_Feed",
+        "Substrate_Patch",
+        "Substrate_MS",
+        "Spacer_1",
+        "Spacer_2",
+        "Spacer_3",
+        "Spacer_4",
+        "Air_Box",
+        "Port1_Coax_Shield",
+        "Port1_Coax_PTFE",
+        "Port1_Coax_Pin",
+        "Port1_Via_1",
+        "Port1_Via_2",
+        "Port1_Via_3",
+        "Port1_Via_4",
+        "Port1_Via_5",
+        "Port1_Via_6",
+        "Port2_Coax_Shield",
+        "Port2_Coax_PTFE",
+        "Port2_Coax_Pin",
+        "Port2_Via_1",
+        "Port2_Via_2",
+        "Port2_Via_3",
+        "Port2_Via_4",
+        "Port2_Via_5",
+        "Dummy_Coax_Shield",
+        "Dummy_Via_1",
+        "Dummy_Via_2",
+        "Dummy_Via_3",
+        "Dummy_Via_4",
+        "Dummy_Via_5",
+        "Dummy_Via_6"
+      ]
+    },
+    "sweeps": [
+      "Sweep1",
+      "Sweep_FF"
+    ],
+    "boundaries": [
+      "Metal_Ground",
+      "Finite Conductivity",
+      "Metal_Patch",
+      "Finite Conductivity",
+      "Metal_Feeds",
+      "Finite Conductivity",
+      "Metal_Metasurface",
+      "Finite Conductivity",
+      "Metal_Reflector",
+      "Finite Conductivity",
+      "Rad_Boundary",
+      "Radiation"
+    ],
+    "validation_return": true,
+    "solution_type": "HFSS Hybrid Modal Network",
+    "variables": {
+      "p1_coax_gap": "1.5mm",
+      "slot2_w": "1.5mm",
+      "air_h1": "4mm",
+      "refl_h": "15mm",
+      "pad2_w": "2.5mm",
+      "f_center": "3.5GHz",
+      "strip_w": "3mm",
+      "patch_dx": "-0.45mm",
+      "p1_drop": "12mm",
+      "p1_side": "3mm",
+      "pad_l": "1.5mm",
+      "coax_ext": "10mm",
+      "air_pad": "27mm",
+      "ms_gap": "0.5mm",
+      "slot1_arm": "2mm",
+      "cdgr_l": "6.5mm",
+      "via_d": "0.6mm",
+      "screw_head_h": "2.4mm",
+      "patch_l": "29.25mm",
+      "stub1_l": "6mm",
+      "spacer_inset": "4mm",
+      "ms_dy": "0mm",
+      "ms_dx": "0mm",
+      "pad1_w": "1.53mm",
+      "sma_pin_d": "1.27mm",
+      "sma_diel_d": "4.25mm",
+      "coax_gap": "1mm",
+      "air_gap": "4.5mm",
+      "patch_w": "27mm",
+      "slot1_l": "17.25mm",
+      "coax_od": "2.2mm",
+      "stub2_l": "3.75mm",
+      "sub3_h": "0.8mm",
+      "via_pitch": "4mm",
+      "sma_pin_over": "2mm",
+      "sma_body": "6.35mm",
+      "spacer_d": "6mm",
+      "sub2_h": "0.8mm",
+      "cdgr_w": "0.8mm",
+      "coax_diel_d": "1.68mm",
+      "refl_size": "70mm",
+      "sma_len": "10mm",
+      "sub1_h": "0.8mm",
+      "coax_pin_d": "0.51mm",
+      "dummy_gap": "1mm",
+      "screw_head_d": "5.5mm",
+      "slot1_w": "1.5mm",
+      "ms_len2": "5mm",
+      "screw_d": "3mm",
+      "patch_dy": "0mm",
+      "ms_len1": "9.5mm",
+      "fil_h": "0.3mm",
+      "slot2_l": "21.5mm",
+      "gnd_size": "70mm",
+      "slot2_y": "9mm",
+      "fil_w": "1.2mm",
+      "w_feed": "1.53mm",
+      "ms_wy": "9.5mm",
+      "ms_wx": "9mm"
+    },
+    "convergence_export": null,
+    "messages": [
+      "Project: Sym_p9_final_refl15, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [info]  Touchstone export: Writing to \"C:/Users/Slegion/Documents/Ansoft/diagnostics/hfss_20261027/reflector15.s2p\" (05:13:48 PM  Oct 27, 2026)"
+    ],
+    "excitations": [
+      "Port1:1",
+      "Wave Port",
+      "Port2:1",
+      "Wave Port"
+    ],
+    "copy": "C:\\Users\\Slegion\\Documents\\Ansoft\\_sym_work\\a27_reflector15\\Sym_p9_final_refl15.aedt",
+    "network_export": null,
+    "available_variations": [
+      "air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='-0.45000000000000001mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='6mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'"
+    ],
+    "nominal_variation": "air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='-0.45000000000000001mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='6mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'"
+  },
+  "main": {
+    "objects": {
+      "Port1_Via_6": {
+        "bbox_mm": [
+          -31.4,
+          -6.3,
+          -0.8,
+          -30.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Coax_PTFE": {
+        "bbox_mm": [
+          -0.84,
+          15.0,
+          -2.74,
+          0.84,
+          45.0,
+          -1.06
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"SMA_PTFE\""
+      },
+      "MS_Cell_0_2": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          5.25,
+          9.3,
+          -5.0,
+          14.75,
+          9.3
+        ]
+      },
+      "MS_Cell_0_0": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          -14.75,
+          9.3,
+          -5.0,
+          -5.25,
+          9.3
+        ]
+      },
+      "MS_Cell_0_1": {
+        "Model": "true",
+        "bbox_mm": [
+          -14.0,
+          -4.75,
+          9.3,
+          -5.0,
+          4.75,
+          9.3
+        ]
+      },
+      "Ground_Plane": {
+        "Model": "true",
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          0.0,
+          35.0,
+          35.0,
+          0.0
+        ]
+      },
+      "Air_Box": {
+        "bbox_mm": [
+          -62.0,
+          -62.0,
+          -27.8,
+          62.0,
+          62.0,
+          37.1
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"vacuum\""
+      },
+      "Dummy_Via_2": {
+        "bbox_mm": [
+          14.8,
+          -6.3,
+          -0.8,
+          15.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_3": {
+        "bbox_mm": [
+          18.8,
+          -6.3,
+          -0.8,
+          19.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_1": {
+        "bbox_mm": [
+          10.8,
+          -6.3,
+          -0.8,
+          11.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_6": {
+        "bbox_mm": [
+          30.8,
+          -6.3,
+          -0.8,
+          31.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_4": {
+        "bbox_mm": [
+          22.8,
+          -6.3,
+          -0.8,
+          23.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Via_5": {
+        "bbox_mm": [
+          26.8,
+          -6.3,
+          -0.8,
+          27.4,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Coax_Pin": {
+        "bbox_mm": [
+          -45.0,
+          -6.255,
+          -2.155,
+          -8.99,
+          -5.745,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Dummy_Coax_Shield": {
+        "bbox_mm": [
+          10.5,
+          -7.1,
+          -3.0,
+          46.0,
+          -4.9,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Radiating_Patch": {
+        "Model": "true",
+        "bbox_mm": [
+          -15.075,
+          -13.5,
+          4.0,
+          14.175,
+          13.5,
+          4.0
+        ]
+      },
+      "Spacer_2": {
+        "bbox_mm": [
+          -34.0,
+          28.401923788647,
+          -3.2,
+          -28.0,
+          33.598076211353,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port2_Coax_Pin": {
+        "bbox_mm": [
+          -0.255,
+          13.49,
+          -2.155,
+          0.255,
+          45.0,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "FeedLine_Port1": {
+        "Model": "true",
+        "bbox_mm": [
+          -9.5,
+          -6.765,
+          -0.8,
+          6.0,
+          -5.235,
+          -0.8
+        ]
+      },
+      "Port2_Coax_Shield": {
+        "bbox_mm": [
+          -1.1,
+          15.0,
+          -3.0,
+          1.1,
+          46.0,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "FeedLine_Port2": {
+        "Model": "true",
+        "bbox_mm": [
+          -1.25,
+          5.25,
+          -0.8,
+          1.25,
+          14.0,
+          -0.8
+        ]
+      },
+      "MS_Cell_2_0": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          -14.75,
+          9.3,
+          14.0,
+          -5.25,
+          9.3
+        ]
+      },
+      "Substrate_Feed": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          -0.8,
+          35.0,
+          35.0,
+          0.0
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "MS_Cell_2_1": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          -4.75,
+          9.3,
+          14.0,
+          4.75,
+          9.3
+        ]
+      },
+      "MS_Cell_2_2": {
+        "Model": "true",
+        "bbox_mm": [
+          5.0,
+          5.25,
+          9.3,
+          14.0,
+          14.75,
+          9.3
+        ]
+      },
+      "Spacer_4": {
+        "bbox_mm": [
+          28.0,
+          28.401923788647,
+          -3.2,
+          34.0,
+          33.598076211353,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port1_Coax_PTFE": {
+        "bbox_mm": [
+          -45.0,
+          -6.84,
+          -2.74,
+          -10.5,
+          -5.16,
+          -1.06
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"SMA_PTFE\""
+      },
+      "Substrate_MS": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          9.3,
+          35.0,
+          35.0,
+          10.1
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "Spacer_1": {
+        "bbox_mm": [
+          -34.0,
+          -33.598076211353,
+          -3.2,
+          -28.0,
+          -28.401923788647,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Substrate_Patch": {
+        "bbox_mm": [
+          -35.0,
+          -35.0,
+          4.0,
+          35.0,
+          35.0,
+          4.8
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"FR4_epoxy\""
+      },
+      "Port2_Via_2": {
+        "bbox_mm": [
+          -0.3,
+          19.3,
+          -0.8,
+          0.3,
+          19.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_3": {
+        "bbox_mm": [
+          -0.3,
+          23.3,
+          -0.8,
+          0.3,
+          23.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_1": {
+        "bbox_mm": [
+          -0.3,
+          15.3,
+          -0.8,
+          0.3,
+          15.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "MS_Cell_1_1": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          -4.75,
+          9.3,
+          4.5,
+          4.75,
+          9.3
+        ]
+      },
+      "MS_Cell_1_0": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          -14.75,
+          9.3,
+          4.5,
+          -5.25,
+          9.3
+        ]
+      },
+      "Port2_Via_4": {
+        "bbox_mm": [
+          -0.3,
+          27.3,
+          -0.8,
+          0.3,
+          27.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Coax_Shield": {
+        "bbox_mm": [
+          -46.0,
+          -7.1,
+          -3.0,
+          -10.5,
+          -4.9,
+          -0.8
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port2_Via_5": {
+        "bbox_mm": [
+          -0.3,
+          31.3,
+          -0.8,
+          0.3,
+          31.9,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "MS_Cell_1_2": {
+        "Model": "true",
+        "bbox_mm": [
+          -4.5,
+          5.25,
+          9.3,
+          4.5,
+          14.75,
+          9.3
+        ]
+      },
+      "Spacer_3": {
+        "bbox_mm": [
+          28.0,
+          -33.598076211353,
+          -3.2,
+          34.0,
+          -28.401923788647,
+          12.5
+        ],
+        "Solve Inside": "true",
+        "Model": "true",
+        "Material": "\"Nylon_PA66\""
+      },
+      "Port1_Via_1": {
+        "bbox_mm": [
+          -11.4,
+          -6.3,
+          -0.8,
+          -10.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_3": {
+        "bbox_mm": [
+          -19.4,
+          -6.3,
+          -0.8,
+          -18.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_2": {
+        "bbox_mm": [
+          -15.4,
+          -6.3,
+          -0.8,
+          -14.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_5": {
+        "bbox_mm": [
+          -27.4,
+          -6.3,
+          -0.8,
+          -26.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      },
+      "Port1_Via_4": {
+        "bbox_mm": [
+          -23.4,
+          -6.3,
+          -0.8,
+          -22.8,
+          -5.7,
+          0.0
+        ],
+        "Solve Inside": "false",
+        "Model": "true",
+        "Material": "\"pec\""
+      }
+    },
+    "object_groups": {
+      "Unclassified": [],
+      "Non Model": [],
+      "Sheets": [
+        "Ground_Plane",
+        "Radiating_Patch",
+        "FeedLine_Port1",
+        "FeedLine_Port2",
+        "MS_Cell_0_0",
+        "MS_Cell_0_1",
+        "MS_Cell_0_2",
+        "MS_Cell_1_0",
+        "MS_Cell_1_1",
+        "MS_Cell_1_2",
+        "MS_Cell_2_0",
+        "MS_Cell_2_1",
+        "MS_Cell_2_2"
+      ],
+      "Solids": [
+        "Substrate_Feed",
+        "Substrate_Patch",
+        "Substrate_MS",
+        "Spacer_1",
+        "Spacer_2",
+        "Spacer_3",
+        "Spacer_4",
+        "Air_Box",
+        "Port1_Coax_Shield",
+        "Port1_Coax_PTFE",
+        "Port1_Coax_Pin",
+        "Port1_Via_1",
+        "Port1_Via_2",
+        "Port1_Via_3",
+        "Port1_Via_4",
+        "Port1_Via_5",
+        "Port1_Via_6",
+        "Port2_Coax_Shield",
+        "Port2_Coax_PTFE",
+        "Port2_Coax_Pin",
+        "Port2_Via_1",
+        "Port2_Via_2",
+        "Port2_Via_3",
+        "Port2_Via_4",
+        "Port2_Via_5",
+        "Dummy_Coax_Shield",
+        "Dummy_Via_1",
+        "Dummy_Via_2",
+        "Dummy_Via_3",
+        "Dummy_Via_4",
+        "Dummy_Via_5",
+        "Dummy_Via_6"
+      ]
+    },
+    "sweeps": [
+      "Sweep1",
+      "Sweep_FF"
+    ],
+    "boundaries": [
+      "Metal_Ground",
+      "Finite Conductivity",
+      "Metal_Patch",
+      "Finite Conductivity",
+      "Metal_Feeds",
+      "Finite Conductivity",
+      "Metal_Metasurface",
+      "Finite Conductivity",
+      "Rad_Boundary",
+      "Radiation"
+    ],
+    "validation_return": true,
+    "solution_type": "HFSS Hybrid Modal Network",
+    "variables": {
+      "p1_coax_gap": "1.5mm",
+      "slot2_w": "1.5mm",
+      "air_h1": "4mm",
+      "refl_h": "15mm",
+      "pad2_w": "2.5mm",
+      "f_center": "3.5GHz",
+      "strip_w": "3mm",
+      "patch_dx": "-0.45mm",
+      "p1_drop": "12mm",
+      "p1_side": "3mm",
+      "pad_l": "1.5mm",
+      "coax_ext": "10mm",
+      "air_pad": "27mm",
+      "ms_gap": "0.5mm",
+      "slot1_arm": "2mm",
+      "cdgr_l": "6.5mm",
+      "via_d": "0.6mm",
+      "screw_head_h": "2.4mm",
+      "patch_l": "29.25mm",
+      "stub1_l": "6mm",
+      "spacer_inset": "4mm",
+      "ms_dy": "0mm",
+      "ms_dx": "0mm",
+      "pad1_w": "1.53mm",
+      "sma_pin_d": "1.27mm",
+      "sma_diel_d": "4.25mm",
+      "coax_gap": "1mm",
+      "air_gap": "4.5mm",
+      "patch_w": "27mm",
+      "slot1_l": "17.25mm",
+      "coax_od": "2.2mm",
+      "stub2_l": "3.75mm",
+      "sub3_h": "0.8mm",
+      "via_pitch": "4mm",
+      "sma_pin_over": "2mm",
+      "sma_body": "6.35mm",
+      "spacer_d": "6mm",
+      "sub2_h": "0.8mm",
+      "cdgr_w": "0.8mm",
+      "coax_diel_d": "1.68mm",
+      "refl_size": "70mm",
+      "sma_len": "10mm",
+      "sub1_h": "0.8mm",
+      "coax_pin_d": "0.51mm",
+      "dummy_gap": "1mm",
+      "screw_head_d": "5.5mm",
+      "slot1_w": "1.5mm",
+      "ms_len2": "5mm",
+      "screw_d": "3mm",
+      "patch_dy": "0mm",
+      "ms_len1": "9.5mm",
+      "fil_h": "0.3mm",
+      "slot2_l": "21.5mm",
+      "gnd_size": "70mm",
+      "slot2_y": "9mm",
+      "fil_w": "1.2mm",
+      "w_feed": "1.53mm",
+      "ms_wy": "9.5mm",
+      "ms_wx": "9mm"
+    },
+    "convergence_export": null,
+    "messages": [
+      "Project: Sym_p9_final, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Script macro error: Solution data is not available.  It was either not solved or was made invalid by subsequent design changes. (05:13:44 PM  Oct 27, 2026)"
+    ],
+    "excitations": [
+      "Port1:1",
+      "Wave Port",
+      "Port2:1",
+      "Wave Port"
+    ],
+    "copy": "C:\\Users\\Slegion\\Documents\\Ansoft\\_sym_work\\a27_main\\Sym_p9_final.aedt",
+    "available_variations": [],
+    "nominal_variation": "air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='-0.45000000000000001mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='6mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'",
+    "network_export_error": "ExportNetworkData(string theVariationKey, Structured Array sourceNames, int theFormat, string theOutputFile, Structured Array theFreqs, bool doRenorm, long double renormImped, [Structured Array theDataType /*optional*/], [int passNo /*optional*/], [int complexFormat /*optional*/], [int precision /*optional*/], [bool useExportFreqs /*optional*/], [bool includeGammaComments /*optional*/], [bool supportNonStdExport /*optional*/])(air_gap='4.5mm' air_h1='4mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='9.5mm' ms_len2='5mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='1.53mm' pad2_w='2.5mm' pad_l='1.5mm' patch_dx='-0.45000000000000001mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='6mm' stub2_l='3.75mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm',IronPython.Runtime.List,3,C:\\Users\\Slegion\\Documents\\Ansoft\\diagnostics\\hfss_20261027\\main.s2p,IronPython.Runtime.List,True,50,S) - call failed. Logs or message window might have more details"
+  }
+}
