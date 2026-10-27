@@ -1,0 +1,1111 @@
+
+
+PDF PAGE 368
+HFSS™ Scripting Guide
+<ReportQuantityArray>
+ex. Array("dB(S(Port1, Port1))")
+Return Value None.
+Python Syntax
+CreateReport(<ReportName>, <ReportType>, <DisplayType>,
+<SolutionName>, <ContextArray>, <FamiliesArray>,
+<ReportDataArray>, <ExtendedInfo>)
+Python Example
+Several examples are given below: (nominal, Optimetrics, spectral, Partial Dis￾charge, 3D rectangular Bar Plot with Change Bar Properties, and Add a new ori￾entation to a 3D model and 3D report)
+Nominal Example:
+oModule.CreateReport( "XY Plot 2", "Standard",
+"Rectangular Plot", "TR",
+[
+"NAME:Context",
+"SimValueContext:=", [], 1, 0, 2, 0, false,
+false, -1, 1, 0, 1, 1, "", 0, 0]
+],
+[
+"Time:=" , ["All"],
+"aaa:=" , ["Nominal"]
+],
+[
+"X Component:=", "Time",
+"Y Component:=", ["E1.I"]
+],
+[])
+Design Object Script Commands 7-25
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 369
+HFSS™ Scripting Guide
+Optimetrics Example:
+oModule.CreateReport ("XY Plot 3", "Standard",
+"Rectangular Plot", "TR",
+[
+"NAME:Context",
+"OptiSetup:=", "ParametricSetup1", "SimValueContext:=",
+[
+1, 0, 2, 0, false, false, 0, 1,0, 1, 1, "", 0, 0
+]
+],
+[
+"Time:=", ["All"], "aaa:=", ["Nominal"]
+],
+[
+"X Component:=" , "Time",
+"Y Component:=" , ["E1.I"]
+],
+[])
+Spectral Example:
+oModule.CreateReport ("XY Plot 4", "Standard",
+"Rectangular Plot", "TR",
+[
+"NAME:Context",
+"SimValueContext:=",
+[
+2, 0, 2, 0, false, false, -1, 1, 0, 1, 1, "",
+0, 0, "CG", false, "0", "KP",false, "0", "MH",
+Design Object Script Commands 7-26
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 371
+HFSS™ Scripting Guide
+oModule = oDesign.GetModule("ReportSetup")
+oModule.CreateReport("S Parameter Plot 4", "Modal Solution Data",
+"3D Rectangular Bar Plot", "Setup1 : Sweep", [],
+[
+"Freq:=" , ["All"],
+"UU:=" , ["All"],
+"ZZZ:=" , ["Nominal"]
+],
+[
+"X Component:=", "Freq",
+"Y Component:=", "UU",
+"Z Component:=", ["dB(S(wDipole1_1_p1,wDipole1_1_p1))"]
+])
+oModule.ChangeProperty(
+[
+"NAME:AllTabs",
+[
+"NAME:Bar",
+[
+"NAME:PropServers"
+"S Parameter Plot 4:Traces-dB(S(wDipole1_1_p1,wDipole1_1_p1))"
+],
+Design Object Script Commands 7-28
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 662
+HFSS™ Scripting Guide
+CreateObjectCS
+CreateObjectFromEdges
+CreateObjectFromFaces
+CreateRelativeCS
+DeleteEmptyGroups
+DeleteLastOperation
+DetachFaces
+EditEntityList
+EditFaceCS
+EditObjectCS
+EditRelativeCS
+Export
+ExportModelImageToFile
+ExportModelMeshToFile
+Fillet
+FlattenGroup
+Generate History
+GetActiveCoordinateSystem
+GetCoordinateSystems
+HealObject
+Import
+3D Modeler Editor Script Commands 9-151
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 663
+HFSS™ Scripting Guide
+ImportDXF
+ImportGDSII [Modeler]
+Intersect
+MoveCStoEnd
+MoveEntityToGroup
+MoveFaces
+ProjectSheet
+PurgeHistory
+ReplaceWith3DComponent
+Section
+SeparateBody
+SetModelUnits
+SetWCS
+ShowWindow
+Split
+Subtract
+SweepFacesAlongNormal
+ThickenSheet
+UncoverFaces
+Unite
+3D Modeler Editor Script Commands 9-152
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 709
+HFSS™ Scripting Guide
+"OriginX:=" , "0.62mm",
+"OriginY:=" , "-0.7mm",
+"OriginZ:=" , "0mm",
+"XAxisXvec:=" , "1mm",
+"XAxisYvec:=" , "0mm",
+"XAxisZvec:=" , "0mm",
+"YAxisXvec:=" , "0mm",
+"YAxisYvec:=" , "1mm",
+"YAxisZvec:=" , "0mm"
+],
+["NAME:Attributes",
+"Name:=" , "RelativeCS1"
+])
+Export
+Exports the model to a file.
+Note: This script does not export image file types or GDSII files. See: ExportModelImageToFile and ExportGDSII.
+UI Access Modeler > Export
+3D Modeler Editor Script Commands 9-198
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 711
+HFSS™ Scripting Guide
+"Minor Version:=" , 0
+])
+ExportModelImageToFile
+Exports the model as an image file (*.avz, *.bmp, *.gif, *.jpeg, *.tiff, *.wrl). In Release 23.1, this command is fully supports -ng (non￾graphical) mode. To export to Ensight use *.avz. For export to Ensight in -ng mode, the corresponding version of Ensight must be
+installed. On Linux, it might need manual set environment variable AWP_ROOT212 to its installation path, e.g. AWP_ROOT212-
+2=/installations/ansys_inc/v212/ for AnsysEDT v21.2 and Ensight 21.2.
+ExportModelImageToFile exports a model image with background type and color that respect the AEDT color scheme by default. You
+can specify the background type and color with following parameters:
+Parameter Name Description Parameter Value
+BackgroundType Choose one out of four types of background
+Default
+Plain
+LinearGradient
+RadialGradient
+BackgroundColor
+Plain:
+Background color Lin￾earGradient/RadialGradient: Background start
+color
+3 integers with a range of [0,255] that represent red,
+green, and blue respectively
+BackgroundContrastColor
+Plain:
+Ignored LinearGradient/RadialGradient: Back￾ground end color
+3 integers with a range of [0,255] that represent red,
+green, and blue respectively
+Note: Current scripts will not be affected, the image will be exported with default background color as it always does
+If no BackgroundType is specified, or BackgroundType is Default, BackgroundColor and BackgroundContrastColor will be ignored,
+and the image will be exported with default background color
+3D Modeler Editor Script Commands 9-200
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 712
+HFSS™ Scripting Guide
+ExportModelImageToFile supports export overlay of polar plot 3D with existing transformation (scaling, rotation and translation) in -ng
+(non-graphical) mode.
+UI Access Modeler > Export.
+Parameters
+Name Type Description
+<path> String Full file path including extension.
+<width> Integer Width in pixels (use 0 for default).
+<height> Integer Height in pixels (use 0 for default).
+<Parameters> Array Structured array.
+Array("NAME:SaveImageParams",
+"ShowAxis:=" , <string containing
+boolean>,
+"ShowGrid:=" , <string containing
+boolean>,
+"ShowRuler:=" , <string containing
+boolean>,
+"ShowRegion:=" , <string>,
+"Selections:=" , <string>,
+"FieldPlotSelections:=", <string>' #
+Comma delimited string. #Use to set which
+field plot to show.
+"FitToSelections:=" , "",
+Note: "FitToSelections" specify geometry objects
+for the "Fit" operation.
+"FitToFieldPlotSelection:=" , ""
+3D Modeler Editor Script Commands 9-201
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 713
+HFSS™ Scripting Guide
+Note: "FitToFieldPlotSelections" specifies field
+plots for the "Fit" operation.
+"AutoFit:=" , "True",
+Note: If FitToSlections or FitToFieldPlotSelections
+are used , then AutoFit is True, it makes sure color
+key does not overlap field plot. It is False by default.
+If neither is used, then "AutoFit" will "Fit" to full
+model.
+"Orientation:=" , <string>
+"ShowOrientationGadget:=" , <False>
+Return Value None.
+Python Syntax ExportModelImageToFile(<path> <width> <height> <Parameters>)
+Python Example
+oEditor.ExportModelImageToFile
+("D:/Image.png", 1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowAxis:=" , "True",
+"ShowGrid:=" , "True",
+3D Modeler Editor Script Commands 9-202
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 746
+HFSS™ Scripting Guide
+["NAME:SetWCS Parameter",
+"Working Coordinate System:=", "Global",
+"RegionDepCSOk:=", False
+])
+ShowWindow
+Opens the active 3D Modeler window.
+UI Access None.
+Parameters None.
+Return Value None.
+Python Syntax ShowWindow
+Python Example oEditor.ShowWindow()
+Simplify
+Converts a complex MCAD object into simpler primitives which are easy to mesh and solve.
+UI Access Modeler > Model Preparation > Simplify.
+Parameters
+Name Type Description
+<Selections> Array Structured array. See: SelectionsArray.
+<Parameters> Array Structured array.
+3D Modeler Editor Script Commands 9-235
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 867
+HFSS™ Scripting Guide
+ClearAllTraceCharacteristics
+CopyReportDefinitions
+CopyReportData
+CopyTraceDefinitions
+CopyTracesData
+CreateReport
+CreateReportFromFile
+CreateReportFromTemplate
+CreateReportOfAllQuantities
+DeleteMarker
+DeleteAllReports
+DeleteReports
+DeleteTraces
+EditQuickEyeAnalysis
+EditVerifEyeAnalysis
+FFTOnReport
+ExportFieldsToFile
+ExportImageToFile
+ExportModelImageToFile
+ExportModelMeshToFile
+Reporter Editor Script Commands 11-2
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 867
+HFSS™ Scripting Guide
+ClearAllTraceCharacteristics
+CopyReportDefinitions
+CopyReportData
+CopyTraceDefinitions
+CopyTracesData
+CreateReport
+CreateReportFromFile
+CreateReportFromTemplate
+CreateReportOfAllQuantities
+DeleteMarker
+DeleteAllReports
+DeleteReports
+DeleteTraces
+EditQuickEyeAnalysis
+EditVerifEyeAnalysis
+FFTOnReport
+ExportFieldsToFile
+ExportImageToFile
+ExportModelImageToFile
+ExportModelMeshToFile
+Reporter Editor Script Commands 11-2
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 899
+HFSS™ Scripting Guide
+Python Syntax
+CreateReport(<ReportName>, <ReportType>, <DisplayType>,
+<SolutionName>, <ContextArray>, <FamiliesArray>,
+<ReportDataArray>, <ExtendedInfo>)
+Python Example
+Several examples are given below: (nominal, Optimetrics, spectral, Partial Dis￾charge, 3D rectangular Bar Plot with Change Bar Properties, and Add a new ori￾entation to a 3D model and 3D report)
+Nominal Example:
+oModule.CreateReport( "XY Plot 2", "Standard",
+"Rectangular Plot", "TR",
+[
+"NAME:Context",
+"SimValueContext:=", [], 1, 0, 2, 0, false,
+false, -1, 1, 0, 1, 1, "", 0, 0]
+],
+[
+"Time:=" , ["All"],
+"aaa:=" , ["Nominal"]
+],
+[
+"X Component:=", "Time",
+"Y Component:=", ["E1.I"]
+],
+[])
+Optimetrics Example:
+Reporter Editor Script Commands 11-34
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 900
+HFSS™ Scripting Guide
+oModule.CreateReport ("XY Plot 3", "Standard",
+"Rectangular Plot", "TR",
+[
+"NAME:Context",
+"OptiSetup:=", "ParametricSetup1", "SimValueContext:=",
+[
+1, 0, 2, 0, false, false, 0, 1,0, 1, 1, "", 0, 0
+]
+],
+[
+"Time:=", ["All"], "aaa:=", ["Nominal"]
+],
+[
+"X Component:=" , "Time",
+"Y Component:=" , ["E1.I"]
+],
+[])
+Spectral Example:
+oModule.CreateReport ("XY Plot 4", "Standard",
+"Rectangular Plot", "TR",
+[
+"NAME:Context",
+"SimValueContext:=",
+[
+2, 0, 2, 0, false, false, -1, 1, 0, 1, 1, "",
+0, 0, "CG", false, "0", "KP",false, "0", "MH",
+false, "100", "TE", false, "40ms", "TH", false,
+"40", "TS", false, "0ns", "UF", false, "0",
+"WT", false, "0", "WW", false, "100"
+]
+],
+[
+Reporter Editor Script Commands 11-35
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 901
+HFSS™ Scripting Guide
+"Spectrum:=" , ["All"], "aaa:=", ["Nominal"]
+],
+[
+"X Component:=","Spectrum",
+"Y Component:=", ["mag(E1.I)"]
+],
+[])
+Partial Discharge Example
+oModule.CreateReport("Partial Discharge Plot 2",
+"Partial Discharge", "Rectangular Plot",
+"PartialDischarge1 : PartialDischarge", [],
+[
+"GasPressure:=", ["All"],
+"Freq:=" , ["All"],
+"bend_angle:=" , ["All"]
+],
+[
+"X Component:=", "GasPressure",
+"Y Component:=", ["Power"]
+])
+Example 3D Rectangular Bar Plot with Change Bar properties
+Reporter Editor Script Commands 11-36
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 902
+HFSS™ Scripting Guide
+oModule = oDesign.GetModule("ReportSetup")
+oModule.CreateReport("S Parameter Plot 4", "Modal Solution Data",
+"3D Rectangular Bar Plot", "Setup1 : Sweep", [],
+[
+"Freq:=" , ["All"],
+"UU:=" , ["All"],
+"ZZZ:=" , ["Nominal"]
+],
+[
+"X Component:=", "Freq",
+"Y Component:=", "UU",
+"Z Component:=", ["dB(S(wDipole1_1_p1,wDipole1_1_p1))"]
+])
+oModule.ChangeProperty(
+[
+"NAME:AllTabs",
+[
+"NAME:Bar",
+[
+"NAME:PropServers"
+"S Parameter Plot 4:Traces-dB(S(wDipole1_1_p1,wDipole1_1_p1))"
+],
+[
+"NAME:ChangedProps",
+Reporter Editor Script Commands 11-37
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 909
+HFSS™ Scripting Guide
+],
+"ProjectionType:=" , "Orthographic",
+[
+"NAME:ProjectionLimits",
+-2.27072739601135,
+2.27072739601135,
+-1,
+1,
+0.424737930297852,
+10.8078212738037
+]
+])
+oDesktop.CloseProject("Project")
+CreateReportFromFile
+Creates a new report from an .rdat file.
+UI Access Right-click on Results > Create Report From File...
+Parameters Name Type Description
+<FilePathName> String Path to .rdat file.
+Reporter Editor Script Commands 11-44
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 910
+HFSS™ Scripting Guide
+Return Value None.
+Python Syntax CreateReportFromFile(<FilePathName>)
+Python Example oModule.CreateReportFromFile("C:/Users/MyDir/Documents/Return_Loss.rdat")
+CreateReportFromTemplate
+Creates a report from a saved template.
+UI Access [product] > Results > Report Templates > PersonalLib > [TemplateName]
+Parameters Name Type Description
+<TemplatePath> String Path to report template
+Return Value None
+Python Syntax CreateReportFromTemplate(  <TemplatePath>)
+Python Example
+oModule.CreateReportFromTemplate(
+"C:/MyHFSSProjects/PersonalLib/ReportTemplates/TestTemplate.rpt")
+CreateReportOfAllQuantities
+Creates a report including all quantities in a category. Cannot create a report with expressions.
+Reporter Editor Script Commands 11-45
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 919
+HFSS™ Scripting Guide
+Python Example oModule.ExportEyeMaskViolation("Variables Plot 1", "C:/eyemask1.csv")
+ExportImageToFile [Reporter]
+Exports a report image in a specified format.This command is fully supports -ng (non-graphical) mode.
+UI Access N/A
+Parameters
+Name Type Description
+<ReportName> String Name of report to be exported.
+<FileName> String Full path of the exported image file name; with extension of jpg, gif, tiff, tif,
+bmp, or wrl.
+<Width> Integer Image width in pixels; if width or height is less or equal to zero, use the
+report window width, or 500 pixels if report window is closed.
+<Height> Integer Image height in pixels; if width or height is less or equal to zero, use the
+report window height, or 500 pixels report window is closed.
+[<SaveImagePara￾meters2D>]
+Boolean Whether to ShowLegend, ShowMarkerTable, ShowDeltaMarkerTable.
+Values can be True, False or Default. Default is True.
+[<SaveImagePara￾meters3D>]
+Whether to AutoFit [Default is "False"]
+ShowLegend, ShowMarkerTable, ShowDeltaMarkerTable. Values can
+be True, False or Default. Default is True.
+Return Value None.
+Python
+Syntax
+ExportImageToFile(<ReportName>, <FileName>, <Width>, <Height>)
+Python #### Script Recorded for Saving 2D
+Reporter Editor Script Commands 11-54
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 920
+HFSS™ Scripting Guide
+Example
+oDesktop.OpenProject("E:/Ansoft/Tee2.aedt")
+oProject = oDesktop.SetActiveProject("Tee2")
+oDesign = oProject.SetActiveDesign("TeeModel")
+oModule = oDesign.GetModule("ReportSetup")
+oModule.ExportImageToFile("S Parameter Plot 1", "E:/Ansoft/S Parameter Plot 1.png",
+1920, 1080)
+oModule.ExportImageToFile("S Parameter Plot 12", "E:/Ansoft/S Parameter Plot 12.png",
+1920, 1080)
+oModule.ExportImageToFile("S Parameter Plot 1", "E:/Ansoft/S Parameter Plot 1.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "False",
+"ShowMarkerTable:=" , "False"
+"ShowDeltaMarkerTable:=" , "False"
+])
+oModule.ExportImageToFile("S Parameter Plot 1", "E:/Ansoft/S Parameter Plot 1.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "True",
+"ShowMarkerTable:=" , "True"
+"ShowDeltaMarkerTable:=" , "False"
+Reporter Editor Script Commands 11-55
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 921
+HFSS™ Scripting Guide
+])
+oModule.ExportImageToFile("S Parameter Plot 12", "E:/Ansoft/S Parameter Plot 12.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "False",
+"ShowMarkerTable:=" , "Default"
+"ShowDeltaMarkerTable:=" , "False"
+])
+oModule.ExportImageToFile("S Parameter Plot 12", "E:/Ansoft/S Parameter Plot 12.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "True",
+"ShowMarkerTable:=" , "Default"
+"ShowDeltaMarkerTable:=" , "True"
+])
+oDesktop.CloseProject("Tee2")
+### Script Recorded for saving as 3D:
+Reporter Editor Script Commands 11-56
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 922
+HFSS™ Scripting Guide
+oDesktop.OpenProject("E:/Ansoft/Tee2.aedt")
+oProject = oDesktop.SetActiveProject("Tee2")
+oDesign = oProject.SetActiveDesign("TeeModel")
+oModule = oDesign.GetModule("ReportSetup")
+oModule.ExportImageToFile("S Parameter Plot 6", "E:/Ansoft/S Parameter Plot 11.png",
+1335, 466,
+[
+"NAME:SaveImageParams",
+"AutoFit:=" , "False",
+"Orientation:=" , "",
+"ShowOrientationGadget:=", "Default"
+])
+oModule.ExportImageToFile("S Parameter Plot 6", "E:/Ansoft/S Parameter Plot 11.png",
+1335, 466,
+[
+"NAME:SaveImageParams",
+"AutoFit:=" , "False",
+"Orientation:=" , "",
+"ShowOrientationGadget:=", "Default"
+"ShowLegend:=" , "True"
+])
+oModule.ExportImageToFile("S Parameter Plot 6", "E:/Ansoft/S Parameter Plot 10.png",
+Reporter Editor Script Commands 11-57
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 923
+HFSS™ Scripting Guide
+1335, 466,
+[
+"NAME:SaveImageParams",
+"AutoFit:=" , "False",
+"Orientation:=" , "",
+"ShowOrientationGadget:=", "Default",
+"ShowLegend:=" , "False"
+])
+ExportModelImageToFile
+Exports the model as an image file (*.avz, *.bmp, *.gif, *.jpeg, *.tiff, *.wrl). In Release 23.1, this command is fully supports -ng (non￾graphical) mode. To export to Ensight use *.avz. For export to Ensight in -ng mode, the corresponding version of Ensight must be
+installed. On Linux, it might need manual set environment variable AWP_ROOT212 to its installation path, e.g. AWP_ROOT212-
+2=/installations/ansys_inc/v212/ for AnsysEDT v21.2 and Ensight 21.2.
+ExportModelImageToFile exports a model image with background type and color that respect the AEDT color scheme by default. You
+can specify the background type and color with following parameters:
+Parameter Name Description Parameter Value
+BackgroundType Choose one out of four types of background
+Default
+Plain
+LinearGradient
+RadialGradient
+Reporter Editor Script Commands 11-58
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 924
+HFSS™ Scripting Guide
+Parameter Name Description Parameter Value
+BackgroundColor
+Plain:
+Background color Lin￾earGradient/RadialGradient: Background start
+color
+3 integers with a range of [0,255] that represent red,
+green, and blue respectively
+BackgroundContrastColor
+Plain:
+Ignored LinearGradient/RadialGradient: Back￾ground end color
+3 integers with a range of [0,255] that represent red,
+green, and blue respectively
+Note: Current scripts will not be affected, the image will be exported with default background color as it always does
+If no BackgroundType is specified, or BackgroundType is Default, BackgroundColor and BackgroundContrastColor will be ignored,
+and the image will be exported with default background color
+ExportModelImageToFile supports export overlay of polar plot 3D with existing transformation (scaling, rotation and translation) in -ng
+(non-graphical) mode.
+UI Access Modeler > Export.
+Parameters
+Name Type Description
+<path> String Full file path including extension.
+<width> Integer Width in pixels (use 0 for default).
+<height> Integer Height in pixels (use 0 for default).
+<Parameters> Array Structured array.
+Array("NAME:SaveImageParams",
+"ShowAxis:=" , <string containing
+boolean>,
+"ShowGrid:=" , <string containing
+boolean>,
+"ShowRuler:=" , <string containing
+boolean>,
+"ShowRegion:=" , <string>,
+Reporter Editor Script Commands 11-59
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 926
+HFSS™ Scripting Guide
+Python Syntax ExportModelImageToFile(<path> <width> <height> <Parameters>)
+Python Example
+oEditor.ExportModelImageToFile
+("D:/Image.png", 1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowAxis:=" , "True",
+"ShowGrid:=" , "True",
+"ShowRuler:=" , "True",
+"ShowRegion:=" , "Default",
+"Selections:=" , "",
+"FieldPlotSelections:=" , "",
+"FitToSelections:=" , "",
+"FitToFieldPlotSelections:=", "",
+"AutoFit:=" , "True",
+"Orientation:=" , ""
+])
+ExportModelMeshToFile
+Exports geometry model to a 3D model file (e.g. *.obj, *.wrl, etc.).
+UI Access N/A
+Reporter Editor Script Commands 11-61
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 962
+HFSS™ Scripting Guide
+Python Syntax  ImportIntoReport (<ReportName>, <FileName>)
+Python Example oDesign.ImportIntoReport ("Plot1", "c:\report1.dat")
+ImportReportDataIntoReport
+Imports report data from a file into a specified report.
+UI Access N/A
+Parameters
+Name Type Description
+<ReportName> String Name of specified report.
+<FileName> String Name of specified data file. File extenstion "rdat" is expected.
+Return Value None.
+Python Syntax ImportReportDataIntoReport(<ReportName>, <FileName>)
+Python Example oModule.ImportReportDataIntoReport("Plot 1", "C:/Plot1data.rdat")
+MovePlotCurvesToGroup
+In a Stacked Plot move curve(s) from its stack(s) to an existing stack. Here term ‘group’ is synonymous to ‘stack’ in the context of
+cartesian stacked plot.
+UI Access N/A
+Reporter Editor Script Commands 11-97
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 1471
+HFSS™ Scripting Guide
+SetFieldPlotSettings
+SetPlotFolderSettings
+ShowAntennaParameterOverlay
+UpdateAllFieldsPlots
+UpdateQuantityFieldsPlots
+AddMarker[Fields Reporter]
+Adds a marker to the current fields plot.
+UI Access Right-click Field Overlays > Plot Fields > Marker > Add Marker.
+Parameters Name Type Description
+<Position> Array Array containing X, Y and Z coordinates.
+Return Value None.
+Python Syntax AddMarker(<Position>)
+Python Example
+oModule.AddMarker([
+"-267.007756778494mil",
+"-640.898759461403mil",
+"9.09494701772928e-13mil"])
+Field Overlays Module Script Commands 17-2
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 1484
+HFSS™ Scripting Guide
+Python Syntax CopyNamedExprToStack(<ExprName>)
+Python Example oModule.CopyNamedExprToStack("Mag_JxE")
+CreateFieldPlot
+Note:
+Use in conjunction with GetGeometryIdsForNetLayerCombinations and GetGeometryIdsForAllNetLayerCombinations.
+l GetGeometryIdsForNetLayerCombinations returns ID numbers of all faces and edges of the active design related to
+the current target combination of nets and layers.
+l GetGeometryIdsForAllNetLayerCombinations returns ID numbers for all possible combinations of nets and layers it
+is possible to choose.
+Use: Creates a field/mesh plot "Field" or a visual ray trace ("VRT") plot.
+Command: HFSS > Fields > Plot Fields > <field_quantity>
+Syntax: CreateFieldPlot <PlotParameterArray> ["Field" | "VRT"]
+Return Value: None
+Parameters: <PlotParameterArray> "Field"
+Array("NAME:<PlotName>",
+"SolutionName:=", <string>,
+"QuantityName:=", <string>,
+"PlotFolder:=", <string>,
+"UserSpecifyName:=", <int>,
+"UserSpecifyFolder:=", <int>,
+"IntrinsicVar:=", <string>,
+Field Overlays Module Script Commands 17-15
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 1490
+HFSS™ Scripting Guide
+"PointSize:=", <int>,
+"ArrowUniform:=", <bool>,
+"ArrowSpacing:=", <double>)
+Python Example – E Magnitude Field Plot:
+oModule.CreateFieldPlot(
+[
+"NAME:Mag_E1",
+"SolutionName:=" , "Setup1 : LastAdaptive",
+"QuantityName:=" , "Mag_E",
+"PlotFolder:=" , "E Field1",
+"UserSpecifyName:=" , 0,
+"UserSpecifyFolder:=" , 0,
+"IntrinsicVar:=" , "Freq='1GHz' Phase='0deg'",
+"PlotGeomInfo:=", [1 , "Surface", "FacesList", 1, "7"],
+"FilterBoxes:=", [0],
+[
+"NAME:PlotOnSurfaceSettings",
+"Filled:=" , False,
+"IsoValType:=" , "Fringe",
+"SmoothShade:=" , True,
+"AddGrid:=" , False,
+"MapTransparency:=", True,
+"Transparency:=" , 0,
+"ArrowUniform:=" , True,
+"ArrowSpacing:=" , 0.100000001490116,
+"GridColor:=" , [255, 255, 255]
+]
+], "Field")
+Field Overlays Module Script Commands 17-21
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 1491
+HFSS™ Scripting Guide
+Electron Density Field Plot:
+oModule = oDesign.GetModule("FieldsReporter")
+oModule.CreateFieldPlot(
+[
+"NAME:Electron_Density3",
+"SolutionName:=" , "AIR : RFDischarge",
+"UserSpecifyName:=" , 0,
+"UserSpecifyFolder:=" , 0,
+"QuantityName:=" , "Electron_Density",
+"PlotFolder:=" , "RF Discharge Fields",
+"StreamlinePlot:=" , False,
+"AdjacentSidePlot:=" , False,
+"FullModelPlot:=" , False,
+"IntrinsicVar:=" , "Freq=\'0.20000000000000001GHz\'
+GasPressure=\'0.02kPascal\'",
+"PlotGeomInfo:=" , [1,"Surface","FacesList",1,"48"],
+"FilterBoxes:=" , [0],
+[
+"NAME:PlotOnSurfaceSettings",
+"Filled:=" , False,
+"IsoValType:=" , "Tone",
+"AddGrid:=" , False,
+"MapTransparency:=" , True,
+"Refinement:=" , 0,
+"Transparency:=" , 0,
+"SmoothingLevel:=" , 0,
+"ShadingType:=" , 0,
+[
+"NAME:Arrow3DSpacingSettings",
+"ArrowUniform:=" , True,
+Field Overlays Module Script Commands 17-22
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 1532
+HFSS™ Scripting Guide
+"ArrowMapColor:=", <bool>,
+"ShowArrowTail:=", <bool>,
+"ArrowSize:=", <double>)
+Return Value None.
+Python Syntax SetPlotFolderSettings(<PlotFolderName>, <PlotFolderAttributes>)
+Python Example
+oModule.SetPlotFolderSettings("E Field1",
+["NAME:FieldsPlotSettings",
+"Real time mode:=", True,
+["NAME:ColorMapSettings",
+"ColorMapType:=", "Spectrum",
+"SpectrumType:=", "Rainbow",
+"UniformColor:=", [127, 255, 255],
+"RampColor:=", [255, 127, 127]],
+["NAME:Scale3DSettings",
+"m_nLevels:=", 27,
+"m_autoScale:=", True,
+"minvalue:=", 9.34379863739014,
+"maxvalue:=", 13683.755859375,
+"log:=", False,
+Field Overlays Module Script Commands 17-63
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 2319
+HFSS™ Scripting Guide
+"Frequency:=" , ["Nominal"]
+],
+[
+"X Component:=" , "Theta",
+"Y Component:=" , ["im(rEPhi)","re(rEPhi)","im(rETheta)","re
+(rETheta)"]
+], [])
+#For phi = 90
+#------------
+oModule.CreateReport("Etheta/Ephi Re/Im Components for Phi=90", "Far
+Fields",
+"Rectangular Plot", "Setup1 : LastAdaptive",
+[
+"Context:=" , "Infinite Sphere1"
+],
+[
+"Theta:=" , ["All"],
+"Phi:=" , ["90deg"],
+"Freq:=" , ["All"],
+"a:=" , ["Nominal"],
+"b:=" , ["Nominal"],
+"NumX:=" , ["Nominal"],
+"NumY:=" , ["Nominal"],
+"WaveguideLength:=" , ["Nominal"],
+"Frequency:=" , ["Nominal"]
+],
+[
+"X Component:=" , "Theta",
+"Y Component:=" , ["im(rEPhi)","re(rEPhi)","im(rETheta)","re
+(rETheta)"]
+Example Scripts 33-26
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 2336
+HFSS™ Scripting Guide
+CopyReportDefinition 11-29
+CreateOutputVariable 10-1
+CreateReportFromTemplate 11-
+45
+DeleteAllReports 11-47
+DeleteOutputVariable 7-38, 7-
+40, 10-3
+DeleteReport 11-48
+DeleteTraces 11-49
+DoesOutputVariableExist 10-3
+Edit Layout 7-46
+EditDesignSettings 7-41
+EditMarker 11-52
+EditOutputVariable 10-4
+ExportConvergence 7-54
+ExportMeshStats 7-63
+ExportModelMeshToFile 9-203,
+11-61
+ExportPlot3DToFile 11-62
+ExportPlotImageToFile 17-43
+ExportPlotImageWithViewToFile
+17-44
+ExportProfile 7-69
+ExportReport 11-63
+ExportToFile 11-65
+Fast Transformation 7-120, 7-
+121
+GeometryCheckAndAutofix 9-
+276
+GetDesignValidationInfo 7-73
+GetDisplayType 11-74
+GetLibraryDirectory 4-26
+GetMatchedObjectName 9-294
+GetModelUnits 9-295
+GetModule 7-78, 7-79, 7-80
+GetName 7-81, 11-77, 15-28, 15-
+86
+GetObjectsByMaterial 9-299
+GetObjectsInGroup 9-300
+GetObjPath 7-83, 11-77, 15-29,
+15-87
+GetOutputVariableValue 7-84, 10-
+7
+GetProjectDirectory 4-31
+GetProperties 2-51, 6-43, 7-86
+GetPropertyValue 2-52, 6-44, 7-
+87, 9-304, 11-78, 31-93
+GetPropEvaluatedValue 6-39, 9-
+303
+GetPropNames 7-89, 19-6
+GetPropSIValue 6-41, 9-306
+GetRegistryInt 4-32, 4-68
+GetRegistryString 4-33, 4-69
+GetSelections 9-309
+GetSolutionType 7-90
+GetSolveInsideThreshold 7-91
+GetSubGroupsInGroup 9-309
+GetTempDirectory 4-36
+GetVariables 2-54, 6-46, 7-91
+GetVariableValue 2-54, 6-46, 7-92
+GetVariationVariableValue 7-93
+GetVersion 4-37
+Index-15
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 2337
+HFSS™ Scripting Guide
+ImportIntoReport 11-96
+IsFeaturEnabled 4-38
+PasteDesign 7-99
+PasteReports 11-100
+PasteReportsWithLegacyNames
+11-101
+PasteTracesWithLegacyNames
+11-102
+Redo 7-103
+RenameDesignInstance 7-104
+RenameReport 11-103
+RenameTraces 11-103
+RunToolkit 6-56, 7-107
+SARSetup 7-107
+SavePlotSettingsAsDefault 11-
+105
+SetActiveEditor 7-108
+SetAllowMaterialOverride 7-109
+SetDesignSettings 7-111
+SetLibraryDirectory 4-58
+SetProjectDirectoryVBCommand>
+4-59
+SetPropertyValue 2-55, 6-63, 7-
+129, 31-104
+SetSolutionType 7-132
+SetSolveInsideThreshold 7-134
+SetTempDirectory 4-62
+SetVariableValue 2-56, 6-64, 7-
+135
+Show Layout 7-130, 7-131
+ShowWindow 9-235
+SimulateLink 7-136
+Solve 7-137, 7-137
+UpdateAllReports 11-107
+ValidateDesign 7-138
+Design Object Script Commands 7-1
+Design Object SCripting commands
+ExportNetworkData 7-50, 7-64
+Desktop Commands For Registry
+Values 4-66
+Desktop object commands
+AddMessage 4-6
+AreThereSimulationsRunning 4-7
+ClearMessages 4-7
+CloseProject 4-12
+CloseProjectNoForce 4-12
+Count 4-13
+DeleteProject 4-13
+DownloadJobResults 4-14
+EnableAutosave 4-16
+ExportOptionsFiles 4-17
+GetActiveProject 4-18
+GetActiveScheduler 4-18
+GetActiveSchedulerInfo 4-19
+GetAutosaveEnabled 4-20
+GetBuildTimeDateString 4-20
+GetChildNames 6-32, 7-70, 19-5
+GetChildNames Modeler 9-279
+GetChildTypes 6-34, 7-72, 9-282, 19-6
+Index-16
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PDF PAGE 2343
+HFSS™ Scripting Guide
+CreateFieldPlot 17-15
+DeleteFieldPlot 17-25
+DeleteNamedExpr 17-27, 18-12
+DeleteUneditablePlot 17-27
+EditSurfaceMeshSummaryData
+17-28
+EnterComplex 17-32, 18-13
+EnterComplexVector 17-32, 18-
+14
+EnterCoord 17-33, 18-15
+EnterEdge 17-34, 18-15
+EnterLine 17-34, 18-16
+EnterOutputVar 17-35, 18-16
+EnterPoint 17-35, 18-17
+EnterQty 17-36, 18-17
+EnterScalar 17-36, 18-18
+EnterScalarFunc 17-37, 18-19
+EnterSurf 17-38, 18-19
+EnterVector 17-38, 18-20
+EnterVectorFunc 17-39, 18-20
+EnteVol 17-39, 18-21
+ExportFieldPlot 17-40
+ExportOnGrid 17-41
+ExportSurfaceMeshSummary
+17-45
+GetFieldFolderNames 17-47
+GetFieldPlotQuantityName 17-
+48
+GetMeshPlotNames 17-48
+HidePolarPlot 17-50
+HideRadiatedPlotOverlay 17-51
+ModifyFieldPlot 17-52
+ReassignFieldPlot 17-54
+RenameFieldPlot 17-56
+RenamePlotFolder 17-56
+SaveFieldsPlots 17-57
+SetFieldPlotSettings 17-58
+SetPlotFolderSettings 17-60
+SetPlotsViewSolutionContext 17-64
+UpdateAllFieldsPlots 17-66
+UpdateQuantityFieldsPlots 17-66
+Fields Calculator commands
+AddNamedExpr 17-3, 18-2
+CalcOp 17-5, 18-5
+CalcStack 17-5, 18-7
+CalculatorWrite 17-7, 18-8
+ChangeGeomSettings 17-11, 18-9
+ClcEval 17-11, 18-9
+ClcMaterial 17-12, 18-10
+ClcMaterialValue 17-13, 18-10
+ClearAllNamedExpr 17-14, 18-11
+CopyNamedExprToStack 17-14, 18-11
+DeleteNamedExpr 17-27, 18-12
+EnterComplex 17-32, 18-13
+EnterComplexVector 17-32, 18-14
+EnterCoord 17-33, 18-15
+EnterEdge 17-34, 18-15
+EnterLine 17-34, 18-16
+Index-22
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.

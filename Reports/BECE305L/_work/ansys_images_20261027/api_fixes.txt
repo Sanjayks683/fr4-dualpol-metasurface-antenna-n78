@@ -1,0 +1,27 @@
+PAGE 914
+HFSS™ScriptingGuide
+Python
+Syntax
+DeleteTraceCharacteristics(<ReportName>,<TraceCharsNames>)
+Python
+Example
+oModule.DeleteTraceCharacteristics("VariablesPlot1",["lowercutoff","gain-
+crossover"])
+DeleteTraces
+Deletesanexistingtracesortraces.
+UI Access Right-clicktheTracetodeleteintheprojecttree,andthenclickDeleteontheshortcutmenu
+Parameters
+Name Type Description
+<TraceSelection> Array Structuredarraydefineselections.
+Array("<ReportName>:=",<TracesArray>,<TracesAr-
+ray>,...)
+<ReportName> String NameofReport
+<TracesArray> Array Containsthetracestodeletewithinareport
+Array(<Trace>,<Trace>,...)
+<Trace> String A specifictracethattheuserwishestodelete
+ReturnValue None.
+PythonSyntax DeleteTraces(<TraceSelection>)
+PythonExampleoModule.DeleteTraces(["XYPlot1:=",
+ReporterEditorScriptCommands11-49
+AnsysElectromagneticsSuite2025R2-©ANSYS,Inc.Allrightsreserved.-Containsproprietaryandconfidential
+informationofANSYS,Inc.anditssubsidiariesandaffiliates.

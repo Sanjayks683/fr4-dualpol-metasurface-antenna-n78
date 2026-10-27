@@ -1,0 +1,439 @@
+PAGE 871
+HFSS™ Scripting Guide
+["NAME:CartesianLimitLine",
+["NAME:XValues",0, 2, 5, 7, 10, 15],
+"XUnits:=", "s",
+["NAME:YValues",0.05, 0.3, 0.65, 0.825, 0.95, 1],
+"YUnits:=", "mV", "YAxis:=", "Y1"
+]
+)
+AddCartesianLimitLineFromCurve
+Adds a limit line to a report from selected curve on the plot.
+UI Access Report2D > Add Limit Line > From Selected Curve...
+Parameters
+Name Type Description
+<ReportName> String Name of the report.
+<LimitLineParams> String Structured array.
+Array("NAME:CartesianLimitLineFromCurve",
+"TraceName:=", <string name of selected trace>,
+"CurveName:=", <string name of selected curve>,
+"Start:=", "<value><unit>",
+"Stop:=", "<value><unit>",
+"YAxis:=", <integer Y-Axis number>,
+"YOffset:=", <value offset from Y-Axis>,
+Reporter Editor Script Commands 11-6
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 872
+HFSS™ Scripting Guide
+"CreateMode:=", "<AboveCurve | BelowCurve | Above and
+Below Curve>",
+"YShiftPercent:=", <value percentage to shift from Y>)
+Return Value None.
+Python Syntax AddCartesianLimitLineFromCurve(<ReportName>, <LimitLineParams>)
+Python Example
+oModule.AddCartesianLimitLineFromCurve("Variables Plot 2",
+[
+"NAME:CartesianLimitLineFromCurve",
+"TraceName:=" , "Phase",
+"CurveName:=" , "",
+"Start:=" , "0deg",
+"Stop:=" , "375deg",
+"YAxis:=" , 1,
+"YOffset:=" , 0,
+"CreateMode:=" , "AboveCurve",
+"YShiftPercent:=" , 10
+])
+AddCartesianLimitLineFromEquation
+Adds a limit line to a report from a specified equation.
+Reporter Editor Script Commands 11-7
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 875
+HFSS™ Scripting Guide
+Parameters
+Name Type Description
+<ReportName> String Name of report.
+<MarkerName> String Marker name, including any trailing number.
+<AxisName> String Name of axis.
+<YValue> Double Y coordinate.
+<CurveName> String Name of curve.
+Return Value None
+Python Syntax AddCartesianYMarker (<ReportName>, <MarkerName>, <AxisName>, <YValue>, <CurveName>)
+Python Example
+oModule.AddCartesianYMarker("XY Plot 1", "MY1", "Y1", 0,
+"dB() : Setup1 : Sweep1")
+AddCartesianYMarkerToStack
+Adds a marker to a stacked report on the Y axis.
+UI Access N/A
+Parameters
+Name Type Description
+<ReportName> String Name of report.
+<MarkerName> String Marker name, including any trailing number.
+<AxisName> String Name of axis.
+<YValue> Double Y coordinate.
+<CurveName> String Name of curve.
+<StackOption> Array "Current" to create marker on the current stack. "All" to create marker on
+all stack.
+Reporter Editor Script Commands 11-10
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 876
+HFSS™ Scripting Guide
+Return Value None
+Python Syntax AddCartesianYMarkerToStack (<ReportName>, <MarkerName>, <AxisName>, <YValue>, <CurveName>,
+<StackOption>)
+Python Example
+oModule.AddCartesianYMarker("XY Plot 1", "MY1", "Y1", 0,
+"dB() : Setup1 : Sweep1", ["All"])
+AddDeltaMarker
+Add markers to calculate differences between two trace points on a plot.
+UI Access Report2D > Marker > Add Delta Marker.
+Parameters
+Name Type Description
+<ReportName> String Name of report.
+<MarkerName1> String Marker name, including any trailing number, for the first marker.
+<CurveName1> String Full trace name for the first marker.
+<PrimarySweepValue1> String Frequency, including unit, for the first marker's sweep.
+<MarkerName2> String Marker name, including any trailing number, for the second marker.
+<CurveName2> String Full trace name for the second marker.
+<PrimarySweepValue2> String Frequency, including unit, for the second marker's sweep.
+Return Value None
+Python Syntax AddDeltaMarker(<ReportName>, <MarkerName1>, <CurveName1>, <PrimarySweepValue1>,
+<MarkerName2>, <CurveName2>, <PrimarySweepValue2>)
+Python Example oModule.AddDeltaMarker("S Parameter Plot 1", "m1",
+Reporter Editor Script Commands 11-11
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 879
+HFSS™ Scripting Guide
+"SourceName:=", "Note1",
+"HaveDefaultPos:=", False,
+"DefaultXPos:=", 1996,
+"DefaultYPos:=", 3177,
+"String:=", "This is a note."
+]
+)
+AddTraceCharacteristics
+Adds a trace characteristics field to the legend on a report.
+UI Access Report2D > Trace Characteristics > All. This opens the Add Trace Characteristics dialog box.
+Parameters
+Name Type Description
+<ReportName> String Name of report.
+<FunctionName> String The function name. See the Functions column of the Add Trace Char￾acteristics dialog box.
+<FunctionArgs> Array Array containing string values for any function arguments. Pass empty array if
+no arguments exist.
+To see which argument(s) a function takes, see the bottom of the Add
+Trace Characteristics dialog box.
+For function with one argument:
+Array(<value>)
+Reporter Editor Script Commands 11-14
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 880
+HFSS™ Scripting Guide
+For function with multiple arguments:
+Array(<value>, <value>, ...)
+<RangeArgs> Array Required. Array containing either string "Full" for a full sweep range, or "Spe￾cified" and strings containing the start and end values for the frequency range.
+For example: 
+Array("Specified", "19.5GHz", "24.4GHz")
+Return Value None.
+Python
+Syntax
+AddTraceCharacteristics (<ReportName>, <FunctionName>, <FunctionArgs>, <RangeArgs>)
+Python
+Exampl￾e
+oModule.AddTraceCharacteristics("XY Plot 2", "delaytime", ["0"], ["Full"])
+oModule.AddTraceCharacteristics("Differential S-parameters", "prms", ["0", "0"],
+["Full"])
+oModule.AddTraceCharacteristics("Rept2DRectFreq", "distortion", ["0"], ["Specified",
+"19.5GHz", "20.4GHz"])
+AddTraces
+Creates a new trace and adds it to the specified report.
+UI Access Modify Report > Add Trace.
+Parameters
+Name Type Description
+<ReportName> String Name of Report
+<SolutionName> String Name of the solution as listed in the Modify Report dialog box.
+Reporter Editor Script Commands 11-15
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 882
+HFSS™ Scripting Guide
+Python Syntax Add Traces(<ReportName>, <SolutionName>, <ContextArray >, <FamiliesArray>, <ReportDataArray>)
+Python Example
+oModule.AddTraces("XY Plot1", "Setup1 : Sweep1",
+["Domain:=", "Time", "HoldTime:=", 1, "RiseTime:=", 0,
+"StepTime:=", 6.24999373748E-012, "Step:=", False,
+"WindowWidth:=", 1,
+"WindowType:=", 0, "KaiserParameter:=", 1,
+"MaximumTime:=", 6.2437437437444E-009],
+["Time:=", ["All"], "OverridingValues:=", ["0s",
+"6.24999373748188e-012s", ... ]], ["X Component:=", "Time",
+"Y Component:=", ["TDRZ(WavePort1)"]], [])
+ApplyReportTemplate
+Applies settings to a report from a template file.
+UI Access Right-click on a report, select Report Templates > Apply Settings.
+Parameters
+Name Type Description
+<ReportName> String Name of the report to apply settings to.
+<TemplateFile> String Template file name with path.
+<PropertyType> String Property types to apply.
+("Graphical" | "Data" | "All")
+Return Value None.
+Reporter Editor Script Commands 11-17
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 887
+HFSS™ Scripting Guide
+[
+"NAME:PropServers",
+"S Parameter Plot 1:AxisY2:Stack1",
+"S Parameter Plot 1:AxisY2:Stack2"
+],
+[
+"NAME:ChangedProps",
+[
+"NAME:Min",
+"Value:=" , "-60"
+]
+]
+]
+])
+#### Example Change eye rect and eye plot:
+ScriptEnv.Initialize("Ansoft.ElectronicsDesktop")
+oDesktop.RestoreWindow()
+oProject = oDesktop.SetActiveProject("test_nport_synth2")
+oDesign = oProject.SetActiveDesign("Circuit1")
+oModule = oDesign.GetModule("ReportSetup")
+Reporter Editor Script Commands 11-22
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 890
+HFSS™ Scripting Guide
+"QuickEye Voltage Plot 1:AxisY1:Rect"
+],
+[
+"NAME:ChangedProps",
+[
+"NAME:Axis Color",
+"R:=" , 255,
+"G:=" , 128,
+"B:=" , 128
+]
+]
+]
+])
+oModule.ChangeProperty(
+[
+"NAME:AllTabs",
+[
+"NAME:Grid",
+[
+"NAME:PropServers",
+"QuickEye Voltage Plot 1:Grid:Rect"
+Reporter Editor Script Commands 11-25
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 892
+HFSS™ Scripting Guide
+Parameters Name Type Description
+ <ReportName> String Name of Report
+Return Value None
+Python Syntax ClearAllMarkers(<ReportName>)
+Python Example oModule.ClearAllMarkers("XY Plot 1")
+ClearAllTraceCharacteristics
+Clears all trace characteristics from the legend in a report.
+UI Access Report2D > Trace Characteristics > Clear All.
+Parameters Name Type Description
+<PlotName> String Name of the plot
+Return Value None
+Python Syntax ClearAllTraceCharacteristics(<PlotName>)
+Python Example oModule.ClearAllTraceCharacteristics("XY Plot 1")
+Reporter Editor Script Commands 11-27
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 895
+HFSS™ Scripting Guide
+Parameters Name Type Description
+<ReportsArray> Array Names of reports from which to copy data
+Return Value None
+Python Syntax CopyReportsData (<ReportsArray>)
+Python Example oModule.CopyReportsData (["Transmission","Reflection"])
+CopyTraceDefinitions
+Copy trace definitions for a paste operation.
+UI Access Select a trace in the Project tree, right-click and select Copy Definition
+Parameters
+Name Type Description
+<ReportName> String Name of Report
+<TracesArray> Array Trace definitions to copy
+Return Value None
+Python Syntax CopyTraceDefinitions(<ReportName>, <TracesArray>)
+Python Example
+oModule.CopyTraceDefinitions ("Transmission",
+["mag(S(Port1,Port2))"])
+Reporter Editor Script Commands 11-30
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 896
+HFSS™ Scripting Guide
+CopyTracesData
+Copies trace data for a paste operation.
+UI Access Select a trace in the Project tree, right-click and select Copy Data.
+Parameters
+Name Type Description
+<ReportName> String Name of Report.
+<TraceArray> Array Trace definitions from which to copy corresponding data.
+Return Value None.
+Python Syntax CopyTracesData(<ReportName>, <TracesArray>)
+Python Example
+oModule.CopyTracesData ("Transmission",
+["mag(S(Port1,Port2))"])
+CreateReport
+Creates a new report with a single trace and adds it to the Results branch in the project tree.
+UI Access Right-click on Results > Create [Type] Report
+Parameters
+Name Type Description
+<ReportName> String Name of report.
+<ReportType> String Type of report.
+Possible values are:
+Reporter Editor Script Commands 11-31
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 971
+HFSS™ Scripting Guide
+Python Syntax SetLinkOutputTraces(<TraceArray>)
+Python Example
+oModule.SetLinkOutputTraces(
+[
+"Plot 1:=", ["Trace1"],
+"Plot 2:=", ["Trace1"]
+])
+SetPropValue [Report Setup]
+Sets the property value for report module child object.
+UI Access Select Edit Properties on Report objects.
+Parameters
+Name Type Description
+<PropPath> String A child object's property path. See property path discussion
+here.
+<NewValue> String, Number, or Boolean New value data type is depending on the property type,
+Return Value True if the property is found and the new value is valid. Otherwise return False.
+Python
+Syntax
+SetPropValue(<PropPath>, <NewValue>)
+Reporter Editor Script Commands 11-106
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 973
+HFSS™ Scripting Guide
+Python Syntax UpdateAllReports()
+Python Example oModule.UpdateAllReports()
+UpdateReports
+Updates specified reports.
+UI Access N/A
+Parameters Name Type Description
+<ReportNames> Array Array of strings containing report names.
+Return Value None.
+Python Syntax UpdateReports(<ReportNames>)
+Python Example oModule.UpdateReports (["XY Plot 1", "XY Plot 4"])
+UpdateTraces
+Update the traces in a report for which traces are not automatically updated by the Report Traces dialog box, Update Report, Real
+Time selection.
+Reporter Editor Script Commands 11-108
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 974
+HFSS™ Scripting Guide
+UI Access In Report dialog, click Apply Traces button
+Parameters
+Name Type Description
+<ReportName> String Name of Report.
+<TraceNames> Array Array of strings containing trace names.
+<SolutionName> String Name of the solution.
+<ContextArray> Array Context for which the expression is being evaluated. This can be an empty
+string if there is no context.
+Array("Domain:=", <DomainType>)
+<DomainType> ex. "Sweep" or "Time"
+Array("Context:=", <GeometryType>)
+<GeometryType> ex. "Infinite Spheren", "Spheren",
+"Polylinen"
+<FamiliesArray> Array Contains sweep definitions for the report.
+Array("<VariableName>:= ", <ValueArray>)
+<ValueArray>
+Array("All") or Array("Value1", "Value2", ..."Valuen")
+examples of <VariableName> "Freq", "Theta", "Distance"
+<ReportDataArray> Array This array contains the report quantity and X, Y, and (Z) axis definitions.
+Array("X Component:=", <VariableName>,
+"Y Component:=", <VariableName> | <ReportQuant￾ityArray>)
+<ReportQuantityArray> ex. Array("dB(S(Port1, Port1))")
+<ExtTraceInfo> Array Optional. Array defines extended trace information.
+Return Value None.
+Reporter Editor Script Commands 11-109
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 975
+HFSS™ Scripting Guide
+Python Syntax UpdateTraces(<ReportName>, <SolutionName>, <ContextArray >, <FamiliesArray>, <ReportDataArray>)
+Python Example
+oModule.UpdateTraces("XY Plot 1", ["NEG1.VAL"], "TR4",
+[
+"NAME:Context",
+"SimValueContext:=", [2,0,2,0,False,False,
+-1,1,0,1,1,"",0,0,"CG",False,"0","KP",False,"0","MH",False,
+"100","TE",False,"100s","TH",False,"40",
+"TS",False,"0ns","UF",False,
+"0","WT",False,"0","WW",False,"100"]
+],
+[
+"Spectrum:=", ["All"]
+],
+[
+"X Component:=", "Spectrum",
+"Y Component:=", ["mag(NEG1.VAL)"]
+], [])
+Reporter Editor Script Commands 11-110
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 976
+HFSS™ Scripting Guide
+UpdateTracesContextAndSweeps
+Edits sweeps and context of multiple traces without affecting their component expressions.
+UI Access Modify Report with multiple traces selected.
+Parameters
+Name Type Description
+<ReportName> String Name of Report.
+<TraceNames> Array Array of strings containing trace names.
+<SolutionName> String Name of the solution as listed in the Modify Report dialog box.
+For example: "Setup1 : Last Adaptive"
+<ContextArray> Array Context for which the expression is being evaluated. This can be an empty
+string if there is no context.
+ex. "Sweep" or "Time"
+<PointSet> Array Point set for the selected traces, for example, X and Y values for the plot.
+Return Value None
+Python Syntax UpdateTracesContextAndSweeps(<ReportName>, <TraceNames>, <SolutionName>, <ContextArray>,
+<PointSet>)
+Python Example
+oModule.UpdateTracesContextAndSweeps_
+("Active S Parameter Quick Report",
+["dB(ActiveS(Port1:1))", "dB(ActiveS(Port2:1))"],
+"Setup1 : Sweep1", [],
+["Freq:=", ["9GHz", "9.05GHz", "9.1GHz",
+Reporter Editor Script Commands 11-111
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.

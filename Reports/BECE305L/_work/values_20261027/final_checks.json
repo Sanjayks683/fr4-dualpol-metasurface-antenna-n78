@@ -1,0 +1,18 @@
+{
+  "deliverable": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Values_Updated.docx",
+  "checks": {
+    "valid_docx": true,
+    "only_document_text_part_changed": true,
+    "same_paragraph_count": true,
+    "same_11_tables": true,
+    "same_53_math_objects": true,
+    "styles_fonts_headers_footers_images_unchanged": true,
+    "no_words_added_or_removed": true,
+    "all_paragraph_run_table_border_and_section_properties_identical": true
+  },
+  "passed": 8,
+  "total": 8,
+  "page_count_last_verified_in_Word": 33,
+  "sha256": "5e6b0c60c21e476a8f5ff8db9276ea0428cbe7b9497b6f49cd625562c87e4d0d",
+  "workflow_note": "Local filesystem editing only after the user requested no remote app access. No additional content was inserted."
+}

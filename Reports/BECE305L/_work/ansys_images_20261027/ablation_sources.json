@@ -1,0 +1,9 @@
+{
+  "source_type": "Unchanged HFSS Touchstone samples; dB conversion only, native Ansys plotting follows.",
+  "files": [
+    "C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\results\\g6\\g6_abl_neither.s2p",
+    "C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\results\\g6\\g6_abl_dummy.s2p",
+    "C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\results\\g6\\g6_abl_offset.s2p",
+    "C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\results\\phase7\\p9_final\\DualPol_Patch_3p5GHz_Iteration1_FR4.s2p"
+  ]
+}

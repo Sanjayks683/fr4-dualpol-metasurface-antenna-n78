@@ -1,0 +1,89 @@
+{
+  "page_count": 33,
+  "all_page_text_identical": true,
+  "changed_pages": [
+    {
+      "page": 15,
+      "pixel_difference_bbox": [
+        160,
+        252,
+        853,
+        786
+      ]
+    },
+    {
+      "page": 19,
+      "pixel_difference_bbox": [
+        168,
+        131,
+        871,
+        766
+      ]
+    },
+    {
+      "page": 20,
+      "pixel_difference_bbox": [
+        168,
+        335,
+        871,
+        744
+      ]
+    },
+    {
+      "page": 21,
+      "pixel_difference_bbox": [
+        168,
+        131,
+        874,
+        766
+      ]
+    },
+    {
+      "page": 22,
+      "pixel_difference_bbox": [
+        168,
+        566,
+        871,
+        1251
+      ]
+    },
+    {
+      "page": 24,
+      "pixel_difference_bbox": [
+        168,
+        131,
+        871,
+        565
+      ]
+    }
+  ],
+  "pixel_identical_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ]
+}

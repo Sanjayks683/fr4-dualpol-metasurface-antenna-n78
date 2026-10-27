@@ -1,0 +1,25 @@
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Reports/BECE305L/_work/ansys_images_20261027/probe_exports.py
+Starting Batch Run: 7:04:04 PM  Oct 27, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[error] Project:Sym_p9_final, No such feature exists.
+Feature
+hfss_gui
+License path
+C
+\Users\Slegion\AppData\Local\Temp\\1f50f448-2078-492f-8c39-4ad5115b3d61;
+FlexNet Licensing error
+-5,357
+
+ (07:04:22 PM  Oct 27, 2026)
+[info] Project:Sym_p9_final, The following designs have been opened in read only mode: DualPol_Patch_3p5GHz_FR4. Read only mode can be enabled and disabled for different design types in the General/Project page of the General Options dialog. (07:04:23 PM  Oct 27, 2026)
+[error] Project:Sym_p9_final, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Script macro error: Access to the requested resource is not permitted. (07:04:23 PM  Oct 27, 2026)
+[error] Error in command execution
+[error] Exception: SetActiveDesign(string designName) -> IDispatch(DualPol_Patch_3p5GHz_FR4) - call failed. Logs or message window might have more details
+In file "C:/Users/Slegion/Documents/Ansoft/Reports/BECE305L/_work/ansys_images_20261027/probe_exports.py", line 8 ---- While executing script: C:/Users/Slegion/Documents/Ansoft/Reports/BECE305L/_work/ansys_images_20261027/probe_exports.py
+[error] Error executing script in C:/Users/Slegion/Documents/Ansoft/Reports/BECE305L/_work/ansys_images_20261027/probe_exports.py:
+Stopping Batch Run: 7:04:33 PM  Oct 27, 2026

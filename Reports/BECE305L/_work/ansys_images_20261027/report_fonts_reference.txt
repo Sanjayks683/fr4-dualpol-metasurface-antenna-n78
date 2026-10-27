@@ -1,0 +1,212 @@
+PAGE 884
+HFSS™ Scripting Guide
+[
+"NAME:PropServers",
+"XY Plot 1:General"
+],
+[
+"NAME:ChangedProps",
+[
+"NAME:Use Scientific Notation",
+"Value:=", True
+]
+]
+]
+])
+oModule = oDesign.GetModule("ReportSetup")
+oModule.ChangeProperty(
+[
+"NAME:AllTabs",
+[
+"NAME:Legend",
+[
+Reporter Editor Script Commands 11-19
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 885
+HFSS™ Scripting Guide
+"NAME:PropServers",
+"S Parameter Plot 1:Legend"
+],
+[
+"NAME:ChangedProps",
+[
+"NAME:Legend Name",
+"Value:=" , "Ansys"
+]
+]
+]
+])
+oModule.ChangeProperty(
+[
+"NAME:AllTabs",
+[
+"NAME:General",
+[
+"NAME:PropServers",
+"S Parameter Plot 1:General"
+Reporter Editor Script Commands 11-20
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 919
+HFSS™ Scripting Guide
+Python Example oModule.ExportEyeMaskViolation("Variables Plot 1", "C:/eyemask1.csv")
+ExportImageToFile [Reporter]
+Exports a report image in a specified format.This command is fully supports -ng (non-graphical) mode.
+UI Access N/A
+Parameters
+Name Type Description
+<ReportName> String Name of report to be exported.
+<FileName> String Full path of the exported image file name; with extension of jpg, gif, tiff, tif,
+bmp, or wrl.
+<Width> Integer Image width in pixels; if width or height is less or equal to zero, use the
+report window width, or 500 pixels if report window is closed.
+<Height> Integer Image height in pixels; if width or height is less or equal to zero, use the
+report window height, or 500 pixels report window is closed.
+[<SaveImagePara￾meters2D>]
+Boolean Whether to ShowLegend, ShowMarkerTable, ShowDeltaMarkerTable.
+Values can be True, False or Default. Default is True.
+[<SaveImagePara￾meters3D>]
+Whether to AutoFit [Default is "False"]
+ShowLegend, ShowMarkerTable, ShowDeltaMarkerTable. Values can
+be True, False or Default. Default is True.
+Return Value None.
+Python
+Syntax
+ExportImageToFile(<ReportName>, <FileName>, <Width>, <Height>)
+Python #### Script Recorded for Saving 2D
+Reporter Editor Script Commands 11-54
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 920
+HFSS™ Scripting Guide
+Example
+oDesktop.OpenProject("E:/Ansoft/Tee2.aedt")
+oProject = oDesktop.SetActiveProject("Tee2")
+oDesign = oProject.SetActiveDesign("TeeModel")
+oModule = oDesign.GetModule("ReportSetup")
+oModule.ExportImageToFile("S Parameter Plot 1", "E:/Ansoft/S Parameter Plot 1.png",
+1920, 1080)
+oModule.ExportImageToFile("S Parameter Plot 12", "E:/Ansoft/S Parameter Plot 12.png",
+1920, 1080)
+oModule.ExportImageToFile("S Parameter Plot 1", "E:/Ansoft/S Parameter Plot 1.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "False",
+"ShowMarkerTable:=" , "False"
+"ShowDeltaMarkerTable:=" , "False"
+])
+oModule.ExportImageToFile("S Parameter Plot 1", "E:/Ansoft/S Parameter Plot 1.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "True",
+"ShowMarkerTable:=" , "True"
+"ShowDeltaMarkerTable:=" , "False"
+Reporter Editor Script Commands 11-55
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 921
+HFSS™ Scripting Guide
+])
+oModule.ExportImageToFile("S Parameter Plot 12", "E:/Ansoft/S Parameter Plot 12.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "False",
+"ShowMarkerTable:=" , "Default"
+"ShowDeltaMarkerTable:=" , "False"
+])
+oModule.ExportImageToFile("S Parameter Plot 12", "E:/Ansoft/S Parameter Plot 12.png",
+1920, 1080,
+[
+"NAME:SaveImageParams",
+"ShowLegend:=" , "True",
+"ShowMarkerTable:=" , "Default"
+"ShowDeltaMarkerTable:=" , "True"
+])
+oDesktop.CloseProject("Tee2")
+### Script Recorded for saving as 3D:
+Reporter Editor Script Commands 11-56
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 922
+HFSS™ Scripting Guide
+oDesktop.OpenProject("E:/Ansoft/Tee2.aedt")
+oProject = oDesktop.SetActiveProject("Tee2")
+oDesign = oProject.SetActiveDesign("TeeModel")
+oModule = oDesign.GetModule("ReportSetup")
+oModule.ExportImageToFile("S Parameter Plot 6", "E:/Ansoft/S Parameter Plot 11.png",
+1335, 466,
+[
+"NAME:SaveImageParams",
+"AutoFit:=" , "False",
+"Orientation:=" , "",
+"ShowOrientationGadget:=", "Default"
+])
+oModule.ExportImageToFile("S Parameter Plot 6", "E:/Ansoft/S Parameter Plot 11.png",
+1335, 466,
+[
+"NAME:SaveImageParams",
+"AutoFit:=" , "False",
+"Orientation:=" , "",
+"ShowOrientationGadget:=", "Default"
+"ShowLegend:=" , "True"
+])
+oModule.ExportImageToFile("S Parameter Plot 6", "E:/Ansoft/S Parameter Plot 10.png",
+Reporter Editor Script Commands 11-57
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 923
+HFSS™ Scripting Guide
+1335, 466,
+[
+"NAME:SaveImageParams",
+"AutoFit:=" , "False",
+"Orientation:=" , "",
+"ShowOrientationGadget:=", "Default",
+"ShowLegend:=" , "False"
+])
+ExportModelImageToFile
+Exports the model as an image file (*.avz, *.bmp, *.gif, *.jpeg, *.tiff, *.wrl). In Release 23.1, this command is fully supports -ng (non￾graphical) mode. To export to Ensight use *.avz. For export to Ensight in -ng mode, the corresponding version of Ensight must be
+installed. On Linux, it might need manual set environment variable AWP_ROOT212 to its installation path, e.g. AWP_ROOT212-
+2=/installations/ansys_inc/v212/ for AnsysEDT v21.2 and Ensight 21.2.
+ExportModelImageToFile exports a model image with background type and color that respect the AEDT color scheme by default. You
+can specify the background type and color with following parameters:
+Parameter Name Description Parameter Value
+BackgroundType Choose one out of four types of background
+Default
+Plain
+LinearGradient
+RadialGradient
+Reporter Editor Script Commands 11-58
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.
+
+PAGE 937
+HFSS™ Scripting Guide
+GetChildNames [Report Setup]
+Gets a list of report names.
+UI Access N/A
+Parameters None.
+Return Value Array of strings containing all report names.
+Python Syntax GetChildNames()
+Python Example oModule.GetChildNames()
+GetChildObject [Report Setup]
+Gets a report object or report child object; the module’s first level of child object is report. Report has trace, axis, header, Legend, and
+more children. Trace has curve as child etc. Those child objects can be accessed by calling all levels of parent object’s GetChildObject
+(path) function.
+UI Access NA
+Parameters Name Type Description
+<ObjectPath> String Report Name or an object path beginning with a report name.
+Return Value A ReportSetup(Results) Module Child Object, [ReportSetup(Results) Module Child Objects ]
+Reporter Editor Script Commands 11-72
+Ansys Electromagnetics Suite 2025 R2 - © ANSYS, Inc. All rights reserved. - Contains proprietary and confidential
+information of ANSYS, Inc. and its subsidiaries and affiliates.

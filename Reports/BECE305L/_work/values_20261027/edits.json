@@ -1,0 +1,71 @@
+{
+  "report": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Completed.docx",
+  "backup": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\_work\\values_20261027\\before_values.docx",
+  "changed_package_parts": [
+    "word/document.xml"
+  ],
+  "numeric_text_nodes_changed": [
+    {
+      "before": " cover [7]. Orthogonal feeds on different dielectric layers produced isolation above 35 dB, with a measured 12% impedance bandwidth from 3.24 to 3.66 GHz and gain of about 5.32 ",
+      "after": " cover [7]. Orthogonal feeds on different dielectric layers produced isolation above 30 dB, with a measured 9.9% impedance bandwidth from 3.35 to 3.70 GHz and gain of about 5.32 "
+    },
+    {
+      "before": "3.24–3.66 GHz; 12%",
+      "after": "3.35–3.70 GHz; 9.9%"
+    },
+    {
+      "before": "Over 35 dB",
+      "after": "Over 30 dB"
+    },
+    {
+      "before": "Diameter 2.2 mm; length 34.5 mm; ",
+      "after": "Diameter 2.2 mm; length 35.5 mm; "
+    },
+    {
+      "before": " = 10.5 to 45 mm, ",
+      "after": " = 10.5 to 46 mm, "
+    },
+    {
+      "before": "The quoted size describes the boards, not the entire installed assembly. The modelled coax lines and mirror conductor extend 10 mm beyond their board edges, and the connectors, screw heads and nuts add to the physical envelope. This matters when the element is mounted in an enclosure or compared with an antenna whose published dimensions include all feeding hardware.",
+      "after": "The quoted size describes the boards, not the entire installed assembly. The modelled coax lines and mirror conductor extend 11 mm beyond their board edges, and the connectors, screw heads and nuts add to the physical envelope. This matters when the element is mounted in an enclosure or compared with an antenna whose published dimensions include all feeding hardware."
+    },
+    {
+      "before": "The mirror conductor is a solid 2.2 mm copper rod, 34.5 mm long, resting on its own via-stitched strip. It does not carry an independently driven signal. A hollow coax offcut would require careful termination of its ends because an open internal section ",
+      "after": "The mirror conductor is a solid 2.2 mm copper rod, 35.5 mm long, resting on its own via-stitched strip. It does not carry an independently driven signal. A hollow coax offcut would require careful termination of its ends because an open internal section "
+    }
+  ],
+  "replacement_groups": [
+    {
+      "before": "length 34.5 mm; ",
+      "after": "length 35.5 mm; "
+    },
+    {
+      "before": " = 10.5 to 45 mm, ",
+      "after": " = 10.5 to 46 mm, "
+    },
+    {
+      "before": "extend 10 mm beyond their board edges",
+      "after": "extend 11 mm beyond their board edges"
+    },
+    {
+      "before": "rod, 34.5 mm long",
+      "after": "rod, 35.5 mm long"
+    },
+    {
+      "before": "produced isolation above 35 dB, with a measured 12% impedance bandwidth from 3.24 to 3.66 GHz",
+      "after": "produced isolation above 30 dB, with a measured 9.9% impedance bandwidth from 3.35 to 3.70 GHz"
+    },
+    {
+      "before": "3.24–3.66 GHz; 12%",
+      "after": "3.35–3.70 GHz; 9.9%"
+    },
+    {
+      "before": ">Over 35 dB</w:t>",
+      "after": ">Over 30 dB</w:t>"
+    }
+  ],
+  "all_nontext_XML_properties_unchanged": true,
+  "all_other_package_parts_byte_identical": true,
+  "sha256_before": "202629a1304d05c77ccd00ddf91eff5f53d94f84ff6c00c48ebd1665416689ee",
+  "sha256_after": "5e6b0c60c21e476a8f5ff8db9276ea0428cbe7b9497b6f49cd625562c87e4d0d"
+}

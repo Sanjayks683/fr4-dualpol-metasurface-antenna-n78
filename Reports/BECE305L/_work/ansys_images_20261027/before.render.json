@@ -1,0 +1,38 @@
+{
+  "input": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Values_Updated.docx",
+  "pdf": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\_work\\ansys_images_20261027\\before.pdf",
+  "steps": [
+    {
+      "step": "starting_separate_word",
+      "time": 1793110070.4414065
+    },
+    {
+      "step": "new_word_instance",
+      "time": 1793110072.9018798,
+      "documents": 0
+    },
+    {
+      "step": "opening_local_output",
+      "time": 1793110072.943288
+    },
+    {
+      "step": "isolated_document_opened",
+      "time": 1793110073.7201893,
+      "pid": 44872
+    },
+    {
+      "step": "exporting_pdf",
+      "time": 1793110073.7201893
+    },
+    {
+      "step": "pdf_exported",
+      "time": 1793110079.7339826,
+      "bytes": 1166957,
+      "pages": 33
+    },
+    {
+      "step": "owned_word_closed",
+      "time": 1793110079.8559299
+    }
+  ]
+}
