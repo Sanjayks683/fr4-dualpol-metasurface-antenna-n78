@@ -1,0 +1,432 @@
+[
+  {
+    "name": "Substrate_Feed",
+    "material": "\"FR4_epoxy\""
+  },
+  {
+    "name": "Substrate_Patch",
+    "material": "\"FR4_epoxy\""
+  },
+  {
+    "name": "Substrate_MS",
+    "material": "\"FR4_epoxy\""
+  },
+  {
+    "name": "Ground_Plane",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "Radiating_Patch",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "FeedLine_Port1",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "FeedLine_Port2",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_0_0",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_0_1",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_0_2",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_1_0",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_1_1",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_1_2",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_2_0",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_2_1",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "MS_Cell_2_2",
+    "material": "\"vacuum\""
+  },
+  {
+    "name": "Spacer_1",
+    "material": "\"Nylon_PA66\""
+  },
+  {
+    "name": "Spacer_2",
+    "material": "\"Nylon_PA66\""
+  },
+  {
+    "name": "Spacer_3",
+    "material": "\"Nylon_PA66\""
+  },
+  {
+    "name": "Spacer_4",
+    "material": "\"Nylon_PA66\""
+  },
+  {
+    "name": "Air_Box",
+    "material": "\"vacuum\"",
+    "first_operation": "\n\t\t\t\t\t\t\t\t\tOperationType='Box'\n\t\t\t\t\t\t\t\t\tID=5860\n\t\t\t\t\t\t\t\t\tReferenceCoordSystemID=1\n\t\t\t\t\t\t\t\t\t$begin 'BoxParameters'\n\t\t\t\t\t\t\t\t\t\tKernelVersion=25\n\t\t\t\t\t\t\t\t\t\tXPosition='-gnd_size/2 - air_pad'\n\t\t\t\t\t\t\t\t\t\tYPosition='-gnd_size/2 - air_pad'\n\t\t\t\t\t\t\t\t\t\tZPosition='-sub1_h - air_pad'\n\t\t\t\t\t\t\t\t\t\tXSize='gnd_size + 2*air_pad'\n\t\t\t\t\t\t\t\t\t\tYSize='gnd_size + 2*air_pad'\n\t\t\t\t\t\t\t\t\t\tZSize='air_h1 + sub2_h + air_gap + sub3_h + 2*air_pad - (-sub1_h)'\n\t\t\t\t\t\t\t\t\t$end 'BoxParameters'\n\t\t\t\t\t\t\t\t\tParentPartID=5861\n\t\t\t\t\t\t\t\t\tReferenceUDMID=-1\n\t\t\t\t\t\t\t\t\tIsSuppressed=false\n\t\t\t\t\t\t\t\t\t$begin 'OperationIdentity'\n\t\t\t\t\t\t\t\t\t\t$begin 'Topology'\n\t\t\t\t\t\t\t\t\t\t\tNumLumps=1\n\t\t\t\t\t\t\t\t\t\t\tNumShells=1\n\t\t\t\t\t\t\t\t\t\t\tNumFaces=6\n\t\t\t\t\t\t\t\t\t\t\tNumWires=0\n\t\t\t\t\t\t\t\t\t\t\tNumLoops=6\n\t\t\t\t\t\t\t\t\t\t\tNumCoedges=24\n\t\t\t\t\t\t\t\t\t\t\tNumEdges=12\n\t\t\t\t\t\t\t\t\t\t\tNumVertices=8\n\t\t\t\t\t\t\t\t\t\t$end 'Topology'\n\t\t\t\t\t\t\t\t\t\tBodyID=5861\n\t\t\t\t\t\t\t\t\t\tStartFaceID=5862\n\t\t\t\t\t\t\t\t\t\tStartEdgeID=5868\n\t\t\t\t\t\t\t\t\t\tStartVertexID=5880\n\t\t\t\t\t\t\t\t\t\tNumNewFaces=6\n\t\t\t\t\t\t\t\t\t\tNumNewEdges=12\n\t\t\t\t\t\t\t\t\t\tNumNewVertices=8\n\t\t\t\t\t\t\t\t\t\tFaceNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tEdgeNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tVertexNameAndIDMap()\n\t\t\t\t\t\t\t\t\t$end 'OperationIdentity'\n\t\t\t\t\t\t\t\t"
+  },
+  {
+    "name": "Port1_Coax_Shield",
+    "material": "\"pec\"",
+    "first_operation": "\n\t\t\t\t\t\t\t\t\tOperationType='Box'\n\t\t\t\t\t\t\t\t\tID=5888\n\t\t\t\t\t\t\t\t\tReferenceCoordSystemID=1\n\t\t\t\t\t\t\t\t\t$begin 'BoxParameters'\n\t\t\t\t\t\t\t\t\t\tKernelVersion=25\n\t\t\t\t\t\t\t\t\t\tXPosition='-gnd_size/2 - coax_ext - 1mm'\n\t\t\t\t\t\t\t\t\t\tYPosition='-6mm - coax_od/2'\n\t\t\t\t\t\t\t\t\t\tZPosition='-sub1_h - coax_od/2 - coax_od/2'\n\t\t\t\t\t\t\t\t\t\tXSize='gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap'\n\t\t\t\t\t\t\t\t\t\tYSize='coax_od'\n\t\t\t\t\t\t\t\t\t\tZSize='coax_od'\n\t\t\t\t\t\t\t\t\t$end 'BoxParameters'\n\t\t\t\t\t\t\t\t\tParentPartID=5889\n\t\t\t\t\t\t\t\t\tReferenceUDMID=-1\n\t\t\t\t\t\t\t\t\tIsSuppressed=false\n\t\t\t\t\t\t\t\t\t$begin 'OperationIdentity'\n\t\t\t\t\t\t\t\t\t\t$begin 'Topology'\n\t\t\t\t\t\t\t\t\t\t\tNumLumps=1\n\t\t\t\t\t\t\t\t\t\t\tNumShells=1\n\t\t\t\t\t\t\t\t\t\t\tNumFaces=6\n\t\t\t\t\t\t\t\t\t\t\tNumWires=0\n\t\t\t\t\t\t\t\t\t\t\tNumLoops=6\n\t\t\t\t\t\t\t\t\t\t\tNumCoedges=24\n\t\t\t\t\t\t\t\t\t\t\tNumEdges=12\n\t\t\t\t\t\t\t\t\t\t\tNumVertices=8\n\t\t\t\t\t\t\t\t\t\t$end 'Topology'\n\t\t\t\t\t\t\t\t\t\tBodyID=5889\n\t\t\t\t\t\t\t\t\t\tStartFaceID=5890\n\t\t\t\t\t\t\t\t\t\tStartEdgeID=5896\n\t\t\t\t\t\t\t\t\t\tStartVertexID=5908\n\t\t\t\t\t\t\t\t\t\tNumNewFaces=6\n\t\t\t\t\t\t\t\t\t\tNumNewEdges=12\n\t\t\t\t\t\t\t\t\t\tNumNewVertices=8\n\t\t\t\t\t\t\t\t\t\tFaceNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tEdgeNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tVertexNameAndIDMap()\n\t\t\t\t\t\t\t\t\t$end 'OperationIdentity'\n\t\t\t\t\t\t\t\t"
+  },
+  {
+    "name": "Port1_Coax_PTFE",
+    "material": "\"SMA_PTFE\""
+  },
+  {
+    "name": "Port1_Coax_Pin",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port1_Via_1",
+    "material": "\"pec\"",
+    "first_operation": "\n\t\t\t\t\t\t\t\t\tOperationType='Box'\n\t\t\t\t\t\t\t\t\tID=6413\n\t\t\t\t\t\t\t\t\tReferenceCoordSystemID=1\n\t\t\t\t\t\t\t\t\t$begin 'BoxParameters'\n\t\t\t\t\t\t\t\t\t\tKernelVersion=25\n\t\t\t\t\t\t\t\t\t\tXPosition='-11.4mm'\n\t\t\t\t\t\t\t\t\t\tYPosition='-6.3mm'\n\t\t\t\t\t\t\t\t\t\tZPosition='-sub1_h'\n\t\t\t\t\t\t\t\t\t\tXSize='via_d'\n\t\t\t\t\t\t\t\t\t\tYSize='via_d'\n\t\t\t\t\t\t\t\t\t\tZSize='sub1_h'\n\t\t\t\t\t\t\t\t\t$end 'BoxParameters'\n\t\t\t\t\t\t\t\t\tParentPartID=6414\n\t\t\t\t\t\t\t\t\tReferenceUDMID=-1\n\t\t\t\t\t\t\t\t\tIsSuppressed=false\n\t\t\t\t\t\t\t\t\t$begin 'OperationIdentity'\n\t\t\t\t\t\t\t\t\t\t$begin 'Topology'\n\t\t\t\t\t\t\t\t\t\t\tNumLumps=1\n\t\t\t\t\t\t\t\t\t\t\tNumShells=1\n\t\t\t\t\t\t\t\t\t\t\tNumFaces=6\n\t\t\t\t\t\t\t\t\t\t\tNumWires=0\n\t\t\t\t\t\t\t\t\t\t\tNumLoops=6\n\t\t\t\t\t\t\t\t\t\t\tNumCoedges=24\n\t\t\t\t\t\t\t\t\t\t\tNumEdges=12\n\t\t\t\t\t\t\t\t\t\t\tNumVertices=8\n\t\t\t\t\t\t\t\t\t\t$end 'Topology'\n\t\t\t\t\t\t\t\t\t\tBodyID=6414\n\t\t\t\t\t\t\t\t\t\tStartFaceID=6415\n\t\t\t\t\t\t\t\t\t\tStartEdgeID=6421\n\t\t\t\t\t\t\t\t\t\tStartVertexID=6433\n\t\t\t\t\t\t\t\t\t\tNumNewFaces=6\n\t\t\t\t\t\t\t\t\t\tNumNewEdges=12\n\t\t\t\t\t\t\t\t\t\tNumNewVertices=8\n\t\t\t\t\t\t\t\t\t\tFaceNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tEdgeNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tVertexNameAndIDMap()\n\t\t\t\t\t\t\t\t\t$end 'OperationIdentity'\n\t\t\t\t\t\t\t\t"
+  },
+  {
+    "name": "Port1_Via_2",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port1_Via_3",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port1_Via_4",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port1_Via_5",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port1_Via_6",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port2_Coax_Shield",
+    "material": "\"pec\"",
+    "first_operation": "\n\t\t\t\t\t\t\t\t\tOperationType='Box'\n\t\t\t\t\t\t\t\t\tID=6900\n\t\t\t\t\t\t\t\t\tReferenceCoordSystemID=1\n\t\t\t\t\t\t\t\t\t$begin 'BoxParameters'\n\t\t\t\t\t\t\t\t\t\tKernelVersion=25\n\t\t\t\t\t\t\t\t\t\tXPosition='-coax_od/2'\n\t\t\t\t\t\t\t\t\t\tYPosition='slot2_y + ms_len2 + coax_gap'\n\t\t\t\t\t\t\t\t\t\tZPosition='-sub1_h - coax_od/2 - coax_od/2'\n\t\t\t\t\t\t\t\t\t\tXSize='coax_od'\n\t\t\t\t\t\t\t\t\t\tYSize='gnd_size/2 + coax_ext + 1mm - slot2_y - ms_len2 - coax_gap'\n\t\t\t\t\t\t\t\t\t\tZSize='coax_od'\n\t\t\t\t\t\t\t\t\t$end 'BoxParameters'\n\t\t\t\t\t\t\t\t\tParentPartID=6901\n\t\t\t\t\t\t\t\t\tReferenceUDMID=-1\n\t\t\t\t\t\t\t\t\tIsSuppressed=false\n\t\t\t\t\t\t\t\t\t$begin 'OperationIdentity'\n\t\t\t\t\t\t\t\t\t\t$begin 'Topology'\n\t\t\t\t\t\t\t\t\t\t\tNumLumps=1\n\t\t\t\t\t\t\t\t\t\t\tNumShells=1\n\t\t\t\t\t\t\t\t\t\t\tNumFaces=6\n\t\t\t\t\t\t\t\t\t\t\tNumWires=0\n\t\t\t\t\t\t\t\t\t\t\tNumLoops=6\n\t\t\t\t\t\t\t\t\t\t\tNumCoedges=24\n\t\t\t\t\t\t\t\t\t\t\tNumEdges=12\n\t\t\t\t\t\t\t\t\t\t\tNumVertices=8\n\t\t\t\t\t\t\t\t\t\t$end 'Topology'\n\t\t\t\t\t\t\t\t\t\tBodyID=6901\n\t\t\t\t\t\t\t\t\t\tStartFaceID=6902\n\t\t\t\t\t\t\t\t\t\tStartEdgeID=6908\n\t\t\t\t\t\t\t\t\t\tStartVertexID=6920\n\t\t\t\t\t\t\t\t\t\tNumNewFaces=6\n\t\t\t\t\t\t\t\t\t\tNumNewEdges=12\n\t\t\t\t\t\t\t\t\t\tNumNewVertices=8\n\t\t\t\t\t\t\t\t\t\tFaceNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tEdgeNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tVertexNameAndIDMap()\n\t\t\t\t\t\t\t\t\t$end 'OperationIdentity'\n\t\t\t\t\t\t\t\t"
+  },
+  {
+    "name": "Port2_Coax_PTFE",
+    "material": "\"SMA_PTFE\""
+  },
+  {
+    "name": "Port2_Coax_Pin",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port2_Via_1",
+    "material": "\"pec\"",
+    "first_operation": "\n\t\t\t\t\t\t\t\t\tOperationType='Box'\n\t\t\t\t\t\t\t\t\tID=7425\n\t\t\t\t\t\t\t\t\tReferenceCoordSystemID=1\n\t\t\t\t\t\t\t\t\t$begin 'BoxParameters'\n\t\t\t\t\t\t\t\t\t\tKernelVersion=25\n\t\t\t\t\t\t\t\t\t\tXPosition='-0.3mm'\n\t\t\t\t\t\t\t\t\t\tYPosition='15.3mm'\n\t\t\t\t\t\t\t\t\t\tZPosition='-sub1_h'\n\t\t\t\t\t\t\t\t\t\tXSize='via_d'\n\t\t\t\t\t\t\t\t\t\tYSize='via_d'\n\t\t\t\t\t\t\t\t\t\tZSize='sub1_h'\n\t\t\t\t\t\t\t\t\t$end 'BoxParameters'\n\t\t\t\t\t\t\t\t\tParentPartID=7426\n\t\t\t\t\t\t\t\t\tReferenceUDMID=-1\n\t\t\t\t\t\t\t\t\tIsSuppressed=false\n\t\t\t\t\t\t\t\t\t$begin 'OperationIdentity'\n\t\t\t\t\t\t\t\t\t\t$begin 'Topology'\n\t\t\t\t\t\t\t\t\t\t\tNumLumps=1\n\t\t\t\t\t\t\t\t\t\t\tNumShells=1\n\t\t\t\t\t\t\t\t\t\t\tNumFaces=6\n\t\t\t\t\t\t\t\t\t\t\tNumWires=0\n\t\t\t\t\t\t\t\t\t\t\tNumLoops=6\n\t\t\t\t\t\t\t\t\t\t\tNumCoedges=24\n\t\t\t\t\t\t\t\t\t\t\tNumEdges=12\n\t\t\t\t\t\t\t\t\t\t\tNumVertices=8\n\t\t\t\t\t\t\t\t\t\t$end 'Topology'\n\t\t\t\t\t\t\t\t\t\tBodyID=7426\n\t\t\t\t\t\t\t\t\t\tStartFaceID=7427\n\t\t\t\t\t\t\t\t\t\tStartEdgeID=7433\n\t\t\t\t\t\t\t\t\t\tStartVertexID=7445\n\t\t\t\t\t\t\t\t\t\tNumNewFaces=6\n\t\t\t\t\t\t\t\t\t\tNumNewEdges=12\n\t\t\t\t\t\t\t\t\t\tNumNewVertices=8\n\t\t\t\t\t\t\t\t\t\tFaceNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tEdgeNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tVertexNameAndIDMap()\n\t\t\t\t\t\t\t\t\t$end 'OperationIdentity'\n\t\t\t\t\t\t\t\t"
+  },
+  {
+    "name": "Port2_Via_2",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port2_Via_3",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port2_Via_4",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Port2_Via_5",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Dummy_Coax_Shield",
+    "material": "\"pec\"",
+    "first_operation": "\n\t\t\t\t\t\t\t\t\tOperationType='Box'\n\t\t\t\t\t\t\t\t\tID=7831\n\t\t\t\t\t\t\t\t\tReferenceCoordSystemID=1\n\t\t\t\t\t\t\t\t\t$begin 'BoxParameters'\n\t\t\t\t\t\t\t\t\t\tKernelVersion=25\n\t\t\t\t\t\t\t\t\t\tXPosition='ms_len1 + coax_gap'\n\t\t\t\t\t\t\t\t\t\tYPosition='-6mm - coax_od/2'\n\t\t\t\t\t\t\t\t\t\tZPosition='-sub1_h - coax_od/2 - coax_od/2'\n\t\t\t\t\t\t\t\t\t\tXSize='gnd_size/2 + coax_ext + 1mm - ms_len1 - coax_gap'\n\t\t\t\t\t\t\t\t\t\tYSize='coax_od'\n\t\t\t\t\t\t\t\t\t\tZSize='coax_od'\n\t\t\t\t\t\t\t\t\t$end 'BoxParameters'\n\t\t\t\t\t\t\t\t\tParentPartID=7832\n\t\t\t\t\t\t\t\t\tReferenceUDMID=-1\n\t\t\t\t\t\t\t\t\tIsSuppressed=false\n\t\t\t\t\t\t\t\t\t$begin 'OperationIdentity'\n\t\t\t\t\t\t\t\t\t\t$begin 'Topology'\n\t\t\t\t\t\t\t\t\t\t\tNumLumps=1\n\t\t\t\t\t\t\t\t\t\t\tNumShells=1\n\t\t\t\t\t\t\t\t\t\t\tNumFaces=6\n\t\t\t\t\t\t\t\t\t\t\tNumWires=0\n\t\t\t\t\t\t\t\t\t\t\tNumLoops=6\n\t\t\t\t\t\t\t\t\t\t\tNumCoedges=24\n\t\t\t\t\t\t\t\t\t\t\tNumEdges=12\n\t\t\t\t\t\t\t\t\t\t\tNumVertices=8\n\t\t\t\t\t\t\t\t\t\t$end 'Topology'\n\t\t\t\t\t\t\t\t\t\tBodyID=7832\n\t\t\t\t\t\t\t\t\t\tStartFaceID=7833\n\t\t\t\t\t\t\t\t\t\tStartEdgeID=7839\n\t\t\t\t\t\t\t\t\t\tStartVertexID=7851\n\t\t\t\t\t\t\t\t\t\tNumNewFaces=6\n\t\t\t\t\t\t\t\t\t\tNumNewEdges=12\n\t\t\t\t\t\t\t\t\t\tNumNewVertices=8\n\t\t\t\t\t\t\t\t\t\tFaceNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tEdgeNameAndIDMap()\n\t\t\t\t\t\t\t\t\t\tVertexNameAndIDMap()\n\t\t\t\t\t\t\t\t\t$end 'OperationIdentity'\n\t\t\t\t\t\t\t\t"
+  },
+  {
+    "name": "Dummy_Via_1",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Dummy_Via_2",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Dummy_Via_3",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Dummy_Via_4",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Dummy_Via_5",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Dummy_Via_6",
+    "material": "\"pec\""
+  },
+  {
+    "name": "Slot1_Cut",
+    "material": "\"\""
+  },
+  {
+    "name": "Slot1_ArmTop",
+    "material": "\"\""
+  },
+  {
+    "name": "Slot1_ArmBottom",
+    "material": "\"\""
+  },
+  {
+    "name": "Slot2_Cut",
+    "material": "\"\""
+  },
+  {
+    "name": "Gnd_Hole_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Gnd_Hole_2",
+    "material": "\"\""
+  },
+  {
+    "name": "Gnd_Hole_3",
+    "material": "\"\""
+  },
+  {
+    "name": "Gnd_Hole_4",
+    "material": "\"\""
+  },
+  {
+    "name": "LaunchPad_Port1",
+    "material": "\"\""
+  },
+  {
+    "name": "LaunchPad_Port2",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_Upper",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_Screw",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_Head",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_Nut",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_Upper",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_Screw",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_Head",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_Nut",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_Upper",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_Screw",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_Head",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_Nut",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_Upper",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_Screw",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_Head",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_Nut",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_2",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_2",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_2",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_2",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_1_3",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_2_3",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_3_3",
+    "material": "\"\""
+  },
+  {
+    "name": "Spacer_4_3",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Coax_Riser",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Coax_PTFE_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Coax_Pin_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Via_1_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Via_2_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Via_3_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Via_4_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Via_5_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port1_Via_6_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Coax_Riser",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Coax_PTFE_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Coax_Pin_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Via_1_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Via_2_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Via_3_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Via_4_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Port2_Via_5_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Dummy_Via_1_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Dummy_Via_2_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Dummy_Via_3_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Dummy_Via_4_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Dummy_Via_5_1",
+    "material": "\"\""
+  },
+  {
+    "name": "Dummy_Via_6_1",
+    "material": "\"\""
+  }
+]

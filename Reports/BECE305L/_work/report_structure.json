@@ -1,0 +1,100 @@
+{
+  "chapters": [
+    "INTRODUCTION",
+    "LITERATURE REVIEW",
+    "DESIGN AND ANALYSIS",
+    "RESULTS AND DISCUSSION",
+    "SUSTAINABLE DEVELOPMENT GOALS",
+    "COMPLEX ENGINEERING PROBLEM ATTRIBUTES",
+    "CONCLUSION AND FUTURE SCOPE"
+  ],
+  "figures": [
+    [
+      "geometry",
+      "3.1",
+      "Plan view and layer arrangement of the released antenna"
+    ],
+    [
+      "workflow",
+      "3.2",
+      "Design and validation sequence used for the project"
+    ],
+    [
+      "sparameters",
+      "4.1",
+      "Simulated input matching and interport coupling of the released hardware model"
+    ],
+    [
+      "vswr",
+      "4.2",
+      "Voltage standing wave ratio derived from the simulated two-port network"
+    ],
+    [
+      "gain_efficiency",
+      "4.3",
+      "Peak realized gain and radiation efficiency across n78"
+    ],
+    [
+      "patterns",
+      "4.4",
+      "Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz"
+    ],
+    [
+      "field_parity",
+      "4.5",
+      "Electric-field parity of the released design at 3.5 GHz"
+    ],
+    [
+      "ablation",
+      "4.6",
+      "Like-for-like isolation comparison with each compensation feature removed"
+    ]
+  ],
+  "tables": {
+    "literature": {
+      "number": "2.1",
+      "title": "Relevant published antennas and the present design"
+    },
+    "specifications": {
+      "number": "3.1",
+      "title": "Design requirements and modelling assumptions"
+    },
+    "dimensions": {
+      "number": "3.2",
+      "title": "Released antenna dimensions"
+    },
+    "network_samples": {
+      "number": "4.1",
+      "title": "Simulated network response at selected frequencies"
+    },
+    "radiation": {
+      "number": "4.2",
+      "title": "Simulated peak gain and radiation efficiency"
+    },
+    "ablation": {
+      "number": "4.3",
+      "title": "Feature ablation at the same 6.0 mm port-1 stub"
+    },
+    "mesh": {
+      "number": "4.4",
+      "title": "Fixed-geometry mesh and sweep checks"
+    },
+    "tolerances": {
+      "number": "4.5",
+      "title": "Nineteen tolerance and as-built simulation cases"
+    },
+    "reflector": {
+      "number": "4.6",
+      "title": "Reflector trade-offs for the released boards"
+    },
+    "sdg": {
+      "number": "5.1",
+      "title": "Project relevance to selected sustainable development goals"
+    },
+    "cep": {
+      "number": "6.1",
+      "title": "Complex engineering problem attributes and project evidence"
+    }
+  },
+  "reference_count": 14
+}

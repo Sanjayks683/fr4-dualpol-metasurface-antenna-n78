@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "paragraphs": true,
+    "tables": true,
+    "media": true,
+    "equations": true,
+    "source_unchanged": true
+  },
+  "paragraph_count": 976,
+  "table_count": 20,
+  "equation_count": 53,
+  "image_count": 18
+}

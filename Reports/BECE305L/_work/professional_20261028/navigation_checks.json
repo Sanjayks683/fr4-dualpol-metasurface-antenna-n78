@@ -1,0 +1,655 @@
+{
+  "entries": [
+    {
+      "entry": "Declaration",
+      "reported_page": "ii",
+      "found_pages": [
+        2
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Certificate",
+      "reported_page": "iii",
+      "found_pages": [
+        3
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Abstract",
+      "reported_page": "iv",
+      "found_pages": [
+        4
+      ],
+      "pass": true
+    },
+    {
+      "entry": "List of Figures",
+      "reported_page": "vii",
+      "found_pages": [
+        7
+      ],
+      "pass": true
+    },
+    {
+      "entry": "List of Tables",
+      "reported_page": "viii",
+      "found_pages": [
+        8
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 1  Introduction",
+      "reported_page": "1",
+      "found_pages": [
+        1
+      ],
+      "pass": true
+    },
+    {
+      "entry": "1.1 Background and Motivation",
+      "reported_page": "1",
+      "found_pages": [
+        1
+      ],
+      "pass": true
+    },
+    {
+      "entry": "1.2 Problem Statement",
+      "reported_page": "1",
+      "found_pages": [
+        1
+      ],
+      "pass": true
+    },
+    {
+      "entry": "1.3 Project Objectives",
+      "reported_page": "2",
+      "found_pages": [
+        2
+      ],
+      "pass": true
+    },
+    {
+      "entry": "1.4 Scope of the Work",
+      "reported_page": "2",
+      "found_pages": [
+        2
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 2  Literature Review",
+      "reported_page": "3",
+      "found_pages": [
+        3
+      ],
+      "pass": true
+    },
+    {
+      "entry": "2.1 Aperture Coupling and Metasurface Loading",
+      "reported_page": "3",
+      "found_pages": [
+        3
+      ],
+      "pass": true
+    },
+    {
+      "entry": "2.2 High Isolation Through Modal Control and Differential Feeding",
+      "reported_page": "3",
+      "found_pages": [
+        3
+      ],
+      "pass": true
+    },
+    {
+      "entry": "2.3 Decoupling Structures and Alternative Radiators",
+      "reported_page": "4",
+      "found_pages": [
+        4
+      ],
+      "pass": true
+    },
+    {
+      "entry": "2.4 Single-Ended Metasurface Antennas",
+      "reported_page": "4",
+      "found_pages": [
+        4
+      ],
+      "pass": true
+    },
+    {
+      "entry": "2.5 Research Gap and Project Contribution",
+      "reported_page": "5",
+      "found_pages": [
+        5
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 3  Design and Analysis",
+      "reported_page": "6",
+      "found_pages": [
+        6
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.1 Substrate Selection and Design Requirements",
+      "reported_page": "6",
+      "found_pages": [
+        6
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.2 Theoretical Design and Formulation",
+      "reported_page": "6",
+      "found_pages": [
+        6
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.3 Antenna Geometry and Layer Stack",
+      "reported_page": "8",
+      "found_pages": [
+        8
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.4 Feed Transitions and Passive Compensation",
+      "reported_page": "9",
+      "found_pages": [
+        9
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.5 Electromagnetic Modelling and Validation Method",
+      "reported_page": "10",
+      "found_pages": [
+        10
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.6 Fabrication and Assembly Preparation",
+      "reported_page": "11",
+      "found_pages": [
+        11
+      ],
+      "pass": true
+    },
+    {
+      "entry": "3.7 Layer-by-Layer Component Identification",
+      "reported_page": "11",
+      "found_pages": [
+        11
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 4  Results and Discussion",
+      "reported_page": "24",
+      "found_pages": [
+        24
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.1 Input Matching and Bandwidth",
+      "reported_page": "24",
+      "found_pages": [
+        24
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.2 VSWR Analysis",
+      "reported_page": "25",
+      "found_pages": [
+        25
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.3 Realized Gain and Efficiency",
+      "reported_page": "26",
+      "found_pages": [
+        26
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.4 Radiation Patterns and Polarization",
+      "reported_page": "27",
+      "found_pages": [
+        27
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.5 Contribution of the Mirror Conductor and Patch Offset",
+      "reported_page": "29",
+      "found_pages": [
+        29
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.6 Mesh Accuracy and Sweep Verification",
+      "reported_page": "30",
+      "found_pages": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.7 Manufacturing Tolerances and As-Built Geometry",
+      "reported_page": "31",
+      "found_pages": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.8 Optional Reflector and Practical Trade-Offs",
+      "reported_page": "32",
+      "found_pages": [
+        32
+      ],
+      "pass": true
+    },
+    {
+      "entry": "4.9 Overall Assessment and Measurement Readiness",
+      "reported_page": "33",
+      "found_pages": [
+        33
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 5  Sustainable Development Goals",
+      "reported_page": "34",
+      "found_pages": [
+        34
+      ],
+      "pass": true
+    },
+    {
+      "entry": "5.1 Connection to the Sustainable Development Goals",
+      "reported_page": "34",
+      "found_pages": [
+        34
+      ],
+      "pass": true
+    },
+    {
+      "entry": "5.2 Responsible Implementation and Limits",
+      "reported_page": "35",
+      "found_pages": [
+        35
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 6  Complex Engineering Problem Attributes",
+      "reported_page": "36",
+      "found_pages": [
+        36
+      ],
+      "pass": true
+    },
+    {
+      "entry": "6.1 Attribute Mapping",
+      "reported_page": "36",
+      "found_pages": [
+        36
+      ],
+      "pass": true
+    },
+    {
+      "entry": "6.2 Engineering Judgement Demonstrated",
+      "reported_page": "37",
+      "found_pages": [
+        37
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Chapter 7  Conclusion and Future Scope",
+      "reported_page": "38",
+      "found_pages": [
+        38
+      ],
+      "pass": true
+    },
+    {
+      "entry": "7.1 Conclusion",
+      "reported_page": "38",
+      "found_pages": [
+        38
+      ],
+      "pass": true
+    },
+    {
+      "entry": "7.2 Future Scope",
+      "reported_page": "39",
+      "found_pages": [
+        39
+      ],
+      "pass": true
+    },
+    {
+      "entry": "References",
+      "reported_page": "40",
+      "found_pages": [
+        40
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.1  Plan view and layer arrangement of the released antenna",
+      "reported_page": "8",
+      "found_pages": [
+        8
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.2  Design and validation sequence used for the project",
+      "reported_page": "10",
+      "found_pages": [
+        10
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.3  Assembled antenna model in HFSS with its principal parts labelled",
+      "reported_page": "12",
+      "found_pages": [
+        12
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.4  Front and side elevations of the layer stack with heights and hardware labelled",
+      "reported_page": "13",
+      "found_pages": [
+        13
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.5  Layer 1, feed-board underside: feed lines, coaxial feeds, mirror cable and stitching vias",
+      "reported_page": "15",
+      "found_pages": [
+        15
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.6  Layer 1, feed-board top: ground plane with the two coupling slots",
+      "reported_page": "17",
+      "found_pages": [
+        17
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.7  Layer 2, patch board: radiating patch printed on the underside",
+      "reported_page": "18",
+      "found_pages": [
+        18
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.8  Layer 3, metasurface board: 3 \u00d7 3 array of rectangular cells",
+      "reported_page": "19",
+      "found_pages": [
+        19
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.9  One corner spacer stack (boards hidden) with its parts labelled",
+      "reported_page": "20",
+      "found_pages": [
+        20
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.10  Port-1 coaxial feed and its transition to the microstrip (close-up)",
+      "reported_page": "21",
+      "found_pages": [
+        21
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 3.11  Simulation domain: air box, radiation boundary and wave ports",
+      "reported_page": "23",
+      "found_pages": [
+        23
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 4.1  Simulated input matching and interport coupling of the released hardware model",
+      "reported_page": "24",
+      "found_pages": [
+        24
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 4.2  Voltage standing wave ratio derived from the simulated two-port network",
+      "reported_page": "25",
+      "found_pages": [
+        25
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 4.3  Peak realized gain and radiation efficiency across n78",
+      "reported_page": "26",
+      "found_pages": [
+        26
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 4.4  Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz",
+      "reported_page": "28",
+      "found_pages": [
+        28
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 4.5  Electric-field parity of the released design at 3.5 GHz",
+      "reported_page": "29",
+      "found_pages": [
+        29
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Figure 4.6  Like-for-like isolation comparison with each compensation feature removed",
+      "reported_page": "29",
+      "found_pages": [
+        29
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 2.1  Relevant published antennas and the present design",
+      "reported_page": "5",
+      "found_pages": [
+        5
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.1  Design requirements and modelling assumptions",
+      "reported_page": "6",
+      "found_pages": [
+        6
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.2  Released antenna dimensions",
+      "reported_page": "9",
+      "found_pages": [
+        9
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.3  Components labelled in Figure 3.3",
+      "reported_page": "12",
+      "found_pages": [
+        12
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.4  Components labelled in Figure 3.4",
+      "reported_page": "13",
+      "found_pages": [
+        13
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.5  Components labelled in Figure 3.5",
+      "reported_page": "15",
+      "found_pages": [
+        15
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.6  Components labelled in Figure 3.6",
+      "reported_page": "17",
+      "found_pages": [
+        17
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.7  Components labelled in Figure 3.7",
+      "reported_page": "18",
+      "found_pages": [
+        18
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.8  Components labelled in Figure 3.8",
+      "reported_page": "19",
+      "found_pages": [
+        19
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.9  Components labelled in Figure 3.9",
+      "reported_page": "20",
+      "found_pages": [
+        20
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.10  Components labelled in Figure 3.10",
+      "reported_page": "22",
+      "found_pages": [
+        22
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 3.11  Components labelled in Figure 3.11",
+      "reported_page": "23",
+      "found_pages": [
+        23
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 4.1  Simulated network response at selected frequencies",
+      "reported_page": "25",
+      "found_pages": [
+        25
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 4.2  Simulated peak gain and radiation efficiency",
+      "reported_page": "27",
+      "found_pages": [
+        27
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 4.3  Feature ablation at the same 6.0 mm port-1 stub",
+      "reported_page": "30",
+      "found_pages": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 4.4  Fixed-geometry mesh and sweep checks",
+      "reported_page": "30",
+      "found_pages": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 4.5  Nineteen tolerance and as-built simulation cases",
+      "reported_page": "31",
+      "found_pages": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 4.6  Reflector trade-offs for the released boards",
+      "reported_page": "32",
+      "found_pages": [
+        32
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 5.1  Project relevance to selected sustainable development goals",
+      "reported_page": "34",
+      "found_pages": [
+        34
+      ],
+      "pass": true
+    },
+    {
+      "entry": "Table 6.1  Complex engineering problem attributes and project evidence",
+      "reported_page": "36",
+      "found_pages": [
+        36
+      ],
+      "pass": true
+    }
+  ],
+  "page_count": 49,
+  "repeating_table_headers": 20,
+  "word_error_fields": false
+}

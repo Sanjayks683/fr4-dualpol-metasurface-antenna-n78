@@ -1,0 +1,196 @@
+{
+  "source": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Professional.docx",
+  "output": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Compact.docx",
+  "source_sha256": "fa12305c7f4433aad5705ced1234202b76841b62fa6d02ea5305a4f8090a57e4",
+  "authored_text_unchanged": true,
+  "native_math_count": 53,
+  "figure_sizes": [
+    {
+      "caption": "Figure 3.1  Plan view and layer arrangement of the released antenna",
+      "old_inches": [
+        5.74,
+        4.57536198600175
+      ],
+      "new_inches": [
+        4.579091207349081,
+        3.65
+      ]
+    },
+    {
+      "caption": "Figure 3.2  Design and validation sequence used for the project",
+      "old_inches": [
+        5.74,
+        2.6342989938757655
+      ],
+      "new_inches": [
+        5.120527121609799,
+        2.35
+      ]
+    },
+    {
+      "caption": "Figure 3.3  Assembled antenna model in HFSS with its principal parts labelled",
+      "old_inches": [
+        5.74,
+        4.325706474190726
+      ],
+      "new_inches": [
+        4.909717847769029,
+        3.7
+      ]
+    },
+    {
+      "caption": "Figure 3.4  Front and side elevations of the layer stack with heights and hardware labelled",
+      "old_inches": [
+        4.472154418197725,
+        4.52755905511811
+      ],
+      "new_inches": [
+        3.6053346456692914,
+        3.65
+      ]
+    },
+    {
+      "caption": "Figure 3.5  Layer 1, feed-board underside: feed lines, coaxial feeds, mirror cable and stitching vias",
+      "old_inches": [
+        4.484402887139107,
+        4.52755905511811
+      ],
+      "new_inches": [
+        3.6647320647419073,
+        3.7
+      ]
+    },
+    {
+      "caption": "Figure 3.6  Layer 1, feed-board top: ground plane with the two coupling slots",
+      "old_inches": [
+        4.290949256342957,
+        4.52755905511811
+      ],
+      "new_inches": [
+        3.50663823272091,
+        3.7
+      ]
+    },
+    {
+      "caption": "Figure 3.7  Layer 2, patch board: radiating patch printed on the underside",
+      "old_inches": [
+        4.290949256342957,
+        4.52755905511811
+      ],
+      "new_inches": [
+        4.833474409448819,
+        5.1
+      ]
+    },
+    {
+      "caption": "Figure 3.8  Layer 3, metasurface board: 3 \u00d7 3 array of rectangular cells",
+      "old_inches": [
+        4.290949256342957,
+        4.52755905511811
+      ],
+      "new_inches": [
+        4.833474409448819,
+        5.1
+      ]
+    },
+    {
+      "caption": "Figure 3.9  One corner spacer stack (boards hidden) with its parts labelled",
+      "old_inches": [
+        2.1703958880139984,
+        4.52755905511811
+      ],
+      "new_inches": [
+        1.725748031496063,
+        3.6
+      ]
+    },
+    {
+      "caption": "Figure 3.10  Port-1 coaxial feed and its transition to the microstrip (close-up)",
+      "old_inches": [
+        5.74,
+        4.426738845144357
+      ],
+      "new_inches": [
+        4.538330052493438,
+        3.5
+      ]
+    },
+    {
+      "caption": "Figure 3.11  Simulation domain: air box, radiation boundary and wave ports",
+      "old_inches": [
+        5.74,
+        3.5017497812773404
+      ],
+      "new_inches": [
+        5.491254374453193,
+        3.35
+      ]
+    },
+    {
+      "caption": "Figure 4.1  Simulated input matching and interport coupling of the released hardware model",
+      "old_inches": [
+        5.74,
+        5.129951881014873
+      ],
+      "new_inches": [
+        4.643513779527559,
+        4.15
+      ]
+    },
+    {
+      "caption": "Figure 4.2  Voltage standing wave ratio derived from the simulated two-port network",
+      "old_inches": [
+        5.74,
+        3.327536089238845
+      ],
+      "new_inches": [
+        5.74,
+        3.327536089238845
+      ]
+    },
+    {
+      "caption": "Figure 4.3  Peak realized gain and radiation efficiency across n78",
+      "old_inches": [
+        5.74,
+        5.129951881014873
+      ],
+      "new_inches": [
+        4.643513779527559,
+        4.15
+      ]
+    },
+    {
+      "caption": "Figure 4.4  Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz",
+      "old_inches": [
+        5.74,
+        5.545893482064742
+      ],
+      "new_inches": [
+        4.761000656167979,
+        4.6
+      ]
+    },
+    {
+      "caption": "Figure 4.5  Electric-field parity of the released design at 3.5 GHz",
+      "old_inches": [
+        5.74,
+        2.4384022309711284
+      ],
+      "new_inches": [
+        5.74,
+        2.4384022309711284
+      ]
+    },
+    {
+      "caption": "Figure 4.6  Like-for-like isolation comparison with each compensation feature removed",
+      "old_inches": [
+        5.74,
+        3.5355074365704287
+      ],
+      "new_inches": [
+        5.74,
+        3.5355074365704287
+      ]
+    }
+  ]
+}

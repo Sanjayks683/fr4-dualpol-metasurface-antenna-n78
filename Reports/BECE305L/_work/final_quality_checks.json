@@ -1,0 +1,33 @@
+{
+  "deliverable": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report.docx",
+  "pages": 33,
+  "technical_tables": 11,
+  "figures_including_template_logo": 9,
+  "reference_count": 14,
+  "checks": {
+    "original_template_unchanged": true,
+    "template_logo_theme_custom_xml_preserved": true,
+    "two_sections_same_template_page_geometry": true,
+    "template_typography": true,
+    "body_line_spacing_one_and_a_half": true,
+    "native_word_contents_present": true,
+    "all_19_figure_table_page_fields_present": true,
+    "sdg_and_complex_attributes_before_conclusion": true,
+    "requested_chapters_in_contents": true,
+    "no_sample_personal_identifiers": true,
+    "personal_metadata_blank": true,
+    "no_unrelated_sample_antenna_results": true,
+    "current_release_results_included": true,
+    "nonconverged_mesh_labelled": true,
+    "simulated_results_identified": true,
+    "tables_repeat_header_and_do_not_split_rows": true,
+    "no_word_field_errors": true,
+    "no_empty_pages": true,
+    "all_pages_rendered": true,
+    "border_visible_on_every_page": true,
+    "word_heading_caption_page_locations_match_final_pdf": true
+  },
+  "heading_page_mismatches": [],
+  "visual_review": "Every page inspected; final small edits changed only pages 2, 17, 27 and 28, which were inspected again. All remaining page pixels match the inspected render.",
+  "sha256": "dd685214bbca8135013773aaccc7c72b58d613785b6bd76ec5d911d56626d70d"
+}

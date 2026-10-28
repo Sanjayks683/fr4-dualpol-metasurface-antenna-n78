@@ -1,0 +1,1427 @@
+{
+  "source": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Final.docx",
+  "sha256": "d6bdffce46ef85b97d1323a363c812edf9719fff6ed6a82b4e288f3d99dd0267",
+  "tables": [
+    [
+      [
+        "Study",
+        "Feed or approach",
+        "Reported band or bandwidth",
+        "Isolation"
+      ],
+      [
+        "Liu et al. [4]",
+        "Differential; mode control",
+        "36%",
+        "53 dB"
+      ],
+      [
+        "Ta et al. [5]",
+        "Differential metasurface",
+        "2.93\u20133.90 GHz",
+        "Over 43 dB"
+      ],
+      [
+        "Chen et al. [6]",
+        "Multiple decoupling methods",
+        "3.3\u20133.8 GHz",
+        "45 dB"
+      ],
+      [
+        "Le Thi et al. [7]",
+        "Crossed slot; HIS",
+        "3.02\u20134.02 GHz",
+        "Over 25 dB"
+      ],
+      [
+        "Guo et al. [9]",
+        "Hybrid single-ended feed",
+        "3.35\u20133.70 GHz; 9.9%",
+        "Over 30 dB"
+      ],
+      [
+        "Zhang et al. [10]",
+        "Single-ended; cross slot; 3 \u00d7 3 metasurface",
+        "3.30\u20134.05 GHz; 20.4%",
+        "Over 32 dB"
+      ],
+      [
+        "Present work",
+        "Single-ended; combined compensation",
+        "20.1% / 25.9%",
+        "54.0 dB simulated"
+      ]
+    ],
+    [
+      [
+        "Quantity",
+        "Requirement or model value"
+      ],
+      [
+        "Service band",
+        "3.3\u20133.8 GHz, 5G NR n78"
+      ],
+      [
+        "Ports",
+        "Two single-ended ports, 50 \u03a9 reference"
+      ],
+      [
+        "Polarization",
+        "Two orthogonal linear polarizations"
+      ],
+      [
+        "Input matching target",
+        "S11 and S22 at or below \u221210 dB throughout n78"
+      ],
+      [
+        "Nominal isolation objective",
+        "At least 40 dB in simulation"
+      ],
+      [
+        "Gain and radiation efficiency aims",
+        "Approximately 8 dBi; above 80%"
+      ],
+      [
+        "Substrate",
+        "FR4, nominal \u03b5r = 4.4, tan\u03b4 = 0.02"
+      ],
+      [
+        "Board thickness and footprint",
+        "0.8 mm each; 70 \u00d7 70 mm"
+      ],
+      [
+        "Assembly gaps",
+        "4.0 mm and 4.5 mm, target tolerance \u00b10.1 mm"
+      ]
+    ],
+    [
+      [
+        "Part or parameter",
+        "Dimension and placement"
+      ],
+      [
+        "Patch",
+        "29.25 \u00d7 27.00 mm; centre x = \u22120.45 mm"
+      ],
+      [
+        "Port-1 H-ended slot",
+        "17.25 \u00d7 1.50 mm; y = \u22126 mm; end arms 2 mm"
+      ],
+      [
+        "Port-2 slot",
+        "21.50 \u00d7 1.50 mm; y = +9 mm"
+      ],
+      [
+        "Microstrip width",
+        "1.53 mm"
+      ],
+      [
+        "Junction-to-slot length, P1 / P2",
+        "9.5 / 5.0 mm"
+      ],
+      [
+        "Open stub, P1 / P2",
+        "6.0 / 3.75 mm"
+      ],
+      [
+        "Port-2 pad",
+        "2.5 \u00d7 1.5 mm"
+      ],
+      [
+        "Metasurface cells and gaps",
+        "3 \u00d7 3 cells; 9.0 \u00d7 9.5 mm; gaps 0.5 mm"
+      ],
+      [
+        "Coax dimensions",
+        "Outer diameter 2.2 mm; dielectric 1.68 mm; pin 0.51 mm"
+      ],
+      [
+        "Launch and stitching",
+        "Shield-to-trace gap 1 mm; via diameter 0.6 mm; pitch 4 mm"
+      ],
+      [
+        "Mirror conductor",
+        "Diameter 2.2 mm; length 35.5 mm; x = 10.5 to 46 mm, y = \u22126 mm"
+      ],
+      [
+        "Ground strips",
+        "3.0 mm wide"
+      ],
+      [
+        "Ground\u2013patch / upper air gap",
+        "4.0 / 4.5 mm"
+      ],
+      [
+        "Board-stack height",
+        "10.9 mm; connectors and hardware extend beyond it"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Metasurface board",
+        "Substrate_MS",
+        "FR4, \u03b5r 4.4, tan \u03b4 0.02",
+        "70 \u00d7 70 \u00d7 0.8 mm; z = 9.3\u201310.1 mm"
+      ],
+      [
+        "B",
+        "Metasurface cells (3 \u00d7 3)",
+        "MS_Cell_0_0 \u2026 MS_Cell_2_2",
+        "Copper sheet, 35 \u00b5m",
+        "Printed on the underside of A; see Fig. 3.8"
+      ],
+      [
+        "C",
+        "Patch board",
+        "Substrate_Patch",
+        "FR4",
+        "70 \u00d7 70 \u00d7 0.8 mm; z = 4.0\u20134.8 mm"
+      ],
+      [
+        "D",
+        "Radiating patch",
+        "Radiating_Patch",
+        "Copper sheet, 35 \u00b5m",
+        "29.25 \u00d7 27.0 mm on the underside of C"
+      ],
+      [
+        "E",
+        "Feed board",
+        "Substrate_Feed",
+        "FR4",
+        "70 \u00d7 70 \u00d7 0.8 mm; z = \u22120.8\u20130 mm"
+      ],
+      [
+        "F",
+        "Ground plane with two coupling slots",
+        "Ground_Plane",
+        "Copper sheet, 35 \u00b5m",
+        "Top face of E (z = 0); see Fig. 3.6"
+      ],
+      [
+        "G",
+        "Port-1 semi-rigid coax",
+        "Port1_Coax_Shield, Port1_Coax_PTFE, Port1_Coax_Pin",
+        "Copper, PTFE, copper",
+        "Along y = \u22126 mm from x = \u221245 mm"
+      ],
+      [
+        "H",
+        "Port-2 semi-rigid coax",
+        "Port2_Coax_Shield, Port2_Coax_PTFE, Port2_Coax_Pin",
+        "Copper, PTFE, copper",
+        "Along x = 0 from y = +45 mm"
+      ],
+      [
+        "I",
+        "Passive mirror cable",
+        "Dummy_Coax_Shield",
+        "Copper rod",
+        "Mirror of G about x = 0; no pin, no port"
+      ],
+      [
+        "J",
+        "Corner spacer stacks (4)",
+        "Spacer_1 \u2026 Spacer_4",
+        "Nylon PA66 (\u03b5r 3.2)",
+        "At (\u00b131, \u00b131) mm; see Fig. 3.9"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Metasurface board",
+        "Substrate_MS",
+        "FR4",
+        "z = 9.3\u201310.1 mm"
+      ],
+      [
+        "B",
+        "Metasurface cells",
+        "MS_Cell_0_0 \u2026 2_2",
+        "Copper",
+        "Underside of A, z = 9.3 mm"
+      ],
+      [
+        "C",
+        "Patch board",
+        "Substrate_Patch",
+        "FR4",
+        "z = 4.0\u20134.8 mm"
+      ],
+      [
+        "D",
+        "Radiating patch",
+        "Radiating_Patch",
+        "Copper",
+        "Underside of C, z = 4.0 mm"
+      ],
+      [
+        "E",
+        "Feed board",
+        "Substrate_Feed",
+        "FR4",
+        "z = \u22120.8\u20130 mm"
+      ],
+      [
+        "F",
+        "Ground plane",
+        "Ground_Plane",
+        "Copper",
+        "Top of E, z = 0"
+      ],
+      [
+        "G",
+        "Port-1 microstrip",
+        "FeedLine_Port1",
+        "Copper",
+        "Underside of E, z = \u22120.8 mm"
+      ],
+      [
+        "N",
+        "Port-2 microstrip",
+        "FeedLine_Port2",
+        "Copper",
+        "Underside of E, z = \u22120.8 mm"
+      ],
+      [
+        "H",
+        "Port-1 coax",
+        "Port1_Coax_Shield",
+        "Copper",
+        "2.2 mm square shield, z = \u22123.0 to \u22120.8 mm"
+      ],
+      [
+        "I",
+        "Port-2 coax",
+        "Port2_Coax_Shield",
+        "Copper",
+        "Seen end-on in (a), along y in (b)"
+      ],
+      [
+        "J",
+        "Mirror cable",
+        "Dummy_Coax_Shield",
+        "Copper",
+        "x = +10.5 to +46 mm, y = \u22126 mm; behind H in (b)"
+      ],
+      [
+        "K",
+        "Nylon spacers (lower 4.0 mm, upper 4.5 mm)",
+        "Spacer_1 \u2026 Spacer_4",
+        "Nylon PA66",
+        "Set the two air gaps"
+      ],
+      [
+        "L",
+        "M3 screw head",
+        "Part of Spacer_k",
+        "Nylon PA66",
+        "z = 10.1\u201312.5 mm"
+      ],
+      [
+        "M",
+        "M3 nut",
+        "Part of Spacer_k",
+        "Nylon PA66",
+        "z = \u22123.2 to \u22120.8 mm"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Feed board",
+        "Substrate_Feed",
+        "FR4, 0.8 mm",
+        "70 \u00d7 70 mm, centred on the origin"
+      ],
+      [
+        "B",
+        "Port-1 microstrip line",
+        "FeedLine_Port1",
+        "Copper, 1.53 mm wide (50 \u03a9)",
+        "y = \u22126 mm, x = \u22129.5 to 0 mm"
+      ],
+      [
+        "C",
+        "Port-1 open stub (same copper as B)",
+        "FeedLine_Port1",
+        "Copper",
+        "6.0 mm beyond the slot-1 centre"
+      ],
+      [
+        "D",
+        "Port-2 launch pad",
+        "FeedLine_Port2",
+        "Copper",
+        "2.5 \u00d7 1.5 mm at the line start"
+      ],
+      [
+        "E",
+        "Port-2 microstrip line",
+        "FeedLine_Port2",
+        "Copper, 1.53 mm wide",
+        "x = 0, y = 14.0 to 9.0 mm"
+      ],
+      [
+        "F",
+        "Port-2 open stub",
+        "FeedLine_Port2",
+        "Copper",
+        "3.75 mm beyond the slot-2 centre"
+      ],
+      [
+        "G",
+        "Port-1 coax shield on its ground strip",
+        "Port1_Coax_Shield",
+        "Copper",
+        "3 mm strip, ends 1 mm before B"
+      ],
+      [
+        "H",
+        "Port-2 coax shield on its ground strip",
+        "Port2_Coax_Shield",
+        "Copper",
+        "3 mm strip, ends 1 mm before D"
+      ],
+      [
+        "I",
+        "Mirror-cable shield on its own strip",
+        "Dummy_Coax_Shield",
+        "Copper",
+        "Mirror of G about x = 0"
+      ],
+      [
+        "J1\u2013J6",
+        "Port-1 stitching vias",
+        "Port1_Via_1 \u2026 Port1_Via_6",
+        "Copper, 0.6 mm",
+        "Every 4 mm, x = \u221211.1 to \u221231.1 mm"
+      ],
+      [
+        "K1\u2013K5",
+        "Port-2 stitching vias",
+        "Port2_Via_1 \u2026 Port2_Via_5",
+        "Copper, 0.6 mm",
+        "Every 4 mm, y = 15.6 to 31.6 mm"
+      ],
+      [
+        "L1\u2013L6",
+        "Mirror-cable stitching vias",
+        "Dummy_Via_1 \u2026 Dummy_Via_6",
+        "Copper, 0.6 mm",
+        "Every 4 mm, x = 11.1 to 31.1 mm"
+      ],
+      [
+        "M",
+        "Spacer clearance holes (4)",
+        "Cut from Substrate_Feed",
+        "\u2014",
+        "At (\u00b131, \u00b131) mm"
+      ],
+      [
+        "N",
+        "Port-1 pin-to-line junction",
+        "Port1_Coax_Pin (riser)",
+        "Copper, 0.51 mm pin",
+        "Pin bends up onto B at x = \u22129.5 mm"
+      ],
+      [
+        "O",
+        "Port-2 pin-to-line junction",
+        "Port2_Coax_Pin (riser)",
+        "Copper, 0.51 mm pin",
+        "Pin bends up onto D at y = 14 mm"
+      ],
+      [
+        "P",
+        "Wave port 1 (excitation)",
+        "Port1 (coax end face)",
+        "\u2014",
+        "x = \u221245 mm, 10 mm outside the board"
+      ],
+      [
+        "Q",
+        "Wave port 2 (excitation)",
+        "Port2 (coax end face)",
+        "\u2014",
+        "y = +45 mm, 10 mm outside the board"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Ground plane",
+        "Ground_Plane",
+        "Copper 35 \u00b5m, 1 \u00b5m roughness",
+        "70 \u00d7 70 mm at z = 0"
+      ],
+      [
+        "B",
+        "Slot 1 (port 1, H-shaped)",
+        "Cut from Ground_Plane",
+        "\u2014",
+        "17.25 \u00d7 1.5 mm along y, centre (0, \u22126) mm"
+      ],
+      [
+        "C",
+        "Slot-1 end arms",
+        "Cut from Ground_Plane",
+        "\u2014",
+        "2 mm arms at both ends; add coupling without length"
+      ],
+      [
+        "D",
+        "Slot 2 (port 2)",
+        "Cut from Ground_Plane",
+        "\u2014",
+        "21.5 \u00d7 1.5 mm along x, centre (0, +9) mm"
+      ],
+      [
+        "E",
+        "Spacer clearance holes (4)",
+        "Cut from Ground_Plane",
+        "\u2014",
+        "At (\u00b131, \u00b131) mm"
+      ],
+      [
+        "F",
+        "Feed-board FR4 seen through the openings",
+        "Substrate_Feed",
+        "FR4",
+        "\u2014"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Patch board",
+        "Substrate_Patch",
+        "FR4, 0.8 mm",
+        "70 \u00d7 70 mm, z = 4.0\u20134.8 mm"
+      ],
+      [
+        "B",
+        "Radiating patch",
+        "Radiating_Patch",
+        "Copper 35 \u00b5m",
+        "29.25 (x) \u00d7 27.0 (y) mm, centre (\u22120.45, 0) mm"
+      ],
+      [
+        "C",
+        "Spacer clearance holes (4)",
+        "Cut from Substrate_Patch",
+        "\u2014",
+        "At (\u00b131, \u00b131) mm"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Metasurface board",
+        "Substrate_MS",
+        "FR4, 0.8 mm",
+        "70 \u00d7 70 mm, z = 9.3\u201310.1 mm"
+      ],
+      [
+        "B / M1\u2013M9",
+        "Metasurface cells (9)",
+        "MS_Cell_0_2, 1_2, 2_2, 0_1, 1_1, 2_1, 0_0, 1_0, 2_0",
+        "Copper 35 \u00b5m",
+        "9.0 (x) \u00d7 9.5 (y) mm each; M1\u2013M9 run row by row from +y"
+      ],
+      [
+        "C",
+        "Spacer clearance holes (4)",
+        "Cut from Substrate_MS",
+        "\u2014",
+        "At (\u00b131, \u00b131) mm"
+      ],
+      [
+        "D",
+        "Inter-cell gap",
+        "\u2014",
+        "\u2014",
+        "0.5 mm; array 28.0 \u00d7 29.5 mm, centred on the origin"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "M3 screw head",
+        "Spacer_1 (united stack)",
+        "Nylon PA66",
+        "Above the metasurface board, 2.4 mm"
+      ],
+      [
+        "B",
+        "Upper spacer",
+        "Spacer_1",
+        "Nylon PA66",
+        "4.5 mm, patch board to metasurface board"
+      ],
+      [
+        "C",
+        "Lower spacer",
+        "Spacer_1",
+        "Nylon PA66",
+        "4.0 mm, feed board to patch board"
+      ],
+      [
+        "D",
+        "M3 nut",
+        "Spacer_1",
+        "Nylon PA66",
+        "Below the feed board, 2.4 mm"
+      ],
+      [
+        "E",
+        "Screw shank in the metasurface-board hole",
+        "Spacer_1",
+        "Nylon PA66, 3 mm",
+        "z = 9.3\u201310.1 mm"
+      ],
+      [
+        "F",
+        "Screw shank in the patch-board hole",
+        "Spacer_1",
+        "Nylon PA66, 3 mm",
+        "z = 4.0\u20134.8 mm"
+      ],
+      [
+        "G",
+        "Screw shank in the feed-board hole",
+        "Spacer_1",
+        "Nylon PA66, 3 mm",
+        "z = \u22120.8\u20130 mm"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Coax outer shield",
+        "Port1_Coax_Shield",
+        "Copper (2.2 mm square model of 0.086 in cable)",
+        "Ends 1 mm before the line"
+      ],
+      [
+        "B",
+        "PTFE dielectric",
+        "Port1_Coax_PTFE",
+        "PTFE, \u03b5r 2.1, 1.68 mm",
+        "Inside A, ~49 \u03a9 line"
+      ],
+      [
+        "C",
+        "Centre pin",
+        "Port1_Coax_Pin",
+        "Copper, 0.51 mm",
+        "Runs to x = \u22129.0 mm"
+      ],
+      [
+        "D",
+        "Pin riser (bend-up)",
+        "Port1_Coax_Pin (united)",
+        "Copper",
+        "~1 nH; compensated by the 9.5 mm line"
+      ],
+      [
+        "E",
+        "Microstrip start",
+        "FeedLine_Port1",
+        "Copper, 1.53 mm",
+        "Underside of the feed board"
+      ],
+      [
+        "F",
+        "Stitching vias",
+        "Port1_Via_1 \u2026 _6",
+        "Copper, 0.6 mm, 4 mm pitch",
+        "Tie the shield strip to the ground plane"
+      ],
+      [
+        "G",
+        "Ground strip (top face of the shield)",
+        "Port1_Coax_Shield",
+        "Copper, 3 mm wide",
+        "Soldered to the shield"
+      ]
+    ],
+    [
+      [
+        "Label",
+        "Component",
+        "HFSS object",
+        "Material",
+        "Size and position"
+      ],
+      [
+        "A",
+        "Air box (solution region)",
+        "Air_Box",
+        "Vacuum",
+        "124 \u00d7 124 \u00d7 64.9 mm"
+      ],
+      [
+        "B",
+        "Radiation boundary on all six faces",
+        "Rad_Boundary",
+        "\u2014",
+        "27 mm (\u2265 \u03bb/4 at 2.8 GHz) from the antenna"
+      ],
+      [
+        "C",
+        "Wave port 1",
+        "Port1",
+        "\u2014",
+        "Coax end face at x = \u221245 mm"
+      ],
+      [
+        "D",
+        "Wave port 2 (seen end-on)",
+        "Port2",
+        "\u2014",
+        "Coax end face at y = +45 mm"
+      ],
+      [
+        "E",
+        "Antenna (Figs. 3.3\u20133.10)",
+        "All other objects",
+        "\u2014",
+        "Copper sheets: Finite Conductivity, 35 \u00b5m, 1 \u00b5m"
+      ]
+    ],
+    [
+      [
+        "Frequency GHz",
+        "S11 dB",
+        "S22 dB",
+        "Isolation dB"
+      ],
+      [
+        "3.3",
+        "-12.32",
+        "-13.85",
+        "56.00"
+      ],
+      [
+        "3.4",
+        "-13.56",
+        "-16.92",
+        "54.09"
+      ],
+      [
+        "3.5",
+        "-13.64",
+        "-17.59",
+        "54.18"
+      ],
+      [
+        "3.6",
+        "-13.28",
+        "-17.74",
+        "54.98"
+      ],
+      [
+        "3.7",
+        "-12.68",
+        "-18.60",
+        "55.73"
+      ],
+      [
+        "3.8",
+        "-11.71",
+        "-19.42",
+        "56.54"
+      ]
+    ],
+    [
+      [
+        "Frequency GHz",
+        "P1 gain dBi",
+        "P2 gain dBi",
+        "P1 efficiency %",
+        "P2 efficiency %"
+      ],
+      [
+        "3.3",
+        "8.10",
+        "7.66",
+        "87.6",
+        "87.3"
+      ],
+      [
+        "3.4",
+        "8.40",
+        "8.08",
+        "89.2",
+        "88.9"
+      ],
+      [
+        "3.5",
+        "8.55",
+        "8.38",
+        "89.6",
+        "89.9"
+      ],
+      [
+        "3.6",
+        "8.61",
+        "8.60",
+        "89.1",
+        "90.2"
+      ],
+      [
+        "3.7",
+        "8.60",
+        "8.73",
+        "87.9",
+        "90.1"
+      ],
+      [
+        "3.8",
+        "8.52",
+        "8.77",
+        "86.2",
+        "89.7"
+      ]
+    ],
+    [
+      [
+        "Mirror",
+        "Offset",
+        "Worst S11 / S22 dB",
+        "Minimum isolation dB"
+      ],
+      [
+        "No",
+        "No",
+        "\u221211.60 / \u221214.03",
+        "45.76"
+      ],
+      [
+        "Yes",
+        "No",
+        "\u221211.77 / \u221213.97",
+        "48.26"
+      ],
+      [
+        "No",
+        "Yes",
+        "\u221211.54 / \u221213.97",
+        "47.72"
+      ],
+      [
+        "Yes",
+        "Yes",
+        "\u221211.71 / \u221213.85",
+        "53.96"
+      ]
+    ],
+    [
+      [
+        "Check",
+        "Elements",
+        "Worst isolation",
+        "Status"
+      ],
+      [
+        "Release setting",
+        "43,388",
+        "53.96 dB",
+        "Converged"
+      ],
+      [
+        "Separate nominal run",
+        "43,388",
+        "53.99 dB",
+        "Converged"
+      ],
+      [
+        "\u0394S target 0.0025",
+        "46,367",
+        "53.24 dB",
+        "Converged"
+      ],
+      [
+        "Three converged passes",
+        "46,367",
+        "53.24 dB",
+        "Converged; same mesh"
+      ],
+      [
+        "30% refinement path",
+        "45,427",
+        "55.42 dB",
+        "Not converged at pass cap"
+      ],
+      [
+        "Direct frequency check",
+        "Same mesh",
+        "Within 0.03 dB of interpolation",
+        "Checked frequencies only"
+      ]
+    ],
+    [
+      [
+        "Case",
+        "Worst S11 dB",
+        "Worst S22 dB",
+        "Minimum isolation dB"
+      ],
+      [
+        "Ground\u2013patch gap 3.75 mm",
+        "-10.69",
+        "-12.87",
+        "53.65"
+      ],
+      [
+        "Ground\u2013patch gap 4.25 mm",
+        "-11.06",
+        "-14.94",
+        "54.05"
+      ],
+      [
+        "Patch offset \u22120.30 mm",
+        "-11.74",
+        "-13.90",
+        "54.45"
+      ],
+      [
+        "Patch offset \u22120.60 mm",
+        "-11.68",
+        "-13.83",
+        "54.36"
+      ],
+      [
+        "Gap 3.75 mm; offset \u22120.30 mm",
+        "-10.74",
+        "-12.88",
+        "53.30"
+      ],
+      [
+        "Gap 3.75 mm; offset \u22120.60 mm",
+        "-10.80",
+        "-12.89",
+        "52.81"
+      ],
+      [
+        "FR4 \u03b5r = 4.2",
+        "-10.85",
+        "-13.37",
+        "55.09"
+      ],
+      [
+        "FR4 \u03b5r = 4.6",
+        "-11.77",
+        "-14.18",
+        "53.87"
+      ],
+      [
+        "Gap 3.75 mm; \u03b5r = 4.2",
+        "-10.68",
+        "-12.53",
+        "54.26"
+      ],
+      [
+        "Gap 4.25 mm; \u03b5r = 4.6",
+        "-11.10",
+        "-15.40",
+        "53.94"
+      ],
+      [
+        "Metasurface x shift 0.5 mm",
+        "-11.64",
+        "-13.82",
+        "52.20"
+      ],
+      [
+        "Round conductors and solder fillets",
+        "-11.72",
+        "-13.84",
+        "50.59"
+      ],
+      [
+        "Upper air gap 4.25 mm",
+        "-11.24",
+        "-13.72",
+        "54.75"
+      ],
+      [
+        "Upper air gap 4.75 mm",
+        "-12.17",
+        "-13.94",
+        "55.12"
+      ],
+      [
+        "Rod inner end 1.0 mm further out",
+        "-11.71",
+        "-13.89",
+        "56.19"
+      ],
+      [
+        "Rod inner end 0.5 mm closer",
+        "-11.74",
+        "-13.95",
+        "54.36"
+      ],
+      [
+        "Rod lateral shift 0.3 mm",
+        "-11.74",
+        "-13.89",
+        "53.35"
+      ],
+      [
+        "Gap 3.75 mm; \u03b5r = 4.2; upper gap 4.25 mm",
+        "-10.24",
+        "-12.45",
+        "54.62"
+      ],
+      [
+        "Gap 3.75 mm; \u03b5r = 4.2; upper gap 4.75 mm",
+        "-10.99",
+        "-12.58",
+        "52.19"
+      ]
+    ],
+    [
+      [
+        "Quantity",
+        "Unbacked",
+        "10 mm plate spacing",
+        "15 mm plate spacing"
+      ],
+      [
+        "Minimum isolation",
+        "54.0 dB",
+        "42.7 dB",
+        "48.1 dB"
+      ],
+      [
+        "Peak gain, both ports",
+        "7.66\u20138.77 dBi",
+        "8.03\u20138.83 dBi",
+        "8.26\u20139.26 dBi"
+      ],
+      [
+        "Front-to-back ratio",
+        "9.6\u201313.3 dB",
+        "18.3\u201327.5 dB",
+        "17.8\u201330.7 dB"
+      ],
+      [
+        "Worst local beam XPD",
+        "19.4 dB",
+        "11.4 dB",
+        "13.5 dB"
+      ],
+      [
+        "Stack plus plate spacing",
+        "10.9 mm",
+        "20.9 mm",
+        "25.9 mm"
+      ]
+    ],
+    [
+      [
+        "Goal and target",
+        "Engineering connection",
+        "Evidence and limitation"
+      ],
+      [
+        "SDG 9 Industry Innovation and Infrastructure; target 9.5",
+        "Research on a single-ended n78 antenna using familiar PCB processes.",
+        "Simulation, controlled feature comparison and reproducible board files. Network deployment and affordability are not measured."
+      ],
+      [
+        "SDG 7 Affordable and Clean Energy; target 7.3",
+        "Reduce RF feed loss through short FR4 lines and air-facing radiators.",
+        "Simulated radiation efficiency 86\u201390%. No claim of measured whole-network energy savings."
+      ],
+      [
+        "SDG 12 Responsible Consumption and Production; targets 12.2 and 12.5",
+        "Use a replaceable board stack, reuse viable prototype parts and plan responsible disposal.",
+        "Modular artwork and parts list are available. Material savings, recyclability and lifecycle impact have not been quantified."
+      ]
+    ],
+    [
+      [
+        "Attribute",
+        "Application to this project",
+        "Assessment"
+      ],
+      [
+        "WP1 Depth of knowledge",
+        "Electromagnetic boundary conditions, aperture coupling, transmission lines and embedded-port radiation must be considered together.",
+        "Strong: first-principles estimates are checked by full-wave solutions."
+      ],
+      [
+        "WP2 Conflicting requirements",
+        "Bandwidth, isolation, gain, loss, height, cost and assembly accuracy compete.",
+        "Strong: stub and reflector decisions show explicit trade-offs."
+      ],
+      [
+        "WP3 Depth of analysis",
+        "Residual coupling is not resolved by an isolated-patch formula; suitable feed, field and numerical models are needed.",
+        "Strong: parametric tuning, feature ablation and mesh checks."
+      ],
+      [
+        "WP4 Unfamiliar issues",
+        "Small feed asymmetries and numerical error matter at coupling levels around \u221254 dB.",
+        "Strong within the course project: saved-setup verification and direct-sweep checks."
+      ],
+      [
+        "WP5 Limits of codes",
+        "A service-band allocation or PCB process rule does not prescribe a geometry that meets the coupled RF targets.",
+        "Applicable to design synthesis; manufacturing and safety rules still apply."
+      ],
+      [
+        "WP6 Stakeholders and disciplines",
+        "The proposed build links antenna design, PCB manufacture, mechanical assembly and laboratory measurement.",
+        "Partial: practical needs are considered; broad stakeholder collaboration is not yet documented."
+      ],
+      [
+        "WP7 Interdependence",
+        "Patch, slots, feed launch, metasurface, gaps, supports and test cables interact.",
+        "Strong: one component change can alter several performance measures."
+      ]
+    ]
+  ],
+  "math": [
+    "S21",
+    "S11",
+    "S22",
+    "\u03b5r",
+    "tan\u03b4",
+    "\u03bb0",
+    "\u03bb0=cf0",
+    "W=c2f02\u03b5r+1",
+    "\u03b5eff=\u03b5r+12+\u03b5r-121+12hW-12",
+    "c",
+    "f0",
+    "\u03b5r",
+    "h",
+    "\u03b5eff",
+    "\u0394Lh=0.412\u03b5eff+0.3Wh+0.264\u03b5eff-0.258Wh+0.8",
+    "L=c2f0\u03b5eff-2\u0394L",
+    "\u0393",
+    "SiidB=20\u2009log10\u2009\u0393",
+    "VSWR=1+\u03931-\u0393",
+    "FBW%=200fH-fLfH+fL",
+    "-20\u2009log10\u2009S21",
+    "x",
+    "y",
+    "y",
+    "x",
+    "y",
+    "y",
+    "x",
+    "y",
+    "x",
+    "\u0394S",
+    "\u03b5r",
+    "S11",
+    "S22",
+    "x",
+    "Ez2",
+    "S11",
+    "S22",
+    "\u0394S",
+    "S21",
+    "\u0394S",
+    "\u0394S",
+    "\u0394S",
+    "S11",
+    "S22",
+    "\u03b5r",
+    "\u03b5r",
+    "\u03b5r",
+    "\u03b5r",
+    "\u03b5r",
+    "\u03b5r",
+    "\u03b5r",
+    "5\u00d710-7"
+  ],
+  "images": [
+    {
+      "relationship": "media/image1.emf",
+      "extent": {
+        "cx": "3672840",
+        "cy": "1224280"
+      },
+      "alt": {
+        "id": "366602504",
+        "name": "Picture 1"
+      }
+    },
+    {
+      "relationship": "media/image2.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "4183711"
+      },
+      "alt": {
+        "id": "366602505",
+        "name": "Picture 366602505",
+        "descr": "Plan view and layer arrangement of the released antenna"
+      }
+    },
+    {
+      "relationship": "media/image3.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "2408803"
+      },
+      "alt": {
+        "id": "366602506",
+        "name": "Picture 366602506",
+        "descr": "Design and validation sequence used for the project"
+      }
+    },
+    {
+      "relationship": "media/image4.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "3955426"
+      },
+      "alt": {
+        "id": "366602513",
+        "name": "Picture 366602513",
+        "descr": "Assembled antenna model in HFSS with its principal parts labelled"
+      }
+    },
+    {
+      "relationship": "media/image5.png",
+      "extent": {
+        "cx": "4089338",
+        "cy": "4140000"
+      },
+      "alt": {
+        "id": "366602514",
+        "name": "Picture 366602514",
+        "descr": "Front and side elevations of the layer stack with heights and hardware labelled"
+      }
+    },
+    {
+      "relationship": "media/image6.png",
+      "extent": {
+        "cx": "4100538",
+        "cy": "4140000"
+      },
+      "alt": {
+        "id": "366602515",
+        "name": "Picture 366602515",
+        "descr": "Layer 1, feed-board underside: feed lines, coaxial feeds, mirror cable and stitching vias"
+      }
+    },
+    {
+      "relationship": "media/image7.png",
+      "extent": {
+        "cx": "3923644",
+        "cy": "4140000"
+      },
+      "alt": {
+        "id": "366602516",
+        "name": "Picture 366602516",
+        "descr": "Layer 1, feed-board top: ground plane with the two coupling slots"
+      }
+    },
+    {
+      "relationship": "media/image8.png",
+      "extent": {
+        "cx": "3923644",
+        "cy": "4140000"
+      },
+      "alt": {
+        "id": "366602517",
+        "name": "Picture 366602517",
+        "descr": "Layer 2, patch board: radiating patch printed on the underside"
+      }
+    },
+    {
+      "relationship": "media/image9.png",
+      "extent": {
+        "cx": "3923644",
+        "cy": "4140000"
+      },
+      "alt": {
+        "id": "366602518",
+        "name": "Picture 366602518",
+        "descr": "Layer 3, metasurface board: 3 \u00d7 3 array of rectangular cells"
+      }
+    },
+    {
+      "relationship": "media/image10.png",
+      "extent": {
+        "cx": "1984610",
+        "cy": "4140000"
+      },
+      "alt": {
+        "id": "366602519",
+        "name": "Picture 366602519",
+        "descr": "One corner spacer stack (boards hidden) with its parts labelled"
+      }
+    },
+    {
+      "relationship": "media/image11.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "4047810"
+      },
+      "alt": {
+        "id": "366602520",
+        "name": "Picture 366602520",
+        "descr": "Port-1 coaxial feed and its transition to the microstrip (close-up)"
+      }
+    },
+    {
+      "relationship": "media/image12.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "3202000"
+      },
+      "alt": {
+        "id": "366602521",
+        "name": "Picture 366602521",
+        "descr": "Simulation domain: air box, radiation boundary and wave ports"
+      }
+    },
+    {
+      "relationship": "media/image13.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "4690828"
+      },
+      "alt": {
+        "id": "366602507",
+        "name": "Picture 366602507",
+        "descr": "Simulated input matching and interport coupling of the released hardware model"
+      }
+    },
+    {
+      "relationship": "media/image14.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "3042699"
+      },
+      "alt": {
+        "id": "366602508",
+        "name": "Picture 366602508",
+        "descr": "Voltage standing wave ratio derived from the simulated two-port network"
+      }
+    },
+    {
+      "relationship": "media/image15.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "4690828"
+      },
+      "alt": {
+        "id": "366602509",
+        "name": "Picture 366602509",
+        "descr": "Peak realized gain and radiation efficiency across n78"
+      }
+    },
+    {
+      "relationship": "media/image16.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "5071165"
+      },
+      "alt": {
+        "id": "366602510",
+        "name": "Picture 366602510",
+        "descr": "Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz"
+      }
+    },
+    {
+      "relationship": "media/image17.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "2229675"
+      },
+      "alt": {
+        "id": "366602511",
+        "name": "Picture 366602511",
+        "descr": "Electric-field parity of the released design at 3.5 GHz"
+      }
+    },
+    {
+      "relationship": "media/image18.png",
+      "extent": {
+        "cx": "5248656",
+        "cy": "3232868"
+      },
+      "alt": {
+        "id": "366602512",
+        "name": "Picture 366602512",
+        "descr": "Like-for-like isolation comparison with each compensation feature removed"
+      }
+    }
+  ],
+  "sections": [
+    "<w:sectPr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:cx=\"http://schemas.microsoft.com/office/drawing/2014/chartex\" xmlns:cx1=\"http://schemas.microsoft.com/office/drawing/2015/9/8/chartex\" xmlns:cx2=\"http://schemas.microsoft.com/office/drawing/2015/10/21/chartex\" xmlns:cx3=\"http://schemas.microsoft.com/office/drawing/2016/5/9/chartex\" xmlns:cx4=\"http://schemas.microsoft.com/office/drawing/2016/5/10/chartex\" xmlns:cx5=\"http://schemas.microsoft.com/office/drawing/2016/5/11/chartex\" xmlns:cx6=\"http://schemas.microsoft.com/office/drawing/2016/5/12/chartex\" xmlns:cx7=\"http://schemas.microsoft.com/office/drawing/2016/5/13/chartex\" xmlns:cx8=\"http://schemas.microsoft.com/office/drawing/2016/5/14/chartex\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:aink=\"http://schemas.microsoft.com/office/drawing/2016/ink\" xmlns:am3d=\"http://schemas.microsoft.com/office/drawing/2017/model3d\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:oel=\"http://schemas.microsoft.com/office/2019/extlst\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" w:rsidR=\"000C18D2\" w:rsidSect=\"005060B8\"><w:footerReference w:type=\"default\" r:id=\"rId9\"/><w:pgSz w:w=\"11909\" w:h=\"16834\"/><w:pgMar w:top=\"1440\" w:right=\"1800\" w:bottom=\"1440\" w:left=\"1800\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/><w:pgBorders w:offsetFrom=\"page\"><w:top w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/><w:left w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/><w:bottom w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/><w:right w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/></w:pgBorders><w:pgNumType w:fmt=\"lowerRoman\" w:start=\"1\"/><w:cols w:space=\"720\"/><w:titlePg/><w:docGrid w:linePitch=\"360\"/></w:sectPr>",
+    "<w:sectPr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:cx=\"http://schemas.microsoft.com/office/drawing/2014/chartex\" xmlns:cx1=\"http://schemas.microsoft.com/office/drawing/2015/9/8/chartex\" xmlns:cx2=\"http://schemas.microsoft.com/office/drawing/2015/10/21/chartex\" xmlns:cx3=\"http://schemas.microsoft.com/office/drawing/2016/5/9/chartex\" xmlns:cx4=\"http://schemas.microsoft.com/office/drawing/2016/5/10/chartex\" xmlns:cx5=\"http://schemas.microsoft.com/office/drawing/2016/5/11/chartex\" xmlns:cx6=\"http://schemas.microsoft.com/office/drawing/2016/5/12/chartex\" xmlns:cx7=\"http://schemas.microsoft.com/office/drawing/2016/5/13/chartex\" xmlns:cx8=\"http://schemas.microsoft.com/office/drawing/2016/5/14/chartex\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:aink=\"http://schemas.microsoft.com/office/drawing/2016/ink\" xmlns:am3d=\"http://schemas.microsoft.com/office/drawing/2017/model3d\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:oel=\"http://schemas.microsoft.com/office/2019/extlst\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\" xmlns:w16cid=\"http://schemas.microsoft.com/office/word/2016/wordml/cid\" xmlns:w16=\"http://schemas.microsoft.com/office/word/2018/wordml\" xmlns:w16du=\"http://schemas.microsoft.com/office/word/2023/wordml/word16du\" xmlns:w16sdtdh=\"http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash\" xmlns:w16sdtfl=\"http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock\" xmlns:w16se=\"http://schemas.microsoft.com/office/word/2015/wordml/symex\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" w:rsidR=\"000C18D2\" w:rsidSect=\"005060B8\"><w:footerReference w:type=\"default\" r:id=\"rId27\"/><w:pgSz w:w=\"11909\" w:h=\"16834\"/><w:pgMar w:top=\"1440\" w:right=\"1800\" w:bottom=\"1440\" w:left=\"1800\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/><w:pgBorders w:offsetFrom=\"page\"><w:top w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/><w:left w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/><w:bottom w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/><w:right w:val=\"thinThickThinMediumGap\" w:sz=\"24\" w:space=\"24\" w:color=\"000000\"/></w:pgBorders><w:pgNumType w:start=\"1\"/><w:cols w:space=\"720\"/><w:docGrid w:linePitch=\"360\"/></w:sectPr>"
+  ],
+  "tracked_insertions": 0,
+  "tracked_deletions": 0,
+  "comments_file": false,
+  "broken_fields": []
+}

@@ -1,0 +1,585 @@
+[
+ {
+  "key": "assembly",
+  "caption": "Assembled antenna model in HFSS with its principal parts labelled",
+  "image": "fig_assembly.png",
+  "rows": [
+   [
+    "A",
+    "Metasurface board",
+    "Substrate_MS",
+    "FR4, εr 4.4, tan δ 0.02",
+    "70 × 70 × 0.8 mm; z = 9.3–10.1 mm"
+   ],
+   [
+    "B",
+    "Metasurface cells (3 × 3)",
+    "MS_Cell_0_0 … MS_Cell_2_2",
+    "Copper sheet, 35 µm",
+    "Printed on the underside of A; see Fig. 3.8"
+   ],
+   [
+    "C",
+    "Patch board",
+    "Substrate_Patch",
+    "FR4",
+    "70 × 70 × 0.8 mm; z = 4.0–4.8 mm"
+   ],
+   [
+    "D",
+    "Radiating patch",
+    "Radiating_Patch",
+    "Copper sheet, 35 µm",
+    "29.25 × 27.0 mm on the underside of C"
+   ],
+   [
+    "E",
+    "Feed board",
+    "Substrate_Feed",
+    "FR4",
+    "70 × 70 × 0.8 mm; z = −0.8–0 mm"
+   ],
+   [
+    "F",
+    "Ground plane with two coupling slots",
+    "Ground_Plane",
+    "Copper sheet, 35 µm",
+    "Top face of E (z = 0); see Fig. 3.6"
+   ],
+   [
+    "G",
+    "Port-1 semi-rigid coax",
+    "Port1_Coax_Shield, Port1_Coax_PTFE, Port1_Coax_Pin",
+    "Copper, PTFE, copper",
+    "Along y = −6 mm from x = −45 mm"
+   ],
+   [
+    "H",
+    "Port-2 semi-rigid coax",
+    "Port2_Coax_Shield, Port2_Coax_PTFE, Port2_Coax_Pin",
+    "Copper, PTFE, copper",
+    "Along x = 0 from y = +45 mm"
+   ],
+   [
+    "I",
+    "Passive mirror cable",
+    "Dummy_Coax_Shield",
+    "Copper rod",
+    "Mirror of G about x = 0; no pin, no port"
+   ],
+   [
+    "J",
+    "Corner spacer stacks (4)",
+    "Spacer_1 … Spacer_4",
+    "Nylon PA66 (εr 3.2)",
+    "At (±31, ±31) mm; see Fig. 3.9"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "key": "elevations",
+  "caption": "Front and side elevations of the layer stack with heights and hardware labelled",
+  "image": "fig_elevations.png",
+  "rows": [
+   [
+    "A",
+    "Metasurface board",
+    "Substrate_MS",
+    "FR4",
+    "z = 9.3–10.1 mm"
+   ],
+   [
+    "B",
+    "Metasurface cells",
+    "MS_Cell_0_0 … 2_2",
+    "Copper",
+    "Underside of A, z = 9.3 mm"
+   ],
+   [
+    "C",
+    "Patch board",
+    "Substrate_Patch",
+    "FR4",
+    "z = 4.0–4.8 mm"
+   ],
+   [
+    "D",
+    "Radiating patch",
+    "Radiating_Patch",
+    "Copper",
+    "Underside of C, z = 4.0 mm"
+   ],
+   [
+    "E",
+    "Feed board",
+    "Substrate_Feed",
+    "FR4",
+    "z = −0.8–0 mm"
+   ],
+   [
+    "F",
+    "Ground plane",
+    "Ground_Plane",
+    "Copper",
+    "Top of E, z = 0"
+   ],
+   [
+    "G",
+    "Port-1 microstrip",
+    "FeedLine_Port1",
+    "Copper",
+    "Underside of E, z = −0.8 mm"
+   ],
+   [
+    "N",
+    "Port-2 microstrip",
+    "FeedLine_Port2",
+    "Copper",
+    "Underside of E, z = −0.8 mm"
+   ],
+   [
+    "H",
+    "Port-1 coax",
+    "Port1_Coax_Shield",
+    "Copper",
+    "2.2 mm square shield, z = −3.0 to −0.8 mm"
+   ],
+   [
+    "I",
+    "Port-2 coax",
+    "Port2_Coax_Shield",
+    "Copper",
+    "Seen end-on in (a), along y in (b)"
+   ],
+   [
+    "J",
+    "Mirror cable",
+    "Dummy_Coax_Shield",
+    "Copper",
+    "x = +10.5 to +46 mm, y = −6 mm; behind H in (b)"
+   ],
+   [
+    "K",
+    "Nylon spacers (lower 4.0 mm, upper 4.5 mm)",
+    "Spacer_1 … Spacer_4",
+    "Nylon PA66",
+    "Set the two air gaps"
+   ],
+   [
+    "L",
+    "M3 screw head",
+    "Part of Spacer_k",
+    "Nylon PA66",
+    "z = 10.1–12.5 mm"
+   ],
+   [
+    "M",
+    "M3 nut",
+    "Part of Spacer_k",
+    "Nylon PA66",
+    "z = −3.2 to −0.8 mm"
+   ]
+  ],
+  "note": "Air gaps: 4.0 mm between ground plane and patch board, 4.5 mm between patch board and metasurface board. Total height of the boards: 10.9 mm."
+ },
+ {
+  "key": "layer1_feed",
+  "caption": "Layer 1, feed-board underside: feed lines, coaxial feeds, mirror cable and stitching vias",
+  "image": "fig_layer1_feed.png",
+  "rows": [
+   [
+    "A",
+    "Feed board",
+    "Substrate_Feed",
+    "FR4, 0.8 mm",
+    "70 × 70 mm, centred on the origin"
+   ],
+   [
+    "B",
+    "Port-1 microstrip line",
+    "FeedLine_Port1",
+    "Copper, 1.53 mm wide (50 Ω)",
+    "y = −6 mm, x = −9.5 to 0 mm"
+   ],
+   [
+    "C",
+    "Port-1 open stub (same copper as B)",
+    "FeedLine_Port1",
+    "Copper",
+    "6.0 mm beyond the slot-1 centre"
+   ],
+   [
+    "D",
+    "Port-2 launch pad",
+    "FeedLine_Port2",
+    "Copper",
+    "2.5 × 1.5 mm at the line start"
+   ],
+   [
+    "E",
+    "Port-2 microstrip line",
+    "FeedLine_Port2",
+    "Copper, 1.53 mm wide",
+    "x = 0, y = 14.0 to 9.0 mm"
+   ],
+   [
+    "F",
+    "Port-2 open stub",
+    "FeedLine_Port2",
+    "Copper",
+    "3.75 mm beyond the slot-2 centre"
+   ],
+   [
+    "G",
+    "Port-1 coax shield on its ground strip",
+    "Port1_Coax_Shield",
+    "Copper",
+    "3 mm strip, ends 1 mm before B"
+   ],
+   [
+    "H",
+    "Port-2 coax shield on its ground strip",
+    "Port2_Coax_Shield",
+    "Copper",
+    "3 mm strip, ends 1 mm before D"
+   ],
+   [
+    "I",
+    "Mirror-cable shield on its own strip",
+    "Dummy_Coax_Shield",
+    "Copper",
+    "Mirror of G about x = 0"
+   ],
+   [
+    "J1–J6",
+    "Port-1 stitching vias",
+    "Port1_Via_1 … Port1_Via_6",
+    "Copper, 0.6 mm",
+    "Every 4 mm, x = −11.1 to −31.1 mm"
+   ],
+   [
+    "K1–K5",
+    "Port-2 stitching vias",
+    "Port2_Via_1 … Port2_Via_5",
+    "Copper, 0.6 mm",
+    "Every 4 mm, y = 15.6 to 31.6 mm"
+   ],
+   [
+    "L1–L6",
+    "Mirror-cable stitching vias",
+    "Dummy_Via_1 … Dummy_Via_6",
+    "Copper, 0.6 mm",
+    "Every 4 mm, x = 11.1 to 31.1 mm"
+   ],
+   [
+    "M",
+    "Spacer clearance holes (4)",
+    "Cut from Substrate_Feed",
+    "—",
+    "At (±31, ±31) mm"
+   ],
+   [
+    "N",
+    "Port-1 pin-to-line junction",
+    "Port1_Coax_Pin (riser)",
+    "Copper, 0.51 mm pin",
+    "Pin bends up onto B at x = −9.5 mm"
+   ],
+   [
+    "O",
+    "Port-2 pin-to-line junction",
+    "Port2_Coax_Pin (riser)",
+    "Copper, 0.51 mm pin",
+    "Pin bends up onto D at y = 14 mm"
+   ],
+   [
+    "P",
+    "Wave port 1 (excitation)",
+    "Port1 (coax end face)",
+    "—",
+    "x = −45 mm, 10 mm outside the board"
+   ],
+   [
+    "Q",
+    "Wave port 2 (excitation)",
+    "Port2 (coax end face)",
+    "—",
+    "y = +45 mm, 10 mm outside the board"
+   ]
+  ],
+  "note": "Numbers 1–6 beside the vias give the via index in each row, counted from the junction outwards."
+ },
+ {
+  "key": "layer1_ground",
+  "caption": "Layer 1, feed-board top: ground plane with the two coupling slots",
+  "image": "fig_layer1_ground.png",
+  "rows": [
+   [
+    "A",
+    "Ground plane",
+    "Ground_Plane",
+    "Copper 35 µm, 1 µm roughness",
+    "70 × 70 mm at z = 0"
+   ],
+   [
+    "B",
+    "Slot 1 (port 1, H-shaped)",
+    "Cut from Ground_Plane",
+    "—",
+    "17.25 × 1.5 mm along y, centre (0, −6) mm"
+   ],
+   [
+    "C",
+    "Slot-1 end arms",
+    "Cut from Ground_Plane",
+    "—",
+    "2 mm arms at both ends; add coupling without length"
+   ],
+   [
+    "D",
+    "Slot 2 (port 2)",
+    "Cut from Ground_Plane",
+    "—",
+    "21.5 × 1.5 mm along x, centre (0, +9) mm"
+   ],
+   [
+    "E",
+    "Spacer clearance holes (4)",
+    "Cut from Ground_Plane",
+    "—",
+    "At (±31, ±31) mm"
+   ],
+   [
+    "F",
+    "Feed-board FR4 seen through the openings",
+    "Substrate_Feed",
+    "FR4",
+    "—"
+   ]
+  ],
+  "note": "Both slots are centred on x = 0, which gives port 1 an odd and port 2 an even field about that plane."
+ },
+ {
+  "key": "layer2_patch",
+  "caption": "Layer 2, patch board: radiating patch printed on the underside",
+  "image": "fig_layer2_patch.png",
+  "rows": [
+   [
+    "A",
+    "Patch board",
+    "Substrate_Patch",
+    "FR4, 0.8 mm",
+    "70 × 70 mm, z = 4.0–4.8 mm"
+   ],
+   [
+    "B",
+    "Radiating patch",
+    "Radiating_Patch",
+    "Copper 35 µm",
+    "29.25 (x) × 27.0 (y) mm, centre (−0.45, 0) mm"
+   ],
+   [
+    "C",
+    "Spacer clearance holes (4)",
+    "Cut from Substrate_Patch",
+    "—",
+    "At (±31, ±31) mm"
+   ]
+  ],
+  "note": "The 0.45 mm offset of the patch towards −x is the printed compensation; together with the mirror cable it raises isolation from 45.8 to 54.0 dB."
+ },
+ {
+  "key": "layer3_ms",
+  "caption": "Layer 3, metasurface board: 3 × 3 array of rectangular cells",
+  "image": "fig_layer3_ms.png",
+  "rows": [
+   [
+    "A",
+    "Metasurface board",
+    "Substrate_MS",
+    "FR4, 0.8 mm",
+    "70 × 70 mm, z = 9.3–10.1 mm"
+   ],
+   [
+    "B / M1–M9",
+    "Metasurface cells (9)",
+    "MS_Cell_0_2, 1_2, 2_2, 0_1, 1_1, 2_1, 0_0, 1_0, 2_0",
+    "Copper 35 µm",
+    "9.0 (x) × 9.5 (y) mm each; M1–M9 run row by row from +y"
+   ],
+   [
+    "C",
+    "Spacer clearance holes (4)",
+    "Cut from Substrate_MS",
+    "—",
+    "At (±31, ±31) mm"
+   ],
+   [
+    "D",
+    "Inter-cell gap",
+    "—",
+    "—",
+    "0.5 mm; array 28.0 × 29.5 mm, centred on the origin"
+   ]
+  ],
+  "note": null
+ },
+ {
+  "key": "spacer",
+  "caption": "One corner spacer stack (boards hidden) with its parts labelled",
+  "image": "fig_spacer.png",
+  "rows": [
+   [
+    "A",
+    "M3 screw head",
+    "Spacer_1 (united stack)",
+    "Nylon PA66",
+    "Above the metasurface board, 2.4 mm"
+   ],
+   [
+    "B",
+    "Upper spacer",
+    "Spacer_1",
+    "Nylon PA66",
+    "4.5 mm, patch board to metasurface board"
+   ],
+   [
+    "C",
+    "Lower spacer",
+    "Spacer_1",
+    "Nylon PA66",
+    "4.0 mm, feed board to patch board"
+   ],
+   [
+    "D",
+    "M3 nut",
+    "Spacer_1",
+    "Nylon PA66",
+    "Below the feed board, 2.4 mm"
+   ],
+   [
+    "E",
+    "Screw shank in the metasurface-board hole",
+    "Spacer_1",
+    "Nylon PA66, 3 mm",
+    "z = 9.3–10.1 mm"
+   ],
+   [
+    "F",
+    "Screw shank in the patch-board hole",
+    "Spacer_1",
+    "Nylon PA66, 3 mm",
+    "z = 4.0–4.8 mm"
+   ],
+   [
+    "G",
+    "Screw shank in the feed-board hole",
+    "Spacer_1",
+    "Nylon PA66, 3 mm",
+    "z = −0.8–0 mm"
+   ]
+  ],
+  "note": "Spacer_1 to Spacer_4 are identical; each is one united nylon object in HFSS. Metal hardware would cost up to 1.1 dB of isolation, so nylon is specified."
+ },
+ {
+  "key": "port1_transition",
+  "caption": "Port-1 coaxial feed and its transition to the microstrip (close-up)",
+  "image": "fig_port1_transition.png",
+  "rows": [
+   [
+    "A",
+    "Coax outer shield",
+    "Port1_Coax_Shield",
+    "Copper (2.2 mm square model of 0.086 in cable)",
+    "Ends 1 mm before the line"
+   ],
+   [
+    "B",
+    "PTFE dielectric",
+    "Port1_Coax_PTFE",
+    "PTFE, εr 2.1, 1.68 mm",
+    "Inside A, ~49 Ω line"
+   ],
+   [
+    "C",
+    "Centre pin",
+    "Port1_Coax_Pin",
+    "Copper, 0.51 mm",
+    "Runs to x = −9.0 mm"
+   ],
+   [
+    "D",
+    "Pin riser (bend-up)",
+    "Port1_Coax_Pin (united)",
+    "Copper",
+    "~1 nH; compensated by the 9.5 mm line"
+   ],
+   [
+    "E",
+    "Microstrip start",
+    "FeedLine_Port1",
+    "Copper, 1.53 mm",
+    "Underside of the feed board"
+   ],
+   [
+    "F",
+    "Stitching vias",
+    "Port1_Via_1 … _6",
+    "Copper, 0.6 mm, 4 mm pitch",
+    "Tie the shield strip to the ground plane"
+   ],
+   [
+    "G",
+    "Ground strip (top face of the shield)",
+    "Port1_Coax_Shield",
+    "Copper, 3 mm wide",
+    "Soldered to the shield"
+   ]
+  ],
+  "note": "Port 2 uses the same transition, rotated to run along y; its launch pad replaces the extra line length."
+ },
+ {
+  "key": "domain",
+  "caption": "Simulation domain: air box, radiation boundary and wave ports",
+  "image": "fig_domain.png",
+  "rows": [
+   [
+    "A",
+    "Air box (solution region)",
+    "Air_Box",
+    "Vacuum",
+    "124 × 124 × 64.9 mm"
+   ],
+   [
+    "B",
+    "Radiation boundary on all six faces",
+    "Rad_Boundary",
+    "—",
+    "27 mm (≥ λ/4 at 2.8 GHz) from the antenna"
+   ],
+   [
+    "C",
+    "Wave port 1",
+    "Port1",
+    "—",
+    "Coax end face at x = −45 mm"
+   ],
+   [
+    "D",
+    "Wave port 2 (seen end-on)",
+    "Port2",
+    "—",
+    "Coax end face at y = +45 mm"
+   ],
+   [
+    "E",
+    "Antenna (Figs. 3.3–3.10)",
+    "All other objects",
+    "—",
+    "Copper sheets: Finite Conductivity, 35 µm, 1 µm"
+   ]
+  ],
+  "note": "Boundaries in the model: Metal_Ground, Metal_Patch, Metal_Feeds and Metal_Metasurface assign 35 µm copper with 1 µm roughness to the printed sheets; coax shields, pins and vias are perfect conductors."
+ }
+]

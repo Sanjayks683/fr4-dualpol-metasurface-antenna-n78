@@ -1,0 +1,900 @@
+[P0 Title] Single-Ended Dual-Polarized Metasurface Antenna on FR4 for 5G NR n78
+
+[P1 ] A Course Project Report for
+
+[P2 ] Antenna and Microwave Engineering
+
+[P3 ] (Course Code: BECE305L)
+
+[P4 ] Submitted by
+
+[P5 ] K S SANJAY SRI RAMNATHRegistration No.: 24BEC0209
+
+[P6 ] SIDHANT MENONRegistration No.: 24BEC0252
+
+[P7 ] Under the Guidance of
+
+[P8 ] DR. DILIP KUMAR CHOUDHARY
+
+[P9 ] Assistant Professor
+
+[P10 ] School of Electronics Engineering (SENSE)
+
+[P11 ] VELLORE INSTITUTE OF TECHNOLOGY, VELLORE – 632014
+
+[P12 ] 
+
+[P13 ] NOVEMBER 2026
+
+[P14 ] 
+
+[P15 FrontHeading] DECLARATION
+
+[P16 ] We hereby declare that the course project report entitled “Single-Ended Dual-Polarized Metasurface Antenna on FR4 for 5G NR n78”, submitted to the School of Electronics Engineering (SENSE), Vellore Institute of Technology, Vellore, for the partial fulfilment and evaluation of the course Antenna and Microwave Engineering, is a record of the project work carried out by us under the supervision of Dr. Dilip Kumar Choudhary, Department of Communication Engineering, School of Electronics Engineering (SENSE).
+
+[P17 ] The report presents the antenna design, theoretical analysis, full-wave simulation, validation studies and fabrication preparation. Results obtained by simulation are identified as such, and published work used in developing the project is acknowledged in the references.
+
+[P18 ] Place: VelloreDate: ____________________
+
+[P19 ] Signature: __________________________K S SANJAY SRI RAMNATHRegistration No.: 24BEC0209
+
+[P20 ] Signature: __________________________SIDHANT MENONRegistration No.: 24BEC0252
+
+[P21 ] 
+
+[P22 FrontHeading] CERTIFICATE
+
+[P23 ] This is to certify that the course project report entitled “Single-Ended Dual-Polarized Metasurface Antenna on FR4 for 5G NR n78”, submitted by the students listed below to the School of Electronics Engineering (SENSE), Vellore Institute of Technology, Vellore, is a record of the course project work carried out under my guidance and supervision during the Academic Year 2026–2027.
+
+[P24 ] K S SANJAY SRI RAMNATHReg. No.: 24BEC0209
+
+[P25 ] SIDHANT MENONReg. No.: 24BEC0252
+
+[P26 ] The report covers the formulation, modelling and analysis of a dual-polarized n78 antenna, including its simulation results, numerical checks and preparation for prototype evaluation.
+
+[P27 ] Signature of course faculty: __________________________DR. DILIP KUMAR CHOUDHARYAssistant ProfessorSchool of Electronics Engineering (SENSE)Vellore Institute of Technology, Vellore – 632014
+
+[P28 ] 
+
+[P29 FrontHeading] ABSTRACT
+
+[P30 ] This project develops a two-port, single-ended, dual-polarized antenna for the complete 5G NR n78 band from 3.3 to 3.8 GHz. The antenna combines an aperture-coupled patch with a 3 × 3 metasurface on three standard FR4 boards separated by air gaps. Semi-rigid coax feeds leave only short microstrip sections on the lossy laminate, while the patch and metasurface copper face the air gaps. The released board stack measures 70 × 70 × 10.9 mm.
+
+[P31 ] The design addresses residual feed asymmetry through a passive mirror conductor and a −0.45 mm printed patch offset. At the same 6.0 mm port-1 stub length, a controlled four-way simulation shows that these features together improve the worst in-band isolation from 45.76 to 53.96 dB. The hardware model includes conductor loss, coax transitions and nylon supports. It gives worst reflection coefficients of −11.71 and −13.85 dB, fractional bandwidths of 20.1% and 25.9%, peak realized gain of 7.66–8.77 dBi and radiation efficiency of 86.2–90.2%.
+
+[P32 ] Additional mesh paths give 53.2–55.4 dB isolation, with the nonconverged alternative path identified separately. Nineteen manufacturing and as-built cases retain n78 matching, although the tightest combined error leaves only 0.24 dB of port-1 margin. The project concludes with a checked fabrication package and a measurement plan, together with an assessment of sustainable-development relevance and complex engineering problem attributes. All performance values are simulated; prototype measurements are required to establish the experimental result.
+
+[P33 ] Keywords: dual polarization, aperture coupling, metasurface, FR4, n78, passive compensation, port isolation, HFSS.
+
+[P34 ] 
+
+[P35 FrontHeading] TABLE OF CONTENTS
+
+[P36 TOC1] Declarationii
+
+[P37 TOC1] Certificateiii
+
+[P38 TOC1] Abstractiv
+
+[P39 TOC1] List of Figuresvii
+
+[P40 TOC1] List of Tablesvii
+
+[P41 TOC1] Chapter 1  Introduction1
+
+[P42 TOC2] 1.1 Background and Motivation1
+
+[P43 TOC2] 1.2 Problem Statement1
+
+[P44 TOC2] 1.3 Project Objectives2
+
+[P45 TOC2] 1.4 Scope of the Work2
+
+[P46 TOC1] Chapter 2  Literature Review3
+
+[P47 TOC2] 2.1 Aperture Coupling and Metasurface Loading3
+
+[P48 TOC2] 2.2 High Isolation Through Modal Control and Differential Feeding3
+
+[P49 TOC2] 2.3 Decoupling Structures and Alternative Radiators4
+
+[P50 TOC2] 2.4 Single-Ended Metasurface Antennas4
+
+[P51 TOC2] 2.5 Research Gap and Project Contribution5
+
+[P52 TOC1] Chapter 3  Design and Analysis6
+
+[P53 TOC2] 3.1 Substrate Selection and Design Requirements6
+
+[P54 TOC2] 3.2 Theoretical Design and Formulation7
+
+[P55 TOC2] 3.3 Antenna Geometry and Layer Stack8
+
+[P56 TOC2] 3.4 Feed Transitions and Passive Compensation9
+
+[P57 TOC2] 3.5 Electromagnetic Modelling and Validation Method10
+
+[P58 TOC2] 3.6 Fabrication and Assembly Preparation11
+
+[P59 TOC2] 3.7 Layer-by-Layer Component Identification12
+
+[P60 TOC1] Chapter 4  Results and Discussion23
+
+[P61 TOC2] 4.1 Input Matching and Bandwidth23
+
+[P62 TOC2] 4.2 VSWR Analysis25
+
+[P63 TOC2] 4.3 Realized Gain and Efficiency25
+
+[P64 TOC2] 4.4 Radiation Patterns and Polarization27
+
+[P65 TOC2] 4.5 Contribution of the Mirror Conductor and Patch Offset28
+
+[P66 TOC2] 4.6 Mesh Accuracy and Sweep Verification29
+
+[P67 TOC2] 4.7 Manufacturing Tolerances and As-Built Geometry30
+
+[P68 TOC2] 4.8 Optional Reflector and Practical Trade-Offs31
+
+[P69 TOC2] 4.9 Overall Assessment and Measurement Readiness32
+
+[P70 TOC1] Chapter 5  Sustainable Development Goals33
+
+[P71 TOC2] 5.1 Connection to the Sustainable Development Goals33
+
+[P72 TOC2] 5.2 Responsible Implementation and Limits34
+
+[P73 TOC1] Chapter 6  Complex Engineering Problem Attributes34
+
+[P74 TOC2] 6.1 Attribute Mapping34
+
+[P75 TOC2] 6.2 Engineering Judgement Demonstrated35
+
+[P76 TOC1] Chapter 7  Conclusion and Future Scope36
+
+[P77 TOC2] 7.1 Conclusion36
+
+[P78 TOC2] 7.2 Future Scope36
+
+[P79 TOC1] References37
+
+[P80 ] 
+
+[P81 ] 
+
+[P82 FrontHeading] LIST OF FIGURES
+
+[P83 ListEntry] Figure 3.1  Plan view and layer arrangement of the released antenna8
+
+[P84 ListEntry] Figure 3.2  Design and validation sequence used for the project11
+
+[P85 ListEntry] Figure 3.3  Assembled antenna model in HFSS with its principal parts labelled12
+
+[P86 ListEntry] Figure 3.4  Front and side elevations of the layer stack with heights and hardware labelled14
+
+[P87 ListEntry] Figure 3.5  Layer 1, feed-board underside: feed lines, coaxial feeds, mirror cable and stitching vias15
+
+[P88 ListEntry] Figure 3.6  Layer 1, feed-board top: ground plane with the two coupling slots17
+
+[P89 ListEntry] Figure 3.7  Layer 2, patch board: radiating patch printed on the underside18
+
+[P90 ListEntry] Figure 3.8  Layer 3, metasurface board: 3 × 3 array of rectangular cells19
+
+[P91 ListEntry] Figure 3.9  One corner spacer stack (boards hidden) with its parts labelled20
+
+[P92 ListEntry] Figure 3.10  Port-1 coaxial feed and its transition to the microstrip (close-up)21
+
+[P93 ListEntry] Figure 3.11  Simulation domain: air box, radiation boundary and wave ports22
+
+[P94 ListEntry] Figure 4.1  Simulated input matching and interport coupling of the released hardware model24
+
+[P95 ListEntry] Figure 4.2  Voltage standing wave ratio derived from the simulated two-port network25
+
+[P96 ListEntry] Figure 4.3  Peak realized gain and radiation efficiency across n7826
+
+[P97 ListEntry] Figure 4.4  Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz27
+
+[P98 ListEntry] Figure 4.5  Electric-field parity of the released design at 3.5 GHz28
+
+[P99 ListEntry] Figure 4.6  Like-for-like isolation comparison with each compensation feature removed29
+
+[P100 FrontHeading] 
+
+[P101 FrontHeading] 
+
+[P102 FrontHeading] LIST OF TABLES
+
+[P103 ListEntry] Table 2.1  Relevant published antennas and the present design5
+
+[P104 ListEntry] Table 3.1  Design requirements and modelling assumptions6
+
+[P105 ListEntry] Table 3.2  Released antenna dimensions9
+
+[P106 ListEntry] Table 3.3  Components labelled in Figure 3.312
+
+[P107 ListEntry] Table 3.4  Components labelled in Figure 3.414
+
+[P108 ListEntry] Table 3.5  Components labelled in Figure 3.516
+
+[P109 ListEntry] Table 3.6  Components labelled in Figure 3.617
+
+[P110 ListEntry] Table 3.7  Components labelled in Figure 3.718
+
+[P111 ListEntry] Table 3.8  Components labelled in Figure 3.819
+
+[P112 ListEntry] Table 3.9  Components labelled in Figure 3.920
+
+[P113 ListEntry] Table 3.10  Components labelled in Figure 3.1021
+
+[P114 ListEntry] Table 3.11  Components labelled in Figure 3.1122
+
+[P115 ListEntry] Table 4.1  Simulated network response at selected frequencies24
+
+[P116 ListEntry] Table 4.2  Simulated peak gain and radiation efficiency26
+
+[P117 ListEntry] Table 4.3  Feature ablation at the same 6.0 mm port-1 stub29
+
+[P118 ListEntry] Table 4.4  Fixed-geometry mesh and sweep checks30
+
+[P119 ListEntry] Table 4.5  Nineteen tolerance and as-built simulation cases30
+
+[P120 ListEntry] Table 4.6  Reflector trade-offs for the released boards32
+
+[P121 ListEntry] Table 5.1  Project relevance to selected sustainable development goals33
+
+[P122 ListEntry] Table 6.1  Complex engineering problem attributes and project evidence34
+
+[P123 ] 
+
+[P124 ChapterLabel] CHAPTER 1
+
+[P125 Heading1] INTRODUCTION
+
+[P126 Heading2] 1.1 Background and Motivation
+
+[P127 ] A dual-polarized antenna provides two orthogonal radiation channels within the same physical aperture. This is useful in a 5G base-station element, where space is limited and the two channels should remain well matched without coupling strongly into one another. The present project addresses the 3.3–3.8 GHz n78 band through a two-port, aperture-coupled patch antenna built on standard FR4. The central question is whether a relatively simple single-ended feed can achieve strong isolation while retaining useful bandwidth, gain and efficiency.
+
+[P128 ] Microstrip antennas are attractive because their metal patterns can be manufactured using established printed-circuit processes. Their design nevertheless involves several competing effects. Increasing the separation between a patch and its ground plane can broaden the response, but it also changes the coupling through the slots and increases the height. A metasurface can add useful resonances, but its spacing and cell dimensions introduce further dependencies. FR4 reduces material cost and simplifies sourcing, while its dielectric loss makes long microwave feed lines undesirable [1], [2].
+
+[P129 ] These considerations led to a three-board arrangement with air gaps between the ground, patch and metasurface. The radiating copper faces the air gaps, and semi-rigid coax carries each signal close to its coupling slot. A later refinement adds a passive mirror conductor and a small printed patch offset to reduce residual interport coupling. The report follows that progression from physical reasoning to controlled simulation checks, rather than treating a single favourable response curve as sufficient evidence.
+
+[P130 Heading2] 1.2 Problem Statement
+
+[P131 ] The design problem is to realize two single-ended 50 Ω feeds that cover the entire n78 band with reflection coefficients below −10 dB, radiate in orthogonal linear polarizations and exhibit low coupling. These requirements must be met using an all-FR4 board stack of practical size, with realistic coax transitions, conductor loss and mechanical supports included in the electromagnetic model.
+
+[P132 ] Isolation is the most demanding part of this problem. A nominally symmetric patch does not ensure a symmetric complete antenna: the coax shields, feed lines, slots, supports and nearby conductors can all contribute to the coupling. Furthermore, when S21 approaches −54 dB, its magnitude is only about 0.002. Changes caused by the numerical mesh can then be comparable with the quantity being predicted. The project must therefore address the physical design and the credibility of the prediction together.
+
+[P133 Heading2] 1.3 Project Objectives
+
+[P134 ] The objectives are to develop a reproducible antenna model, understand the mechanisms governing matching and isolation, and release a consistent fabrication package. The specific performance aims are full n78 matching at both ports, at least 40 dB nominal simulated isolation, approximately 8 dBi realized gain and radiation efficiency above 80%. The isolation aim is a design objective; it does not imply that a measured result has already been obtained.
+
+[P135 ] The work also seeks to establish whether the passive mirror conductor and patch offset make a measurable difference to the simulated response. This requires comparisons at the same feed-stub length, a check of the mesh dependence and tolerance studies that extend beyond the ideal geometry. Finally, the model must translate into Gerber files, an assembly method and a measurement procedure without changing the intended dimensions.
+
+[P136 Heading2] 1.4 Scope of the Work
+
+[P137 ] The completed scope covers analytical starting estimates, parametric modelling in Ansys HFSS 2025 R2 Student, full-wave simulation, numerical and manufacturing sensitivity studies, and preparation of the prototype boards. The released design uses a 6.0 mm port-1 open stub, a −0.45 mm patch offset and the passive mirror conductor. Earlier versions are used only where they explain a design decision or provide a clearly identified control.
+
+[P138 ] All antenna performance reported here is simulated. Fabrication, assembly and calibrated measurements remain the next experimental stage. This distinction is especially important for isolation, because the real test cables continue beyond the modelled coax ends and may introduce an additional coupling path. The report therefore presents the design as ready for prototype evaluation, with its remaining uncertainty stated alongside the results.
+
+[P139 ChapterLabel] CHAPTER 2
+
+[P140 Heading1] LITERATURE REVIEW
+
+[P141 Heading2] 2.1 Aperture Coupling and Metasurface Loading
+
+[P142 ] Aperture coupling separates the feed structure from the radiating patch through a slotted ground plane. Energy passes through the aperture rather than through a direct conducting connection to the patch. This arrangement gives useful control over coupling, while allowing the feed and radiating regions to be designed for different purposes. Pozar's original aperture-coupled microstrip work provides the foundation for this approach [2].
+
+[P143 ] The metasurface introduces another set of resonant elements above or within the radiating structure. Its contribution depends on how it is excited and how it interacts with the underlying patch and apertures. Lin and Chen examined these interactions through characteristic-mode analysis, showing why aperture and metasurface resonances need to be considered together [3]. For the present project, that finding motivates full-wave tuning of the complete stack after analytical synthesis has established reasonable starting dimensions.
+
+[P144 Heading2] 2.2 High Isolation Through Modal Control and Differential Feeding
+
+[P145 ] Liu et al. used metasurface mode optimization to obtain high isolation and low cross-polarization in a low-profile dual-polarized antenna [4]. Their reported bandwidth of 36% and isolation of 53 dB show what can be achieved when the radiating modes and their excitation are coordinated. The important lesson for this project is that high isolation is a property of the complete excitation scheme, rather than of the patch shape alone.
+
+[P146 ] Ta et al. applied structural symmetry and differential feeding to a metasurface antenna operating around 3.5 GHz [5]. The reported 2.93–3.90 GHz band, isolation above 43 dB and realized gain above 8 dBi provide a relevant n78 benchmark. Differential feeding is effective, but it changes the feed-network requirements. The present design instead retains two single-ended coax ports and investigates how much residual coupling can be reduced through passive geometric compensation.
+
+[P147 Heading2] 2.3 Decoupling Structures and Alternative Radiators
+
+[P148 ] Chen et al. combined a simple feed arrangement with multiple decoupling techniques in a low-profile dual-polarized patch antenna [6]. The reported isolation around 45 dB illustrates the benefit of treating several coupling paths together. It also highlights a practical trade-off: extra decoupling features can improve isolation, but they introduce additional geometry and tuning requirements.
+
+[P149 ] Le Thi et al. studied a compact broadband dual-polarized antenna using a crossed-slot magnetoelectric arrangement and a high-impedance surface [7]. Its reported 3.02–4.02 GHz bandwidth and 7.9–8.5 dBi gain are useful reference points for broadband n78 elements. Wu et al. used a metasurface in a different role, beneath crossed dipoles, to reduce profile while maintaining wideband operation [8]. These studies show that a metasurface is a design tool whose role must be specified; results from a reflector-backed dipole cannot be transferred directly to a patch with a superstrate.
+
+[P150 Heading2] 2.4 Single-Ended Metasurface Antennas
+
+[P151 ] Guo et al. presented a hybrid-fed patch with a 5 × 5 metasurface cover [9]. Orthogonal feeds on different dielectric layers produced isolation above 30 dB, with a measured 9.9% impedance bandwidth from 3.35 to 3.70 GHz and gain of about 5.32 dBi at 3.5 GHz. This is a useful comparison because it retains a relatively direct feeding arrangement while using metasurface loading to improve the radiating response.
+
+[P152 ] Zhang et al. reported the published design closest in architecture to the present antenna [10]. It combines a 3 × 3 metasurface, a cross-shaped slot in the ground plane and orthogonal microstrip feed lines, without differential feeding. The antenna covers 3.30–4.05 GHz (20.41%) with isolation greater than 32 dB and cross-polarization discrimination above 25 dB at a profile of 0.045 λ0, while stubs on the feed lines add a filtering response. It is therefore the most direct benchmark for this project: the same single-ended feeding principle, with isolation in the low-30 dB range.
+
+[P153 ] The present antenna follows the same objective. Like the design of Zhang et al., it uses a 3 × 3 metasurface and two slot-coupled single-ended feeds, but each feed has its own offset slot instead of a shared cross-shaped slot. Its distinguishing design choice is the combined use of a passive mirror conductor and an offset patch to compensate the residual coupling of the complete feed-and-radiator assembly. The value of this combination is assessed by removing each feature in turn at the released 6.0 mm stub length.
+
+[P154 TableCaption] Table 2.1  Relevant published antennas and the present design
+
+[TABLE 1 BLOCK 155]
+Study | Feed or approach | Reported band or bandwidth | Isolation
+Liu et al. [4] | Differential; mode control | 36% | 53 dB
+Ta et al. [5] | Differential metasurface | 2.93–3.90 GHz | Over 43 dB
+Chen et al. [6] | Multiple decoupling methods | 3.3–3.8 GHz | 45 dB
+Le Thi et al. [7] | Crossed slot; HIS | 3.02–4.02 GHz | Over 25 dB
+Guo et al. [9] | Hybrid single-ended feed | 3.35–3.70 GHz; 9.9% | Over 30 dB
+Zhang et al. [10] | Single-ended; cross slot; 3 × 3 metasurface | 3.30–4.05 GHz; 20.4% | Over 32 dB
+Present work | Single-ended; combined compensation | 20.1% / 25.9% | 54.0 dB simulated
+
+[P156 Heading2] 2.5 Research Gap and Project Contribution
+
+[P157 ] The reviewed work establishes that broad bandwidth and high isolation are achievable, but the means of obtaining them differ. Some designs rely on differential excitation, some use several decoupling structures, and others accept lower isolation in exchange for feed simplicity. This project investigates a narrower question: whether a low-cost, air-spaced FR4 patch stack can retain single-ended feeds and improve its residual isolation through two coordinated geometric corrections.
+
+[P158 ] Passive dummy conductors are already present in antenna research, so the mirror conductor alone should not be described as an entirely new principle. Wolosinski, Fusco and Rulikowski, for example, studied symmetry and dummy-cable effects in a different dual-polarized antenna arrangement [11]. The contribution examined here is the specific combination of a compensating conductor, a printed patch offset and the slot-coupled metasurface stack. The simulation supports its usefulness in this geometry; broader novelty or patentability is not established by a performance table.
+
+[P159 ChapterLabel] CHAPTER 3
+
+[P160 Heading1] DESIGN AND ANALYSIS
+
+[P161 Heading2] 3.1 Substrate Selection and Design Requirements
+
+[P162 ] Standard FR4 was selected for all three boards to keep the design compatible with ordinary PCB fabrication. The nominal simulation uses relative permittivity 4.4, loss tangent 0.02 and board thickness 0.8 mm. These are model values, not a characterization of every commercially available FR4 laminate. The tolerance study consequently includes relative permittivity values from 4.2 to 4.6.
+
+[P163 ] The material decision affects the feed architecture. Rather than carrying the signals across long FR4 microstrips, semi-rigid coax is brought close to each aperture. Only 9.5 mm of microstrip remains before the port-1 slot and 5.0 mm before the port-2 slot. The patch and metasurface copper are printed on the undersides of their boards, facing the adjacent air gaps. This places much of the radiating field in air while retaining FR4 as a mechanical carrier.
+
+[P164 TableCaption] Table 3.1  Design requirements and modelling assumptions
+
+[TABLE 2 BLOCK 165]
+Quantity | Requirement or model value
+Service band | 3.3–3.8 GHz, 5G NR n78
+Ports | Two single-ended ports, 50 Ω reference
+Polarization | Two orthogonal linear polarizations
+Input matching target | S11 and S22 at or below −10 dB throughout n78
+Nominal isolation objective | At least 40 dB in simulation
+Gain and radiation efficiency aims | Approximately 8 dBi; above 80%
+Substrate | FR4, nominal εr = 4.4, tanδ = 0.02
+Board thickness and footprint | 0.8 mm each; 70 × 70 mm
+Assembly gaps | 4.0 mm and 4.5 mm, target tolerance ±0.1 mm
+
+[P166 Heading2] 3.2 Theoretical Design and Formulation
+
+[P167 ] Analytical patch and microstrip expressions provide the first estimates [1]. They are used as a starting point because the final antenna is not an isolated patch on a uniform substrate. The slots, air gaps, overlying FR4 and metasurface all alter its effective loading. At 3.5 GHz, the free-space wavelength is approximately 85.65 mm; the 10.9 mm board stack is therefore about 0.127 λ0 high.
+
+[P168 Equation] λ0=cf0
+
+[P169 ] For a rectangular patch over an approximately uniform medium, a conventional width estimate and effective-permittivity expression are:
+
+[P170 Equation] W=c2f02εr+1
+
+[P171 Equation] εeff=εr+12+εr-121+12hW-12
+
+[P172 ] Here c is the speed of light, f0 is the design frequency, εr is the relative permittivity of the reference medium, h is its thickness and εeff is the effective relative permittivity used in the approximate model.
+
+[P173 ] Fringing fields extend the electrical length beyond the physical patch edge. The usual correction gives the following first approximation:
+
+[P174 Equation] ΔLh=0.412εeff+0.3Wh+0.264εeff-0.258Wh+0.8
+
+[P175 Equation] L=c2f0εeff-2ΔL
+
+[P176 ] An air-suspended starting estimate gives a patch width near 42.8 mm and length near 37.3 mm. The released patch is smaller, 29.25 × 27.00 mm, because the complete loaded structure is tuned in HFSS. These estimates should therefore not be mistaken for a closed-form prediction of the final geometry. The 1.53 mm feed width is selected for approximately 50 Ω microstrip on the 0.8 mm FR4 feed board.
+
+[P177 ] The network quantities used to evaluate the result are defined consistently for both ports. If Γ is the input reflection coefficient, the following relations connect the plotted S-parameters, voltage standing-wave ratio and matched bandwidth:
+
+[P178 Equation] SiidB=20 log10 Γ
+
+[P179 Equation] VSWR=1+Γ1-Γ
+
+[P180 Equation] FBW%=200fH-fLfH+fL
+
+[P181 ] Port isolation is reported as -20 log10 S21, so a larger positive value indicates lower coupling. Radiation efficiency is radiated power divided by accepted power, whereas total efficiency also includes mismatch and power coupled to the other terminated port. Keeping these definitions separate avoids attributing an input-matching improvement to a reduction in dielectric loss.
+
+[P182 Heading2] 3.3 Antenna Geometry and Layer Stack
+
+[P183 ] Figure 3.1 shows how the three boards fit together. The feed board carries the ground plane and coupling slots on its top surface. The coax-fed microstrips and their stitched ground strips lie underneath. A 4.0 mm air gap separates the ground from the patch copper; the 0.8 mm patch carrier is followed by a 4.5 mm air gap and the 0.8 mm metasurface carrier. The complete board stack measures 70 × 70 × 10.9 mm.
+
+[P184 FigureBlock] 
+
+[P185 Caption] Figure 3.1  Plan view and layer arrangement of the released antenna
+
+[P186 ] The two slots share the plane x = 0, but their orientations and feed crossings differ. Port 1 couples through the H-ended slot centred at y = −6 mm. Port 2 couples through the orthogonal slot centred at y = +9 mm. The metasurface comprises nine rectangular cells with 0.5 mm gaps. Its purpose is to load the coupled radiating structure and broaden the useful response; it is not treated as an independent ideal boundary.
+
+[P187 TableCaption] Table 3.2  Released antenna dimensions
+
+[TABLE 3 BLOCK 188]
+Part or parameter | Dimension and placement
+Patch | 29.25 × 27.00 mm; centre x = −0.45 mm
+Port-1 H-ended slot | 17.25 × 1.50 mm; y = −6 mm; end arms 2 mm
+Port-2 slot | 21.50 × 1.50 mm; y = +9 mm
+Microstrip width | 1.53 mm
+Junction-to-slot length, P1 / P2 | 9.5 / 5.0 mm
+Open stub, P1 / P2 | 6.0 / 3.75 mm
+Port-2 pad | 2.5 × 1.5 mm
+Metasurface cells and gaps | 3 × 3 cells; 9.0 × 9.5 mm; gaps 0.5 mm
+Coax dimensions | Outer diameter 2.2 mm; dielectric 1.68 mm; pin 0.51 mm
+Launch and stitching | Shield-to-trace gap 1 mm; via diameter 0.6 mm; pitch 4 mm
+Mirror conductor | Diameter 2.2 mm; length 35.5 mm; x = 10.5 to 46 mm, y = −6 mm
+Ground strips | 3.0 mm wide
+Ground–patch / upper air gap | 4.0 / 4.5 mm
+Board-stack height | 10.9 mm; connectors and hardware extend beyond it
+
+[P189 ] The quoted size describes the boards, not the entire installed assembly. The modelled coax lines and mirror conductor extend 11 mm beyond their board edges, and the connectors, screw heads and nuts add to the physical envelope. This matters when the element is mounted in an enclosure or compared with an antenna whose published dimensions include all feeding hardware.
+
+[P190 Heading2] 3.4 Feed Transitions and Passive Compensation
+
+[P191 ] Each semi-rigid coax shield is soldered to a 3.0 mm ground strip stitched to the upper ground plane by vias. The shield ends 1 mm before the microstrip junction, where the centre conductor rises to the trace. This transition is electrically significant: its inductance and the local pad capacitance alter the impedance presented to the aperture. Port 2 uses a 2.5 × 1.5 mm pad; port 1 relies primarily on its longer short microstrip and tuned stub.
+
+[P192 ] The idealized slot arrangement supports fields with opposite parity about x = 0. However, the side-entry port-1 coax breaks the symmetry of the full structure. The passive conductor on the opposite side reduces part of that imbalance, while the −0.45 mm printed patch shift supplies a second controlled correction. Because the patch is deliberately offset, the released antenna is not perfectly mirror-symmetric. Its isolation is better understood as a tuned reduction of residual coupling than as exact symmetry restoration.
+
+[P193 ] The mirror conductor is a solid 2.2 mm copper rod, 35.5 mm long, resting on its own via-stitched strip. It does not carry an independently driven signal. A hollow coax offcut would require careful termination of its ends because an open internal section can resonate. The production package therefore specifies the solid rod as the straightforward implementation.
+
+[P194 Heading2] 3.5 Electromagnetic Modelling and Validation Method
+
+[P195 ] The hardware model includes the coax transitions, finite-conductivity printed copper, surface roughness and nylon corner supports. The nominal copper thickness is 35 μm and roughness is 1 μm. The primary coax model uses simplified shield geometry; a separate as-built check replaces it with round copper conductors, explicit strips and solder fillets. Each port is excited separately while the other is terminated, so the reported gain and polarization correspond to a defined embedded-port condition.
+
+[P196 ] Second-order elements are used, with adaptive frequencies of 3.3, 3.55 and 3.8 GHz. The release stopping target is ΔS ≤ 0.005 on two consecutive passes. The saved project is read back to confirm these settings: an earlier automation error had caused HFSS to retain a default broadband setup instead of the intended frequencies. The released results were solved again after that error was corrected, and the faulty runs are excluded from the performance conclusions.
+
+[P197 FigureBlock] 
+
+[P198 Caption] Figure 3.2  Design and validation sequence used for the project
+
+[P199 ] An interpolating sweep supplies the 2.8–4.2 GHz network response on a 5 MHz output grid. A discrete sweep saves fields from 3.3 to 3.8 GHz in 0.1 GHz steps. Far-field cuts are exported on the principal planes, and a full sphere supports the three-dimensional gain and power checks. The interpolation is checked against directly solved frequencies, and the most sensitive isolation result is examined on additional meshes. Thus, convergence, interpolation and manufacturing sensitivity are treated as different questions.
+
+[P200 Heading2] 3.6 Fabrication and Assembly Preparation
+
+[P201 ] The final fabrication package contains three board archives, drill files, a bill of materials and an assembly drawing. Geometric verification reads the Gerber and drill files back and compares them with the intended copper regions and holes. The baseline package passes 94 checks, and the final modifications pass a further 18 checks. These checks establish consistency between the artwork and design; the board manufacturer must still confirm its own process clearances and stack-up.
+
+[P202 ] Both air gaps are specified to ±0.1 mm and should be checked after assembly. Nylon supports are retained because conductive hardware can perturb the fields. The patch offset is already in the artwork, so it does not require an assembly adjustment. A separate 6.0 mm-stub control feed board, with no mirror strip, is provided for a fair four-way feature comparison on hardware. It passes seven geometric checks and avoids treating the extra bare strip as electromagnetically invisible.
+
+[P203 Heading2] 3.7 Layer-by-Layer Component Identification
+
+[P204 ] This section identifies every part of the released HFSS model layer by layer. The views were exported directly from the final HFSS project, and each carries letter labels that the table after it explains, with the HFSS object name, material and position. The model holds 45 objects (32 solids and 13 conductor sheets), two wave ports, one radiation boundary and four finite-conductivity boundaries; every object appears in at least one of Tables 3.3–3.11. Labels are local to each figure, and coordinates are in millimetres from the centre of the ground plane.
+
+[P205 ] Figure 3.3 shows the complete model as exported from HFSS, with the air box hidden and the FR4 boards drawn semi-transparent so that every layer is visible. Table 3.3 lists the principal parts; the following figures take each layer in turn.
+
+[P206 FigureBlock] 
+
+[P207 Caption] Figure 3.3  Assembled antenna model in HFSS with its principal parts labelled
+
+[P208 TableCaption] Table 3.3  Components labelled in Figure 3.3
+
+[TABLE 4 BLOCK 209]
+Label | Component | HFSS object | Material | Size and position
+A | Metasurface board | Substrate_MS | FR4, εr 4.4, tan δ 0.02 | 70 × 70 × 0.8 mm; z = 9.3–10.1 mm
+B | Metasurface cells (3 × 3) | MS_Cell_0_0 … MS_Cell_2_2 | Copper sheet, 35 µm | Printed on the underside of A; see Fig. 3.8
+C | Patch board | Substrate_Patch | FR4 | 70 × 70 × 0.8 mm; z = 4.0–4.8 mm
+D | Radiating patch | Radiating_Patch | Copper sheet, 35 µm | 29.25 × 27.0 mm on the underside of C
+E | Feed board | Substrate_Feed | FR4 | 70 × 70 × 0.8 mm; z = −0.8–0 mm
+F | Ground plane with two coupling slots | Ground_Plane | Copper sheet, 35 µm | Top face of E (z = 0); see Fig. 3.6
+G | Port-1 semi-rigid coax | Port1_Coax_Shield, Port1_Coax_PTFE, Port1_Coax_Pin | Copper, PTFE, copper | Along y = −6 mm from x = −45 mm
+H | Port-2 semi-rigid coax | Port2_Coax_Shield, Port2_Coax_PTFE, Port2_Coax_Pin | Copper, PTFE, copper | Along x = 0 from y = +45 mm
+I | Passive mirror cable | Dummy_Coax_Shield | Copper rod | Mirror of G about x = 0; no pin, no port
+J | Corner spacer stacks (4) | Spacer_1 … Spacer_4 | Nylon PA66 (εr 3.2) | At (±31, ±31) mm; see Fig. 3.9
+
+[P210 ] The two elevations in Figure 3.4 give the stack heights: the three 0.8 mm boards, the 4.0 mm and 4.5 mm air gaps, the coaxial cables under the feed board and the corner hardware.
+
+[P211 FigureBlock] 
+
+[P212 Caption] Figure 3.4  Front and side elevations of the layer stack with heights and hardware labelled
+
+[P213 TableCaption] Table 3.4  Components labelled in Figure 3.4
+
+[TABLE 5 BLOCK 214]
+Label | Component | HFSS object | Material | Size and position
+A | Metasurface board | Substrate_MS | FR4 | z = 9.3–10.1 mm
+B | Metasurface cells | MS_Cell_0_0 … 2_2 | Copper | Underside of A, z = 9.3 mm
+C | Patch board | Substrate_Patch | FR4 | z = 4.0–4.8 mm
+D | Radiating patch | Radiating_Patch | Copper | Underside of C, z = 4.0 mm
+E | Feed board | Substrate_Feed | FR4 | z = −0.8–0 mm
+F | Ground plane | Ground_Plane | Copper | Top of E, z = 0
+G | Port-1 microstrip | FeedLine_Port1 | Copper | Underside of E, z = −0.8 mm
+N | Port-2 microstrip | FeedLine_Port2 | Copper | Underside of E, z = −0.8 mm
+H | Port-1 coax | Port1_Coax_Shield | Copper | 2.2 mm square shield, z = −3.0 to −0.8 mm
+I | Port-2 coax | Port2_Coax_Shield | Copper | Seen end-on in (a), along y in (b)
+J | Mirror cable | Dummy_Coax_Shield | Copper | x = +10.5 to +46 mm, y = −6 mm; behind H in (b)
+K | Nylon spacers (lower 4.0 mm, upper 4.5 mm) | Spacer_1 … Spacer_4 | Nylon PA66 | Set the two air gaps
+L | M3 screw head | Part of Spacer_k | Nylon PA66 | z = 10.1–12.5 mm
+M | M3 nut | Part of Spacer_k | Nylon PA66 | z = −3.2 to −0.8 mm
+
+[P215 ] Air gaps: 4.0 mm between ground plane and patch board, 4.5 mm between patch board and metasurface board. Total height of the boards: 10.9 mm.
+
+[P216 ] Layer 1 is the feed board. Its underside, Figure 3.5, carries both microstrip feeds, the two semi-rigid coaxial cables on their via-stitched ground strips and the passive mirror cable. The view looks down through the board, so x and y point the same way as in the other plan views.
+
+[P217 FigureBlock] 
+
+[P218 Caption] Figure 3.5  Layer 1, feed-board underside: feed lines, coaxial feeds, mirror cable and stitching vias
+
+[P219 TableCaption] Table 3.5  Components labelled in Figure 3.5
+
+[TABLE 6 BLOCK 220]
+Label | Component | HFSS object | Material | Size and position
+A | Feed board | Substrate_Feed | FR4, 0.8 mm | 70 × 70 mm, centred on the origin
+B | Port-1 microstrip line | FeedLine_Port1 | Copper, 1.53 mm wide (50 Ω) | y = −6 mm, x = −9.5 to 0 mm
+C | Port-1 open stub (same copper as B) | FeedLine_Port1 | Copper | 6.0 mm beyond the slot-1 centre
+D | Port-2 launch pad | FeedLine_Port2 | Copper | 2.5 × 1.5 mm at the line start
+E | Port-2 microstrip line | FeedLine_Port2 | Copper, 1.53 mm wide | x = 0, y = 14.0 to 9.0 mm
+F | Port-2 open stub | FeedLine_Port2 | Copper | 3.75 mm beyond the slot-2 centre
+G | Port-1 coax shield on its ground strip | Port1_Coax_Shield | Copper | 3 mm strip, ends 1 mm before B
+H | Port-2 coax shield on its ground strip | Port2_Coax_Shield | Copper | 3 mm strip, ends 1 mm before D
+I | Mirror-cable shield on its own strip | Dummy_Coax_Shield | Copper | Mirror of G about x = 0
+J1–J6 | Port-1 stitching vias | Port1_Via_1 … Port1_Via_6 | Copper, 0.6 mm | Every 4 mm, x = −11.1 to −31.1 mm
+K1–K5 | Port-2 stitching vias | Port2_Via_1 … Port2_Via_5 | Copper, 0.6 mm | Every 4 mm, y = 15.6 to 31.6 mm
+L1–L6 | Mirror-cable stitching vias | Dummy_Via_1 … Dummy_Via_6 | Copper, 0.6 mm | Every 4 mm, x = 11.1 to 31.1 mm
+M | Spacer clearance holes (4) | Cut from Substrate_Feed | — | At (±31, ±31) mm
+N | Port-1 pin-to-line junction | Port1_Coax_Pin (riser) | Copper, 0.51 mm pin | Pin bends up onto B at x = −9.5 mm
+O | Port-2 pin-to-line junction | Port2_Coax_Pin (riser) | Copper, 0.51 mm pin | Pin bends up onto D at y = 14 mm
+P | Wave port 1 (excitation) | Port1 (coax end face) | — | x = −45 mm, 10 mm outside the board
+Q | Wave port 2 (excitation) | Port2 (coax end face) | — | y = +45 mm, 10 mm outside the board
+
+[P221 ] Numbers 1–6 beside the vias give the via index in each row, counted from the junction outwards.
+
+[P222 ] The top of the feed board is the ground plane, Figure 3.6. It contains only the two coupling slots and the four clearance holes, and both slots are centred on the x = 0 symmetry plane.
+
+[P223 FigureBlock] 
+
+[P224 Caption] Figure 3.6  Layer 1, feed-board top: ground plane with the two coupling slots
+
+[P225 TableCaption] Table 3.6  Components labelled in Figure 3.6
+
+[TABLE 7 BLOCK 226]
+Label | Component | HFSS object | Material | Size and position
+A | Ground plane | Ground_Plane | Copper 35 µm, 1 µm roughness | 70 × 70 mm at z = 0
+B | Slot 1 (port 1, H-shaped) | Cut from Ground_Plane | — | 17.25 × 1.5 mm along y, centre (0, −6) mm
+C | Slot-1 end arms | Cut from Ground_Plane | — | 2 mm arms at both ends; add coupling without length
+D | Slot 2 (port 2) | Cut from Ground_Plane | — | 21.5 × 1.5 mm along x, centre (0, +9) mm
+E | Spacer clearance holes (4) | Cut from Ground_Plane | — | At (±31, ±31) mm
+F | Feed-board FR4 seen through the openings | Substrate_Feed | FR4 | —
+
+[P227 ] Both slots are centred on x = 0, which gives port 1 an odd and port 2 an even field about that plane.
+
+[P228 ] Layer 2, Figure 3.7, is the patch board. The patch is printed on its underside, so the strongest fields lie in air rather than in FR4.
+
+[P229 FigureBlock] 
+
+[P230 Caption] Figure 3.7  Layer 2, patch board: radiating patch printed on the underside
+
+[P231 TableCaption] Table 3.7  Components labelled in Figure 3.7
+
+[TABLE 8 BLOCK 232]
+Label | Component | HFSS object | Material | Size and position
+A | Patch board | Substrate_Patch | FR4, 0.8 mm | 70 × 70 mm, z = 4.0–4.8 mm
+B | Radiating patch | Radiating_Patch | Copper 35 µm | 29.25 (x) × 27.0 (y) mm, centre (−0.45, 0) mm
+C | Spacer clearance holes (4) | Cut from Substrate_Patch | — | At (±31, ±31) mm
+
+[P233 ] The 0.45 mm offset of the patch towards −x is the printed compensation; together with the mirror cable it raises isolation from 45.8 to 54.0 dB.
+
+[P234 ] Layer 3, Figure 3.8, is the metasurface board with the 3 × 3 cell array, also printed on the underside.
+
+[P235 FigureBlock] 
+
+[P236 Caption] Figure 3.8  Layer 3, metasurface board: 3 × 3 array of rectangular cells
+
+[P237 TableCaption] Table 3.8  Components labelled in Figure 3.8
+
+[TABLE 9 BLOCK 238]
+Label | Component | HFSS object | Material | Size and position
+A | Metasurface board | Substrate_MS | FR4, 0.8 mm | 70 × 70 mm, z = 9.3–10.1 mm
+B / M1–M9 | Metasurface cells (9) | MS_Cell_0_2, 1_2, 2_2, 0_1, 1_1, 2_1, 0_0, 1_0, 2_0 | Copper 35 µm | 9.0 (x) × 9.5 (y) mm each; M1–M9 run row by row from +y
+C | Spacer clearance holes (4) | Cut from Substrate_MS | — | At (±31, ±31) mm
+D | Inter-cell gap | — | — | 0.5 mm; array 28.0 × 29.5 mm, centred on the origin
+
+[P239 ] The four corner stacks hold the boards at the specified gaps. Each stack is one nylon object in the model; Figure 3.9 shows one of them with the boards hidden.
+
+[P240 FigureBlock] 
+
+[P241 Caption] Figure 3.9  One corner spacer stack (boards hidden) with its parts labelled
+
+[P242 TableCaption] Table 3.9  Components labelled in Figure 3.9
+
+[TABLE 10 BLOCK 243]
+Label | Component | HFSS object | Material | Size and position
+A | M3 screw head | Spacer_1 (united stack) | Nylon PA66 | Above the metasurface board, 2.4 mm
+B | Upper spacer | Spacer_1 | Nylon PA66 | 4.5 mm, patch board to metasurface board
+C | Lower spacer | Spacer_1 | Nylon PA66 | 4.0 mm, feed board to patch board
+D | M3 nut | Spacer_1 | Nylon PA66 | Below the feed board, 2.4 mm
+E | Screw shank in the metasurface-board hole | Spacer_1 | Nylon PA66, 3 mm | z = 9.3–10.1 mm
+F | Screw shank in the patch-board hole | Spacer_1 | Nylon PA66, 3 mm | z = 4.0–4.8 mm
+G | Screw shank in the feed-board hole | Spacer_1 | Nylon PA66, 3 mm | z = −0.8–0 mm
+
+[P244 ] Spacer_1 to Spacer_4 are identical; each is one united nylon object in HFSS. Metal hardware would cost up to 1.1 dB of isolation, so nylon is specified.
+
+[P245 ] Figure 3.10 is a close-up of the port-1 feed, where the coaxial centre conductor rises onto the microstrip.
+
+[P246 FigureBlock] 
+
+[P247 Caption] Figure 3.10  Port-1 coaxial feed and its transition to the microstrip (close-up)
+
+[P248 TableCaption] Table 3.10  Components labelled in Figure 3.10
+
+[TABLE 11 BLOCK 249]
+Label | Component | HFSS object | Material | Size and position
+A | Coax outer shield | Port1_Coax_Shield | Copper (2.2 mm square model of 0.086 in cable) | Ends 1 mm before the line
+B | PTFE dielectric | Port1_Coax_PTFE | PTFE, εr 2.1, 1.68 mm | Inside A, ~49 Ω line
+C | Centre pin | Port1_Coax_Pin | Copper, 0.51 mm | Runs to x = −9.0 mm
+D | Pin riser (bend-up) | Port1_Coax_Pin (united) | Copper | ~1 nH; compensated by the 9.5 mm line
+E | Microstrip start | FeedLine_Port1 | Copper, 1.53 mm | Underside of the feed board
+F | Stitching vias | Port1_Via_1 … _6 | Copper, 0.6 mm, 4 mm pitch | Tie the shield strip to the ground plane
+G | Ground strip (top face of the shield) | Port1_Coax_Shield | Copper, 3 mm wide | Soldered to the shield
+
+[P250 ] Port 2 uses the same transition, rotated to run along y; its launch pad replaces the extra line length.
+
+[P251 ] Finally, Figure 3.11 shows the solution region: the air box with its radiation boundary and the two wave ports at the cable ends.
+
+[P252 FigureBlock] 
+
+[P253 Caption] Figure 3.11  Simulation domain: air box, radiation boundary and wave ports
+
+[P254 TableCaption] Table 3.11  Components labelled in Figure 3.11
+
+[TABLE 12 BLOCK 255]
+Label | Component | HFSS object | Material | Size and position
+A | Air box (solution region) | Air_Box | Vacuum | 124 × 124 × 64.9 mm
+B | Radiation boundary on all six faces | Rad_Boundary | — | 27 mm (≥ λ/4 at 2.8 GHz) from the antenna
+C | Wave port 1 | Port1 | — | Coax end face at x = −45 mm
+D | Wave port 2 (seen end-on) | Port2 | — | Coax end face at y = +45 mm
+E | Antenna (Figs. 3.3–3.10) | All other objects | — | Copper sheets: Finite Conductivity, 35 µm, 1 µm
+
+[P256 ] Boundaries in the model: Metal_Ground, Metal_Patch, Metal_Feeds and Metal_Metasurface assign 35 µm copper with 1 µm roughness to the printed sheets; coax shields, pins and vias are perfect conductors.
+
+[P257 ChapterLabel] CHAPTER 4
+
+[P258 Heading1] RESULTS AND DISCUSSION
+
+[P259 Heading2] 4.1 Input Matching and Bandwidth
+
+[P260 ] The released antenna covers all of n78 at both ports. The worst input reflection coefficients over 3.3–3.8 GHz are −11.71 dB for port 1 and −13.85 dB for port 2. Their −10 dB bands are 3.205–3.920 GHz and 3.205–4.160 GHz, corresponding to fractional bandwidths of 20.1% and 25.9%. The two ports therefore meet the same service band without having identical resonant responses.
+
+[P261 FigureBlock] 
+
+[P262 Caption] Figure 4.1  Simulated input matching and interport coupling of the released hardware model
+
+[P263 ] Port 1 provides the smaller matching margin and consequently governs the tolerance decisions. Its open stub was lengthened from 5.5 to 6.0 mm after the combination of a 3.75 mm ground–patch gap and εr = 4.2 caused the earlier version to reach −9.43 dB. The released stub brings that same combined case to −10.68 dB. This is a deliberate exchange of some out-of-band bandwidth for a more useful in-band manufacturing margin.
+
+[P264 TableCaption] Table 4.1  Simulated network response at selected frequencies
+
+[TABLE 13 BLOCK 265]
+Frequency GHz | S11 dB | S22 dB | Isolation dB
+3.3 | -12.32 | -13.85 | 56.00
+3.4 | -13.56 | -16.92 | 54.09
+3.5 | -13.64 | -17.59 | 54.18
+3.6 | -13.28 | -17.74 | 54.98
+3.7 | -12.68 | -18.60 | 55.73
+3.8 | -11.71 | -19.42 | 56.54
+
+[P266 Heading2] 4.2 VSWR Analysis
+
+[P267 ] The VSWR calculated from the exported S-parameters remains below 2 throughout n78. Its maximum is approximately 1.70 for port 1 and 1.51 for port 2. This agrees with the reflection-coefficient results: port 1 is the more sensitive channel, although it still satisfies the chosen matching threshold in the nominal model.
+
+[P268 FigureBlock] 
+
+[P269 Caption] Figure 4.2  Voltage standing wave ratio derived from the simulated two-port network
+
+[P270 ] VSWR adds an intuitive view of the matching quality, but it is not an independent validation because it is calculated from the same reflection coefficient. The meaningful additional checks are the physical tolerance cases and the agreement between the discrete and interpolated solutions. A well-matched antenna can still have poor efficiency or polarization, which is why those quantities are considered separately below.
+
+[P271 Heading2] 4.3 Realized Gain and Efficiency
+
+[P272 ] The peak realized gain varies from 8.10 to 8.61 dBi for port 1 and from 7.66 to 8.77 dBi for port 2 at the sampled n78 frequencies. The gain includes the effect of mismatch, making it more useful for a link budget than directivity alone. Port 2 has the larger frequency-dependent variation, while port 1 remains relatively flat around the centre of the operating band.
+
+[P273 FigureBlock] 
+
+[P274 Caption] Figure 4.3  Peak realized gain and radiation efficiency across n78
+
+[P275 ] Radiation efficiency lies between 86.2% and 90.2% across the two ports. Total efficiency, which also includes input mismatch, spans approximately 80.5–89.0%. The difference is expected and should not be hidden by quoting only the larger number. The result suggests that air-facing radiators and short FR4 feed sections are effective, although it remains dependent on the assumed laminate loss and conductor model.
+
+[P276 TableCaption] Table 4.2  Simulated peak gain and radiation efficiency
+
+[TABLE 14 BLOCK 277]
+Frequency GHz | P1 gain dBi | P2 gain dBi | P1 efficiency % | P2 efficiency %
+3.3 | 8.10 | 7.66 | 87.6 | 87.3
+3.4 | 8.40 | 8.08 | 89.2 | 88.9
+3.5 | 8.55 | 8.38 | 89.6 | 89.9
+3.6 | 8.61 | 8.60 | 89.1 | 90.2
+3.7 | 8.60 | 8.73 | 87.9 | 90.1
+3.8 | 8.52 | 8.77 | 86.2 | 89.7
+
+[P278 ] The power reports provide a useful consistency check. Radiation efficiency agrees with radiated power divided by accepted power, and the accepted power inferred from the network differs from the discrete-field report by less than 0.0034 W for a 1 W excitation. These checks help detect a reporting or excitation error; they do not replace a calibrated gain or efficiency measurement.
+
+[P279 Heading2] 4.4 Radiation Patterns and Polarization
+
+[P280 ] Both ports produce broadside beams with orthogonal linear polarizations. The principal-plane half-power beamwidths are approximately 52–56° in the E-plane and 68–72° in the H-plane. The front-to-back ratio is 11.1–13.3 dB for port 1 and 9.6–10.6 dB for port 2, so the unbacked element still radiates appreciably behind the ground plane.
+
+[P281 FigureBlock] 
+
+[P282 Caption] Figure 4.4  Normalized principal-plane co-polar and cross-polar patterns at 3.5 GHz
+
+[P283 ] At broadside, the smallest simulated co-polar to cross-polar ratio is 48.2 dB. That number does not describe the entire useful beam. The local ratio falls to 19.4 dB at the edge of the principal-plane 3 dB beam, with the limiting case occurring for port 2. An application requiring uniform polarization purity over a wide angular sector must therefore use the angular result rather than the broadside value alone.
+
+[P284 ] The field export offers a complementary view of the isolation mechanism. At 3.5 GHz, the sampled vertical electric field in the air gap below the patch is 99.72% odd about x = 0 for port 1 and 99.93% even for port 2. These are parity fractions of the sampled Ez2 field, not whole-antenna modal-power fractions. Their small departures from pure parity are consistent with the practical feed asymmetry and the intentional patch offset.
+
+[P285 FigureBlock] 
+
+[P286 Caption] Figure 4.5  Electric-field parity of the released design at 3.5 GHz
+
+[P287 Heading2] 4.5 Contribution of the Mirror Conductor and Patch Offset
+
+[P288 ] The most direct test of the added features is a four-way ablation at the same 6.0 mm stub length. With neither feature, the worst simulated isolation is 45.76 dB. Adding only the mirror conductor gives 48.26 dB, and adding only the patch offset gives 47.72 dB. With both present, it reaches 53.96 dB. The combined change is therefore an 8.20 dB improvement in this particular geometry.
+
+[P289 FigureBlock] 
+
+[P290 Caption] Figure 4.6  Like-for-like isolation comparison with each compensation feature removed
+
+[P291 TableCaption] Table 4.3  Feature ablation at the same 6.0 mm port-1 stub
+
+[TABLE 15 BLOCK 292]
+Mirror | Offset | Worst S11 / S22 dB | Minimum isolation dB
+No | No | −11.60 / −14.03 | 45.76
+Yes | No | −11.77 / −13.97 | 48.26
+No | Yes | −11.54 / −13.97 | 47.72
+Yes | Yes | −11.71 / −13.85 | 53.96
+
+[P293 ] The combined benefit exceeds the improvement from either feature alone. This is consistent with two adjustments acting on the same residual coupling, although it is not by itself a complete causal decomposition of all induced currents. Matching changes by less than 0.25 dB across these controls, so the isolation improvement is not obtained by simply making one port badly matched. The earlier 5.5 mm-stub ablation produced a smaller benefit, showing that the compensation depends on the rest of the feed.
+
+[P294 Heading2] 4.6 Mesh Accuracy and Sweep Verification
+
+[P295 ] The nominal release converges after 15 adaptive passes at 43,388 elements, with a final ΔS of 0.00214. Since this is comparable with S21 at −54 dB, further evidence is required before interpreting the isolation to a fraction of a decibel. The same geometry was therefore solved with a tighter ΔS target, an additional converged pass and a different refinement path.
+
+[P296 TableCaption] Table 4.4  Fixed-geometry mesh and sweep checks
+
+[TABLE 16 BLOCK 297]
+Check | Elements | Worst isolation | Status
+Release setting | 43,388 | 53.96 dB | Converged
+Separate nominal run | 43,388 | 53.99 dB | Converged
+ΔS target 0.0025 | 46,367 | 53.24 dB | Converged
+Three converged passes | 46,367 | 53.24 dB | Converged; same mesh
+30% refinement path | 45,427 | 55.42 dB | Not converged at pass cap
+Direct frequency check | Same mesh | Within 0.03 dB of interpolation | Checked frequencies only
+
+[P298 ] The converged tighter-mesh result gives 53.24 dB isolation. The alternative 30% refinement path gives 55.42 dB but stops at its 12-pass cap with ΔS = 0.00559, so it is a sensitivity result rather than a fully converged release case. Taken together, the mesh paths show a 53.2–55.4 dB range; that range is an observed numerical sensitivity, not a statistical confidence interval or a proven error bound.
+
+[P299 ] Directly solved frequencies agree with the interpolated isolation within 0.03 dB at the checked points. This suggests that the sweep interpolation is not the dominant source of the reported mesh variation. Further refinement is constrained by the Student licence, and a controlled prototype measurement remains the reference for the absolute isolation claim.
+
+[P300 Heading2] 4.7 Manufacturing Tolerances and As-Built Geometry
+
+[P301 ] Nineteen cases examine the two air gaps, FR4 permittivity, patch offset, metasurface placement, mirror-rod placement and round conductor geometry. All maintain the −10 dB input-matching criterion over n78. Their minimum isolation values range from 50.6 to 56.2 dB. This range describes changes to the physical model and should not be substituted for the fixed-geometry mesh study.
+
+[P302 TableCaption] Table 4.5  Nineteen tolerance and as-built simulation cases
+
+[TABLE 17 BLOCK 303]
+Case | Worst S11 dB | Worst S22 dB | Minimum isolation dB
+Ground–patch gap 3.75 mm | -10.69 | -12.87 | 53.65
+Ground–patch gap 4.25 mm | -11.06 | -14.94 | 54.05
+Patch offset −0.30 mm | -11.74 | -13.90 | 54.45
+Patch offset −0.60 mm | -11.68 | -13.83 | 54.36
+Gap 3.75 mm; offset −0.30 mm | -10.74 | -12.88 | 53.30
+Gap 3.75 mm; offset −0.60 mm | -10.80 | -12.89 | 52.81
+FR4 εr = 4.2 | -10.85 | -13.37 | 55.09
+FR4 εr = 4.6 | -11.77 | -14.18 | 53.87
+Gap 3.75 mm; εr = 4.2 | -10.68 | -12.53 | 54.26
+Gap 4.25 mm; εr = 4.6 | -11.10 | -15.40 | 53.94
+Metasurface x shift 0.5 mm | -11.64 | -13.82 | 52.20
+Round conductors and solder fillets | -11.72 | -13.84 | 50.59
+Upper air gap 4.25 mm | -11.24 | -13.72 | 54.75
+Upper air gap 4.75 mm | -12.17 | -13.94 | 55.12
+Rod inner end 1.0 mm further out | -11.71 | -13.89 | 56.19
+Rod inner end 0.5 mm closer | -11.74 | -13.95 | 54.36
+Rod lateral shift 0.3 mm | -11.74 | -13.89 | 53.35
+Gap 3.75 mm; εr = 4.2; upper gap 4.25 mm | -10.24 | -12.45 | 54.62
+Gap 3.75 mm; εr = 4.2; upper gap 4.75 mm | -10.99 | -12.58 | 52.19
+
+[P304 ] The tightest matching case combines a 3.75 mm ground–patch gap, εr = 4.2 and a 4.25 mm patch–metasurface gap. Port 1 reaches −10.24 dB, leaving only 0.24 dB of margin. This is why both production gaps are specified to ±0.1 mm even though individual ±0.25 mm cases pass. The round-conductor model also reduces isolation to about 50.6 dB, which is a more conservative indicator of the hand-built structure than the idealized shield geometry.
+
+[P305 ] The tests support proceeding to fabrication, but they do not represent every combination of laminate variation, solder shape and assembly error. In particular, real test cables can carry currents outside their shields. Cable routing, leakage-floor checks and repeated assembly are therefore part of the measurement method, rather than details to be considered only after an unexpected result appears.
+
+[P306 Heading2] 4.8 Optional Reflector and Practical Trade-Offs
+
+[P307 ] A 70 × 70 mm plate below the feed board improves the front-to-back ratio and can increase gain. At a 15 mm spacing, the simulated gain reaches 9.26 dBi and the front-to-back ratio spans 17.8–30.7 dB. However, isolation falls to 48.1 dB and the worst local polarization ratio inside the beam falls to 13.5 dB. The reflector therefore changes the balance between forward radiation, isolation, profile and polarization purity.
+
+[P308 TableCaption] Table 4.6  Reflector trade-offs for the released boards
+
+[TABLE 18 BLOCK 309]
+Quantity | Unbacked | 10 mm plate spacing | 15 mm plate spacing
+Minimum isolation | 54.0 dB | 42.7 dB | 48.1 dB
+Peak gain, both ports | 7.66–8.77 dBi | 8.03–8.83 dBi | 8.26–9.26 dBi
+Front-to-back ratio | 9.6–13.3 dB | 18.3–27.5 dB | 17.8–30.7 dB
+Worst local beam XPD | 19.4 dB | 11.4 dB | 13.5 dB
+Stack plus plate spacing | 10.9 mm | 20.9 mm | 25.9 mm
+
+[P310 ] The 10 mm spacing produces a lower profile but a larger isolation penalty. Neither reflector is required to make the released unbacked design functional. The appropriate choice depends on the mounting environment and the permitted back radiation; the report does not combine the best unbacked isolation with the best reflector gain as though they belonged to the same configuration.
+
+[P311 Heading2] 4.9 Overall Assessment and Measurement Readiness
+
+[P312 ] The simulations meet the intended n78 matching, gain and efficiency objectives, while the feature comparison provides evidence that the combined compensation improves isolation. Against the literature reviewed in Chapter 2, the results are promising for a single-ended all-FR4 implementation. They do not establish superiority over measured published antennas, because the materials, feeding hardware, reference planes and test conditions differ.
+
+[P313 ] The next validation step is a full two-port VNA measurement from 3.0 to 4.1 GHz, followed by gain and principal-plane co/cross-polar measurements. The inactive port must be terminated, and the two cables should leave different board edges before being routed behind the antenna. A leakage floor of −65 dB or better and a cable-movement repeat are specified to help distinguish antenna coupling from the fixture. Any claimed improvement must also exceed the spread produced by repeated assembly.
+
+[P314 ] The comparison program rejects incomplete frequency coverage, malformed data and a non-50 Ω reference. Its default 30 dB isolation check is only a basic functional threshold; passing that check cannot confirm a 50–54 dB claim. The same caution applies to the very small S-parameter-derived envelope-correlation estimate, below 5×10-7: it is an approximation for a lossy antenna, not a measured far-field correlation result.
+
+[P315 ChapterLabel] CHAPTER 5
+
+[P316 Heading1] SUSTAINABLE DEVELOPMENT GOALS
+
+[P317 Heading2] 5.1 Connection to the Sustainable Development Goals
+
+[P318 ] The most direct connection is to SDG 9, Industry Innovation and Infrastructure. The project develops an antenna element for communication infrastructure and examines a design that can be manufactured using familiar PCB processes. Its research and design activity is consistent with the intent of target 9.5, while the use of accessible materials is relevant to the wider goal of affordable communication technology [12]. This is a component-level contribution, not evidence that the project has expanded network access.
+
+[P319 ] Two secondary connections are energy efficiency under SDG 7 and responsible material use under SDG 12 [13], [14]. Reducing microwave feed loss can improve the fraction of accepted RF power that is radiated. A modular stack can also allow an individual board or spacer to be replaced during development. These choices provide a reasonable direction for sustainable engineering, but their system-level benefits require measurements and a lifecycle assessment before they can be quantified.
+
+[P320 TableCaption] Table 5.1  Project relevance to selected sustainable development goals
+
+[TABLE 19 BLOCK 321]
+Goal and target | Engineering connection | Evidence and limitation
+SDG 9 Industry Innovation and Infrastructure; target 9.5 | Research on a single-ended n78 antenna using familiar PCB processes. | Simulation, controlled feature comparison and reproducible board files. Network deployment and affordability are not measured.
+SDG 7 Affordable and Clean Energy; target 7.3 | Reduce RF feed loss through short FR4 lines and air-facing radiators. | Simulated radiation efficiency 86–90%. No claim of measured whole-network energy savings.
+SDG 12 Responsible Consumption and Production; targets 12.2 and 12.5 | Use a replaceable board stack, reuse viable prototype parts and plan responsible disposal. | Modular artwork and parts list are available. Material savings, recyclability and lifecycle impact have not been quantified.
+
+[P322 Heading2] 5.2 Responsible Implementation and Limits
+
+[P323 ] The simulated radiation efficiency of 86–90% is relevant to RF loss, but it does not demonstrate the energy efficiency of a complete base station. Power amplifiers, power supplies, cooling, traffic loading and the propagation environment all affect energy consumption. Likewise, low material cost does not automatically mean low environmental impact: FR4 manufacture, copper processing, solder, nylon hardware and disposal each have their own consequences.
+
+[P324 ] The practical approach is to document the actual laminate and finish, build only the prototypes needed for a controlled comparison, retain usable boards and route damaged electronic assemblies through appropriate collection channels. No reduction in carbon emissions, e-waste or operating energy is claimed without corresponding evidence. The SDG mapping therefore identifies how the engineering choices relate to the goals while keeping the scale of the claim proportional to the work completed.
+
+[P325 ChapterLabel] CHAPTER 6
+
+[P326 Heading1] COMPLEX ENGINEERING PROBLEM ATTRIBUTES
+
+[P327 Heading2] 6.1 Attribute Mapping
+
+[P328 ] The International Engineering Alliance identifies depth of engineering knowledge as the central characteristic of a complex engineering problem, together with some or all of the additional WP2–WP7 attributes [15]. This project is assessed against that framework through the decisions and evidence already presented. The mapping does not assume that every attribute must be fully demonstrated simply because the design uses a full-wave simulator.
+
+[P329 TableCaption] Table 6.1  Complex engineering problem attributes and project evidence
+
+[TABLE 20 BLOCK 330]
+Attribute | Application to this project | Assessment
+WP1 Depth of knowledge | Electromagnetic boundary conditions, aperture coupling, transmission lines and embedded-port radiation must be considered together. | Strong: first-principles estimates are checked by full-wave solutions.
+WP2 Conflicting requirements | Bandwidth, isolation, gain, loss, height, cost and assembly accuracy compete. | Strong: stub and reflector decisions show explicit trade-offs.
+WP3 Depth of analysis | Residual coupling is not resolved by an isolated-patch formula; suitable feed, field and numerical models are needed. | Strong: parametric tuning, feature ablation and mesh checks.
+WP4 Unfamiliar issues | Small feed asymmetries and numerical error matter at coupling levels around −54 dB. | Strong within the course project: saved-setup verification and direct-sweep checks.
+WP5 Limits of codes | A service-band allocation or PCB process rule does not prescribe a geometry that meets the coupled RF targets. | Applicable to design synthesis; manufacturing and safety rules still apply.
+WP6 Stakeholders and disciplines | The proposed build links antenna design, PCB manufacture, mechanical assembly and laboratory measurement. | Partial: practical needs are considered; broad stakeholder collaboration is not yet documented.
+WP7 Interdependence | Patch, slots, feed launch, metasurface, gaps, supports and test cables interact. | Strong: one component change can alter several performance measures.
+
+[P331 Heading2] 6.2 Engineering Judgement Demonstrated
+
+[P332 ] The strongest evidence lies in the interaction between the feed transition, radiating modes, manufacturing tolerances and numerical model. A change that improved the nominal response could still reduce the matching margin under a thin spacer. Similarly, a reflector could improve forward radiation while reducing isolation and polarization purity. Resolving these conflicts required the complete set of performance measures rather than a single optimized number.
+
+[P333 ] Model verification was also part of the engineering judgement. The silently mis-saved adaptive setup was corrected and checked in the saved project, and the final isolation was tested with additional meshes and directly solved frequencies. The alternative refinement run is explicitly identified as not fully converged. These decisions show the need to distinguish a useful simulation from an unsupported claim of precision.
+
+[P334 ] The stakeholder attribute is less strongly demonstrated than the electromagnetic and analytical attributes. The work considers the needs of a designer, PCB fabricator and measurement laboratory, but it does not yet document a broad industrial consultation or deployment study. Stating that limitation makes the mapping more credible and provides a clear direction for the prototype and future project stages.
+
+[P335 ChapterLabel] CHAPTER 7
+
+[P336 Heading1] CONCLUSION AND FUTURE SCOPE
+
+[P337 Heading2] 7.1 Conclusion
+
+[P338 ] An all-FR4, single-ended, dual-polarized antenna has been developed for the full 3.3–3.8 GHz n78 band. Its three-board aperture-coupled patch and 3 × 3 metasurface occupy a 70 × 70 × 10.9 mm board stack. Short microstrip sections and air-facing radiators allow the model to retain 86.2–90.2% radiation efficiency, while peak realized gain remains between 7.66 and 8.77 dBi.
+
+[P339 ] The released 6.0 mm port-1 stub provides full-band matching with worst nominal reflection coefficients of −11.71 and −13.85 dB. At the same stub length, the mirror conductor and −0.45 mm patch offset together raise the worst simulated isolation from 45.76 to 53.96 dB. The additional mesh checks place the observed fixed-geometry isolation between 53.2 and 55.4 dB, with the nonconverged alternative path identified separately. Nineteen tolerance and as-built cases retain full n78 matching, although the worst combined corner has only 0.24 dB margin.
+
+[P340 ] These results support the proposed combination as a useful design refinement and justify building the released prototype. They also define the limits of the conclusion: the gain, efficiency, polarization and isolation remain simulated quantities, and the fabrication package has been checked geometrically rather than validated through a manufactured antenna. The project is therefore complete as a simulation and prototype-design study, with experimental confirmation still required.
+
+[P341 Heading2] 7.2 Future Scope
+
+[P342 ] The immediate priority is to assemble the final design and the matched control configurations, measure both air gaps and record the actual board material. Repeated VNA measurements with a controlled leakage floor and fixed cable routing should establish the absolute isolation and the repeatability of the compensation benefit. Gain and co/cross-polar measurements should then confirm that the isolation improvement does not conceal a radiation-performance penalty.
+
+[P343 ] Further work can examine longer external cables, a representative enclosure and array placement, since these conditions change the currents and mutual coupling seen by an installed element. More extensive mesh refinement on an unrestricted solver licence would strengthen the numerical accuracy assessment. Any later effort to reduce profile or add a reflector should preserve the same discipline: compare like-for-like geometries, retain the manufacturing checks and assess the complete radiation and matching response.
+
+[P344 ] The SDG and complex-problem assessments provide a useful context for that work. They connect the antenna to communication infrastructure, RF efficiency and responsible prototyping, while recognizing that system-level sustainability and broad stakeholder outcomes require evidence beyond an antenna simulation.
+
+[P345 Heading1] REFERENCES
+
+[P346 Reference] [1] C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed. Hoboken, NJ: Wiley, 2016.
+
+[P347 Reference] [2] D. M. Pozar, “Microstrip antenna aperture-coupled to a microstripline,” Electronics Letters, vol. 21, no. 2, pp. 49–50, 1985. doi:10.1049/el:19850034.
+
+[P348 Reference] [3] F. H. Lin and Z. N. Chen, “Resonant metasurface antennas with resonant apertures: Characteristic mode analysis and dual-polarized broadband low-profile design,” IEEE Transactions on Antennas and Propagation, vol. 69, no. 6, pp. 3512–3516, 2021. doi:10.1109/TAP.2020.3028246.
+
+[P349 Reference] [4] S. Liu, D. Yang, Y. Chen, X. Zhang and Y. Xiang, “High isolation and low cross-polarization of low-profile dual-polarized antennas via metasurface mode optimization,” IEEE Transactions on Antennas and Propagation, vol. 69, no. 5, pp. 2999–3004, 2021. doi:10.1109/TAP.2020.3030107.
+
+[P350 Reference] [5] S. X. Ta, N. Nguyen-Trong, V. C. Nguyen, K. K. Nguyen and D. N. Chien, “Broadband dual-polarized antenna using metasurface for full-duplex applications,” IEEE Antennas and Wireless Propagation Letters, vol. 20, no. 2, pp. 254–258, 2021. doi:10.1109/LAWP.2020.3047231.
+
+[P351 Reference] [6] J. H. Chen, L. H. Ye, T. Liu and D.-L. Wu, “A low-profile dual-polarized patch antenna with simple feed and multiple decoupling techniques,” IEEE Antennas and Wireless Propagation Letters, vol. 22, no. 8, pp. 1883–1887, 2023. doi:10.1109/LAWP.2023.3268344.
+
+[P352 Reference] [7] C. H. Le Thi, S. X. Ta, X. Q. Nguyen and K. K. Nguyen, “Design of compact broadband dual-polarized antenna for 5G applications,” International Journal of RF and Microwave Computer-Aided Engineering, 2021. doi:10.1002/mmce.22615.
+
+[P353 Reference] [8] R. K. Wu, S. Cao, Y. Liu and S. Cai, “A wideband low-profile dual-polarized antenna based on a metasurface,” Electronics, vol. 12, no. 23, article 4739, 2023. doi:10.3390/electronics12234739.
+
+[P354 Reference] [9] H. Guo, D. Zhang, Y. Juan, Z. Ding and J. He, “A hybrid-fed dual-polarized patch antenna with metasurface coverage for 5G applications,” Progress In Electromagnetics Research Letters, vol. 111, pp. 121–129, 2023. doi:10.2528/PIERL23040403.
+
+[P355 Reference] [10] X. Zhang, G. Cheng, L. Yang, Y. Li, X. Du, L. Li and Z. Huang, “A metasurface-based dual-polarized filtering antenna with high isolation and wide out-of-band suppression,” IEEE Antennas and Wireless Propagation Letters, vol. 25, no. 3, pp. 1169–1173, 2026. doi:10.1109/LAWP.2025.3650577.
+
+[P356 Reference] [11] G. Wolosinski, V. Fusco and P. Rulikowski, “High-performance balun for a dual-polarized dipole antenna,” IET Microwaves, Antennas and Propagation, 2019. doi:10.1049/iet-map.2018.5294.
+
+[P357 Reference] [12] United Nations Department of Economic and Social Affairs, “Goal 9 Industry Innovation and Infrastructure,” Sustainable Development Goals. https://sdgs.un.org/goals/goal9. Accessed 20 October 2026.
+
+[P358 Reference] [13] United Nations Department of Economic and Social Affairs, “Goal 7 Affordable and Clean Energy,” Sustainable Development Goals. https://sdgs.un.org/goals/goal7. Accessed 20 October 2026.
+
+[P359 Reference] [14] United Nations Department of Economic and Social Affairs, “Goal 12 Responsible Consumption and Production,” Sustainable Development Goals. https://sdgs.un.org/goals/goal12. Accessed 20 October 2026.
+
+[P360 Reference] [15] International Engineering Alliance, Graduate Attributes and Professional Competences, version 2021.1, approved 21 June 2021, section 4. https://www.ieagreements.org/assets/Uploads/IEA-Graduate-Attributes-and-Professional-Competencies-2021.1-Sept-2021.pdf. Accessed 20 October 2026.

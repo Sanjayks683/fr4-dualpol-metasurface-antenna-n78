@@ -1,0 +1,168 @@
+{
+  "input": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report.docx",
+  "fonts_by_char_count": {},
+  "direct_run_formatting_runs": 56,
+  "direct_paragraph_formatting_paragraphs": 27,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 3,
+      "text": "Antenna and Microwave Engineering",
+      "style": "Normal"
+    },
+    {
+      "para_index": 4,
+      "text": "(Course Code: ECE305L)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 6,
+      "text": "Student 1  ____________________   Reg. No.  ______________",
+      "style": "Normal"
+    },
+    {
+      "para_index": 7,
+      "text": "Student 2  ____________________   Reg. No.  ______________",
+      "style": "Normal"
+    },
+    {
+      "para_index": 8,
+      "text": "Student 3  ____________________   Reg. No.  ______________",
+      "style": "Normal"
+    },
+    {
+      "para_index": 10,
+      "text": "________________________________",
+      "style": "Normal"
+    },
+    {
+      "para_index": 11,
+      "text": "Assistant Professor",
+      "style": "Normal"
+    },
+    {
+      "para_index": 12,
+      "text": "School of Electronics Engineering (SENSE)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 13,
+      "text": "VELLORE INSTITUTE OF TECHNOLOGY, VELLORE \u2013 632014",
+      "style": "Normal"
+    },
+    {
+      "para_index": 15,
+      "text": "NOVEMBER 2026",
+      "style": "Normal"
+    },
+    {
+      "para_index": 276,
+      "text": "Study",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 277,
+      "text": "Feed or approach",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 278,
+      "text": "Reported band or bandwidth",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 279,
+      "text": "Isolation",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 304,
+      "text": "Quantity",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 305,
+      "text": "Requirement or model value",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 324,
+      "text": "Part or parameter",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 325,
+      "text": "Dimension and placement",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 354,
+      "text": "Frequency GHz",
+      "style": "Report Table"
+    },
+    {
+      "para_index": 355,
+      "text": "S11 dB",
+      "style": "Report Table"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "Single Ended Dual Polarized\nMetasurface Antenna on FR4\nfor 5G NR n78",
+        "style": "Title"
+      },
+      {
+        "para_index": 2,
+        "text": "A Course Project Report for",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "Antenna and Microwave Engineering",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "text": "(Course Code: ECE305L)",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "Submitted by",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 2,
+        "run_text": "A Course Project Report for",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Antenna and Microwave Engineering",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "run_text": "(Course Code: ECE305L)",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "Submitted by",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "run_text": "Student 1  ____________________   Reg. No.  ______________",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "input": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Final.docx",
+  "pdf": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\_work\\verify_report_20261028\\report.pdf",
+  "steps": [
+    {
+      "step": "starting_separate_word",
+      "time": 1793182752.9644787
+    },
+    {
+      "step": "new_word_instance",
+      "time": 1793182755.7625725,
+      "documents": 0
+    },
+    {
+      "step": "opening_local_output",
+      "time": 1793182755.7996662
+    },
+    {
+      "step": "isolated_document_opened",
+      "time": 1793182756.758962,
+      "pid": 36884
+    },
+    {
+      "step": "exporting_pdf",
+      "time": 1793182756.7599688
+    },
+    {
+      "step": "pdf_exported",
+      "time": 1793182765.6481404,
+      "bytes": 1767272,
+      "pages": 46
+    },
+    {
+      "step": "owned_word_closed",
+      "time": 1793182765.790282
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "changed": [
+    [
+      "Peak realized gain",
+      "Legend",
+      "DockMode",
+      "None"
+    ],
+    [
+      "Peak realized gain",
+      "Legend",
+      "Border Width",
+      "1"
+    ],
+    [
+      "Peak realized gain",
+      "Legend",
+      "Grid Line Width",
+      "1"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Specify Min",
+      "True"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Min",
+      "7.6"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Specify Max",
+      "True"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Max",
+      "9.2"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Specify Spacing",
+      "True"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Spacing",
+      "0.2"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Number Format",
+      "Decimal"
+    ],
+    [
+      "Peak realized gain",
+      "AxisY1",
+      "Field Precision",
+      "1"
+    ],
+    [
+      "Radiation efficiency",
+      "Legend",
+      "DockMode",
+      "None"
+    ],
+    [
+      "Radiation efficiency",
+      "Legend",
+      "Border Width",
+      "1"
+    ],
+    [
+      "Radiation efficiency",
+      "Legend",
+      "Grid Line Width",
+      "1"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Specify Min",
+      "True"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Min",
+      "85"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Specify Max",
+      "True"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Max",
+      "92"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Specify Spacing",
+      "True"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Spacing",
+      "1"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Number Format",
+      "Decimal"
+    ],
+    [
+      "Radiation efficiency",
+      "AxisY1",
+      "Field Precision",
+      "0"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "Legend",
+      "DockMode",
+      "None"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "Legend",
+      "Border Width",
+      "1"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "Legend",
+      "Grid Line Width",
+      "1"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Specify Min",
+      "True"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Min",
+      "40"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Specify Max",
+      "True"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Max",
+      "75"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Specify Spacing",
+      "True"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Spacing",
+      "5"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Number Format",
+      "Decimal"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "AxisY1",
+      "Field Precision",
+      "0"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "CircleAxis",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "PolarGrid",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "CircleAxis",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Auto Scale",
+      "False"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Min Scale",
+      "-80"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Max Scale",
+      "0"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "PolarGrid",
+      "Spacing",
+      "20"
+    ],
+    [
+      "Peak realized gain",
+      "exported",
+      "gain_both_ports.png"
+    ],
+    [
+      "Radiation efficiency",
+      "exported",
+      "efficiency_both_ports.png"
+    ],
+    [
+      "Mirror rod and patch offset comparison",
+      "exported",
+      "feature_comparison.png"
+    ],
+    [
+      "Port 1 E plane at 3.5 GHz",
+      "exported",
+      "pattern_P1_E.png"
+    ],
+    [
+      "Port 1 H plane at 3.5 GHz",
+      "exported",
+      "pattern_P1_H.png"
+    ],
+    [
+      "Port 2 E plane at 3.5 GHz",
+      "exported",
+      "pattern_P2_E.png"
+    ],
+    [
+      "Port 2 H plane at 3.5 GHz",
+      "exported",
+      "pattern_P2_H.png"
+    ]
+  ],
+  "errors": []
+}

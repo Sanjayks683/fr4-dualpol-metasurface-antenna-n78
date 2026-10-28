@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {
+      "msg": "opened in private Word",
+      "pid": 43692
+    },
+    {
+      "msg": "Table 3.2 rows by page",
+      "pages": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ]
+    },
+    {
+      "msg": "Table 3.2 fits on one page; no split needed"
+    },
+    {
+      "msg": "refreshed page references",
+      "pageref_fields": 81
+    },
+    {
+      "msg": "exported",
+      "pdf": "C:\\Users\\Slegion\\Documents\\Ansoft\\Reports\\BECE305L\\BECE305L_Antenna_Course_Project_Report_Final.pdf",
+      "pages": 46
+    }
+  ]
+}
