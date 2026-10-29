@@ -18,14 +18,20 @@ import phaseA_select as sel
 
 import sys
 
-BATCH_NAME = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("i4_") else "i4a"
+def batch_of(name):
+    """Batch of a run tag (i4_* -> i4a, i4b_* -> i4b) or a batch name itself."""
+    return "i4a" if name.startswith("i4_") else name.split("_")[0]
+
+
+BATCH_NAME = batch_of(sys.argv[1]) if len(sys.argv) > 1 else "i4a"
 BATCH = os.path.join(fs.HERE, "results", BATCH_NAME)
 SRC = open(os.path.join(fs.HERE, "batch_%s.py" % BATCH_NAME)).read()
 
 
 def variant_vars(tag):
-    """Feed variables of one variant, read back from batch_i4a.py."""
-    line = next(l for l in SRC.splitlines() if l.strip().startswith("(%r" % tag))
+    """Feed variables of one variant, read back from its batch file."""
+    src = open(os.path.join(fs.HERE, "batch_%s.py" % batch_of(tag))).read()
+    line = next(l for l in src.splitlines() if l.strip().startswith("(%r" % tag))
     d = {k: float(v) for k, v in re.findall(r"'(\w+)': '([-\d.]+)mm'", line)}
     d.update({k: float(v) for k, v in re.findall(r'\("(sec1_\w+)", "([-\d.]+)mm"\)', line)})
     d["patch_dx"] = float(re.search(r"dx\('([-\d.]+)mm'\)", line).group(1))

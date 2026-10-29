@@ -14,11 +14,11 @@ import numpy as np
 
 import feasibility_screen as fs
 import phaseA_select as sel
-from phaseA_analyze import invert_section, variant_vars
+from phaseA_analyze import batch_of, invert_section, variant_vars
 from phaseA_candidates import RES, TOL, zbare
 
 tag = sys.argv[1] if len(sys.argv) > 1 else "i4_A_dx045"
-path = os.path.join(fs.HERE, "results", "i4a", tag + ".s2p")
+path = os.path.join(fs.HERE, "results", batch_of(tag), tag + ".s2p")
 v = variant_vars(tag)
 s_j, hfss_db = fs.read_s(1, 45 - (v["ms_len1"] + 1), path)
 zb = invert_section(s_j, v["ms_len1"], v["sec1_w"], v["sec1_l"], v["pad1_w"], v["stub1_l"])
@@ -46,7 +46,7 @@ for sec_w in (0.42, 0.57):
                                      stub=float(stub), dip=dip, worst_nominal=w, worst_tol=wt))
 rows.sort(key=lambda r: r["worst_tol"])
 json.dump({"from_run": tag, "n": len(rows), "best": rows[:20]},
-          open(os.path.join(fs.HERE, "results", "phaseA2_rescreen.json"), "w"), indent=1)
+          open(os.path.join(fs.HERE, "results", "rescreen_%s.json" % tag), "w"), indent=1)
 print("%d feeds with dip <= -20.5 and nominal <= -11 dB; best by worst-over-tolerances:" % len(rows))
 for r in rows[:10]:
     print("  w %.2f pad %.2f sec_l %4.1f ms_len1 %4.1f stub %6.3f | dip %6.2f nominal %6.2f tol %6.2f"
