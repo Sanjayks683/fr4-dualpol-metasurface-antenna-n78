@@ -1,0 +1,106 @@
+{
+ "port1": {
+  "released": {
+   "L": 9.5,
+   "pad": 1.53,
+   "stub": 6.0,
+   "worst_dB_hfss": -11.712701806201991,
+   "deepest_dB_hfss": -13.697057326358017,
+   "model_round_trip": [
+    -11.712701806201988,
+    -13.69705732635802
+   ]
+  },
+  "antenna_Q_3p55GHz": 6.2240162155390495,
+  "bode_fano_max_bandwidth_pct": {
+   "-10": 43.84231359923202,
+   "-15": 29.228209066154676,
+   "-20": 21.921156799616003
+  },
+  "n78_needs_pct": 14.2,
+  "A_best_bandwide": {
+   "worst_dB": -12.174205271152195,
+   "deepest_dB": -12.693086630614914,
+   "L": 10.0,
+   "stub": 5.75,
+   "pad": 1.53
+  },
+  "A_deepest_dip_with_n78_matched": {
+   "worst_dB": -10.000970519433785,
+   "deepest_dB": -23.88052892408819,
+   "L": 9.25,
+   "stub": 7.625,
+   "pad": 1.53
+  },
+  "A_dip_le_-20_and_n78_matched": {
+   "worst_dB": -10.476365434002417,
+   "deepest_dB": -20.475750075404445,
+   "L": 9.25,
+   "stub": 7.25,
+   "pad": 1.53
+  },
+  "A_count_dip_le_-20_and_n78_matched": 72,
+  "A_candidates": 30210,
+  "B_best_bandwide_two_section": {
+   "worst_dB": -13.398698653274398,
+   "deepest_dB": -14.587838349901592,
+   "Z2": 80.0,
+   "l2": 7.0,
+   "L": 6.0,
+   "stub": 8.75,
+   "pad": 2.0
+  }
+ },
+ "port2": {
+  "released": {
+   "L": 5.0,
+   "pad": 2.5,
+   "stub": 3.75,
+   "worst_dB_hfss": -13.854059403449934,
+   "deepest_dB_hfss": -19.420283392393475,
+   "model_round_trip": [
+    -13.854059403449932,
+    -19.420283392393472
+   ]
+  },
+  "antenna_Q_3p55GHz": 3.469408702536562,
+  "bode_fano_max_bandwidth_pct": {
+   "-10": 78.65180904425101,
+   "-15": 52.434539362834,
+   "-20": 39.32590452212549
+  },
+  "n78_needs_pct": 14.2,
+  "A_best_bandwide": {
+   "worst_dB": -15.891900101017473,
+   "deepest_dB": -20.754844306520283,
+   "L": 3.0,
+   "stub": 3.375,
+   "pad": 2.7800000000000002
+  },
+  "A_deepest_dip_with_n78_matched": {
+   "worst_dB": -10.482019036455966,
+   "deepest_dB": -76.59384474344526,
+   "L": 3.25,
+   "stub": 4.375,
+   "pad": 3.5300000000000002
+  },
+  "A_dip_le_-20_and_n78_matched": {
+   "worst_dB": -15.891900101017473,
+   "deepest_dB": -20.754844306520283,
+   "L": 3.0,
+   "stub": 3.375,
+   "pad": 2.7800000000000002
+  },
+  "A_count_dip_le_-20_and_n78_matched": 4401,
+  "A_candidates": 30210,
+  "B_best_bandwide_two_section": {
+   "worst_dB": -16.81053394713119,
+   "deepest_dB": -20.234108144564612,
+   "Z2": 40.0,
+   "l2": 5.0,
+   "L": 13.5,
+   "stub": 2.75,
+   "pad": 2.5
+  }
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "gap4.5": {
+  "n_candidates": 599,
+  "best": [
+   {
+    "Z2": 80,
+    "l2": 12.0,
+    "L": 4.0,
+    "stub": 10.0,
+    "pad": 1.53,
+    "junction_to_slot_mm": 16.0,
+    "dip_dB": -20.144107884426457,
+    "worst_nominal_dB": -11.731168159102104,
+    "worst_over_tolerances_dB": -10.230179301825316
+   },
+   {
+    "Z2": 75,
+    "l2": 8.0,
+    "L": 5.5,
+    "stub": 10.0,
+    "pad": 1.53,
+    "junction_to_slot_mm": 13.5,
+    "dip_dB": -20.46460793151173,
+    "worst_nominal_dB": -11.557832638158839,
+    "worst_over_tolerances_dB": -10.165972591684776
+   },
+   {
+    "Z2": 80,
+    "l2": 9.0,
+    "L": 5.5,
+    "stub": 10.0,
+    "pad": 2.0,
+    "junction_to_slot_mm": 14.5,
+    "dip_dB": -20.53133188286835,
+    "worst_nominal_dB": -11.484429130843788,
+    "worst_over_tolerances_dB": -10.054542599226608
+   },
+   {
+    "Z2": 80,
+    "l2": 11.0,
+    "L": 4.5,
+    "stub": 10.0,
+    "pad": 1.53,
+    "junction_to_slot_mm": 15.5,
+    "dip_dB": -20.80315147967912,
+    "worst_nominal_dB": -11.510021828954715,
+    "worst_over_tolerances_dB": -10.04814662190654
+   },
+   {
+    "Z2": 80,
+    "l2": 8.0,
+    "L": 6.0,
+    "stub": 10.0,
+    "pad": 2.5,
+    "junction_to_slot_mm": 14.0,
+    "dip_dB": -20.51864877782849,
+    "worst_nominal_dB": -11.441443683371887,
+    "worst_over_tolerances_dB": -10.046316856300583
+   },
+   {
+    "Z2": 70,
+    "l2": 9.0,
+    "L": 5.0,
+    "stub": 9.25,
+    "pad": 1.53,
+    "junction_to_slot_mm": 14.0,
+    "dip_dB": -20.24142041979686,
+    "worst_nominal_dB": -11.359296489788083,
+    "worst_over_tolerances_dB": -10.001756341871504
+   },
+   {
+    "Z2": 90,
+    "l2": 5.0,
+    "L": 7.5,
+    "stub": 9.25,
+    "pad": 2.0,
+    "junction_to_slot_mm": 12.5,
+    "dip_dB": -20.06396480794361,
+    "worst_nominal_dB": -11.427650411466693,
+    "worst_over_tolerances_dB": -9.996523567497057
+   },
+   {
+    "Z2": 90,
+    "l2": 6.0,
+    "L": 7.0,
+    "stub": 10.0,
+    "pad": 2.5,
+    "junction_to_slot_mm": 13.0,
+    "dip_dB": -20.766648117978946,
+    "worst_nominal_dB": -11.384688939114916,
+    "worst_over_tolerances_dB": -9.988430296750508
+   },
+   {
+    "Z2": 80,
+    "l2": 6.0,
+    "L": 6.5,
+    "stub": 10.0,
+    "pad": 2.0,
+    "junction_to_slot_mm": 12.5,
+    "dip_dB": -20.334678916550534,
+    "worst_nominal_dB": -11.530156429416449,
+    "worst_over_tolerances_dB": -9.98132698957496
+   },
+   {
+    "Z2": 80,
+    "l2": 10.0,
+    "L": 5.0,
+    "stub": 9.75,
+    "pad": 1.53,
+    "junction_to_slot_mm": 15.0,
+    "dip_dB": -20.60975076128638,
+    "worst_nominal_dB": -11.48830784364915,
+    "worst_over_tolerances_dB": -9.971863346396777
+   }
+  ]
+ },
+ "gap4.75": {
+  "n_candidates": 1466,
+  "best": [
+   {
+    "Z2": 80,
+    "l2": 9.0,
+    "L": 5.5,
+    "stub": 10.0,
+    "pad": 2.5,
+    "junction_to_slot_mm": 14.5,
+    "dip_dB": -20.070949669130105,
+    "worst_nominal_dB": -12.035178872834962,
+    "worst_over_tolerances_dB": -10.525320273440714
+   },
+   {
+    "Z2": 80,
+    "l2": 12.0,
+    "L": 4.0,
+    "stub": 9.75,
+    "pad": 1.53,
+    "junction_to_slot_mm": 16.0,
+    "dip_dB": -20.195716900623154,
+    "worst_nominal_dB": -12.11684074091145,
+    "worst_over_tolerances_dB": -10.515625901771411
+   },
+   {
+    "Z2": 90,
+    "l2": 7.0,
+    "L": 6.5,
+    "stub": 10.0,
+    "pad": 2.5,
+    "junction_to_slot_mm": 13.5,
+    "dip_dB": -20.503054094397317,
+    "worst_nominal_dB": -12.074905765740755,
+    "worst_over_tolerances_dB": -10.5019207988829
+   },
+   {
+    "Z2": 80,
+    "l2": 9.0,
+    "L": 4.0,
+    "stub": 10.0,
+    "pad": 1.53,
+    "junction_to_slot_mm": 13.0,
+    "dip_dB": -20.00652145057711,
+    "worst_nominal_dB": -11.27647031836247,
+    "worst_over_tolerances_dB": -10.469906192980858
+   },
+   {
+    "Z2": 75,
+    "l2": 8.0,
+    "L": 5.5,
+    "stub": 9.75,
+    "pad": 1.53,
+    "junction_to_slot_mm": 13.5,
+    "dip_dB": -20.344070460660674,
+    "worst_nominal_dB": -11.922012581599049,
+    "worst_over_tolerances_dB": -10.438377844218467
+   },
+   {
+    "Z2": 90,
+    "l2": 5.0,
+    "L": 7.0,
+    "stub": 10.0,
+    "pad": 2.5,
+    "junction_to_slot_mm": 12.0,
+    "dip_dB": -20.068368177870365,
+    "worst_nominal_dB": -12.00089877261126,
+    "worst_over_tolerances_dB": -10.418478564945108
+   },
+   {
+    "Z2": 80,
+    "l2": 10.0,
+    "L": 5.0,
+    "stub": 10.0,
+    "pad": 2.0,
+    "junction_to_slot_mm": 15.0,
+    "dip_dB": -20.635311568747447,
+    "worst_nominal_dB": -11.948226280196522,
+    "worst_over_tolerances_dB": -10.410177977263553
+   },
+   {
+    "Z2": 75,
+    "l2": 9.0,
+    "L": 5.0,
+    "stub": 10.0,
+    "pad": 1.53,
+    "junction_to_slot_mm": 14.0,
+    "dip_dB": -21.037260397216848,
+    "worst_nominal_dB": -11.899022147001649,
+    "worst_over_tolerances_dB": -10.396228646069012
+   },
+   {
+    "Z2": 80,
+    "l2": 6.0,
+    "L": 6.5,
+    "stub": 9.75,
+    "pad": 2.0,
+    "junction_to_slot_mm": 12.5,
+    "dip_dB": -20.098403793150336,
+    "worst_nominal_dB": -11.884167580199417,
+    "worst_over_tolerances_dB": -10.377334070048693
+   },
+   {
+    "Z2": 70,
+    "l2": 10.0,
+    "L": 4.5,
+    "stub": 9.0,
+    "pad": 1.53,
+    "junction_to_slot_mm": 14.5,
+    "dip_dB": -20.01766568130214,
+    "worst_nominal_dB": -11.820360665631526,
+    "worst_over_tolerances_dB": -10.353597462146723
+   }
+  ]
+ }
+}
