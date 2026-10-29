@@ -60,3 +60,14 @@ Starting Batch Run: 10:15:34 PM  Oct 29, 2026
 Running as user : SLEGION\Slegion
 Temp directory: C:\temp
 Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4c_final_s9625.aedt
+[info] Project:Sym_i4c_final_s9625, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (10:45:41 PM  Oct 29, 2026)
+[info] Project:Sym_i4c_final_s9625, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (10:45:41 PM  Oct 29, 2026)
+[info] Project:Sym_i4c_final_s9625, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (10:45:41 PM  Oct 29, 2026)
+[info] Project:Sym_i4c_final_s9625, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4c/i4c_final_s9625.s2p" (10:45:42 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4c_s950.aedt
+[info] Project:Sym_i4c_s950, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (11:17:02 PM  Oct 29, 2026)
+[info] Project:Sym_i4c_s950, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (11:17:02 PM  Oct 29, 2026)
+[info] Project:Sym_i4c_s950, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (11:17:02 PM  Oct 29, 2026)
+[info] Project:Sym_i4c_s950, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4c/i4c_s950.s2p" (11:17:03 PM  Oct 29, 2026)
+Stopping Batch Run: 11:17:16 PM  Oct 29, 2026
