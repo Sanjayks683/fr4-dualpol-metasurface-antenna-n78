@@ -16,8 +16,11 @@ import feasibility_screen as fs
 from phaseA_candidates import RES, TOL, zbare
 import phaseA_select as sel
 
-BATCH = os.path.join(fs.HERE, "results", "i4a")
-SRC = open(os.path.join(fs.HERE, "batch_i4a.py")).read()
+import sys
+
+BATCH_NAME = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("i4_") else "i4a"
+BATCH = os.path.join(fs.HERE, "results", BATCH_NAME)
+SRC = open(os.path.join(fs.HERE, "batch_%s.py" % BATCH_NAME)).read()
 
 
 def variant_vars(tag):
@@ -87,7 +90,7 @@ def main():
                 p = pred[key]
                 r["model_prediction"] = {"worst_S11": p["worst_nominal"], "dip_S11": p["dip"], "tol": p["worst_tol"]}
         out[tag] = r
-    json.dump(out, open(os.path.join(fs.HERE, "results", "phaseA_analysis.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(fs.HERE, "results", "analysis_%s.json" % BATCH_NAME), "w"), indent=1)
     print("%-17s %8s %8s %8s %8s %7s %16s  %s" % ("run", "S11 wst", "S11 dip", "S22 wst", "S22 dip", "iso",
                                                    "S11 tol (est)", "model S11 wst/dip/tol"))
     for tag, r in out.items():

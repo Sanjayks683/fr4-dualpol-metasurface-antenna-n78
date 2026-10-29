@@ -1,0 +1,34 @@
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py
+Starting Batch Run: 6:02:47 PM  Oct 29, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4_A_dx045.aedt
+[info] Project:Sym_i4_A_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (06:44:03 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (06:44:03 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (06:44:03 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4a/i4_A_dx045.s2p" (06:44:04 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4_p2_g475.aedt
+[info] Project:Sym_i4_p2_g475, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (07:16:59 PM  Oct 29, 2026)
+[info] Project:Sym_i4_p2_g475, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (07:16:59 PM  Oct 29, 2026)
+[info] Project:Sym_i4_p2_g475, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (07:16:59 PM  Oct 29, 2026)
+[info] Project:Sym_i4_p2_g475, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4a/i4_p2_g475.s2p" (07:17:00 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4_A_dx025.aedt
+[info] Project:Sym_i4_A_dx025, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (07:49:50 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx025, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (07:49:50 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx025, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (07:49:50 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx025, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4a/i4_A_dx025.s2p" (07:49:51 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4_A_dx065.aedt
+[info] Project:Sym_i4_A_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (08:26:51 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (08:26:51 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (08:26:51 PM  Oct 29, 2026)
+[info] Project:Sym_i4_A_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4a/i4_A_dx065.s2p" (08:26:53 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4_B_dx045.aedt
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py
+Starting Batch Run: 8:28:37 PM  Oct 29, 2026
