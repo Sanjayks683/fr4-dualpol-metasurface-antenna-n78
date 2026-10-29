@@ -30,34 +30,39 @@ def zbare(port, path):
     return fs.invert(s, L0, pad0, stub0)
 
 
-out = {}
-for port, grid in GRID.items():
-    z_rel = zbare(port, fs.REL)
-    dz = {k: zbare(port, os.path.join(RES, v)) - z_rel for k, v in TOL.items()}
-    for gap, path in NOMINAL.items():
-        zn = zbare(port, path)
-        rows = []
-        for L in grid["L"]:
-            for stub in grid["stub"]:
-                for pad in grid["pad"]:
-                    w_nom, dip = fs.score(fs.terminate(zn, L, pad, stub))
-                    if dip > -20.0 or w_nom > -10.0:
-                        continue
-                    w_tol = max(fs.score(fs.terminate(zn + d, L, pad, stub))[0] for d in dz.values())
-                    rows.append({"L": float(L), "stub": float(stub), "pad": float(pad), "dip_dB": dip,
-                                 "worst_nominal_dB": w_nom, "worst_over_tolerances_dB": w_tol})
-        rows.sort(key=lambda r: r["worst_over_tolerances_dB"])
-        L0, pad0, stub0, _, _ = fs.PORTS[port]
-        rel_nom = fs.score(fs.terminate(zn, L0, pad0, stub0))
-        rel_tol = max(fs.score(fs.terminate(zn + d, L0, pad0, stub0))[0] for d in dz.values())
-        out["%s_%s" % (port, gap)] = {"released_feed": {"worst_nominal_dB": rel_nom[0], "dip_dB": rel_nom[1],
-                                                        "worst_over_tolerances_dB": rel_tol},
-                                      "n_candidates": len(rows), "best": rows[:8]}
-json.dump(out, open(os.path.join(fs.HERE, "results", "phaseA_candidates.json"), "w"), indent=1)
-for k, v in out.items():
-    print("== %s  released feed: nominal %.2f, dip %.2f, worst over tolerances %.2f  | %d feeds with a <=-20 dB dip"
-          % (k, v["released_feed"]["worst_nominal_dB"], v["released_feed"]["dip_dB"],
-             v["released_feed"]["worst_over_tolerances_dB"], v["n_candidates"]))
-    for r in v["best"][:5]:
-        print("   L %5.2f stub %5.3f pad %4.2f | dip %6.2f  nominal %6.2f  tolerances %6.2f"
-              % (r["L"], r["stub"], r["pad"], r["dip_dB"], r["worst_nominal_dB"], r["worst_over_tolerances_dB"]))
+def main():
+    out = {}
+    for port, grid in GRID.items():
+        z_rel = zbare(port, fs.REL)
+        dz = {k: zbare(port, os.path.join(RES, v)) - z_rel for k, v in TOL.items()}
+        for gap, path in NOMINAL.items():
+            zn = zbare(port, path)
+            rows = []
+            for L in grid["L"]:
+                for stub in grid["stub"]:
+                    for pad in grid["pad"]:
+                        w_nom, dip = fs.score(fs.terminate(zn, L, pad, stub))
+                        if dip > -20.0 or w_nom > -10.0:
+                            continue
+                        w_tol = max(fs.score(fs.terminate(zn + d, L, pad, stub))[0] for d in dz.values())
+                        rows.append({"L": float(L), "stub": float(stub), "pad": float(pad), "dip_dB": dip,
+                                     "worst_nominal_dB": w_nom, "worst_over_tolerances_dB": w_tol})
+            rows.sort(key=lambda r: r["worst_over_tolerances_dB"])
+            L0, pad0, stub0, _, _ = fs.PORTS[port]
+            rel_nom = fs.score(fs.terminate(zn, L0, pad0, stub0))
+            rel_tol = max(fs.score(fs.terminate(zn + d, L0, pad0, stub0))[0] for d in dz.values())
+            out["%s_%s" % (port, gap)] = {"released_feed": {"worst_nominal_dB": rel_nom[0], "dip_dB": rel_nom[1],
+                                                            "worst_over_tolerances_dB": rel_tol},
+                                          "n_candidates": len(rows), "best": rows[:8]}
+    json.dump(out, open(os.path.join(fs.HERE, "results", "phaseA_candidates.json"), "w"), indent=1)
+    for k, v in out.items():
+        print("== %s  released feed: nominal %.2f, dip %.2f, worst over tolerances %.2f  | %d feeds with a <=-20 dB dip"
+              % (k, v["released_feed"]["worst_nominal_dB"], v["released_feed"]["dip_dB"],
+                 v["released_feed"]["worst_over_tolerances_dB"], v["n_candidates"]))
+        for r in v["best"][:5]:
+            print("   L %5.2f stub %5.3f pad %4.2f | dip %6.2f  nominal %6.2f  tolerances %6.2f"
+                  % (r["L"], r["stub"], r["pad"], r["dip_dB"], r["worst_nominal_dB"], r["worst_over_tolerances_dB"]))
+
+
+if __name__ == "__main__":
+    main()

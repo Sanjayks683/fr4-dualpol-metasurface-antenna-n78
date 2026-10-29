@@ -60,38 +60,43 @@ def invert_section(s_junction, ms_len1, sec_w, sec_l, pad, stub):
     return z - fs.STUB_Z(stub)
 
 
-z_rel = zbare("port1", fs.REL)
-dz = [zbare("port1", os.path.join(RES, v)) - z_rel for v in TOL.values()]
-pred = json.load(open(os.path.join(fs.HERE, "results", "phaseA_select.json")))["picked"]
-out = {}
-for path in sorted(glob.glob(os.path.join(BATCH, "*.s2p"))):
-    tag = os.path.splitext(os.path.basename(path))[0]
-    d = np.array([[float(v) for v in l.split()] for l in open(path) if l.strip() and l[0] not in "!#"])
-    f = d[:, 0]
-    s11, s21, s22 = (20 * np.log10(d[:, c]) for c in (1, 3, 7))
-    m = (f >= 3.3 - 1e-9) & (f <= 3.8 + 1e-9)
-    r = {"worst_S11": float(s11[m].max()), "dip_S11": float(s11[m].min()),
-         "dip_S11_f": float(f[m][np.argmin(s11[m])]), "worst_S22": float(s22[m].max()), "dip_S22": float(s22[m].min()),
-         "isolation_worst": float(-s21[m].max()), "band_S11": band(f, s11), "band_S22": band(f, s22)}
-    v = variant_vars(tag)
-    r["vars"] = v
-    if "sec1_w" in v:
-        s_j, _ = fs.read_s(1, 45 - (v["ms_len1"] + 1), path)
-        zb = invert_section(s_j, v["ms_len1"], v["sec1_w"], v["sec1_l"], v["pad1_w"], v["stub1_l"])
-        r["S11_worst_over_tolerances_est"] = max(
-            fs.score(sel.term(zb + dd, v["ms_len1"], v["sec1_w"], v["sec1_l"], v["pad1_w"], v["stub1_l"]))[0]
-            for dd in dz)
-        key = tag.split("_")[1]
-        if key in pred:
-            p = pred[key]
-            r["model_prediction"] = {"worst_S11": p["worst_nominal"], "dip_S11": p["dip"], "tol": p["worst_tol"]}
-    out[tag] = r
-json.dump(out, open(os.path.join(fs.HERE, "results", "phaseA_analysis.json"), "w"), indent=1)
-print("%-17s %8s %8s %8s %8s %7s %16s  %s" % ("run", "S11 wst", "S11 dip", "S22 wst", "S22 dip", "iso",
-                                               "S11 tol (est)", "model S11 wst/dip/tol"))
-for tag, r in out.items():
-    mp = r.get("model_prediction")
-    print("%-17s %8.2f %8.2f %8.2f %8.2f %7.1f %16s  %s" % (
-        tag, r["worst_S11"], r["dip_S11"], r["worst_S22"], r["dip_S22"], r["isolation_worst"],
-        "%.2f" % r["S11_worst_over_tolerances_est"] if "S11_worst_over_tolerances_est" in r else "-",
-        "%.2f / %.2f / %.2f" % (mp["worst_S11"], mp["dip_S11"], mp["tol"]) if mp else ""))
+def main():
+    z_rel = zbare("port1", fs.REL)
+    dz = [zbare("port1", os.path.join(RES, v)) - z_rel for v in TOL.values()]
+    pred = json.load(open(os.path.join(fs.HERE, "results", "phaseA_select.json")))["picked"]
+    out = {}
+    for path in sorted(glob.glob(os.path.join(BATCH, "*.s2p"))):
+        tag = os.path.splitext(os.path.basename(path))[0]
+        d = np.array([[float(v) for v in l.split()] for l in open(path) if l.strip() and l[0] not in "!#"])
+        f = d[:, 0]
+        s11, s21, s22 = (20 * np.log10(d[:, c]) for c in (1, 3, 7))
+        m = (f >= 3.3 - 1e-9) & (f <= 3.8 + 1e-9)
+        r = {"worst_S11": float(s11[m].max()), "dip_S11": float(s11[m].min()),
+             "dip_S11_f": float(f[m][np.argmin(s11[m])]), "worst_S22": float(s22[m].max()), "dip_S22": float(s22[m].min()),
+             "isolation_worst": float(-s21[m].max()), "band_S11": band(f, s11), "band_S22": band(f, s22)}
+        v = variant_vars(tag)
+        r["vars"] = v
+        if "sec1_w" in v:
+            s_j, _ = fs.read_s(1, 45 - (v["ms_len1"] + 1), path)
+            zb = invert_section(s_j, v["ms_len1"], v["sec1_w"], v["sec1_l"], v["pad1_w"], v["stub1_l"])
+            r["S11_worst_over_tolerances_est"] = max(
+                fs.score(sel.term(zb + dd, v["ms_len1"], v["sec1_w"], v["sec1_l"], v["pad1_w"], v["stub1_l"]))[0]
+                for dd in dz)
+            key = tag.split("_")[1]
+            if key in pred:
+                p = pred[key]
+                r["model_prediction"] = {"worst_S11": p["worst_nominal"], "dip_S11": p["dip"], "tol": p["worst_tol"]}
+        out[tag] = r
+    json.dump(out, open(os.path.join(fs.HERE, "results", "phaseA_analysis.json"), "w"), indent=1)
+    print("%-17s %8s %8s %8s %8s %7s %16s  %s" % ("run", "S11 wst", "S11 dip", "S22 wst", "S22 dip", "iso",
+                                                   "S11 tol (est)", "model S11 wst/dip/tol"))
+    for tag, r in out.items():
+        mp = r.get("model_prediction")
+        print("%-17s %8.2f %8.2f %8.2f %8.2f %7.1f %16s  %s" % (
+            tag, r["worst_S11"], r["dip_S11"], r["worst_S22"], r["dip_S22"], r["isolation_worst"],
+            "%.2f" % r["S11_worst_over_tolerances_est"] if "S11_worst_over_tolerances_est" in r else "-",
+            "%.2f / %.2f / %.2f" % (mp["worst_S11"], mp["dip_S11"], mp["tol"]) if mp else ""))
+
+
+if __name__ == "__main__":
+    main()
