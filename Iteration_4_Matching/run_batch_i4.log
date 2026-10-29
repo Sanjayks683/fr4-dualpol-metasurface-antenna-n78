@@ -41,3 +41,22 @@ Project directory: C:\Users\Slegion\Documents\Ansoft
 [info] Project:Sym_i4b_S_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (09:07:35 PM  Oct 29, 2026)
 [info] Project:Sym_i4b_S_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4b/i4b_S_dx055.s2p" (09:07:37 PM  Oct 29, 2026)
 [info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4b_S_dx045.aedt
+[info] Project:Sym_i4b_S_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (09:41:33 PM  Oct 29, 2026)
+[info] Project:Sym_i4b_S_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (09:41:33 PM  Oct 29, 2026)
+[info] Project:Sym_i4b_S_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (09:41:33 PM  Oct 29, 2026)
+[info] Project:Sym_i4b_S_dx045, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4b/i4b_S_dx045.s2p" (09:41:34 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4b_S_dx065.aedt
+[info] Project:Sym_i4b_S_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (10:14:00 PM  Oct 29, 2026)
+[info] Project:Sym_i4b_S_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (10:14:00 PM  Oct 29, 2026)
+[info] Project:Sym_i4b_S_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (10:14:00 PM  Oct 29, 2026)
+[info] Project:Sym_i4b_S_dx065, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4b/i4b_S_dx065.s2p" (10:14:01 PM  Oct 29, 2026)
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4b_L_dx063.aedt
+[error] Project:Sym_i4b_L_dx063, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Solving frequencies for broadband adaptive meshing ... (Nondomain solver), process hf3d exited with code 259. (10:15:09 PM  Oct 29, 2026)
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py
+Starting Batch Run: 10:15:34 PM  Oct 29, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
