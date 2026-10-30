@@ -14,7 +14,15 @@ import re
 
 import numpy as np
 
+import argparse
+
 HERE = os.path.dirname(os.path.abspath(__file__))
+AP = argparse.ArgumentParser()
+AP.add_argument("--dx", type=float, help="use this patch_dx (mm) instead of the fitted one")
+AP.add_argument("--tol-batch", default="i4e")
+AP.add_argument("--mesh-batch", default="i4f")
+AP.add_argument("--ff-name", default="i4_final")
+ARGS = AP.parse_args()
 RUNS = {-0.55: ("i4d", "i4d_s950_dx055"), -0.61: ("i4c", "i4c_s950"), -0.67: ("i4d", "i4d_s950_dx067")}
 
 
@@ -41,6 +49,8 @@ if len(xs) == 3:
     fit_dx, fit_iso = float(np.round(grid[np.argmax(worst)], 2)), float(worst.max())
 # a fitted optimum only replaces the best solved offset if it is predicted to be clearly better (mesh scatter ~1 dB)
 dx = fit_dx if fit_iso > solved[best_solved] + 1.0 else best_solved
+if ARGS.dx is not None:   # re-centring decided from later runs (e.g. the 30 Oct offset-long case at -0.82 mm)
+    dx = ARGS.dx
 print("solved worst isolation:", solved, "| fit: dx %.2f -> %.1f dB | using dx %.2f" % (fit_dx, fit_iso, dx))
 
 # nominal overrides: the i4c_s950 line of batch_i4c.py with the chosen offset
@@ -49,9 +59,10 @@ line = next(l for l in src.splitlines() if l.strip().startswith("('i4c_s950'"))
 expr = line.strip()[len("('i4c_s950', "):-2]                      # "BASE + dv(...) + '...' + dx('-0.61mm')"
 expr = re.sub(r"dx\('[-\d.]+mm'\)", "dx('%gmm')" % dx, expr)
 header = src[src.index("CAND ="):src.index("VARIANTS = [")].rstrip()
-json.dump({"patch_dx_mm": dx, "solved_worst_isolation_dB": {str(k): v for k, v in solved.items()},
+json.dump({"patch_dx_mm": dx, "forced": ARGS.dx is not None, "tol_batch": ARGS.tol_batch,
+           "mesh_batch": ARGS.mesh_batch, "ff_name": ARGS.ff_name, "solved_worst_isolation_dB": {str(k): v for k, v in solved.items()},
            "fit_dx_mm": fit_dx, "fit_worst_isolation_dB": fit_iso, "nominal_expr": expr},
-          open(os.path.join(HERE, "results", "i4_final.json"), "w"), indent=1)
+          open(os.path.join(HERE, "results", "%s.json" % ARGS.ff_name), "w"), indent=1)
 
 EPS = lambda e: "'SUBSTRATE_MATERIAL = \"FR4_eps%s\"\\nSUBSTRATE_EPS_R = %s\\n'" % (str(e).replace(".", ""), e)
 HV = lambda **kw: "hv(**%r)" % kw
@@ -83,6 +94,7 @@ HELPERS = ('\n\ndef hv(**kw):\n    return "HARDWARE_VARS = [(k, %r.get(k, v)) fo
 
 
 def write(name, title, cases):
+    cases = [(name + tag[3:], extra) for tag, extra in cases]   # i4e_x / i4f_x -> <name>_x
     lines = ["# %s (written by pick_offset.py, final patch_dx %g mm)" % (title, dx), 'BATCH_NAME = "%s"' % name,
              header, HELPERS, "NOMINAL = " + expr, "", "VARIANTS = ["]
     for tag, extra in cases:
@@ -91,8 +103,8 @@ def write(name, title, cases):
     open(os.path.join(HERE, "batch_%s.py" % name), "w").write("\n".join(lines) + "\n")
 
 
-write("i4e", "Batch i4e: the 19 tolerance / as-built cases of the release set around the Iteration 4 nominal", CASES)
-write("i4f", "Batch i4f: mesh-path study of the Iteration 4 nominal (as batch_g6)", [
+write(ARGS.tol_batch, "Tolerance batch: the 19 tolerance / as-built cases of the release set around the Iteration 4 nominal", CASES)
+write(ARGS.mesh_batch, "Mesh batch: mesh-path study of the Iteration 4 nominal (as batch_g6)", [
     ("i4f_mesh_ds0025", "'SETUP_MAX_DELTA_S = 0.0025\\nSETUP_MAX_PASSES = 17\\n'"),
     ("i4f_mesh_3conv", "'SETUP_MIN_CONVERGED = 3\\nSETUP_MAX_PASSES = 17\\n'"),
     ("i4f_mesh_r30", "'SETUP_PERCENT_REFINEMENT = 30\\nSETUP_MAX_TET_INCREASE = 4500\\nSETUP_MAX_PASSES = 12\\n'"),
@@ -103,5 +115,5 @@ exec(header + HELPERS, ns)
 nominal_text = eval(expr, ns)
 open(os.path.join(HERE, "phase7_i4_variants.py"), "w").write(
     "# Far-field run of the Iteration 4 final design (written by pick_offset.py, patch_dx %g mm)\n"
-    "VARIANTS = [(%r, %r)]\n" % (dx, "i4_final", nominal_text))
-print("wrote batch_i4e.py (19 cases), batch_i4f.py (3 mesh paths), phase7_i4_variants.py")
+    "VARIANTS = [(%r, %r)]\n" % (dx, ARGS.ff_name, nominal_text))
+print("wrote batch_%s.py (19 cases), batch_%s.py (3 mesh paths), phase7_i4_variants.py (%s)" % (ARGS.tol_batch, ARGS.mesh_batch, ARGS.ff_name))

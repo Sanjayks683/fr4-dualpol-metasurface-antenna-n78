@@ -1,0 +1,33 @@
+DesignVariation : air_gap='5mm' air_h1='3.75mm' air_pad='27mm' cdgr_l='6.5mm' cdgr_w='0.80000000000000004mm' coax_diel_d='1.6799999999999999mm' coax_ext='10mm' coax_gap='1mm' coax_od='2.2000000000000002mm' coax_pin_d='0.51000000000000001mm' dummy_dx='0mm' dummy_dy='0mm' dummy_gap='1mm' f_center='3.5GHz' fil_h='0.29999999999999999mm' fil_w='1.2mm' gnd_size='70mm' ms_dx='0mm' ms_dy='0mm' ms_gap='0.5mm' ms_len1='12mm' ms_len2='3.25mm' ms_wx='9mm' ms_wy='9.5mm' p1_coax_gap='1.5mm' p1_drop='12mm' p1_side='3mm' pad1_w='0.56999999999999995mm' pad2_w='2.5299999999999998mm' pad_l='1.5mm' patch_dx='-0.67000000000000004mm' patch_dy='0mm' patch_l='29.25mm' patch_w='27mm' refl_h='15mm' refl_size='70mm' screw_d='3mm' screw_head_d='5.5mm' screw_head_h='2.3999999999999999mm' sec1_l='5.5mm' sec1_w='0.56999999999999995mm' sec1_x0='0mm' slot1_arm='2mm' slot1_l='17.25mm' slot1_w='1.5mm' slot2_l='21.5mm' slot2_w='1.5mm' slot2_y='9mm' sma_body='6.3499999999999996mm' sma_diel_d='4.25mm' sma_len='10mm' sma_pin_d='1.27mm' sma_pin_over='2mm' spacer_d='6mm' spacer_inset='4mm' strip_w='3mm' stub1_l='9.5mm' stub2_l='3.25mm' sub1_h='0.80000000000000004mm' sub2_h='0.80000000000000004mm' sub3_h='0.80000000000000004mm' via_d='0.59999999999999998mm' via_pitch='4mm' w_feed='1.53mm'
+Setup : Setup1
+
+==================
+Number of Passes
+Completed : 15
+Maximum   : 16
+Minimum   : 3
+==================
+Criterion : Max Mag. Delta S
+Target    : 0.005
+Current   : 0.0033049
+Target Consecutive Passes  : 2
+Current Consecutive Passes : 2
+Converged : Yes
+==================
+Pass Number|Solved Elements|Max Mag. Delta S|
+          1|           7049|             N/A|
+          2|           7985|         0.26636|
+          3|           9483|         0.65323|
+          4|          11271|         0.29089|
+          5|          13413|          0.2064|
+          6|          15965|         0.06502|
+          7|          18938|        0.043815|
+          8|          21925|        0.043171|
+          9|          24950|        0.023189|
+         10|          27946|        0.015227|
+         11|          30962|       0.0092156|
+         12|          33854|       0.0077551|
+         13|          36813|       0.0061553|
+         14|          39749|       0.0036668|
+         15|          42702|       0.0033049|
+
