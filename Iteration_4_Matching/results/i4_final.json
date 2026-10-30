@@ -1,0 +1,11 @@
+{
+ "patch_dx_mm": -0.61,
+ "solved_worst_isolation_dB": {
+  "-0.65": 52.60384989510278,
+  "-0.55": 53.101078239178435,
+  "-0.45": 48.80792341178569
+ },
+ "fit_dx_mm": -0.61,
+ "fit_worst_isolation_dB": 54.463723087960965,
+ "nominal_expr": "BASE + dv(**{'ms_len2': '3.25mm', 'stub2_l': '3.25mm', 'pad2_w': '2.53mm', 'air_gap': '4.75mm', 'ms_len1': '12mm', 'stub1_l': '9.5mm', 'pad1_w': '0.57mm'}) + 'DESIGN_VARS = DESIGN_VARS + [(\"sec1_w\", \"0.57mm\"), (\"sec1_l\", \"5.5mm\"), (\"sec1_x0\", \"0mm\")]\\nP1_SECTION_L_MM = 5.5\\n' + dx('-0.61mm')"
+}
