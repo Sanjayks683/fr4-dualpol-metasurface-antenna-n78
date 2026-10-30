@@ -7,7 +7,7 @@ Reads (whatever has finished so far):
   results\\i4e\\*.s2p          the 19 tolerance / as-built cases      results\\i4f\\*.s2p   mesh-path study
 Targets: both ports <= -20 dB dip and <= -10 dB across n78 (nominal), n78 covered in every tolerance case,
 isolation >= 50 dB. Output: results\\i4_validation.json and a printed table.
-Usage:  py -3.11 i4_summary.py
+Usage:  py -3.11 i4_summary.py [--ff i4_final_dx085 --tol i4g --mesh i4h]
 """
 import glob
 import json
@@ -94,8 +94,14 @@ def far_field(folder):
     return r
 
 
-summary = {"design": json.load(open(os.path.join(RES, "i4_final.json"))) if os.path.exists(os.path.join(RES, "i4_final.json")) else None}
-ff_dir = os.path.join(RES, "phase7", "i4_final")
+import argparse
+AP = argparse.ArgumentParser()
+AP.add_argument("--ff", default="i4_final")
+AP.add_argument("--tol", default="i4e")
+AP.add_argument("--mesh", default="i4f")
+ARGS = AP.parse_args()
+summary = {"design": json.load(open(os.path.join(RES, ARGS.ff + ".json"))) if os.path.exists(os.path.join(RES, ARGS.ff + ".json")) else None}
+ff_dir = os.path.join(RES, "phase7", ARGS.ff)
 nominal = None
 if glob.glob(os.path.join(ff_dir, "*.s2p")):
     s2p = glob.glob(os.path.join(ff_dir, "*.s2p"))[0]
@@ -107,9 +113,9 @@ if glob.glob(os.path.join(ff_dir, "*.s2p")):
         nominal["far_field_error"] = str(e)
 summary["nominal"] = nominal
 tol = {os.path.splitext(os.path.basename(p))[0]: {"network": network(p), "convergence": convergence(p[:-4] + ".conv")}
-       for p in sorted(glob.glob(os.path.join(RES, "i4e", "*.s2p")))}
+       for p in sorted(glob.glob(os.path.join(RES, ARGS.tol, "*.s2p")))}
 mesh = {os.path.splitext(os.path.basename(p))[0]: {"network": network(p), "convergence": convergence(p[:-4] + ".conv")}
-        for p in sorted(glob.glob(os.path.join(RES, "i4f", "*.s2p")))}
+        for p in sorted(glob.glob(os.path.join(RES, ARGS.mesh, "*.s2p")))}
 summary["tolerance"] = tol
 summary["mesh"] = mesh
 if tol:
@@ -127,7 +133,7 @@ if nominal:
                           "n78_matched_all_tolerances": summary.get("tolerance_summary", {}).get("all_cover_n78"),
                           "isolation_ge_50_all_tolerances": (summary["tolerance_summary"]["isolation_range_dB"][0] >= 50)
                           if tol else None}
-json.dump(summary, open(os.path.join(RES, "i4_validation.json"), "w"), indent=1)
+json.dump(summary, open(os.path.join(RES, "validation_%s.json" % ARGS.ff), "w"), indent=1)
 
 rel = REL["runs"]["p9_final"]
 print("== Iteration 4 vs released (simulated, hardware model)")

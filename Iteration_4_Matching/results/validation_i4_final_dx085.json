@@ -1,0 +1,103 @@
+{
+ "design": {
+  "patch_dx_mm": -0.85,
+  "forced": true,
+  "tol_batch": "i4g",
+  "mesh_batch": "i4h",
+  "ff_name": "i4_final_dx085",
+  "solved_worst_isolation_dB": {
+   "-0.67": 52.01438449097621,
+   "-0.61": 50.9618162613356
+  },
+  "fit_dx_mm": -0.67,
+  "fit_worst_isolation_dB": 52.01438449097621,
+  "nominal_expr": "BASE + dv(**{'ms_len2': '3.25mm', 'stub2_l': '3.25mm', 'pad2_w': '2.53mm', 'air_gap': '4.75mm', 'ms_len1': '12mm', 'stub1_l': '9.5mm', 'pad1_w': '0.57mm'}) + 'DESIGN_VARS = DESIGN_VARS + [(\"sec1_w\", \"0.57mm\"), (\"sec1_l\", \"5.5mm\"), (\"sec1_x0\", \"0mm\")]\\nP1_SECTION_L_MM = 5.5\\n' + dx('-0.85mm')"
+ },
+ "nominal": {
+  "network": {
+   "S11_worst_dB": -12.04,
+   "S11_dip_dB": -20.83,
+   "S11_band_GHz": [
+    3.205,
+    3.905
+   ],
+   "S11_bw_pct": 19.7,
+   "S11_covers_n78": true,
+   "S22_worst_dB": -15.99,
+   "S22_dip_dB": -21.42,
+   "S22_band_GHz": [
+    3.185,
+    4.2
+   ],
+   "S22_bw_pct": 27.5,
+   "S22_covers_n78": true,
+   "isolation_min_dB": 53.15,
+   "isolation_min_at_GHz": 3.37
+  },
+  "convergence": {
+   "passes": 15,
+   "converged": true,
+   "elements": 43780,
+   "final_delta_S": 0.0040855
+  },
+  "far_field": {
+   "P1": {
+    "peak_gain_dBi": [
+     8.01,
+     8.78
+    ],
+    "rad_eff_pct": [
+     83.7,
+     88.9
+    ],
+    "broadside_xpd_min_dB": 44.5,
+    "front_to_back_dB": [
+     11.8,
+     13.8
+    ],
+    "hpbw_E_deg": [
+     52.0,
+     56.0
+    ],
+    "hpbw_H_deg": [
+     70.0,
+     70.0
+    ]
+   },
+   "P2": {
+    "peak_gain_dBi": [
+     7.8,
+     8.73
+    ],
+    "rad_eff_pct": [
+     88.0,
+     90.6
+    ],
+    "broadside_xpd_min_dB": 45.0,
+    "front_to_back_dB": [
+     9.3,
+     10.4
+    ],
+    "hpbw_E_deg": [
+     50.0,
+     56.0
+    ],
+    "hpbw_H_deg": [
+     68.0,
+     72.0
+    ]
+   },
+   "beam_local_xpd_min_dB": 19.9
+  }
+ },
+ "tolerance": {},
+ "mesh": {},
+ "targets": {
+  "S11_dip_le_-20": true,
+  "S22_dip_le_-20": true,
+  "n78_matched_nominal": true,
+  "isolation_ge_50_nominal": true,
+  "n78_matched_all_tolerances": null,
+  "isolation_ge_50_all_tolerances": null
+ }
+}
