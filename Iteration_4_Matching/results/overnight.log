@@ -1,0 +1,9 @@
+[10-30 07:05] chain start
+[10-30 07:05] step 1: offset fine-tune (batch_i4d)
+[10-30 08:34] resume: waiting for the running batch (i4d_s950_dx067)
+[10-30 08:55] step 1b: re-run i4d_s950_dx055
+[10-30 11:06] step 2: pick offset
+solved worst isolation: {-0.67: 52.01438449097621, -0.61: 50.9618162613356} | fit: dx -0.67 -> 52.0 dB | using dx -0.67
+wrote batch_i4e.py (19 cases), batch_i4f.py (3 mesh paths), phase7_i4_variants.py
+[10-30 11:06] step 3: far-field run
+[10-30 11:47] step 4: tolerances (batch_i4e)

@@ -1,4 +1,4 @@
-# Batch i4e: the 19 tolerance / as-built cases of the release set around the Iteration 4 nominal (written by pick_offset.py, final patch_dx -0.61 mm)
+# Batch i4e: the 19 tolerance / as-built cases of the release set around the Iteration 4 nominal (written by pick_offset.py, final patch_dx -0.67 mm)
 BATCH_NAME = "i4e"
 CAND = 'execfile(r"C:\\Users\\Slegion\\Documents\\Ansoft\\Iteration_3_Symmetry\\candidate_design.py")\n'
 BASE = ('SETUP_BASIS_ORDER = 2\nSETUP_MAX_DELTA_S = 0.005\nMETAL_MODEL = "copper"\nINCLUDE_SPACERS = True\n'
@@ -17,7 +17,7 @@ def dx(v):
 def hv(**kw):
     return "HARDWARE_VARS = [(k, %r.get(k, v)) for k, v in HARDWARE_VARS]\n" % dict(kw)
 
-NOMINAL = BASE + dv(**{'ms_len2': '3.25mm', 'stub2_l': '3.25mm', 'pad2_w': '2.53mm', 'air_gap': '4.75mm', 'ms_len1': '12mm', 'stub1_l': '9.5mm', 'pad1_w': '0.57mm'}) + 'DESIGN_VARS = DESIGN_VARS + [("sec1_w", "0.57mm"), ("sec1_l", "5.5mm"), ("sec1_x0", "0mm")]\nP1_SECTION_L_MM = 5.5\n' + dx('-0.61mm')
+NOMINAL = BASE + dv(**{'ms_len2': '3.25mm', 'stub2_l': '3.25mm', 'pad2_w': '2.53mm', 'air_gap': '4.75mm', 'ms_len1': '12mm', 'stub1_l': '9.5mm', 'pad1_w': '0.57mm'}) + 'DESIGN_VARS = DESIGN_VARS + [("sec1_w", "0.57mm"), ("sec1_l", "5.5mm"), ("sec1_x0", "0mm")]\nP1_SECTION_L_MM = 5.5\n' + dx('-0.67mm')
 
 VARIANTS = [
     ('i4e_h375_eps42', NOMINAL + dv(**{'air_h1': '3.75mm'}) + 'SUBSTRATE_MATERIAL = "FR4_eps42"\nSUBSTRATE_EPS_R = 4.2\n'),
@@ -29,10 +29,10 @@ VARIANTS = [
     ('i4e_h425', NOMINAL + dv(**{'air_h1': '4.25mm'})),
     ('i4e_eps46', NOMINAL + 'SUBSTRATE_MATERIAL = "FR4_eps46"\nSUBSTRATE_EPS_R = 4.6\n'),
     ('i4e_h425_eps46', NOMINAL + dv(**{'air_h1': '4.25mm'}) + 'SUBSTRATE_MATERIAL = "FR4_eps46"\nSUBSTRATE_EPS_R = 4.6\n'),
-    ('i4e_pa_short', NOMINAL + hv(**{'patch_dx': '-0.46mm'})),
-    ('i4e_pa_long', NOMINAL + hv(**{'patch_dx': '-0.76mm'})),
-    ('i4e_h375_pa_short', NOMINAL + dv(**{'air_h1': '3.75mm'}) + hv(**{'patch_dx': '-0.46mm'})),
-    ('i4e_h375_pa_long', NOMINAL + dv(**{'air_h1': '3.75mm'}) + hv(**{'patch_dx': '-0.76mm'})),
+    ('i4e_pa_short', NOMINAL + hv(**{'patch_dx': '-0.52mm'})),
+    ('i4e_pa_long', NOMINAL + hv(**{'patch_dx': '-0.82mm'})),
+    ('i4e_h375_pa_short', NOMINAL + dv(**{'air_h1': '3.75mm'}) + hv(**{'patch_dx': '-0.52mm'})),
+    ('i4e_h375_pa_long', NOMINAL + dv(**{'air_h1': '3.75mm'}) + hv(**{'patch_dx': '-0.82mm'})),
     ('i4e_ms05', NOMINAL + hv(**{'ms_dx': '0.5mm'})),
     ('i4e_gap_m025', NOMINAL + dv(**{'air_gap': '4.5mm'})),
     ('i4e_gap_p025', NOMINAL + dv(**{'air_gap': '5mm'})),

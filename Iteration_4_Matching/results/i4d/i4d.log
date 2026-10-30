@@ -1,0 +1,29 @@
+BATCH i4d: 2 variants, 2026-10-30 07:06
+Adaptive setup verified in saved project: MultiFrequency at ['3.3ghz', '3.55ghz', '3.8ghz']
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4d_s950_dx055.aedt
+i4d_s950_dx055         FAILED
+Traceback (most recent call last):
+  File "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py", line 63, in <module>
+    oDesign.Analyze("Setup1 : Sweep1")
+Exception: Analyze(string simulationName, [bool isBlocking /*optional*/]) -> long(Setup1 : Sweep1) - call failed. Logs or message window might have more details
+   Project: *Global - Messages, [error]  Error in command execution
+   Project: Sym_i4d_s950_dx055, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Solving frequencies for broadband adaptive meshing ... (Nondomain solver), process hf3d exited with code 259. (08:11:51 AM  Oct 30, 2026)
+   Project: Sym_i4d_s950_dx055, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Simulation completed with execution error on server: Local Machine. (08:12:13 AM  Oct 30, 2026)
+   Project: Sym_i4d_s950_dx055, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Script macro error: Simulation for Sym_i4d_s950_dx055 : DualPol_Patch_3p5GHz_FR4 : Setup1 : Sweep1 has failed with execution error.  (08:12:13 AM  Oct 30, 2026)
+Adaptive setup verified in saved project: MultiFrequency at ['3.3ghz', '3.55ghz', '3.8ghz']
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4d_s950_dx067.aedt
+i4d_s950_dx067         cov=100.0/100.0% worst11=-12.00 worst22=-15.92 iso_min= 52.01@3.305 iso_peak= 98.12 dS=0.0036567  42.7 min  | SETUP_BASIS_ORDER = 2; SETUP_MAX_DELTA_S = 0.005; METAL_MODEL = "copper"; INCLUDE_SPACERS = True; SETUP_ADAPT_FREQS = ["3.3GHz", "3.55GHz", "3.8GHz"]; SETUP_MIN_CONVERGED = 2; SETUP_MAX_PASSES = 16; SETUP_MAX_TET_INCREASE = 3200; execfile(r"C:\Users\Slegion\Documents\Ansoft\Iteration_3_Symmetry\candidate_design.py"); DESIGN_VARS = [(k, {'air_gap': '4.75mm', 'stub1_l': '9.5mm', 'stub2_l': '3.25mm', 'pad1_w': '0.57mm', 'ms_len2': '3.25mm', 'ms_len1': '12mm', 'pad2_w': '2.53mm'}.get(k, v)) for k, v in DESIGN_VARS]; DESIGN_VARS = DESIGN_VARS + [("sec1_w", "0.57mm"), ("sec1_l", "5.5mm"), ("sec1_x0", "0mm")]; P1_SECTION_L_MM = 5.5; HARDWARE_VARS = [(k, {"patch_dx": '-0.67mm'}.get(k, v)) for k, v in HARDWARE_VARS]; 
+BATCH DONE 08:54
+BATCH i4d: 1 variants, 2026-10-30 08:55
+Adaptive setup verified in saved project: MultiFrequency at ['3.3ghz', '3.55ghz', '3.8ghz']
+HFSS FR4 model generation complete: DualPol_Patch_3p5GHz_FR4 in C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4d_s950_dx055.aedt
+i4d_s950_dx055         FAILED
+Traceback (most recent call last):
+  File "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py", line 63, in <module>
+    oDesign.Analyze("Setup1 : Sweep1")
+Exception: Analyze(string simulationName, [bool isBlocking /*optional*/]) -> long(Setup1 : Sweep1) - call failed. Logs or message window might have more details
+   Project: *Global - Messages, [error]  Error in command execution
+   Project: Sym_i4d_s950_dx055, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Solving frequencies for broadband adaptive meshing ... (Nondomain solver), process hf3d exited with code 259. (11:05:37 AM  Oct 30, 2026)
+   Project: Sym_i4d_s950_dx055, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Simulation completed with execution error on server: Local Machine. (11:05:59 AM  Oct 30, 2026)
+   Project: Sym_i4d_s950_dx055, Design: DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), [error]  Script macro error: Simulation for Sym_i4d_s950_dx055 : DualPol_Patch_3p5GHz_FR4 : Setup1 : Sweep1 has failed with execution error.  (11:05:59 AM  Oct 30, 2026)
+BATCH DONE 11:06

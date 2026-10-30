@@ -71,3 +71,57 @@ Project directory: C:\Users\Slegion\Documents\Ansoft
 [info] Project:Sym_i4c_s950, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (11:17:02 PM  Oct 29, 2026)
 [info] Project:Sym_i4c_s950, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4c/i4c_s950.s2p" (11:17:03 PM  Oct 29, 2026)
 Stopping Batch Run: 11:17:16 PM  Oct 29, 2026
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py
+Starting Batch Run: 7:05:41 AM  Oct 30, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4d_s950_dx055.aedt
+[warning] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Com Engine non-responsive since 07:25:31, October 30, 2026. 
+ Can be due to CPU intensive processing or network problems. 
+ If persisting for long, manually kill the com engine process and restart analysis. Retrying.....  (08:11:27 AM  Oct 30, 2026)
+[error] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Solving frequencies for broadband adaptive meshing ... (Nondomain solver), process hf3d exited with code 259. (08:11:51 AM  Oct 30, 2026)
+[warning] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Com Engine has responded to the application at 08:11:58, October 30, 2026. (08:11:58 AM  Oct 30, 2026)
+[error] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Simulation completed with execution error on server: Local Machine. (08:12:13 AM  Oct 30, 2026)
+[error] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Script macro error: Simulation for Sym_i4d_s950_dx055 : DualPol_Patch_3p5GHz_FR4 : Setup1 : Sweep1 has failed with execution error.  (08:12:13 AM  Oct 30, 2026)
+[error] Error in command execution
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4d_s950_dx067.aedt
+[warning] Project:Sym_i4d_s950_dx067, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Com Engine non-responsive since 08:38:19, October 30, 2026. 
+ Can be due to CPU intensive processing or network problems. 
+ If persisting for long, manually kill the com engine process and restart analysis. Retrying.....  (08:44:16 AM  Oct 30, 2026)
+[warning] Project:Sym_i4d_s950_dx067, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Com Engine has responded to the application at 08:44:47, October 30, 2026. (08:44:47 AM  Oct 30, 2026)
+[info] Project:Sym_i4d_s950_dx067, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (08:54:53 AM  Oct 30, 2026)
+[info] Project:Sym_i4d_s950_dx067, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (08:54:53 AM  Oct 30, 2026)
+[info] Project:Sym_i4d_s950_dx067, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (08:54:53 AM  Oct 30, 2026)
+[info] Project:Sym_i4d_s950_dx067, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4d/i4d_s950_dx067.s2p" (08:54:55 AM  Oct 30, 2026)
+Stopping Batch Run: 8:55:08 AM  Oct 30, 2026
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py
+Starting Batch Run: 8:55:26 AM  Oct 30, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4d_s950_dx055.aedt
+[error] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Solving frequencies for broadband adaptive meshing ... (Nondomain solver), process hf3d exited with code 259. (11:05:37 AM  Oct 30, 2026)
+[warning] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Com Engine non-responsive since 09:05:49, October 30, 2026. 
+ Can be due to CPU intensive processing or network problems. 
+ If persisting for long, manually kill the com engine process and restart analysis. Retrying.....  (11:05:44 AM  Oct 30, 2026)
+[warning] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Com Engine has responded to the application at 11:05:45, October 30, 2026. (11:05:45 AM  Oct 30, 2026)
+[error] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Simulation completed with execution error on server: Local Machine. (11:05:59 AM  Oct 30, 2026)
+[error] Project:Sym_i4d_s950_dx055, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Script macro error: Simulation for Sym_i4d_s950_dx055 : DualPol_Patch_3p5GHz_FR4 : Setup1 : Sweep1 has failed with execution error.  (11:05:59 AM  Oct 30, 2026)
+[error] Error in command execution
+Stopping Batch Run: 11:06:14 AM  Oct 30, 2026
+ 
+Ansys Electronics Desktop Student Version 2025.2.4, Build: 2025-11-06 17:01:32
+Location: S:\ANSYS Inc\ANSYS Student\v252\AnsysEM\ansysedtsv.exe
+Batch Script: C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/run_batch_i4.py
+Starting Batch Run: 11:47:27 AM  Oct 30, 2026
+Running as user : SLEGION\Slegion
+Temp directory: C:\temp
+Project directory: C:\Users\Slegion\Documents\Ansoft
+[info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4e_h375_eps42.aedt
