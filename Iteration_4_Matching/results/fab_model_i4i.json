@@ -1,0 +1,351 @@
+{
+ "note": "circuit-model estimate, HFSS-calibrated; worst = worst S11 over 3.3-3.8 GHz (dB)",
+ "iteration4": {
+  "nominal": {
+   "etch -0.05 mm (narrower)": {
+    "worst_dB": -13.03,
+    "dip_dB": -18.84
+   },
+   "etch +0.05 mm (wider)": {
+    "worst_dB": -11.18,
+    "dip_dB": -23.69
+   },
+   "board 0.72 mm": {
+    "worst_dB": -9.91,
+    "dip_dB": -38.16
+   },
+   "board 0.88 mm": {
+    "worst_dB": -13.67,
+    "dip_dB": -16.08
+   },
+   "launch C x1.2": {
+    "worst_dB": -11.98,
+    "dip_dB": -20.66
+   },
+   "launch C x0.8": {
+    "worst_dB": -12.1,
+    "dip_dB": -21.05
+   },
+   "launch L x1.2": {
+    "worst_dB": -11.16,
+    "dip_dB": -26.93
+   },
+   "launch L x0.8": {
+    "worst_dB": -12.73,
+    "dip_dB": -17.73
+   },
+   "worst etch x board": {
+    "worst_dB": -9.26,
+    "at": {
+     "dw": 0.05,
+     "dh": -0.08
+    }
+   }
+  },
+  "h425_eps46": {
+   "etch -0.05 mm (narrower)": {
+    "worst_dB": -11.35,
+    "dip_dB": -24.29
+   },
+   "etch +0.05 mm (wider)": {
+    "worst_dB": -9.66,
+    "dip_dB": -47.49
+   },
+   "board 0.72 mm": {
+    "worst_dB": -8.77,
+    "dip_dB": -26.14
+   },
+   "board 0.88 mm": {
+    "worst_dB": -11.85,
+    "dip_dB": -19.61
+   },
+   "launch C x1.2": {
+    "worst_dB": -10.25,
+    "dip_dB": -29.81
+   },
+   "launch C x0.8": {
+    "worst_dB": -10.65,
+    "dip_dB": -29.7
+   },
+   "launch L x1.2": {
+    "worst_dB": -10.15,
+    "dip_dB": -41.78
+   },
+   "launch L x0.8": {
+    "worst_dB": -10.39,
+    "dip_dB": -24.22
+   },
+   "worst etch x board": {
+    "worst_dB": -8.1,
+    "at": {
+     "dw": 0.05,
+     "dh": -0.08
+    }
+   }
+  },
+  "h375": {
+   "etch -0.05 mm (narrower)": {
+    "worst_dB": -11.25,
+    "dip_dB": -18.87
+   },
+   "etch +0.05 mm (wider)": {
+    "worst_dB": -9.88,
+    "dip_dB": -22.66
+   },
+   "board 0.72 mm": {
+    "worst_dB": -8.81,
+    "dip_dB": -33.28
+   },
+   "board 0.88 mm": {
+    "worst_dB": -11.71,
+    "dip_dB": -16.2
+   },
+   "launch C x1.2": {
+    "worst_dB": -10.53,
+    "dip_dB": -20.11
+   },
+   "launch C x0.8": {
+    "worst_dB": -10.61,
+    "dip_dB": -20.83
+   },
+   "launch L x1.2": {
+    "worst_dB": -9.82,
+    "dip_dB": -26.67
+   },
+   "launch L x0.8": {
+    "worst_dB": -11.19,
+    "dip_dB": -17.03
+   },
+   "worst etch x board": {
+    "worst_dB": -8.27,
+    "at": {
+     "dw": 0.05,
+     "dh": -0.08
+    }
+   }
+  }
+ },
+ "released": {
+  "etch -0.05 mm (narrower)": {
+   "worst_dB": -11.09,
+   "dip_dB": -14.17
+  },
+  "etch +0.05 mm (wider)": {
+   "worst_dB": -11.73,
+   "dip_dB": -13.75
+  },
+  "board 0.72 mm": {
+   "worst_dB": -10.46,
+   "dip_dB": -15.71
+  },
+  "board 0.88 mm": {
+   "worst_dB": -10.01,
+   "dip_dB": -15.52
+  },
+  "launch C x1.2": {
+   "worst_dB": -11.67,
+   "dip_dB": -14.2
+  },
+  "launch C x0.8": {
+   "worst_dB": -11.27,
+   "dip_dB": -13.89
+  },
+  "launch L x1.2": {
+   "worst_dB": -11.86,
+   "dip_dB": -12.93
+  },
+  "launch L x0.8": {
+   "worst_dB": -11.06,
+   "dip_dB": -15.64
+  },
+  "worst etch x board": {
+   "worst_dB": -9.52,
+   "at": {
+    "dw": -0.05,
+    "dh": 0.08
+   }
+  }
+ },
+ "stub_retune": {
+  "nominal etch -0.05 board 0.72": {
+   "worst_9p5_dB": -10.65,
+   "best_dB": -11.28,
+   "stub_mm": 8.5
+  },
+  "nominal etch -0.05 board 0.80": {
+   "worst_9p5_dB": -13.03,
+   "best_dB": -13.11,
+   "stub_mm": 9.375
+  },
+  "nominal etch -0.05 board 0.88": {
+   "worst_9p5_dB": -12.73,
+   "best_dB": -14.3,
+   "stub_mm": 10.125
+  },
+  "nominal etch +0.00 board 0.72": {
+   "worst_9p5_dB": -9.91,
+   "best_dB": -10.82,
+   "stub_mm": 8.125
+  },
+  "nominal etch +0.00 board 0.80": {
+   "worst_9p5_dB": -12.04,
+   "best_dB": -12.58,
+   "stub_mm": 8.875
+  },
+  "nominal etch +0.00 board 0.88": {
+   "worst_9p5_dB": -13.67,
+   "best_dB": -14.26,
+   "stub_mm": 9.75
+  },
+  "nominal etch +0.05 board 0.72": {
+   "worst_9p5_dB": -9.26,
+   "best_dB": -10.35,
+   "stub_mm": 7.75
+  },
+  "nominal etch +0.05 board 0.80": {
+   "worst_9p5_dB": -11.18,
+   "best_dB": -12.02,
+   "stub_mm": 8.5
+  },
+  "nominal etch +0.05 board 0.88": {
+   "worst_9p5_dB": -13.43,
+   "best_dB": -13.72,
+   "stub_mm": 9.25
+  },
+  "h425_eps46 etch -0.05 board 0.72": {
+   "worst_9p5_dB": -9.56,
+   "best_dB": -11.94,
+   "stub_mm": 7.875
+  },
+  "h425_eps46 etch -0.05 board 0.80": {
+   "worst_9p5_dB": -11.35,
+   "best_dB": -13.97,
+   "stub_mm": 8.625
+  },
+  "h425_eps46 etch -0.05 board 0.88": {
+   "worst_9p5_dB": -12.68,
+   "best_dB": -13.98,
+   "stub_mm": 8.875
+  },
+  "h425_eps46 etch +0.00 board 0.72": {
+   "worst_9p5_dB": -8.77,
+   "best_dB": -11.39,
+   "stub_mm": 7.5
+  },
+  "h425_eps46 etch +0.00 board 0.80": {
+   "worst_9p5_dB": -10.45,
+   "best_dB": -13.45,
+   "stub_mm": 8.25
+  },
+  "h425_eps46 etch +0.00 board 0.88": {
+   "worst_9p5_dB": -11.85,
+   "best_dB": -14.22,
+   "stub_mm": 8.625
+  },
+  "h425_eps46 etch +0.05 board 0.72": {
+   "worst_9p5_dB": -8.1,
+   "best_dB": -10.88,
+   "stub_mm": 7.0
+  },
+  "h425_eps46 etch +0.05 board 0.80": {
+   "worst_9p5_dB": -9.66,
+   "best_dB": -12.78,
+   "stub_mm": 7.875
+  },
+  "h425_eps46 etch +0.05 board 0.88": {
+   "worst_9p5_dB": -11.06,
+   "best_dB": -14.15,
+   "stub_mm": 8.375
+  },
+  "h375 etch -0.05 board 0.72": {
+   "worst_9p5_dB": -9.42,
+   "best_dB": -9.8,
+   "stub_mm": 8.75
+  },
+  "h375 etch -0.05 board 0.80": {
+   "worst_9p5_dB": -11.25,
+   "best_dB": -11.26,
+   "stub_mm": 9.625
+  },
+  "h375 etch -0.05 board 0.88": {
+   "worst_9p5_dB": -11.13,
+   "best_dB": -12.7,
+   "stub_mm": 10.375
+  },
+  "h375 etch +0.00 board 0.72": {
+   "worst_9p5_dB": -8.81,
+   "best_dB": -9.4,
+   "stub_mm": 8.375
+  },
+  "h375 etch +0.00 board 0.80": {
+   "worst_9p5_dB": -10.57,
+   "best_dB": -10.83,
+   "stub_mm": 9.125
+  },
+  "h375 etch +0.00 board 0.88": {
+   "worst_9p5_dB": -11.71,
+   "best_dB": -12.24,
+   "stub_mm": 9.875
+  },
+  "h375 etch +0.05 board 0.72": {
+   "worst_9p5_dB": -8.27,
+   "best_dB": -9.03,
+   "stub_mm": 7.875
+  },
+  "h375 etch +0.05 board 0.80": {
+   "worst_9p5_dB": -9.88,
+   "best_dB": -10.44,
+   "stub_mm": 8.625
+  },
+  "h375 etch +0.05 board 0.88": {
+   "worst_9p5_dB": -11.7,
+   "best_dB": -11.8,
+   "stub_mm": 9.375
+  }
+ },
+ "batch_i4i": {
+  "i4i_h072": {
+   "S11_worst_dB": -9.91,
+   "S11_dip_dB": -38.16,
+   "perturbation": {
+    "dh": -0.08
+   }
+  },
+  "i4i_etch_p05": {
+   "S11_worst_dB": -11.18,
+   "S11_dip_dB": -23.69,
+   "perturbation": {
+    "dw": 0.05
+   }
+  },
+  "i4i_h072_etch_p05": {
+   "S11_worst_dB": -9.26,
+   "S11_dip_dB": -35.86,
+   "perturbation": {
+    "dw": 0.05,
+    "dh": -0.08
+   }
+  },
+  "i4i_h088": {
+   "S11_worst_dB": -13.67,
+   "S11_dip_dB": -16.08,
+   "perturbation": {
+    "dh": 0.08
+   }
+  },
+  "i4i_cgap05": {
+   "S11_worst_dB": -12.82,
+   "S11_dip_dB": -17.38,
+   "perturbation": {
+    "kl": 0.7619047619047619
+   }
+  },
+  "i4i_cgap15": {
+   "S11_worst_dB": -10.98,
+   "S11_dip_dB": -28.89,
+   "perturbation": {
+    "kl": 1.2380952380952381
+   }
+  }
+ }
+}
