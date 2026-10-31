@@ -1,9 +1,12 @@
-"""Fabrication / boundary / mesh checks of the Iteration 4 design (batch_i4i), next to the nominal run, the circuit-model
-predictions (results/fab_model_i4i.json, from fab_sensitivity_model.py) and the earlier mesh paths (results/i4h).
-Reads whatever has finished in results/i4i; writes results/fab_check_i4i.json and prints a table.
+"""Fabrication / boundary / mesh checks of the Iteration 4 design (batch_i4i and its follow-up batch_i4j), next to the
+nominal run, the circuit-model predictions (results/fab_model_i4i.json, from fab_sensitivity_model.py) and the earlier
+mesh paths (results/i4h). Reads whatever has finished in results/i4i and results/i4j; writes
+results/fab_check_i4i.json and prints a table.
   fabrication cases   S11 / S22 should stay <= -10 dB across n78 (3.3-3.8 GHz)
   i4i_pad40_ds0025    isolation and matching against i4h_mesh_ds0025 (same convergence target, 27 mm air pad)
   i4i_mesh_ds0015     isolation trend with mesh refinement (nominal -> i4h_mesh_3conv -> i4h_mesh_ds0025 -> this)
+  i4j stub trims      the thin-board cases with the port-1 stub shortened, against the same boards with 9.5 mm
+  i4j_pad50_ds0025    air box 27 -> 40 -> 50 mm on the same convergence target
 Usage:  py -3.11 fab_check_summary.py
 """
 import glob
@@ -59,17 +62,25 @@ def solved(path):
     return {"network": network(path), "convergence": convergence(path[:-4] + ".conv")}
 
 
-ns = {}
-exec(open(os.path.join(HERE, "batch_i4i.py")).read(), ns)
-TAGS = [t for t, _ in ns["VARIANTS"]]
+BATCHES = {}                    # tag -> results folder; batch_i4i first, then the follow-up batch_i4j once written
+for name in ("batch_i4i", "batch_i4j"):
+    if os.path.exists(os.path.join(HERE, name + ".py")):
+        ns = {}
+        exec(open(os.path.join(HERE, name + ".py")).read(), ns)
+        BATCHES.update((t, ns["BATCH_NAME"]) for t, _ in ns["VARIANTS"])
+TAGS = list(BATCHES)
 FAB = TAGS[:6]
+TRIM = {"i4j_h072_s800": "i4i_h072", "i4j_h072_etch_s775": "i4i_h072_etch_p05"}    # trimmed -> same board, 9.5 mm
 mp = os.path.join(RES, "fab_model_i4i.json")
-MODEL = json.load(open(mp))["batch_i4i"] if os.path.exists(mp) else {}
+MODEL = {}
+if os.path.exists(mp):
+    j = json.load(open(mp))
+    MODEL = dict(j["batch_i4i"], **j.get("batch_i4j", {}))
 
 nom_dir = os.path.join(RES, "phase7", "i4_final_dx085")
 nominal = {"network": network(glob.glob(os.path.join(nom_dir, "*.s2p"))[0]),
            "convergence": convergence(glob.glob(os.path.join(nom_dir, "*.conv"))[0])}
-runs = {t: solved(os.path.join(RES, "i4i", t + ".s2p")) for t in TAGS if os.path.exists(os.path.join(RES, "i4i", t + ".s2p"))}
+runs = {t: solved(os.path.join(RES, b, t + ".s2p")) for t, b in BATCHES.items() if os.path.exists(os.path.join(RES, b, t + ".s2p"))}
 for t in runs:
     if t in MODEL:
         runs[t]["model_S11_worst_dB"] = MODEL[t]["S11_worst_dB"]
@@ -108,6 +119,21 @@ if "i4i_mesh_ds0015" in runs:
 checks["mesh_trend"] = [{"run": k, "isolation_min_dB": r["network"]["isolation_min_dB"], "S11_worst_dB": r["network"]["S11_worst_dB"],
                          "elements": r["convergence"]["elements"], "final_delta_S": r["convergence"]["final_delta_S"],
                          "converged": r["convergence"]["converged"]} for k, r in trend if r["convergence"]]
+trim = {}
+for t, u in TRIM.items():
+    if t in runs and u in runs:
+        a, b = runs[u]["network"], runs[t]["network"]
+        trim[t] = {"untrimmed": u, "S11_worst_dB": [a["S11_worst_dB"], b["S11_worst_dB"]],
+                   "model_S11_worst_dB": MODEL.get(t, {}).get("S11_worst_dB"), "S22_worst_dB": [a["S22_worst_dB"], b["S22_worst_dB"]],
+                   "isolation_min_dB": [a["isolation_min_dB"], b["isolation_min_dB"]],
+                   "covers_n78": b["S11_covers_n78"] and b["S22_covers_n78"]}
+if trim:
+    checks["stub_trim"] = trim
+box = [("27mm", mesh.get("i4h_mesh_ds0025")), ("40mm", runs.get("i4i_pad40_ds0025")), ("50mm", runs.get("i4j_pad50_ds0025"))]
+checks["box_size_ds0025"] = [{"air_pad": k, "isolation_min_dB": r["network"]["isolation_min_dB"],
+                              "S11_worst_dB": r["network"]["S11_worst_dB"], "S22_worst_dB": r["network"]["S22_worst_dB"],
+                              "elements": r["convergence"]["elements"], "converged": r["convergence"]["converged"]}
+                             for k, r in box if r and r["convergence"]]
 for k, v in checks.items():
     print("==", k, json.dumps(v))
 json.dump({"nominal": nominal, "runs": runs, "mesh_i4h": mesh, "checks": checks},

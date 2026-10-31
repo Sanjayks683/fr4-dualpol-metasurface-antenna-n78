@@ -281,6 +281,24 @@
     "final_delta_S": 0.0063864,
     "converged": false
    }
+  ],
+  "box_size_ds0025": [
+   {
+    "air_pad": "27mm",
+    "isolation_min_dB": 51.37,
+    "S11_worst_dB": -11.98,
+    "S22_worst_dB": -15.91,
+    "elements": 49695,
+    "converged": true
+   },
+   {
+    "air_pad": "40mm",
+    "isolation_min_dB": 57.51,
+    "S11_worst_dB": -12.28,
+    "S22_worst_dB": -15.63,
+    "elements": 52495,
+    "converged": true
+   }
   ]
  }
 }

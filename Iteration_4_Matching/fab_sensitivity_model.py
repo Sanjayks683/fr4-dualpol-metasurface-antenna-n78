@@ -6,8 +6,8 @@ perturbation reproduces the HFSS curve exactly. Not modelled: the change of slot
 the slot-width change of an etch bias; batch_i4i.py checks both in HFSS.
 
 Also prints the released Iteration 3 feed for comparison, the port-1 stub length that best restores the match in each
-etch x board case (the trimming direction), and writes the predictions for the batch_i4i cases to
-results/fab_model_i4i.json (read by fab_check_summary.py).
+etch x board case (the trimming direction), and writes the predictions for the batch_i4i cases and the batch_i4j
+stub trims to results/fab_model_i4i.json (read by fab_check_summary.py).
 Usage:  py -3.11 fab_sensitivity_model.py
 """
 import itertools
@@ -35,6 +35,8 @@ CASES = [("etch -0.05 mm (narrower)", dict(dw=-0.05)), ("etch +0.05 mm (wider)",
 BATCH = {"i4i_h072": dict(dh=-0.08), "i4i_etch_p05": dict(dw=0.05), "i4i_h072_etch_p05": dict(dw=0.05, dh=-0.08),
          "i4i_h088": dict(dh=0.08), "i4i_cgap05": dict(kl=(RISER + 0.5) / (RISER + 1.0)),
          "i4i_cgap15": dict(kl=(RISER + 1.5) / (RISER + 1.0))}
+# the batch_i4j cases: the port-1 stub trimmed on the thin board (the planned post-fabrication fix)
+BATCH_J = {"i4j_h072_s800": dict(dh=-0.08, stub=8.0), "i4j_h072_etch_s775": dict(dw=0.05, dh=-0.08, stub=7.75)}
 
 
 def lines(dw, dh, widths=(1.53, SEC_W)):
@@ -99,7 +101,7 @@ def table(name, hfss_worst, term, zb):
 
 def main():
     out = {"note": "circuit-model estimate, HFSS-calibrated; worst = worst S11 over 3.3-3.8 GHz (dB)",
-           "iteration4": {}, "released": {}, "stub_retune": {}, "batch_i4i": {}}
+           "iteration4": {}, "released": {}, "stub_retune": {}, "batch_i4i": {}, "batch_i4j": {}}
     zbs = {}
     for name, path in RUNS.items():
         s_j, db = fs.read_s(1, 45 - (MS_LEN1 + 1), path)
@@ -118,11 +120,12 @@ def main():
             out["stub_retune"][key] = {"worst_9p5_dB": round(base, 2), "best_dB": round(best, 2), "stub_mm": float(stub)}
             print("   %-34s %6.2f with 9.5 mm -> %6.2f with %.3f mm" % (key, base, best, stub))
 
-    print("\n== predictions for batch_i4i (from the nominal run)")
-    for tag, kw in BATCH.items():
-        w, d = fs.score(term_i4(zbs["nominal"], **kw))
-        out["batch_i4i"][tag] = {"S11_worst_dB": round(w, 2), "S11_dip_dB": round(d, 2), "perturbation": kw}
-        print("   %-20s S11 worst %6.2f  dip %6.2f  %s" % (tag, w, d, kw))
+    print("\n== predictions for batch_i4i and batch_i4j (from the nominal run)")
+    for key, batch in (("batch_i4i", BATCH), ("batch_i4j", BATCH_J)):
+        for tag, kw in batch.items():
+            w, d = fs.score(term_i4(zbs["nominal"], **kw))
+            out[key][tag] = {"S11_worst_dB": round(w, 2), "S11_dip_dB": round(d, 2), "perturbation": kw}
+            print("   %-20s S11 worst %6.2f  dip %6.2f  %s" % (tag, w, d, kw))
     json.dump(out, open(os.path.join(HERE, "results", "fab_model_i4i.json"), "w"), indent=1)
 
 
