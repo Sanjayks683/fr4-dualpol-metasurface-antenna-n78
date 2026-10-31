@@ -10,3 +10,6 @@ wrote batch_i4e.py (19 cases), batch_i4f.py (3 mesh paths), phase7_i4_variants.p
 [10-30 17:59] recentre: patch_dx -0.85 mm
 [10-30 17:59] step R1: far-field run (i4_final_dx085)
 [10-30 18:39] step R2: tolerances (batch_i4g)
+[10-31 05:36] step R3: mesh paths (batch_i4h)
+[10-31 07:30] recentre chain done
+[10-31 09:40] re-run i4g_h375_pa_short

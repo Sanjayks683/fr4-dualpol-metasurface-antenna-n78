@@ -1,13 +1,13 @@
-# Iteration 4 — matching improvement (checkpoint 29 Oct 2026, 23:20)
+# Iteration 4 — matching improvement (checkpoint 31 Oct 2026, 09:50)
 
 **Goal (from the review, 29 Oct):** both ports reach a ≤ −20 dB reflection dip while all of n78 (3.3–3.8 GHz)
-stays matched (≤ −10 dB, also under the tolerance cases) and isolation stays ≥ 50 dB.
+stays matched (≤ −10 dB, also under the tolerance cases) and isolation stays ≥ 50 dB. **Met** (simulated).
 
 The released design (Iteration_3_Symmetry, its production/ package, _sym_work/Sym_p9_final.aedt) is **not touched**.
-All values are simulated (HFSS hardware model, release settings of batch_g3: copper, nylon hardware, second order,
-ΔS 0.005, adapted at 3.3 / 3.55 / 3.8 GHz).
+All values are simulated (HFSS hardware model, release settings: copper, nylon hardware, second order, ΔS 0.005,
+adapted at 3.3 / 3.55 / 3.8 GHz).
 
-## Current candidate: `i4c_s950` (results/i4c)
+## Iteration 4 design (validated: results/phase7/i4_final_dx085, results/i4g, results/i4h)
 | Change vs released | Released | Iteration 4 |
 |---|---|---|
 | Metasurface air gap (air_gap) | 4.5 mm | **4.75 mm** |
@@ -15,31 +15,34 @@ All values are simulated (HFSS hardware model, release settings of batch_g3: cop
 | Port 1: narrow section at the junction | — | **0.57 mm wide × 5.5 mm (≈ 82 Ω)**, then 6.5 mm of 50 Ω to the slot |
 | Port 1: open stub (stub1_l) / pad | 6.0 mm / none | **9.5 mm** / none |
 | Port 2: junction to slot (ms_len2) / stub2_l / pad2_w | 5.0 / 3.75 / 2.5 mm | **3.25 / 3.25 / 2.53 mm** |
-| Patch offset (patch_dx) | −0.45 mm | **−0.61 mm** |
+| Patch offset (patch_dx) | −0.45 mm | **−0.85 mm** |
 
-| Result | Released | **i4c_s950** |
+| Result (simulated) | Released | **Iteration 4** |
 |---|---|---|
-| S11 worst in n78 / dip | −11.71 / −13.7 dB | **−12.01 / −21.07 dB** (3.70 GHz) |
-| S22 worst in n78 / dip | −13.85 / −19.4 dB | **−15.97 / −21.63 dB** (3.38 GHz) |
-| −10 dB band P1 / P2 | 3.205–3.92 / 3.205–4.16 GHz | 3.21–3.905 (19.5 %) / 3.185–4.20 GHz (27.5 %) |
-| Isolation, worst in n78 | 54.0 dB | **51.0 dB** (3.3 GHz; 51.8 / 54.0 / 57.8 / 61.9 / 57.9 dB at 3.4–3.8 GHz) |
-| S11 worst over tolerances (circuit-model estimate) | −10.24 dB | −10.58 dB |
+| S11 worst in n78 / dip | −11.71 / −13.7 dB | **−12.04 / −20.83 dB** |
+| S22 worst in n78 / dip | −13.85 / −19.4 dB | **−15.99 / −21.42 dB** |
+| −10 dB bandwidth P1 / P2 | 20.1 / 25.9 % | 19.7 / 27.5 % |
+| Isolation, nominal / mesh paths | 54.0 / 53.2–55.4 dB | **53.2 / 51.4–55.5 dB** |
+| Isolation over the tolerance cases | 50.6–56.2 dB | **50.7–61.5 dB** (18 of 19; one re-run pending) |
+| Worst S11 / S22 over tolerances | −10.24 / −12.45 dB | **−10.45 / −13.44 dB**, all cover n78 |
+| Peak realized gain P1 / P2 | 8.10–8.61 / 7.66–8.77 dBi | 8.01–8.78 / 7.80–8.73 dBi |
+| Radiation efficiency P1 / P2 | 86.2–89.6 / 87.3–90.2 % | 83.7–88.9 / 88.0–90.6 % |
+| Broadside XPD / beam-local XPD | 48.2 / 19.4 dB | 44.5 / 19.9 dB |
+| Front-to-back P1 / P2 | 11.1–13.3 / 9.6–10.6 dB | 11.8–13.8 / 9.3–10.4 dB |
 
-Figure: figures/i4_vs_released.png.
+Weakest corners: FR4 εr 4.6 (isolation 50.7 dB at 3.31 GHz) and thick spacer + εr 4.6 (S11 −10.45 dB at 3.8 GHz).
+Summary script: `py -3.11 i4_summary.py --ff i4_final_dx085 --tol i4g --mesh i4h` → results/validation_i4_final_dx085.json.
 
-## What was learned (batches i4a, i4b, i4c)
-- A −20 dB S11 dip is not robust with the old port-1 feed (fails n78 under tolerances); a narrow high-impedance
-  section at the coax junction adds the missing tuning element.
-- A long port-1 stub (11.25 mm, near λg/4) gives a −31 dB dip but makes the isolation U-shaped: no patch offset
-  gets above 48.9 dB (i4a, offset fit). A shorter stub (9.25–9.625 mm) keeps the isolation flat (51–54 dB).
-- Port 2 and the metasurface gap change are clean: isolation 54.8 dB with only those (i4_p2_g475).
-- The circuit model inverted on each HFSS run (phaseA2_rescreen.py) predicts local feed changes well; the uncalibrated
-  model was too optimistic about dip depth for the section feeds.
+## History (batches)
+- i4a: section feed with an 11.25 mm stub: −31 dB dip but U-shaped isolation, capped at 48.9 dB by the stub resonance.
+- i4b/i4c: 9.25–9.625 mm stub: flat isolation; 9.5 mm chosen (i4c_s950).
+- i4d + resume: offset fine-tune (the −0.55 mm point was lost twice to the laptop sleeping with the lid closed).
+- i4e: 11 tolerance cases at −0.67 mm (kept); its offset-long case (−0.82 mm, 56.3 dB) led to re-centring on −0.85 mm.
+- i4g/i4h: full validation at −0.85 mm. Isolation differences of ~3 dB between neighbouring offsets are mesh scatter.
 
 ## Next steps
-1. Optional: offset fine-tune for this geometry (patch_dx about −0.55 and −0.67 mm, 2 runs) to lift the low-edge
-   isolation toward 52–54 dB (the 9.25 mm stub reached 53–54 dB near −0.55 to −0.61 mm).
-2. Phase B validation of the chosen design (~14 h): far fields (gain, efficiency, XPD, patterns, F/B), the 19
-   tolerance / as-built cases of the release set, and the mesh-path study.
-3. Only after validation: a new production package (Gerbers, BOM, drawing) in a separate folder, then the report and
-   deck updates.
+1. (Running) re-run of i4g_h375_pa_short, lost at 01:32 to the same licence drop.
+2. New production package for Iteration 4 in a separate folder (Gerbers, BOM, drawing): the feed board changes
+   (port-1 section, stub, junction, mirror strip; port-2 line/stub/pad), the patch board (offset −0.85 mm) and the
+   metasurface spacer (4.75 mm). The released package stays as it is.
+3. Report / deck: present Iteration 4 as the response to the review (dips below −20 dB on both ports, same robustness).
