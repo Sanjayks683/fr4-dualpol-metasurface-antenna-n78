@@ -366,5 +366,42 @@
     "stub": 7.75
    }
   }
+ },
+ "stub_recentre": {
+  "9.50 mm": {
+   "nominal_worst_dB": -12.04,
+   "nominal_dip_dB": -20.83,
+   "worst_corner_dB": -9.26,
+   "worst_corner": "etch +0.05 board 0.72",
+   "corners_above_-10dB": 2
+  },
+  "9.25 mm": {
+   "nominal_worst_dB": -12.26,
+   "nominal_dip_dB": -20.07,
+   "worst_corner_dB": -9.41,
+   "worst_corner": "etch +0.05 board 0.72",
+   "corners_above_-10dB": 1
+  },
+  "9.00 mm": {
+   "nominal_worst_dB": -12.49,
+   "nominal_dip_dB": -19.45,
+   "worst_corner_dB": -9.56,
+   "worst_corner": "etch +0.05 board 0.72",
+   "corners_above_-10dB": 1
+  },
+  "8.75 mm": {
+   "nominal_worst_dB": -12.42,
+   "nominal_dip_dB": -18.94,
+   "worst_corner_dB": -9.72,
+   "worst_corner": "etch +0.05 board 0.72",
+   "corners_above_-10dB": 1
+  },
+  "8.50 mm": {
+   "nominal_worst_dB": -12.04,
+   "nominal_dip_dB": -18.53,
+   "worst_corner_dB": -9.87,
+   "worst_corner": "etch +0.05 board 0.72",
+   "corners_above_-10dB": 1
+  }
  }
 }

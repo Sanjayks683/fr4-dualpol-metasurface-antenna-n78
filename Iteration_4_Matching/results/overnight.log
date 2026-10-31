@@ -29,3 +29,23 @@ not (yet) solved: i4i_mesh_ds0015
 == fabrication {"cases": 6, "all_cover_n78": false, "worst_S11_dB": -9.31, "worst_S22_dB": -13.46, "isolation_range_dB": [49.72, 60.38]}
 == boundary {"isolation_27mm_dB": 51.37, "isolation_40mm_dB": 57.51, "isolation_delta_dB": 6.14, "S11_worst_delta_dB": -0.3, "S22_worst_delta_dB": 0.28, "converged_40mm": true}
 == mesh_trend [{"run": "nominal", "isolation_min_dB": 53.15, "S11_worst_dB": -12.04, "elements": 43780, "final_delta_S": 0.0040855, "converged": true}, {"run": "i4h_mesh_3conv", "isolation_min_dB": 52.52, "S11_worst_dB": -12.0, "elements": 46746, "final_delta_S": 0.002323, "converged": true}, {"run": "i4h_mesh_ds0025", "isolation_min_dB": 51.37, "S11_worst_dB": -11.98, "elements": 49695, "final_delta_S": 0.0016775, "converged": true}, {"run": "i4h_mesh_r30", "isolation_min_dB": 55.51, "S11_worst_dB": -12.0, "elements": 47159, "final_delta_S": 0.0063864, "converged": false}]
+[10-31 18:17] fab check: batch_i4j (3 runs: stub trims on the 0.72 mm board, 50 mm air box)
+[10-31 20:11] batch_i4j done
+run                   S11 wst  (model)  S11 dip  S22 wst  S22 dip     iso   n78  passes / elements / dS / converged
+nominal                -12.04        -   -20.83   -15.99   -21.42   53.15   yes  15 / 43780 / 0.00409 / True
+i4i_h072                -9.96    -9.91   -35.42   -16.48   -19.87   55.46    NO  16 / 45958 / 0.00201 / True
+i4i_etch_p05           -11.24   -11.18   -23.65   -16.24   -21.49   56.18   yes  15 / 43520 / 0.00283 / True
+i4i_h072_etch_p05       -9.31    -9.26   -37.24   -16.02   -19.87   52.93    NO  15 / 44103 / 0.00275 / True
+i4i_h088               -13.24   -13.67   -16.69   -15.32   -23.20   49.72   yes  14 / 39738 / 0.00414 / True
+i4i_cgap05             -12.97   -12.82   -17.32   -13.46   -21.00   60.38   yes  14 / 41569 / 0.00434 / True
+i4i_cgap15             -10.84   -10.98   -32.29   -14.45   -28.53   50.99   yes  16 / 44722 / 0.00283 / True
+i4i_pad40_ds0025       -12.28        -   -20.07   -15.63   -22.15   57.51   yes  18 / 52495 / 0.00188 / True
+i4j_h072_s800          -11.15   -10.78   -22.57   -16.46   -19.90   54.73   yes  15 / 43749 / 0.00288 / True
+i4j_h072_etch_s775     -10.74   -10.35   -24.13   -16.00   -19.81   52.05   yes  15 / 43427 / 0.00377 / True
+i4j_pad50_ds0025       -12.78        -   -21.48   -16.58   -24.38   56.09   yes  17 / 50379 / 0.00173 / True
+not (yet) solved: i4i_mesh_ds0015
+== fabrication {"cases": 6, "all_cover_n78": false, "worst_S11_dB": -9.31, "worst_S22_dB": -13.46, "isolation_range_dB": [49.72, 60.38]}
+== boundary {"isolation_27mm_dB": 51.37, "isolation_40mm_dB": 57.51, "isolation_delta_dB": 6.14, "S11_worst_delta_dB": -0.3, "S22_worst_delta_dB": 0.28, "converged_40mm": true}
+== mesh_trend [{"run": "nominal", "isolation_min_dB": 53.15, "S11_worst_dB": -12.04, "elements": 43780, "final_delta_S": 0.0040855, "converged": true}, {"run": "i4h_mesh_3conv", "isolation_min_dB": 52.52, "S11_worst_dB": -12.0, "elements": 46746, "final_delta_S": 0.002323, "converged": true}, {"run": "i4h_mesh_ds0025", "isolation_min_dB": 51.37, "S11_worst_dB": -11.98, "elements": 49695, "final_delta_S": 0.0016775, "converged": true}, {"run": "i4h_mesh_r30", "isolation_min_dB": 55.51, "S11_worst_dB": -12.0, "elements": 47159, "final_delta_S": 0.0063864, "converged": false}]
+== stub_trim {"i4j_h072_s800": {"untrimmed": "i4i_h072", "S11_worst_dB": [-9.96, -11.15], "model_S11_worst_dB": -10.78, "S22_worst_dB": [-16.48, -16.46], "isolation_min_dB": [55.46, 54.73], "covers_n78": true}, "i4j_h072_etch_s775": {"untrimmed": "i4i_h072_etch_p05", "S11_worst_dB": [-9.31, -10.74], "model_S11_worst_dB": -10.35, "S22_worst_dB": [-16.02, -16.0], "isolation_min_dB": [52.93, 52.05], "covers_n78": true}}
+== box_size_ds0025 [{"air_pad": "27mm", "isolation_min_dB": 51.37, "S11_worst_dB": -11.98, "S22_worst_dB": -15.91, "elements": 49695, "converged": true}, {"air_pad": "40mm", "isolation_min_dB": 57.51, "S11_worst_dB": -12.28, "S22_worst_dB": -15.63, "elements": 52495, "converged": true}, {"air_pad": "50mm", "isolation_min_dB": 56.09, "S11_worst_dB": -12.78, "S22_worst_dB": -16.58, "elements": 50379, "converged": true}]

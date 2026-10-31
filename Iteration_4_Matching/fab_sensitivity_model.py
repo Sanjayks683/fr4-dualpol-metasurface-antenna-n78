@@ -6,8 +6,9 @@ perturbation reproduces the HFSS curve exactly. Not modelled: the change of slot
 the slot-width change of an etch bias; batch_i4i.py checks both in HFSS.
 
 Also prints the released Iteration 3 feed for comparison, the port-1 stub length that best restores the match in each
-etch x board case (the trimming direction), and writes the predictions for the batch_i4i cases and the batch_i4j
-stub trims to results/fab_model_i4i.json (read by fab_check_summary.py).
+etch x board case (the trimming direction), whether a shorter nominal stub would pass all nine etch x board corners
+without a trim (stub_recentre), and writes the predictions for the batch_i4i cases and the batch_i4j stub trims to
+results/fab_model_i4i.json (read by fab_check_summary.py).
 Usage:  py -3.11 fab_sensitivity_model.py
 """
 import itertools
@@ -101,7 +102,7 @@ def table(name, hfss_worst, term, zb):
 
 def main():
     out = {"note": "circuit-model estimate, HFSS-calibrated; worst = worst S11 over 3.3-3.8 GHz (dB)",
-           "iteration4": {}, "released": {}, "stub_retune": {}, "batch_i4i": {}, "batch_i4j": {}}
+           "iteration4": {}, "released": {}, "stub_retune": {}, "batch_i4i": {}, "batch_i4j": {}, "stub_recentre": {}}
     zbs = {}
     for name, path in RUNS.items():
         s_j, db = fs.read_s(1, 45 - (MS_LEN1 + 1), path)
@@ -126,6 +127,19 @@ def main():
             w, d = fs.score(term_i4(zbs["nominal"], **kw))
             out[key][tag] = {"S11_worst_dB": round(w, 2), "S11_dip_dB": round(d, 2), "perturbation": kw}
             print("   %-20s S11 worst %6.2f  dip %6.2f  %s" % (tag, w, d, kw))
+
+    print("\n== nominal stub re-centre instead of a trim (from the nominal run): worst of the nine etch x board corners")
+    for stub in (9.5, 9.25, 9.0, 8.75, 8.5):
+        w0, d0 = fs.score(term_i4(zbs["nominal"], stub=stub))
+        corners = {(dw, dh): fs.score(term_i4(zbs["nominal"], dw, dh, stub=stub))[0]
+                   for dw, dh in itertools.product((-0.05, 0.0, 0.05), (-0.08, 0.0, 0.08))}
+        wc = max(corners, key=corners.get)
+        out["stub_recentre"]["%.2f mm" % stub] = {
+            "nominal_worst_dB": round(w0, 2), "nominal_dip_dB": round(d0, 2), "worst_corner_dB": round(corners[wc], 2),
+            "worst_corner": "etch %+.2f board %.2f" % (wc[0], 0.8 + wc[1]),
+            "corners_above_-10dB": sum(v > -10 for v in corners.values())}
+        print("   stub %.2f mm: nominal worst %6.2f dip %6.2f | worst corner %6.2f (etch %+.2f, board %.2f) | %d of 9 fail" % (
+            stub, w0, d0, corners[wc], wc[0], 0.8 + wc[1], sum(v > -10 for v in corners.values())))
     json.dump(out, open(os.path.join(HERE, "results", "fab_model_i4i.json"), "w"), indent=1)
 
 

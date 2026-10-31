@@ -1,0 +1,273 @@
+{
+ "note": "simulated (HFSS); dS 0.0025 target; |dS| = mean over n78 of the complex difference",
+ "boxes": {
+  "27mm": {
+   "isolation_min_dB": [
+    51.37,
+    3.365
+   ]
+  },
+  "40mm": {
+   "isolation_min_dB": [
+    57.51,
+    3.345
+   ]
+  },
+  "50mm": {
+   "isolation_min_dB": [
+    56.09,
+    3.405
+   ]
+  }
+ },
+ "box_change": {
+  "40-27": {
+   "S21": 0.00141,
+   "S11": 0.02678,
+   "S22": 0.03003
+  },
+  "50-40": {
+   "S21": 0.001,
+   "S11": 0.01476,
+   "S22": 0.01762
+  },
+  "50-27": {
+   "S21": 0.00171,
+   "S11": 0.03139,
+   "S22": 0.03515
+  }
+ },
+ "mesh_change_27mm": {
+  "i4h_mesh_3conv - nominal": 0.00011,
+  "i4h_mesh_ds0025 - nominal": 0.00047,
+  "i4h_mesh_ds0025 - i4h_mesh_3conv": 0.00037
+ },
+ "echo_fit": [
+  {
+   "n": 0.0,
+   "eta": 0.6,
+   "rms": 0.00017,
+   "isolation_min_dB": 52.17,
+   "at_GHz": 3.365
+  },
+  {
+   "n": 0.0,
+   "eta": 0.8,
+   "rms": 9e-05,
+   "isolation_min_dB": 53.18,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 0.0,
+   "eta": 1.0,
+   "rms": 8e-05,
+   "isolation_min_dB": 53.96,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 0.0,
+   "eta": 1.2,
+   "rms": 0.0002,
+   "isolation_min_dB": 54.59,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 0.0,
+   "eta": 1.4,
+   "rms": 0.00035,
+   "isolation_min_dB": 55.11,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 0.5,
+   "eta": 0.6,
+   "rms": 0.00018,
+   "isolation_min_dB": 52.63,
+   "at_GHz": 3.365
+  },
+  {
+   "n": 0.5,
+   "eta": 0.8,
+   "rms": 9e-05,
+   "isolation_min_dB": 53.54,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 0.5,
+   "eta": 1.0,
+   "rms": 6e-05,
+   "isolation_min_dB": 54.26,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 0.5,
+   "eta": 1.2,
+   "rms": 0.00018,
+   "isolation_min_dB": 54.88,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 0.5,
+   "eta": 1.4,
+   "rms": 0.00034,
+   "isolation_min_dB": 55.38,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 1.0,
+   "eta": 0.6,
+   "rms": 0.00019,
+   "isolation_min_dB": 53.22,
+   "at_GHz": 3.365
+  },
+  {
+   "n": 1.0,
+   "eta": 0.8,
+   "rms": 0.00011,
+   "isolation_min_dB": 53.95,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 1.0,
+   "eta": 1.0,
+   "rms": 8e-05,
+   "isolation_min_dB": 54.59,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 1.0,
+   "eta": 1.2,
+   "rms": 0.00018,
+   "isolation_min_dB": 55.17,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 1.0,
+   "eta": 1.4,
+   "rms": 0.00033,
+   "isolation_min_dB": 55.66,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 2.0,
+   "eta": 0.6,
+   "rms": 0.00023,
+   "isolation_min_dB": 54.51,
+   "at_GHz": 3.365
+  },
+  {
+   "n": 2.0,
+   "eta": 0.8,
+   "rms": 0.00018,
+   "isolation_min_dB": 54.85,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 2.0,
+   "eta": 1.0,
+   "rms": 0.00017,
+   "isolation_min_dB": 55.28,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 2.0,
+   "eta": 1.2,
+   "rms": 0.00023,
+   "isolation_min_dB": 55.73,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 2.0,
+   "eta": 1.4,
+   "rms": 0.00034,
+   "isolation_min_dB": 56.14,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 3.0,
+   "eta": 0.6,
+   "rms": 0.00027,
+   "isolation_min_dB": 55.61,
+   "at_GHz": 3.365
+  },
+  {
+   "n": 3.0,
+   "eta": 0.8,
+   "rms": 0.00024,
+   "isolation_min_dB": 55.66,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 3.0,
+   "eta": 1.0,
+   "rms": 0.00024,
+   "isolation_min_dB": 55.89,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 3.0,
+   "eta": 1.2,
+   "rms": 0.00028,
+   "isolation_min_dB": 56.19,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 3.0,
+   "eta": 1.4,
+   "rms": 0.00035,
+   "isolation_min_dB": 56.49,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 4.0,
+   "eta": 0.6,
+   "rms": 0.00031,
+   "isolation_min_dB": 56.33,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 4.0,
+   "eta": 0.8,
+   "rms": 0.00029,
+   "isolation_min_dB": 56.26,
+   "at_GHz": 3.36
+  },
+  {
+   "n": 4.0,
+   "eta": 1.0,
+   "rms": 0.0003,
+   "isolation_min_dB": 56.35,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 4.0,
+   "eta": 1.2,
+   "rms": 0.00032,
+   "isolation_min_dB": 56.52,
+   "at_GHz": 3.355
+  },
+  {
+   "n": 4.0,
+   "eta": 1.4,
+   "rms": 0.00037,
+   "isolation_min_dB": 56.72,
+   "at_GHz": 3.355
+  }
+ ],
+ "estimate": {
+  "mesh_scatter_dS21": 0.00047,
+  "fits_within_scatter": 30,
+  "of": 30,
+  "isolation_min_range_dB": [
+   52.17,
+   56.72
+  ],
+  "best_fit": {
+   "n": 0.5,
+   "eta": 1.0,
+   "rms": 6e-05,
+   "isolation_min_dB": 54.26,
+   "at_GHz": 3.36
+  }
+ }
+}
