@@ -14,3 +14,18 @@ wrote batch_i4e.py (19 cases), batch_i4f.py (3 mesh paths), phase7_i4_variants.p
 [10-31 07:30] recentre chain done
 [10-31 09:40] re-run i4g_h375_pa_short
 [10-31 10:09] re-run done
+[10-31 13:12] fab check: batch_i4i (8 runs)
+[10-31 18:03] batch_i4i done
+run                   S11 wst  (model)  S11 dip  S22 wst  S22 dip     iso   n78  passes / elements / dS / converged
+nominal                -12.04        -   -20.83   -15.99   -21.42   53.15   yes  15 / 43780 / 0.00409 / True
+i4i_h072                -9.96    -9.91   -35.42   -16.48   -19.87   55.46    NO  16 / 45958 / 0.00201 / True
+i4i_etch_p05           -11.24   -11.18   -23.65   -16.24   -21.49   56.18   yes  15 / 43520 / 0.00283 / True
+i4i_h072_etch_p05       -9.31    -9.26   -37.24   -16.02   -19.87   52.93    NO  15 / 44103 / 0.00275 / True
+i4i_h088               -13.24   -13.67   -16.69   -15.32   -23.20   49.72   yes  14 / 39738 / 0.00414 / True
+i4i_cgap05             -12.97   -12.82   -17.32   -13.46   -21.00   60.38   yes  14 / 41569 / 0.00434 / True
+i4i_cgap15             -10.84   -10.98   -32.29   -14.45   -28.53   50.99   yes  16 / 44722 / 0.00283 / True
+i4i_pad40_ds0025       -12.28        -   -20.07   -15.63   -22.15   57.51   yes  18 / 52495 / 0.00188 / True
+not (yet) solved: i4i_mesh_ds0015
+== fabrication {"cases": 6, "all_cover_n78": false, "worst_S11_dB": -9.31, "worst_S22_dB": -13.46, "isolation_range_dB": [49.72, 60.38]}
+== boundary {"isolation_27mm_dB": 51.37, "isolation_40mm_dB": 57.51, "isolation_delta_dB": 6.14, "S11_worst_delta_dB": -0.3, "S22_worst_delta_dB": 0.28, "converged_40mm": true}
+== mesh_trend [{"run": "nominal", "isolation_min_dB": 53.15, "S11_worst_dB": -12.04, "elements": 43780, "final_delta_S": 0.0040855, "converged": true}, {"run": "i4h_mesh_3conv", "isolation_min_dB": 52.52, "S11_worst_dB": -12.0, "elements": 46746, "final_delta_S": 0.002323, "converged": true}, {"run": "i4h_mesh_ds0025", "isolation_min_dB": 51.37, "S11_worst_dB": -11.98, "elements": 49695, "final_delta_S": 0.0016775, "converged": true}, {"run": "i4h_mesh_r30", "isolation_min_dB": 55.51, "S11_worst_dB": -12.0, "elements": 47159, "final_delta_S": 0.0063864, "converged": false}]
