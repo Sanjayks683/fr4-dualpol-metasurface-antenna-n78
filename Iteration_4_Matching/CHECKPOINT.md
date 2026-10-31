@@ -23,7 +23,7 @@ adapted at 3.3 / 3.55 / 3.8 GHz).
 | S22 worst in n78 / dip | −13.85 / −19.4 dB | **−15.99 / −21.42 dB** |
 | −10 dB bandwidth P1 / P2 | 20.1 / 25.9 % | 19.7 / 27.5 % |
 | Isolation, nominal / mesh paths | 54.0 / 53.2–55.4 dB | **53.2 / 51.4–55.5 dB** |
-| Isolation over the tolerance cases | 50.6–56.2 dB | **50.7–61.5 dB** (18 of 19; one re-run pending) |
+| Isolation over the tolerance cases | 50.6–56.2 dB | **50.7–61.5 dB** (all 19 cases) |
 | Worst S11 / S22 over tolerances | −10.24 / −12.45 dB | **−10.45 / −13.44 dB**, all cover n78 |
 | Peak realized gain P1 / P2 | 8.10–8.61 / 7.66–8.77 dBi | 8.01–8.78 / 7.80–8.73 dBi |
 | Radiation efficiency P1 / P2 | 86.2–89.6 / 87.3–90.2 % | 83.7–88.9 / 88.0–90.6 % |
@@ -41,7 +41,7 @@ Summary script: `py -3.11 i4_summary.py --ff i4_final_dx085 --tol i4g --mesh i4h
 - i4g/i4h: full validation at −0.85 mm. Isolation differences of ~3 dB between neighbouring offsets are mesh scatter.
 
 ## Next steps
-1. (Running) re-run of i4g_h375_pa_short, lost at 01:32 to the same licence drop.
+1. Done 31 Oct 10:09: i4g_h375_pa_short re-run (S11 -10.58, S22 -14.50, isolation 55.05 dB); validation 19/19 complete.
 2. New production package for Iteration 4 in a separate folder (Gerbers, BOM, drawing): the feed board changes
    (port-1 section, stub, junction, mirror strip; port-2 line/stub/pad), the patch board (offset −0.85 mm) and the
    metasurface spacer (4.75 mm). The released package stays as it is.

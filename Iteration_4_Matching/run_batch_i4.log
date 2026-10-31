@@ -319,3 +319,8 @@ Running as user : SLEGION\Slegion
 Temp directory: C:\temp
 Project directory: C:\Users\Slegion\Documents\Ansoft
 [info] Dual-Polarized Patch Antenna 3.5 GHz FR4 model built and saved to C:\Users\Slegion\Documents\Ansoft\_sym_work\Sym_i4g_h375_pa_short.aedt
+[info] Project:Sym_i4g_h375_pa_short, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), An interpolating frequency sweep with 281 points has been started using HFSS - Solving Distributed. (10:09:09 AM  Oct 31, 2026)
+[info] Project:Sym_i4g_h375_pa_short, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Interpolating frequency sweep complete. Converged. (10:09:09 AM  Oct 31, 2026)
+[info] Project:Sym_i4g_h375_pa_short, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Normal completion of simulation on server: Local Machine. (10:09:09 AM  Oct 31, 2026)
+[info] Project:Sym_i4g_h375_pa_short, Design:DualPol_Patch_3p5GHz_FR4 (Hybrid Modal Network), Touchstone export: Writing to "C:/Users/Slegion/Documents/Ansoft/Iteration_4_Matching/results/i4g/i4g_h375_pa_short.s2p" (10:09:10 AM  Oct 31, 2026)
+Stopping Batch Run: 10:09:23 AM  Oct 31, 2026
