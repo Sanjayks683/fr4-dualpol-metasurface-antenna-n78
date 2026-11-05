@@ -1,0 +1,64 @@
+variable,final_mm,released_mm,status,meaning
+air_gap,4.75,4.5,changed,patch-to-metasurface air gap (spacer)
+ms_len1,12,9.5,changed,port 1: coax junction to slot centre
+ms_len2,3.25,5,changed,port 2: coax junction to slot centre
+pad1_w,0.57,1.53,changed,port-1 launch pad width (= section width: no pad)
+pad2_w,2.53,2.5,changed,port-2 launch pad width
+patch_dx,-0.85,-0.45,changed,"printed patch offset, x"
+sec1_l,5.5,,new,port-1 narrow section length
+sec1_w,0.57,,new,port-1 narrow section width
+sec1_x0,0,,new,"port-1 section start, from the coax junction"
+stub1_l,9.5,6,changed,port-1 open stub beyond slot 1
+stub2_l,3.25,3.75,changed,port-2 open stub beyond slot 2
+air_h1,4,4,,ground-to-patch air gap (spacer)
+air_pad,27,27,,radiation-box padding (simulation only)
+cdgr_l,6.5,6.5,,
+cdgr_w,0.8,0.8,,
+coax_diel_d,1.68,1.68,,coax PTFE diameter
+coax_ext,10,10,,coax and mirror rod past the board edge
+coax_gap,1,1,,bare centre conductor between shield end and trace
+coax_od,2.2,2.2,,semi-rigid coax outer diameter
+coax_pin_d,0.51,0.51,,coax centre conductor diameter
+dummy_dx,0,0,,mirror rod placement error along x (tolerance runs)
+dummy_dy,0,0,,mirror rod placement error along y (tolerance runs)
+dummy_gap,1,1,,
+fil_h,0.3,0.3,,
+fil_w,1.2,1.2,,
+gnd_size,70,70,,board size (square)
+ms_dx,0,0,,"metasurface assembly offset, x (tolerance runs)"
+ms_dy,0,0,,"metasurface assembly offset, y (tolerance runs)"
+ms_gap,0.5,0.5,,gap between metasurface cells
+ms_wx,9,9,,"metasurface cell size, x"
+ms_wy,9.5,9.5,,"metasurface cell size, y"
+p1_coax_gap,1.5,1.5,,
+p1_drop,12,12,,
+p1_side,3,3,,
+pad_l,1.5,1.5,,launch pad length
+patch_dy,0,0,,"printed patch offset, y"
+patch_l,29.25,29.25,,patch length (x)
+patch_w,27,27,,patch width (y)
+refl_h,15,15,,optional reflector spacing (not used)
+refl_size,70,70,,optional reflector size (not used)
+screw_d,3,3,,M3 screw diameter
+screw_head_d,5.5,5.5,,screw head diameter
+screw_head_h,2.4,2.4,,screw head height
+slot1_arm,2,2,,slot 1 end-arm length
+slot1_l,17.25,17.25,,"slot 1 (port 1) length, along y"
+slot1_w,1.5,1.5,,slot 1 width
+slot2_l,21.5,21.5,,"slot 2 (port 2) length, along x"
+slot2_w,1.5,1.5,,slot 2 width
+slot2_y,9,9,,"slot 2 centre, y"
+sma_body,6.35,6.35,,
+sma_diel_d,4.25,4.25,,
+sma_len,10,10,,
+sma_pin_d,1.27,1.27,,
+sma_pin_over,2,2,,
+spacer_d,6,6,,standoff diameter
+spacer_inset,4,4,,hole centre inset from the board edge
+strip_w,3,3,,
+sub1_h,0.8,0.8,,feed board thickness
+sub2_h,0.8,0.8,,patch board thickness
+sub3_h,0.8,0.8,,metasurface board thickness
+via_d,0.6,0.6,,stitching via size in the model
+via_pitch,4,4,,stitching via pitch
+w_feed,1.53,1.53,,50-ohm microstrip width

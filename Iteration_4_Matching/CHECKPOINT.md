@@ -113,11 +113,13 @@ shorter (8.0 mm) for a 0.72 mm board, 1.75 mm (7.75 mm) with under-etch; isolati
    the Student licence element cap (~62k); otherwise leave the exact isolation figure to the measurement. HFSS is not
    installed at present (the Student install was lost on 4 Nov); reinstall Ansys Electronics Desktop Student 2025 R2
    before any further run. Nothing else needs HFSS.
-5. Done 5 Nov: production package in `production/` (README.md, DESIGN_REPORT.md): Gerbers for the three boards (the
+5. Done 5 Nov: production package, now in `../Final_Design_Iteration_4/production/` (README.md, DESIGN_REPORT.md): Gerbers for the three boards (the
    metasurface board is the released one, byte for byte), BOM (feed board 0.8 ± 0.05 mm, 4.75 mm spacers, 32.0 mm
    mirror rod, trim kit), assembly drawing, figures, measurement kit with a stub-trim hint. `verify_production.py`
    checks every Gerber and drill file against the solved project's own geometry records: 22/22 (and fails on planted
    errors). The released package stays as it is.
 6. Report / deck: present Iteration 4 as the response to the review (dips below −20 dB on both ports, same robustness).
+   Final-design folder (5 Nov): `../Final_Design_Iteration_4/` holds every file of the final design (HFSS project,
+   results, figures, scripts, production package; collected by its `collect_final_design.py`, MANIFEST.csv).
 7. Order the boards and parts, assemble, measure (production/README.md); the measurement replaces every simulated
    isolation figure.
