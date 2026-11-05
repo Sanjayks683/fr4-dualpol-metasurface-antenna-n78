@@ -16,6 +16,15 @@ Simulated across n78 (hardware model: coax feed, 35 µm rough copper, nylon stan
 
 Presentation: https://claude.ai/artifact/E1JrFgN6djZTesQEZdHJys (the Review-2 link, https://claude.ai/artifact/4Pkjhz3ED3js8txXuzyBeZ, shows the same deck; source in `review_2_deck/`). All values are simulated; the prototype measurement is the next step.
 
+## Iteration 4: −20 dB matching (response to Review 2)
+
+The second review asked for −20 dB reflection with the isolation kept at its best. Iteration 4 keeps the final design's structure and changes the feed lines (a 0.57 × 5.5 mm section at the port-1 coax junction, a 9.5 mm port-1 stub, a shorter port-2 line and stub), the metasurface spacer (4.75 mm) and the patch offset (−0.85 mm). Simulated, hardware model:
+- **Match:** dips −20.83 dB (S11, 3.70 GHz) and −21.42 dB (S22, 3.38 GHz); S11 ≤ −12.04 dB and S22 ≤ −15.99 dB across n78; both ports matched in all 19 tolerance cases.
+- **Isolation:** 53.2 dB nominal, 50.7–61.5 dB over the tolerance cases; it depends on the radiation boundary by a few dB, so quote ≥ 51 dB.
+- **Fabrication:** feed board 0.8 ± 0.05 mm; if a thinner board leaves port 1 short at 3.3 GHz, a 1.5–1.75 mm trim of the port-1 stub restores it (confirmed in HFSS).
+
+Production package (Gerbers checked against the solved HFSS project, 22/22; parts list; assembly drawing; measurement kit): [Iteration_4_Matching/production/](Iteration_4_Matching/production/README.md); results and limitations in its [DESIGN_REPORT.md](Iteration_4_Matching/production/DESIGN_REPORT.md); run history in [CHECKPOINT.md](Iteration_4_Matching/CHECKPOINT.md).
+
 ## Base design (Iteration 1)
 
 The design everything above builds on, and the fallback: its own fabrication package in `Fabrication/` stays ready to order. Predicted performance across all of n78 (3.3–3.8 GHz). These figures are for the **hardware model**, which includes the semi-rigid coax feed, 35 µm rough copper and nylon corner standoffs of the real prototype:
@@ -98,6 +107,8 @@ The Student edition aborts a solve whose mesh exceeds its limit (74,320 tetrahed
 | `calculate_dimensions.py` | Analytical estimates and layout checks |
 | `Iteration_3_Symmetry/production/` | **Final design:** Gerbers, parts list, assembly drawing, `DESIGN_REPORT.md`, figures, measurement script |
 | `Iteration_3_Symmetry/` | Final-design development: build/solve scripts, release validation runs (`results/`, `release_summary.py`), A/B test boards |
+| `Iteration_4_Matching/production/` | **Iteration 4 (−20 dB matching):** Gerbers, parts list, assembly drawing, `DESIGN_REPORT.md`, figures, measurement kit |
+| `Iteration_4_Matching/` | Iteration 4 development: circuit-model screens, batch runs (`results/`), fabrication and air-box checks, `CHECKPOINT.md` |
 | `Iteration_1_FR4/` | Base design: results, figures, metrics |
 | `Iteration_1_FR4/design_exploration/` | Log of all exploration runs, milestone data, design-evolution figure |
 | `Iteration_1_FR4/variants/` | Final design with the metasurface removed / with a rear reflector |

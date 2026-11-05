@@ -1,0 +1,14 @@
+item,description,qty_per_antenna,suggested_order_qty,notes
+1,"Feed board PCB (FeedBoard_gerbers.zip): FR4 0.8 mm +/- 0.05 mm, 2 layers, 1 oz copper, 70 x 70 mm",1,5,"Ask for the tighter thickness (the standard +/- 10 % allows 0.72 mm, where port 1 reaches -9.96 dB at 3.3 GHz), or measure the delivered boards. Port 1 starts with a 0.57 mm wide, 5.5 mm long section: keep the fab's etch compensation on"
+2,"Patch board PCB (PatchBoard_gerbers.zip): FR4 0.8 mm, 2 layers (top copper empty), 1 oz, 70 x 70 mm",1,5,Patch printed 0.85 mm off-centre toward -x by design; silkscreen 'ITERATION 4'
+3,"Metasurface board PCB (MetasurfaceBoard_gerbers.zip): FR4 0.8 mm, 2 layers (top copper empty), 1 oz, 70 x 70 mm",1,5,Identical to the released metasurface board; released boards can be used
+4,"Semi-rigid (or hand-formable) coax cable assembly, 0.086 in (RG-405 / UT-085 type: 2.2 mm OD, PTFE, 50 Ohm), SMA connector on one end, other end cut square, at least 100 mm long",2,6,The shield lies on the 3.0 mm ground strip on the underside of the feed board; a jack (female) SMA end lets lab cables connect directly
+5,"Mirror cable: solid copper rod, 2.2 mm diameter, cut to 32.0 mm",1,3,"Soldered along the 'MIRROR CABLE' strip from 13.0 mm off centre, 10 mm overhanging the board edge; carries no signal. A 0.086 in semi-rigid offcut works only with both ends soldered shut (an open-ended piece resonates near 3 GHz)"
+6,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, hex 5-5.5 mm across flats or round <= 6 mm OD, 4.0 mm long",4,12,Ground-to-patch gap: 4.0 +/- 0.1 mm target. Check the assembled gap with calipers
+7,"Nylon 6/6 spacer, unthreaded, M3 clearance bore, 4.75 mm long (or a 4.5 mm spacer + 0.25 mm nylon/PTFE washer)",4,12,Patch-to-metasurface gap: 4.75 +/- 0.1 mm target (released design: 4.5 mm)
+8,Nylon M3 x 14 mm screw (pan or hex head),4,10,Never metal
+9,Nylon M3 hex nut,4,10,Never metal
+10,"Nylon or PTFE M3 shim washers, 0.1 mm, 0.2 mm and 0.25 mm thick",0,10 of each,"For the 4.75 mm gap, levelling the stack and retuning after measurement"
+11,50 Ohm SMA termination (gender to suit the cable assemblies),1,1,Terminates the port not being measured
+12,"RF absorber foam sheet or tubes rated for 3-4 GHz, about 30 x 30 cm",0,1,"Measurement only: wrap the first 10-15 cm of each test cable (README, Measurement)"
+13,"Scalpel and magnifier (post-fabrication port-1 stub trim, only if needed)",0,1,"README, 'If port 1 misses n78': trim the open stub end in 0.25 mm steps"

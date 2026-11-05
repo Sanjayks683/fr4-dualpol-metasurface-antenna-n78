@@ -1,0 +1,31 @@
+Tolerance runs of the Iteration 4 design (hardware model, port-1 stub 9.5 mm), copied from ..\..\..esults.
+m*: assembly and material tolerances (batch i4g, 30-31 Oct 2026); f*: PCB fabrication and launch tolerances
+(batch i4i, 31 Oct 2026). Second order, mesh adapted at 3.3/3.55/3.8 GHz, 2 converged passes, dS 0.005.
+
+m1_metasurface_dx_05          i4g/i4g_ms05             metasurface board 0.5 mm off in x
+m1_patch_offset_070           i4g/i4g_pa_short         printed patch offset -0.70 mm (0.15 mm short)
+m1_patch_offset_100           i4g/i4g_pa_long          printed patch offset -1.00 mm (0.15 mm long)
+m2_h1_375                     i4g/i4g_h375             ground-patch spacer 3.75 mm
+m2_h1_425                     i4g/i4g_h425             ground-patch spacer 4.25 mm
+m3_eps_42                     i4g/i4g_eps42            FR4 permittivity 4.2
+m3_eps_46                     i4g/i4g_eps46            FR4 permittivity 4.6
+m4_h375_offset_070            i4g/i4g_h375_pa_short    spacer 3.75 mm + offset -0.70 mm (re-run 31 Oct)
+m4_h375_offset_100            i4g/i4g_h375_pa_long     spacer 3.75 mm + offset -1.00 mm
+m5_h375_eps_42                i4g/i4g_h375_eps42       spacer 3.75 mm + FR4 er 4.2
+m5_h425_eps_46                i4g/i4g_h425_eps46       spacer 4.25 mm + FR4 er 4.6
+m6_as_built_round             i4g/i4g_round            round copper rod/shields
+m7_ms_gap_450                 i4g/i4g_gap_m025         patch-metasurface spacer 4.50 mm
+m7_ms_gap_500                 i4g/i4g_gap_p025         patch-metasurface spacer 5.00 mm
+m8_rod_dx_10                  i4g/i4g_rod_dx10         mirror rod's inner end 1 mm further out
+m8_rod_dx_m05                 i4g/i4g_rod_dxm05        mirror rod's inner end 0.5 mm closer
+m8_rod_dy_03                  i4g/i4g_rod_dy03         mirror rod 0.3 mm sideways on its strip
+m9_h375_eps_42_gap_450        i4g/i4g_h375_eps42_gapm  spacer 3.75 mm + FR4 er 4.2 + patch-metasurface spacer 4.50 mm
+m9_h375_eps_42_gap_500        i4g/i4g_h375_eps42_gapp  spacer 3.75 mm + FR4 er 4.2 + patch-metasurface spacer 5.00 mm
+f1_feed_board_072             i4i/i4i_h072             feed board 0.72 mm (-10 %); port 1 -9.96 dB at 3.30 GHz
+f1_feed_board_088             i4i/i4i_h088             feed board 0.88 mm (+10 %)
+f2_under_etch                 i4i/i4i_etch_p05         traces +0.05 mm, slots -0.05 mm
+f3_feed_board_072_under_etch  i4i/i4i_h072_etch_p05    0.72 mm board + under-etch; port 1 -9.31 dB at 3.30 GHz
+f4_bare_pin_05                i4i/i4i_cgap05           bare coax centre conductor 0.5 mm (nominal 1 mm)
+f4_bare_pin_15                i4i/i4i_cgap15           bare coax centre conductor 1.5 mm
+
+Reference (..eference): results\phase7\i4_final_dx085 (the validated nominal design).

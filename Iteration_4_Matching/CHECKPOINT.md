@@ -1,4 +1,4 @@
-# Iteration 4 — matching improvement (checkpoint 31 Oct 2026, 20:30)
+# Iteration 4 — matching improvement (checkpoint 5 Nov 2026)
 
 **Goal (from the review, 29 Oct):** both ports reach a ≤ −20 dB reflection dip while all of n78 (3.3–3.8 GHz)
 stays matched (≤ −10 dB, also under the tolerance cases) and isolation stays ≥ 50 dB. **Met** (simulated).
@@ -23,7 +23,7 @@ adapted at 3.3 / 3.55 / 3.8 GHz).
 |---|---|---|
 | S11 worst in n78 / dip | −11.71 / −13.7 dB | **−12.04 / −20.83 dB** |
 | S22 worst in n78 / dip | −13.85 / −19.4 dB | **−15.99 / −21.42 dB** |
-| −10 dB bandwidth P1 / P2 | 20.1 / 25.9 % | 19.7 / 27.5 % |
+| −10 dB bandwidth P1 / P2 | 20.1 / 25.9 % | 19.7 / ≥ 27.5 % (port 2's upper −10 dB edge lies beyond the 4.2 GHz sweep) |
 | Isolation, nominal / mesh paths | 54.0 / 53.2–55.4 dB | **53.2 / 51.4–53.2 dB** (27 mm air box, 3 converged paths; r30, 55.5 dB, stopped unconverged at 12 passes; air-box check below) |
 | Isolation over the tolerance cases | 50.6–56.2 dB | **50.7–61.5 dB** (all 19 cases) |
 | Worst S11 / S22 over tolerances | −10.24 / −12.45 dB | **−10.45 / −13.44 dB**, all cover n78 |
@@ -110,8 +110,14 @@ shorter (8.0 mm) for a 0.72 mm board, 1.75 mm (7.75 mm) with under-etch; isolati
 2. Done 31 Oct 18:03: batch i4i (the ΔS 0.0015 mesh cannot run under the Student licence).
 3. Done 31 Oct 20:11: batch i4j (stub trim confirmed; isolation ≥ 51 dB in every air box, reflection-free 52–57 dB).
 4. Optional, on request: settle the radiation boundary with a PML boundary instead of more box sizes, if it fits under
-   the Student licence element cap (~62k); otherwise leave the exact isolation figure to the measurement.
-5. New production package for Iteration 4 in a separate folder (Gerbers, BOM, drawing): the feed board changes
-   (port-1 section, stub, junction, mirror strip; port-2 line/stub/pad), the patch board (offset −0.85 mm) and the
-   metasurface spacer (4.75 mm), with the fabrication notes above. The released package stays as it is.
+   the Student licence element cap (~62k); otherwise leave the exact isolation figure to the measurement. HFSS is not
+   installed at present (the Student install was lost on 4 Nov); reinstall Ansys Electronics Desktop Student 2025 R2
+   before any further run. Nothing else needs HFSS.
+5. Done 5 Nov: production package in `production/` (README.md, DESIGN_REPORT.md): Gerbers for the three boards (the
+   metasurface board is the released one, byte for byte), BOM (feed board 0.8 ± 0.05 mm, 4.75 mm spacers, 32.0 mm
+   mirror rod, trim kit), assembly drawing, figures, measurement kit with a stub-trim hint. `verify_production.py`
+   checks every Gerber and drill file against the solved project's own geometry records: 22/22 (and fails on planted
+   errors). The released package stays as it is.
 6. Report / deck: present Iteration 4 as the response to the review (dips below −20 dB on both ports, same robustness).
+7. Order the boards and parts, assemble, measure (production/README.md); the measurement replaces every simulated
+   isolation figure.
